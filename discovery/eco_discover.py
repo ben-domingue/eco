@@ -57,6 +57,10 @@ def http(url, params=None, json_body=None, method=None, sleep=0.6):
     for attempt in range(6):
         req = urllib.request.Request(url, data=body, method=method, headers={**UA, "Accept": "application/json"})
         if body: req.add_header("Content-Type", "application/json")
+        # Dryad's anonymous API allows ~100 requests a day; a bearer token (10 h, from
+        # the client id and secret) lifts that. The cache key ignores the header.
+        if "datadryad.org" in url and os.environ.get("DRYAD_TOKEN"):
+            req.add_header("Authorization", "Bearer " + os.environ["DRYAD_TOKEN"])
         retry = False
         try:
             with urllib.request.urlopen(req, timeout=40) as r:

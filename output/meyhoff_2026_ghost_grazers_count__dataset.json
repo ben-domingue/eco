@@ -1,0 +1,77 @@
+{
+  "table": "meyhoff_2026_ghost_grazers_count",
+  "title": "Monthly camera-trap counts of free-roaming horses, cattle and elk at 276 cameras, Ghost Public Land Use Zone, Alberta, 2022-2025",
+  "creator": "Meyhoff, Sejer; Martinez-Lanfranco, Juan Andres; Lebeuf-Taylor, Isabelle; Knight, Elly; Bayne, Erin",
+  "pubDate": "2026",
+  "sourceURL": "https://doi.org/10.5061/dryad.vhhmgqp8k",
+  "dataDOI": "10.5061/dryad.vhhmgqp8k",
+  "citation": "Meyhoff, S., Martinez-Lanfranco, J. A., Lebeuf-Taylor, I., Knight, E. & Bayne, E. (2026). Data from: Spatiotemporal dynamics in scale of effect: multi-scale habitat associations of three large grazers across the growing season [Dataset]. Dryad. https://doi.org/10.5061/dryad.vhhmgqp8k. Article: Journal of Animal Ecology (2026).",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Trail cameras at 276 locations chosen by a stratified random design (forest, open, harvest, riparian, linear features) in and around the Ghost Public Land Use Zone, Rocky Mountain Forest Reserve, Alberta, Canada, 2022-2025. For each camera-month of the May-October growing season with at least seven operating days, the number of independent detections (30-minute threshold) of free-roaming horses, cattle and Rocky Mountain elk, the operating camera-days, and landscape covariates (herbaceous, shrub and wetland cover, recent cutblocks, terrain ruggedness, herbaceous NDVI, human use) in 16 nested buffers from 40 m to 7,223 m, used in the paper to estimate each species' scale of effect month by month.",
+  "samplingProtocol": "Motion-triggered trail cameras run year-round at stratified random locations; independent detections are image sequences of a species separated by at least 30 minutes; counts are summed over each camera-month, with the operating camera-days as effort.",
+  "samplingProtocolCode": "camera_trap",
+  "occasionLength": "calendar month (7-31 operating days)",
+  "effortColumn": "obs_camera_days",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "A survey is a camera-month listed in analysis_ready_multiscale.csv with its operating camera-days (all >= 7). The deployment-level table (one first-last image span per location) is not used: 44 analysed camera-months fall outside it, so it does not list every deployment. Camera-months outside May-October or with under seven operating days have no deposited effort and are not in the table.",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "closureNote": "period = calendar year (2022-2025); occasion = month of the growing season, 1 = May to 6 = October. The occasions span six months over which the paper models change in the grazers' habitat associations, so the state is not assumed closed across the months of a year. Cameras ran across years, so most locations appear in two years.",
+  "geographicCoverage": "Ghost Public Land Use Zone and adjacent Rocky Mountain Forest Reserve, eastern slopes of the Rocky Mountains west of Calgary, Alberta, Canada (about 51.1-51.6 N, 114.8-115.4 W; 2,460 km2)",
+  "temporalCoverage": "2022-07/2025-08",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "kept as deposited (5 decimals). No taxon is flagged: Equus ferus caballus and Bos taurus are not assessed (Equus ferus, EN, is assessed for wild horses; these are feral domestic horses outside its native range, E7 non-native ruling), Cervus canadensis is LC. The README describes public land (a Public Land Use Zone in a Forest Reserve) and makes no private-land statement."
+  },
+  "crs": "EPSG:4326",
+  "covariateNote": "Radii r (m): 40, 56, 80, 113, 160, 226, 319, 451, 638, 903, 1277, 1806, 2554, 3612, 5108, 7223. unit_tri_r<r> terrain ruggedness index (m, Riley et al. 1999); unit_buffer_completeness_r<r> fraction of the buffer inside the land-cover mask; period_p_herb_r<r>, period_p_shrub_r<r>, period_p_wetland_r<r> proportions of the buffer in each land-cover class, period_p_harvest_r<r> proportion in timber cutblocks under 15 years old (all four by year); obs_ndvi_herb_r<r> mean NDVI of herbaceous pixels in the buffer for the month (PlanetScope monthly composites; NA where the buffer has no herbaceous pixels, which the paper sets to 0); obs_hu_r<r> mean human-use intensity in the buffer, from the authors' monthly inverse-distance-weighted rasters of human and vehicle detections at these cameras (NA at edge locations, dropped in the paper); obs_n_human, obs_n_vehicle independent human and vehicle detections at the camera in the month (the raw input of hu). unit_stratum is the stratum assigned at deployment; unit_deployment_year the year the camera was first deployed.",
+  "notes": "The source's sampling unit is the camera-month and its response the monthly count of independent detections with a log(camera-days) offset; y > 0 gives monthly detection/non-detection. The deposit keeps only the three focal grazers (detections of other species were removed), so taxonInclusion is target. Free-roaming horses and cattle are domestic species. Detection timestamps are labelled UTC but read as local clock time (vehicle detections peak at midday on the stamp); only their calendar month is used here.",
+  "notShipped": {
+    "other_months": "camera-months outside May-October or with under seven operating days, and the 1014 grazer detections in them (no monthly effort is deposited for them; the deployment table disagrees with the monthly effort and lists one span per location)",
+    "gt_deployment_effort.csv": "one first-last image span per location; 44 analysed camera-months and one horse detection fall outside it, so it is not the survey record",
+    "Human, Vehicle": "not taxa of the table; their counts per camera-month ship as obs_n_human and obs_n_vehicle",
+    "log_effort, month_name, strata_code": "recodes of camera_days, month and strata",
+    "exclosure_files": "exclosure_sites.csv, exclosure_sites_ndvi.csv, exclosure_ndvi_2023.csv, exclosure_ndvi_2024.csv, all_exclosure_data_by_year.csv: grazing-exclosure biomass and NDVI validation at 20-28 vegetation sites, not camera data",
+    "other_species": "detections of species other than the three grazers were removed from the deposit by the authors"
+  },
+  "summary": {
+    "n_rows": 5322,
+    "n_units": 276,
+    "n_taxa": 3,
+    "n_periods": 4,
+    "n_occasions": 6,
+    "n_surveys": 1774,
+    "y_values": "0-87 (45 distinct)",
+    "prop_zero": 0.855,
+    "n_traps": 1,
+    "n_zero": 4548,
+    "n_positive": 774,
+    "n_units_detected": 160,
+    "max_y": 87
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "unit_stratum", "unit_deployment_year", "unit_decimalLatitude", "unit_decimalLongitude", "unit_tri_r40", "unit_tri_r56", "unit_tri_r80", "unit_tri_r113", "unit_tri_r160", "unit_tri_r226", "unit_tri_r319", "unit_tri_r451", "unit_tri_r638", "unit_tri_r903", "unit_tri_r1277", "unit_tri_r1806", "unit_tri_r2554", "unit_tri_r3612", "unit_tri_r5108", "unit_tri_r7223", "unit_buffer_completeness_r40", "unit_buffer_completeness_r56", "unit_buffer_completeness_r80", "unit_buffer_completeness_r113", "unit_buffer_completeness_r160", "unit_buffer_completeness_r226", "unit_buffer_completeness_r319", "unit_buffer_completeness_r451", "unit_buffer_completeness_r638", "unit_buffer_completeness_r903", "unit_buffer_completeness_r1277", "unit_buffer_completeness_r1806", "unit_buffer_completeness_r2554", "unit_buffer_completeness_r3612", "unit_buffer_completeness_r5108", "unit_buffer_completeness_r7223", "period_p_herb_r40", "period_p_herb_r56", "period_p_herb_r80", "period_p_herb_r113", "period_p_herb_r160", "period_p_herb_r226", "period_p_herb_r319", "period_p_herb_r451", "period_p_herb_r638", "period_p_herb_r903", "period_p_herb_r1277", "period_p_herb_r1806", "period_p_herb_r2554", "period_p_herb_r3612", "period_p_herb_r5108", "period_p_herb_r7223", "period_p_shrub_r40", "period_p_shrub_r56", "period_p_shrub_r80", "period_p_shrub_r113", "period_p_shrub_r160", "period_p_shrub_r226", "period_p_shrub_r319", "period_p_shrub_r451", "period_p_shrub_r638", "period_p_shrub_r903", "period_p_shrub_r1277", "period_p_shrub_r1806", "period_p_shrub_r2554", "period_p_shrub_r3612", "period_p_shrub_r5108", "period_p_shrub_r7223", "period_p_wetland_r40", "period_p_wetland_r56", "period_p_wetland_r80", "period_p_wetland_r113", "period_p_wetland_r160", "period_p_wetland_r226", "period_p_wetland_r319", "period_p_wetland_r451", "period_p_wetland_r638", "period_p_wetland_r903", "period_p_wetland_r1277", "period_p_wetland_r1806", "period_p_wetland_r2554", "period_p_wetland_r3612", "period_p_wetland_r5108", "period_p_wetland_r7223", "period_p_harvest_r40", "period_p_harvest_r56", "period_p_harvest_r80", "period_p_harvest_r113", "period_p_harvest_r160", "period_p_harvest_r226", "period_p_harvest_r319", "period_p_harvest_r451", "period_p_harvest_r638", "period_p_harvest_r903", "period_p_harvest_r1277", "period_p_harvest_r1806", "period_p_harvest_r2554", "period_p_harvest_r3612", "period_p_harvest_r5108", "period_p_harvest_r7223", "obs_camera_days", "obs_n_human", "obs_n_vehicle", "obs_ndvi_herb_r40", "obs_ndvi_herb_r56", "obs_ndvi_herb_r80", "obs_ndvi_herb_r113", "obs_ndvi_herb_r160", "obs_ndvi_herb_r226", "obs_ndvi_herb_r319", "obs_ndvi_herb_r451", "obs_ndvi_herb_r638", "obs_ndvi_herb_r903", "obs_ndvi_herb_r1277", "obs_ndvi_herb_r1806", "obs_ndvi_herb_r2554", "obs_ndvi_herb_r3612", "obs_ndvi_herb_r5108", "obs_ndvi_herb_r7223", "obs_hu_r40", "obs_hu_r56", "obs_hu_r80", "obs_hu_r113", "obs_hu_r160", "obs_hu_r226", "obs_hu_r319", "obs_hu_r451", "obs_hu_r638", "obs_hu_r903", "obs_hu_r1277", "obs_hu_r1806", "obs_hu_r2554", "obs_hu_r3612", "obs_hu_r5108", "obs_hu_r7223"],
+  "coreMd5": "73d2638642e47a7cb21347a906a33ee0",
+  "sideTables": {
+    "periods": {
+      "rows": 4,
+      "columns": ["period", "year", "n_units", "months"],
+      "md5": "c9293263f2138c7e29b368f58c2c1136"
+    },
+    "taxa": {
+      "rows": 3,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "83f1e2ed19eb20e64cd4dd3e8c9c9efa"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/meyhoff_2026_ghost_grazers_count.R",
+  "buildDate": "2026-11-30"
+}

@@ -3145,3 +3145,38 @@ deposited, with no `y_raw`. He gave the plate-site key (Cruzeiro = Lagoa, Forno 
 Forno da Cal event says Lagoa, a publisher slip (asserted, author's key used). He also said some details of the deposit
 will be corrected; GBIF still lists the 2026-09-24 version, and a changed re-download fails the script's assertions.
 Validator: conforms; `sample_floor` warning (4 units).
+
+## Batch 70 — 2026-12-01 (discovery refresh 2026-11-30: Oil Sands cameras, Laguna dolphins, Ghost grazers, Botswana wild dogs; four tables)
+
+Built in `~/eco-b70` (branch `batch-70`, from main at 1d624e2), four agents, two at a time. Rows came from the
+2026-11-30 discovery pass (queue rows added in PR #216). Dryad files fetched with a fresh token (the anonymous quota
+was spent by the author queries).
+
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| fisher_2026_oilsands_comm | community occupancy, camera effort | Borealis doi:10.5683/SP4/QUBQVX (CC0) | 703,296 | 430 cameras x weekly occasions (65), 33 taxa (26 species + 7 higher-rank "Unknown" groups), cluster_id = Landscape Unit; survey = camera-day with any image (daily noon timelapse), reproduces the README's 146,810 trap days in total and per array; partial weeks kept with `obs_effort_days`; coarsened to 0.1 deg (caribou VU + access "in consultation with individual companies or local Indigenous communities", E7 private-land ruling, no `_exact`); ABMI covariate file not shipped |
+| passos_2026_laguna_dolphin_rd | robust design, acoustic individual ID (signature whistles) | Zenodo doi:10.5281/zenodo.19555502 (CC BY 4.0) | 5,050 | 25 whistles x 4 seasons of 2020 x hourly occasions (202), 215 detections; built from the xlsx (= MARK .inp, asserted); the pooled RD csv (74 cells) and the oSCR record file (12 cells, one id) disagree with it and are not shipped; no coordinates (VU subspecies, IUCN hard-coded, GBIF says NE); below sample floor (25) |
+| meyhoff_2026_ghost_grazers_count | repeated counts, cameras (independent detections) | Dryad doi:10.5061/dryad.vhhmgqp8k (CC0) | 5,322 | horse, cattle, elk x 276 stratified random cameras x camera-months May-Oct (occasion) x 2022-2025 (period); survey = authors' camera-month effort (>= 7 days, `obs_camera_days`), n_det reproduced exactly; deployment table inconsistent with it and not used; 16-radius covariates at unit/period/obs levels; 1,014 detections outside the analysed months not shipped |
+| jordan_2026_botswana_wilddog_grid_scr | SCR, camera grid, daily, count detector | Dryad doi:10.5061/dryad.h9w0vt4xq (CC0) | 175,461 | 39 adult wild dogs x 82 paired-camera sites x 59 days; survey = deposited site x day usage matrix (4,499 of 4,838 site-days); trap coordinates centred (EN), centroid at 0.1 deg |
+
+Held or not built:
+- Jordan latrine survey (23 latrine sites): `TrapsWD_latr.txt`, the site-usage file the README and code use, is not
+  deposited; zeros would rest on protocol only. Ask the authors for the file. Ids are numbered per survey (19 of 36
+  shared ids have opposite sex), so they do not link animals across the two designs.
+- Hamer 2026 Hungary amphibians (dryad.0vt4b8hfn): detection files byte-identical to hamer_2024_hungary_amph_comm; only
+  the 11 pond covariates are new. Held for Ben (add to the published table, or reject as duplicate).
+- Passos oSCR sibling: recorder operation is not recorded reliably (a recorder the authors list as off in summer has
+  summer records).
+
+Judgement calls and things that strained the standard:
+- Meyhoff `obs_hu_r*` (human use) is the authors' inverse-distance-weighted surface of human and vehicle detections at
+  the same cameras: shipped as a covariate, since it is deterministic and not derived from the grazer detections; its
+  raw inputs ship too (`obs_n_human`, `obs_n_vehicle`). Timestamps labelled UTC read as local time; only the month
+  is used.
+- Passos: hourly occasions; the authors' RD analysis pooled to days. Coordinates tag is "None in source" with a
+  qualifier, although the deposit has recorder UTM: the vocabulary has no "not shipped" value.
+- Fisher: Indigenous communities involved in site access; noted for the CARE screen (#154), no action. "Unknown deer"
+  mapped to *Odocoileus* from tagger comments; 2,065 images on 117 camera-days outside their camera's recorded dates
+  kept (the authors' trap-day count includes them).
+Validator: all four conform; warnings are `sample_floor` (Passos) and IRW-view `cov_prefix` / `imputed_values` /
+`resp_scale_nested_support`.

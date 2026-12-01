@@ -1,0 +1,68 @@
+{
+  "table": "passos_2026_laguna_dolphin_rd",
+  "title": "Robust-design acoustic capture histories of 25 signature-whistle-identified Lahille's bottlenose dolphins, Laguna, Brazil, four seasons of 2020",
+  "creator": "Passos, Hanna Pontes; Romeu, Bianca; Gonçalves Daura-Jorge, Fábio",
+  "pubDate": "2026",
+  "doi": "10.5281/zenodo.19555502",
+  "sourceURL": "https://doi.org/10.5281/zenodo.19555502",
+  "citation": "Passos, H. P., Romeu, B., & Gonçalves Daura-Jorge, F. (2026). Signature whistle-based capture-recapture dataset of bottlenose dolphins (Tursiops truncatus gephyreus) in Laguna, Brazil [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.19555502",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Acoustic capture-recapture histories of Lahille's bottlenose dolphins in the Laguna estuarine system, southern Brazil, from passive acoustic monitoring in four seasons of 2020. Individuals are identified by their signature whistles (SIGID method, Janik et al. 2013); each season is a primary period of 45 to 53 consecutive recording hours, and an hour is a secondary occasion. The authors analysed the data with robust-design and spatial capture-recapture (oSCR) models to estimate abundance, survival and density.",
+  "samplingProtocol": "Passive acoustic monitoring with bottom-moored recorders at up to seven positions in the Laguna lagoon channel and lagoon interior (buoy, Tesoura/Quarto, Bambu near the river, Iate Clube, an interior antenna), recording continuously for two to three days per season; signature whistles identified with the SIGID method (Janik et al. 2013) and matched to a catalogue of individual whistles. A whistle recorded at any recorder within an hour is a capture in that hour.",
+  "samplingProtocolCode": "acoustic",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "closed",
+  "closureNote": "occasion within period (robust design: hours within a 2-3 day seasonal recording session; open between seasons). A signature whistle stands for one individual dolphin; ids are the authors' whistle catalogue numbers, global across seasons.",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Laguna estuarine system, Santa Catarina, southern Brazil; recorders lie in the 0.1-degree cells centred 28.45 S 48.75 W and 28.45 S 48.85 W (deposited UTM 22S recorder coordinates not shipped: no trap column here, and the taxon is IUCN VU)",
+  "temporalCoverage": "2020/2020",
+  "notes": "Occasions are consecutive clock hours (obs_hour = start hour, obs_day = recording day 1-3 within the season, obs_daylight = the authors' day/night covariate); seasons have 45, 52, 52 and 53 hours. y_raw is the site letter the authors recorded for the detection (B buoy, T Tesoura/Quarto, R Bambu near the river, I Iate Clube, A interior antenna), one letter per hour even when the whistle was heard at two recorders. Whistle 1092 of the 26 catalogued is never detected and has no rows (E4.4). Hours before a whistle's first capture are kept as 0 (E4). The deposit holds three processings of the detections that do not agree exactly (this xlsx and its identical MARK input; the daily RD csv; the oSCR record file); this table follows the xlsx. Which recorders ran in each season is stated only by the authors' oSCR script and is in __periods.",
+  "notShipped": {
+    "sw_recaptures_for_Robust_Design.csv": "the authors' daily robust-design matrix (25 x 12): rows 1-6 and 8 equal this table pooled by recording day, but 74 cells in rows 7-25 differ and the row set follows a different whistle list; a separate processing, not a recode, so not shipped",
+    "hist_cap_count.edf.csv": "the oSCR record file (256 whistle records by recorder and hour): includes whistle 1832, absent from the xlsx, lacks 1092, and its hourly presence differs from the xlsx in 12 cells; a candidate spatial capture-recapture sibling, held for a ruling on trap operation (the tdf oc columns are not operation, and the authors' active-recorder list omits R2 in summer although R2 has 7 summer records)",
+    "*_dn_site_on-off.tdf*.csv": "recorder coordinates and oc columns (see above); the luz day/night covariate ships as obs_daylight",
+    "Recap_Acu.inp": "identical to this table's y (asserted)",
+    "stray xlsx row 31": "a row with no id and zeros in the last 41 session-4 columns",
+    "model outputs": "the authors' oSCR estimates (density, p0, sigma) and the fitted-model rds"
+  },
+  "summary": {
+    "n_rows": 5050,
+    "n_units": 25,
+    "n_taxa": 1,
+    "n_periods": 4,
+    "n_occasions": 53,
+    "n_surveys": 5050,
+    "y_values": "0,1",
+    "prop_zero": 0.957,
+    "n_traps": 1,
+    "n_zero": 4835,
+    "n_positive": 215,
+    "n_units_detected": 25,
+    "max_y": 1
+  },
+  "sampleFloor": "below (25 units < 30)",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "obs_hour", "obs_day", "obs_daylight"],
+  "coreMd5": "41abffda7370811f00f8fb4f0875c698",
+  "sideTables": {
+    "periods": {
+      "rows": 4,
+      "columns": ["period", "year", "season", "season_source", "n_occasions", "first_hour", "n_detected", "recorders_active_authors", "note"],
+      "md5": "88fcf1655fea44e50a7d74d0188139bf"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory", "taxonRemarks"],
+      "md5": "1cdb0e812f03f55ead17831457b3ad99"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/passos_2026_laguna_dolphin_rd.R",
+  "buildDate": "2026-11-30"
+}

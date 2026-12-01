@@ -166,6 +166,7 @@ ferguson_2015_macon_bawa_fpocc,35.1,-83.3,region,51,272,unit coordinates,unit_de
 fidino_2018_chicago_mesocarn_dynocc,41.9,-87.8,region,80,,place name,Chicago metropolitan region
 fidino_2021_lincolnpark_birds_binom,41.9,-87.6,site,,,place name,"Lincoln Park, Chicago"
 finnegan_2024_afognak_deer_scr,58.3,-152.3,locality,30,,place name,"stated coords, Afognak Island"
+fisher_2026_oilsands_comm,56.3,-112.2,state,455,127,unit coordinates,decimalLatitude in __units
 fiss_2024_pennsylvania_birds_aru_occ,40.0,-79.3,region,120,,place name,"SW Pennsylvania (Laurel Ridge, Ohiopyle, SGLs)"
 fiss_2024_pennsylvania_birds_count,40.0,-79.3,region,120,,place name,"SW Pennsylvania (Laurel Ridge, Ohiopyle, SGLs)"
 fogarty_2022_greatbasin_birds_count,39.0,-117.1,region,200,,place name,central Great Basin ranges
@@ -269,6 +270,7 @@ jones_2021_mdg_kittlitzplover_cjs,-23.4,43.7,region,300,,place name,south-west M
 jones_2021_mdg_madagascarplover_cjs,-23.4,43.7,region,300,,place name,south-west Madagascar saltmarsh (site not named)
 jones_2021_mdg_whitefrontplover_cjs,-23.4,43.7,region,300,,place name,south-west Madagascar saltmarsh (site not named)
 jordan_2025_kapitia_skink_rd,-42.0,171.5,region,300,,place name,"West Coast, South Island NZ (CR taxon, kept coarse)"
+jordan_2026_botswana_wilddog_grid_scr,-19.4,23.6,region,40,,place name,grid array centroid as a 0.1-degree cell centre (geographicCoverage); traps shipped as local metres (EN taxon)
 joshi_2025_shuklaphanta_leopard_occ,28.9,80.2,locality,35,,place name,Shuklaphanta National Park
 kanno_2022_bluehead_chub_cjs,34.5,-81.5,locality,10,,place name,"Indian Creek, Sumter NF"
 kanno_2022_creek_chub_cjs,34.5,-81.5,locality,10,,place name,"Indian Creek, Sumter NF"
@@ -365,6 +367,7 @@ merkes_2016_wabash_carp_edna,40.5,-87.0,locality,20,,place name,"3 named Wabash 
 messerman_2020_amb_annulatum_cjs,39.8,-98.6,country,4000,,place name,"USA centroid, no location given"
 messerman_2020_amb_maculatum_cjs,39.8,-98.6,country,4000,,place name,"USA centroid, no location given"
 messerman_2020_amb_texanum_cjs,39.8,-98.6,country,4000,,place name,"USA centroid, no location given"
+meyhoff_2026_ghost_grazers_count,51.5,-115.1,region,68,276,unit coordinates,unit_decimalLatitude
 mills_2019_kibale_carnivore_comm,0.3,30.3,region,124,9,unit coordinates,unit_lat
 mizel_2018_alaska_sparrows_count,64.0,-150.0,state,1500,,place name,Alaska centroid
 moe_2020_hunder_trout_ld,61.2,10.4,locality,50,,place name,"stated coords, Hunderfossen"
@@ -434,6 +437,7 @@ palmero_2023_ucez_lynx_scr,51.3,30.0,region,80,,place name,Chornobyl Exclusion Z
 paquet_2015_weaver_helpers_ms,-29.0,21.5,state,700,,place name,"Northern Cape, South Africa"
 parren_2021_centralvalley_mesocarn_occ,37.8,-120.6,state,600,,place name,"Central Valley, latitude range 35.3-40.2 N"
 parren_2021_mojave_mesocarn_occ,35.0,-116.0,region,300,,place name,Mojave Desert California
+passos_2026_laguna_dolphin_rd,-28.4,-48.8,region,15,,place name,"between the two 0.1-degree recorder cells named in geographicCoverage, Laguna estuary (VU taxon, no coordinates shipped)"
 peer_2014_bmsil_butterfly_count,32.2,35.1,state,408,38,unit coordinates,unit_decimalLatitude in __units
 perea_2025_coastalplain_bats_comm,32.0,-84.0,multi,1500,,place name,"SE US Coastal Plain, six states"
 peron_2017_sabap2_broodparasites_occ,-28.8,25.3,country,2143,1846,unit coordinates,unit_cell_lat
