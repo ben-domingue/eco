@@ -487,3 +487,5 @@ ziolkowski_2026_bbs_bcr36_count,27.6,-99.0,state,438,"BCR 36 route start points 
 ziolkowski_2026_bbs_bcr36_exact_count,27.6,-99.0,state,438,"BCR 36 route start points (0.1-degree cells, mean of 28 routes); the uploader replaces this with the point read from Redivis"
 ziolkowski_2026_bbs_bcr37_count,29.1,-94.5,state,928,"BCR 37 route start points (0.1-degree cells, mean of 48 routes); the uploader replaces this with the point read from Redivis"
 ziolkowski_2026_bbs_bcr37_exact_count,29.1,-94.5,state,928,"BCR 37 route start points (0.1-degree cells, mean of 48 routes); the uploader replaces this with the point read from Redivis"
+jordan_2026_botswana_wilddog_grid_scr,-19.45,23.65,region,40,"grid array centroid as a 0.1-degree cell centre (geographicCoverage); traps shipped as local metres (EN taxon)"
+passos_2026_laguna_dolphin_rd,-28.45,-48.8,region,15,"between the two 0.1-degree recorder cells named in geographicCoverage, Laguna estuary (VU taxon, no coordinates shipped)"

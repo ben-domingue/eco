@@ -1,0 +1,76 @@
+{
+  "table": "jordan_2026_botswana_wilddog_grid_scr",
+  "title": "Spatial capture-recapture of 39 adult African wild dogs at 82 paired camera-trap grid sites, northern Botswana, 59 daily occasions in the 2020 wet season",
+  "creator": "Jordan, Neil; Claase, Megan; Kotze, Robynne; Loureiro De Sousa, Lara; Cherry, Michael; Apps, Peter; Loveridge, Andrew; Aebischer, Thierry; Tabiti, Primael; Brack, Peter; McNutt, Tico",
+  "pubDate": "2026",
+  "doi": "10.5061/dryad.h9w0vt4xq",
+  "sourceURL": "https://doi.org/10.5061/dryad.h9w0vt4xq",
+  "citation": "Jordan, N., Claase, M., Kotze, R., Loureiro De Sousa, L., Cherry, M., Apps, P., Loveridge, A., Aebischer, T., Tabiti, P., Brack, P., & McNutt, T. (2026). African wild dog population density estimates from scent-marking site and standard grid surveys [Dataset]. Dryad. https://doi.org/10.5061/dryad.h9w0vt4xq",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Daily detections of individually identified adult African wild dogs (Lycaon pictus) at 82 grid sites with paired camera traps 3-4 km apart in northern Botswana, over 59 days of the 2020 wet season, as the authors' secr input: one row per individual x site x day the site operated, with the individual's sex. The grid ran concurrently with a latrine (scent-marking site) camera survey whose site operation is not deposited, so only the grid is here.",
+  "samplingProtocol": "Standard camera-trap grid: 82 sites 3-4 km apart, two cameras per site (164 cameras) taking photographs, operated over 59 daily occasions (24 h periods, midday to midday); a site-day is operated when at least one of its cameras worked. Adults identified from coat patterns.",
+  "samplingProtocolCode": "camera_trap",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "The deposited usage matrix (TrapsWD_grid.txt, site x day, 1 = at least one camera working) defines the survey set: 4,499 of 82 x 59 site-days. Every capture falls on an operated site-day.",
+  "responseType": "count",
+  "unitKind": "individual",
+  "closure": "closed",
+  "closureNote": "one 59-day session analysed by the authors as a single closed population (secr, single session)",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Northern Botswana (session code SantWD); grid array centroid -19.45, 23.65 (0.1 degree cell centre); site positions in __traps as local metres centred on the array",
+  "temporalCoverage": "2020-10/2020-12",
+  "crs": "local: metres, UTM 35S easting/northing (zone inferred from position) minus the mean site position (processor-centred)",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "grid site coordinates (UTM, 0.01 m in the source) centred on the array centroid by the processor (local metres; UTM positions withheld) because Lycaon pictus is IUCN EN in its native range; the centroid is given at 0.1 degree in geographicCoverage"
+  },
+  "covariateNote": "unit_sex: F / M as in the capture file. __traps: x_m, y_m (local metres), days_operated (days marked 1 in the usage matrix).",
+  "designNote": "Experimental list of E9: spatial capture-recapture with a trap key and __traps; daily occasions. y counts capture-file rows per individual x site x day (the authors' secr count detector); every value is 0 or 1.",
+  "notShipped": {
+    "latrine_survey": "the concurrent latrine (scent-marking site) survey, 23 sites, 270 capture rows of 45 ids (CaptureWDad_latr.txt, Traps_latr.txt): its site operation file TrapsWD_latr.txt, named in the README and the authors' script, is not in the deposit, so its survey set is not evidenced",
+    "masks": "MaskWD26km_grid.csv and MaskWD26km_latr.csv: secr habitat masks (26 km buffer), model input",
+    "utm_coordinates": "grid site UTM coordinates, withheld under E7 (centred instead)",
+    "date": "calendar dates: the abstract's 06/10/2020 to 02/12/2020 spans 58 days, not 59 occasions, so occasion is not mapped to a date",
+    "model_output": "density, g0, sigma and abundance estimates; the 8-trap subsampling results"
+  },
+  "notes": "39 adults; ids as deposited. Ids are numbered per survey: 36 of the 39 grid ids also occur in the latrine capture file, 19 of those with the other sex, so the ids do not link individuals across the two surveys. Occasion = day 1..59 of the survey (midday to midday).",
+  "summary": {
+    "n_rows": 175461,
+    "n_units": 39,
+    "n_taxa": 1,
+    "n_periods": 1,
+    "n_occasions": 59,
+    "n_surveys": 175461,
+    "y_values": "0,1",
+    "prop_zero": 0.999,
+    "n_traps": 82,
+    "n_zero": 175362,
+    "n_positive": 99,
+    "n_units_detected": 39,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "trap", "occasion", "unit_sex"],
+  "coreMd5": "65f6924d6435d42b33b072d0ce29f9e0",
+  "sideTables": {
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
+      "md5": "e2e54650a074bfb703b9d04e4fed4922"
+    },
+    "traps": {
+      "rows": 82,
+      "columns": ["trap", "x_m", "y_m", "days_operated"],
+      "md5": "c191f51d1f633984ebfc5d32caf6bedd"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/jordan_2026_botswana_wilddog_grid_scr.R",
+  "buildDate": "2026-11-30"
+}
