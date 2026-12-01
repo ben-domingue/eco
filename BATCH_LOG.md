@@ -3173,7 +3173,7 @@ Judgement calls and things that strained the standard:
   the same cameras: shipped as a covariate, since it is deterministic and not derived from the grazer detections; its
   raw inputs ship too (`obs_n_human`, `obs_n_vehicle`). Timestamps labelled UTC read as local time; only the month
   is used.
-- Passos: hourly occasions; the authors' RD analysis pooled to days. Coordinates tag is "None in source" with a
+- Passos: hourly occasions; the authors' RD analysis pooled to days. Ben kept hourly (2026-12-01). Coordinates tag is "None in source" with a
   qualifier, although the deposit has recorder UTM: the vocabulary has no "not shipped" value.
 - Fisher: Indigenous communities involved in site access; noted for the CARE screen (#154), no action. "Unknown deer"
   mapped to *Odocoileus* from tagger comments; 2,065 images on 117 camera-days outside their camera's recorded dates
