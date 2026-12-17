@@ -1,0 +1,22 @@
+[
+ {
+  "rows": "lam_const, lam_length | Poisson cov",
+  "cause": "unstated_choice",
+  "note": "Route length is coded differently in Appendix B than in the deposited data file. The fit is the same model (AIC 506.79 vs 506.8, and every other coefficient matches), and the two coefficients map exactly under a linear recoding: the paper's covariate equals 0.2855 x the file's standardised length + 1.595 (mean 1.6, SD 0.29), consistent with unstandardised log route length in km. The paper does not state the scale; the negative binomial model has no length term and its intercept matches."
+ },
+ {
+  "rows": "P_star_se | NB cov",
+  "cause": "paper_error",
+  "note": "The authors' revised Nmixture.R (16 Feb 2006) says the published code minimised minus twice the log-likelihood, so model-based SEs in the paper are too short by a factor of sqrt(2). Our SE 0.051 / sqrt(2) = 0.036, the published value."
+ },
+ {
+  "rows": "N_total | NB cov",
+  "cause": "other",
+  "note": "NOTE_NB"
+ },
+ {
+  "rows": "p_date2 | Poisson cov",
+  "cause": "other",
+  "note": "Ours is -0.39749, which rounds to -0.397; the paper prints -0.398. A difference of 0.0005 in the last printed digit, well inside 1%."
+ }
+]

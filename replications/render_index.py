@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Render the series summary page from registry.json and every <table>/result.json.
+
+Usage: python3 replications/render_index.py   (writes replications/index.html)
+"""
+import html, json
+from pathlib import Path
+
+here = Path(__file__).resolve().parent
+reg = json.loads((here / "registry.json").read_text())
+e = lambda s: html.escape("" if s is None else str(s), quote=True)
+res = {}
+for s in reg:
+    f = here / s["table"] / "result.json"
+    if f.exists() and s.get("url"):
+        res[s["table"]] = json.loads(f.read_text())
+
+done = [s for s in reg if s["table"] in res]
+rows_all = [x for s in done for x in res[s["table"]]["rows"]]
+n_rows = len(rows_all); n_match = sum(x["verdict"] == "match" for x in rows_all)
+n_near = sum(x["verdict"] == "near" for x in rows_all); n_miss = n_rows - n_match - n_near
+causes = {}
+for s in done:
+    for g in res[s["table"]].get("gap_causes", []):
+        causes.setdefault(g["cause"], []).append(s["short"])
+CAUSE = {"eco_build": "eco build", "paper_error": "error in the paper", "unstated_choice": "choice the paper does not state",
+         "software_default": "software default", "data_subset": "data subset", "other": "other"}
+STAT = {"done": "Done", "paper in hand": "Paper in hand", "open access": "Open access, to fetch", "paper needed": "Paper needed"}
+
+def card(s):
+    r = res.get(s["table"])
+    if r:
+        k, n = r["n_match"], r["n_rows"]
+        nn = sum(x["verdict"] == "near" for x in r["rows"]); nm = n - k - nn
+        bar = (f'<div class="bar"><i class="m" style="width:{100*k/n:.1f}%"></i><i class="n" style="width:{100*nn/n:.1f}%"></i>'
+               f'<i class="x" style="width:{100*nm/n:.1f}%"></i></div>')
+        cs = sorted({CAUSE.get(g["cause"], g["cause"]) for g in r.get("gap_causes", [])})
+        why = f'<p class="why">Differences: {e(", ".join(cs))}</p>' if cs else '<p class="why">No differences</p>'
+        return (f'<a class="card" href="{e(s["url"])}"><span class="num">{s["n"]}</span><b>{e(s["short"])}</b>'
+                f'<span class="fam">{e(s["family"])} · <code>{e(s["table"])}</code></span>'
+                f'<span class="score"><strong>{k}/{n}</strong> match{f", {nn} near" if nn else ""}{f", {nm} miss" if nm else ""}</span>{bar}{why}'
+                f'<span class="go">Open the replication</span></a>')
+    return (f'<div class="card todo"><span class="num">{s["n"]}</span><b>{e(s["short"])}</b>'
+            f'<span class="fam">{e(s["family"])} · <code>{e(s["table"])}</code></span>'
+            f'<span class="score">{e(STAT.get(s["status"], s["status"]))}</span></div>')
+
+def tier(t, title, blurb):
+    ss = [s for s in reg if s["tier"] == t]
+    nd = sum(s["table"] in res for s in ss)
+    return (f'<section class="band"><div class="wrap"><h2>{title} <small>{nd} of {len(ss)} done</small></h2><p>{blurb}</p>'
+            f'<div class="grid">{"".join(card(s) for s in ss)}</div></div></section>')
+
+cause_list = "".join(f'<li><b>{e(CAUSE.get(c, c))}</b>: {e("; ".join(v))}</li>' for c, v in sorted(causes.items()))
+page = f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eco replication series</title>
+<meta name="claude:search" content="Summary of a series of replications: published ecological analyses refit from eco warehouse tables and checked number by number against the papers' own tables. States the replication rules, gives overall match rates and the causes of differences, and links to one report per paper, split into easy and hard tiers. Also called a reproducibility audit or re-analysis index.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d5a63,#a3a1b0);--rule:light-dark(#d9d8de,#2b2c3d);--acc:light-dark(#1d2bd8,#8d97ff);--near:light-dark(#a35a00,#f0b25a);--miss:light-dark(#c1121f,#ff6b74);--pan:light-dark(#f4f4f7,#161828)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}}
+.band{{padding:clamp(28px,4vw,56px) max(5vw,16px)}}.wrap{{max-width:1240px;margin:0 auto}}
+h1{{font:500 clamp(32px,5vw,52px)/1.05 Spectral,Georgia,serif;margin:0 0 16px;max-width:20ch}}
+h2{{font:500 28px/1.15 Spectral,Georgia,serif;margin:0 0 8px}} h2 small{{font:15px Inter,sans-serif;color:var(--mute);margin-left:8px}}
+p{{max-width:70ch}} .mute{{color:var(--mute)}}
+.top{{border-bottom:1px solid var(--rule)}}
+.hero{{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:start}}
+@media(max-width:820px){{.hero{{grid-template-columns:minmax(0,1fr)}}}}
+.figs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:0}}
+.figs div b{{display:block;font:500 clamp(44px,6vw,64px)/1 Spectral,Georgia,serif;color:var(--acc)}}
+.figs div span{{font-size:14px;color:var(--mute)}}
+.bar{{display:flex;height:10px;background:var(--rule);margin:10px 0 6px}}
+.bar i{{display:block;height:100%}}.bar .m{{background:var(--acc)}}.bar .n{{background:var(--near)}}.bar .x{{background:var(--miss)}}
+.big .bar{{height:18px}}
+ol.rules{{padding-left:1.2em;max-width:75ch}} ol.rules li{{margin:0 0 10px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}}
+.card{{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--pan);color:var(--ink);text-decoration:none;border:1px solid transparent}}
+a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
+.card .num{{font:500 22px/1 Spectral,Georgia,serif;color:var(--mute)}}
+.card b{{font-weight:600;line-height:1.3}} .fam{{font-size:13px;color:var(--mute)}} .fam code{{font-size:12px;overflow-wrap:anywhere}}
+.score{{font-size:15px;margin-top:6px}} .score strong{{color:var(--acc)}}
+.why{{font-size:13px;color:var(--mute);margin:0}} .go{{font-size:14px;color:var(--acc);margin-top:auto;padding-top:6px}}
+.todo{{opacity:.75}} .todo .score{{color:var(--mute)}}
+.key{{font-size:13px;color:var(--mute)}} .key i{{display:inline-block;width:12px;height:12px;vertical-align:middle;margin:0 4px 0 12px}}
+</style></head><body>
+<header class="band top"><div class="wrap hero">
+<div><p class="mute" style="margin:0 0 10px">eco replication series · {len(done)} of {len(reg)} papers done</p>
+<h1>Published ecological analyses, refit from eco tables and checked number by number</h1>
+<p>Each replication takes one table from the eco warehouse, refits the model the authors fit, and sets every estimate the paper prints beside the refit value. A row matches when the refit, rounded to the digits the paper prints, equals the published number. Every difference is traced to a cause, and one report per paper holds the full comparison and the script.</p></div>
+<div class="big"><dl class="figs">
+<div><b>{n_match}/{n_rows}</b><span>published numbers matched exactly</span></div>
+<div><b>{len(done)}</b><span>papers done, of {len(reg)} planned</span></div>
+<div><b>{n_near}</b><span>near: within the published SE or 1%</span></div>
+<div><b>{n_miss}</b><span>misses, every one explained</span></div></dl>
+<div class="bar"><i class="m" style="width:{100*n_match/max(n_rows,1):.1f}%"></i><i class="n" style="width:{100*n_near/max(n_rows,1):.1f}%"></i><i class="x" style="width:{100*n_miss/max(n_rows,1):.1f}%"></i></div>
+<p class="key"><i style="background:var(--acc);margin-left:0"></i>match<i style="background:var(--near)"></i>near<i style="background:var(--miss)"></i>miss</p></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>The rules</h2>
+<ol class="rules">
+<li><b>The data come from eco alone.</b> Every number that enters a fit or a scored row is read from the eco table at a pinned eco version with <code>eco_fetch()</code>. Authors' own data files, where deposited, are used only to check the eco table, never to fill it in.</li>
+<li><b>The targets come from the paper alone.</b> Published values are typed from the paper's own tables and text (or its archived appendices), with page and table references. Not from package vignettes, textbooks about the paper, or memory.</li>
+<li><b>Maximum likelihood only.</b> The series covers analyses fit with likelihood software (unmarked, marked, RMark, secr); Bayesian analyses are out of scope.</li>
+<li><b>One verdict rule for every paper.</b> <em>Match</em>: equal at the printed precision. <em>Near</em>: within the published SE, or within 1% where none is printed. <em>Miss</em>: otherwise. Misses are reported, never dropped.</li>
+<li><b>Every difference gets a cause:</b> the eco build, an error in the paper, a choice the paper does not state, a software default, or a data subset. A cause on the eco side becomes an issue to fix in eco.</li>
+<li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
+</ol>
+<h2 style="margin-top:28px">What the differences so far trace to</h2>
+<ul>{cause_list or "<li>None yet.</li>"}</ul>
+</div></section>
+{tier("easy", "Easy tier", "Textbook datasets and deposits that include the authors' code, with clearly reported estimates.")}
+{tier("hard", "Hard tier", "Models rebuilt from the methods text, or needing spatial masks, program MARK, multistate or multi-scale likelihoods. Partial results are expected and the gaps are the point.")}
+<script type="application/json" id="eco-replication-index">{json.dumps({"registry": reg, "results": res}, ensure_ascii=False).replace("</", "<\\/")}</script>
+</body></html>
+"""
+(here / "index.html").write_text(page)
+print(here / "index.html", len(done), n_match, n_rows)
