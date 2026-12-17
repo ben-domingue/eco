@@ -1,0 +1,17 @@
+[
+ {
+  "rows": "AICc, dAICc | all six Table 2 models; p_at_18.4C, p_at_18.4C_lcl, p_at_18.4C_ucl | top model",
+  "cause": "eco_build",
+  "note": "The deposit holds two versions of the multi-scale detections, and eco was built from the other one. eco equals Smith_Goldberg_MARK_input.csv cell by cell; the authors' MARK input in the same deposit (Smith_Goldberg_MARK.inp, the file Program MARK read; the build script calls it a copy of the same data and did not ship it) has the same watersheds, order and covariates but differs in four detection cells, all 1 in the CSV and 0 in the .inp: eco W22 site 3 samples 1 and 3, and W53 site 2 samples 1 and 2 (151 positive samples in the .inp, 155 in the CSV). Fitting the same six goccu() models to the .inp histories with the eco covariates unchanged (a diagnostic, not scored) gives AICc 369.73, 370.69, 373.87, 374.67, 375.71, 376.74 against the published 369.73, 370.69, 373.87, 374.67, 375.71, 376.78, and p at 18.4 C = 0.780 (SE 0.034; 0.706-0.839) against 0.78 (0.03; 0.71-0.84). So the model reading is right (including water type as three indicators, veg as one numeric covariate, and AICc with MARK's effective sample size of 61 watersheds), and the whole gap is the four cells. On the eco (CSV) data the ranking changes: adding streams to psi lowers AICc by 0.05 instead of raising it by 0.96, so dAICc is measured from model 2. The deposited false-positive input (eco table smith_2019_greatbasin_csf_qpcr) is a third version: it has 153 positive samples, agreeing with the .inp at W22 (one positive sample at that site) and with the CSV at W53. Which version is correct is not stated in the deposit or the paper; the paper's numbers come from the .inp. Fix on the eco side: record the discrepancy in the table's metadata, and consider shipping the .inp version as the one the paper analysed."
+ },
+ {
+  "rows": "fp, fp_se, fp_lcl, fp_ucl | occuFP; n_filter_samples_fp, positive_qpcr_fp, n_sites_total, n_samples_total, naive_occ_edna, naive_occ_visual, table1_count, table1_prop | data",
+  "cause": "data_subset",
+  "note": "The paper's false-positive model, its naive occupancies and Table 1 use the full survey (654 filter samples with 504 positive qPCRs; 220 sites less 2 contaminated; Table 1 sums to 219 sites). The deposit, and so eco, holds only the 168 sites of the multi-scale analysis (504 filter samples, 389 positive qPCRs). On those, psi(.) fp(.) p(.) by occuFP() gives fp = 0.0268 (SE 0.0053; 95% CI 0.0182-0.0393) against 0.023 (0.004; 0.016-0.033), within one published SE. Naive occupancy is 64/168 = 0.381 for eDNA and 31/168 = 0.185 for visual/dipnet (0.37 and 0.20 published); Table 1 counts on the 168 sites are 0, 33, 31, 104 (published 1, 38, 43, 137). With method-specific p (visual vs qPCR) fp is 0.0263, p_qPCR 0.948, p_visual 0.737; the paper's p(.) is fit as printed, one p for both methods."
+ },
+ {
+  "rows": "mean_water_temp_c | data",
+  "cause": "data_subset",
+  "note": "Mean water temperature over the 168 eco sites is 18.17 C; the paper's 18.4 C is not stated to be over the multi-scale sites and is probably over all surveyed sites. The p rows are evaluated at the paper's 18.4, not at our mean."
+ }
+]

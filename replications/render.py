@@ -27,7 +27,10 @@ def fmt(x, dig):
 rows = r["rows"]
 n, k = r["n_rows"], r["n_match"]
 auth = r["paper"].split("(")[0]
-title_short = (f"{auth.split(',')[0]}{' et al.' if auth.count(',') > 1 or '&' in auth else ''} {r['paper'].split('(')[1][:4]}" if "(" in r["paper"] else table)
+_names = [a.split(",")[0].strip() for a in auth.replace(" & ", ", ").split(".,") if a.strip()]
+_names = [n for n in (x.split(",")[0].strip() for x in auth.replace("&", ",").split(",")) if n and not all(len(p.strip(".")) <= 1 for p in n.split())]
+_lead = _names[0] if len(_names) == 1 else (" & ".join(_names) if len(_names) == 2 else _names[0] + " et al.")
+title_short = f"{_lead} {r['paper'].split('(')[1][:4]}" if "(" in r["paper"] else table
 headline = f"{k} of {n} published numbers reproduced from the eco table"
 if r["overall"] == "match":
     headline = f"All {n} published numbers reproduced from the eco table"

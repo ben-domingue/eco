@@ -1,5 +1,27 @@
 [
- {"what": "Blount et al. 2025: ask the authors for the row order of the count matrices?", "status": "Open, Ben to decide. Until settled, the covariates in both Blount tables should not be used.", "issue": 222},
- {"what": "Kéry & Royle crossbill (AHM2 ch. 4): Bayesian, swapped for Croose 2019", "status": "Deferred to a Bayesian round.", "issue": null},
- {"what": "Occupancy vignette cites AHM1 ch. 10-11 for the willow tit; the source is Royle & Dorazio 2008 ch. 3", "status": "Fix after replication #3 lands.", "issue": 224}
+ {
+  "what": "Blount et al. 2025: ask the authors for the row order of the count matrices?",
+  "status": "Open, Ben to decide. Until settled, the covariates in both Blount tables should not be used.",
+  "issue": 222
+ },
+ {
+  "what": "Kéry & Royle crossbill (AHM2 ch. 4): Bayesian, swapped for Croose 2019",
+  "status": "Deferred to a Bayesian round.",
+  "issue": null
+ },
+ {
+  "what": "Occupancy vignette cites AHM1 ch. 10-11 for the willow tit; the source is Royle & Dorazio 2008 ch. 3",
+  "status": "Fix after replication #3 lands.",
+  "issue": 224
+ },
+ {
+  "what": "Smith & Goldberg 2019 eDNA: ship the .inp histories (what the paper analysed) instead of the CSV, or keep the CSV and document it? Ask the authors which is right?",
+  "status": "Open, Ben to decide.",
+  "issue": 225
+ },
+ {
+  "what": "Lyngdoh et al. 2023: ship the prey covariates? The build left them out as possibly derived from the same cameras, and their source is undocumented",
+  "status": "Open, Ben to decide.",
+  "issue": 226
+ }
 ]

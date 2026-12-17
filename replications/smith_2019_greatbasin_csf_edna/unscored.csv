@@ -1,0 +1,8 @@
+param,model,published,ours,source,note
+mean_positive_qpcr_resampled,30 false-positive resamples,379.4,,"Results, p. 383","Random reclassification of positive qPCRs with fp = 0.023 (simulation). Expected value 389 x (1 - 0.023) = 380.1. The 30 resampled files are in the deposit but not shipped in eco (derived data)."
+n_resamples_no_change,30 false-positive resamples,27,,"Results, p. 383",Simulation-based.
+top2_weight_min_resampled,30 false-positive resamples,0.66,,"Results, p. 383","Simulation-based; also needs the 75-model set (Appendix 1)."
+top2_weight_max_resampled,30 false-positive resamples,0.88,,"Results, p. 383",Simulation-based.
+top2_weight_mean_resampled,30 false-positive resamples,0.80,,"Results, p. 383",Simulation-based.
+n_resamples_slight_change,30 false-positive resamples,2,,"Results, p. 383",Simulation-based.
+streams_model_weight_switched_resample,30 false-positive resamples,0.37,,"Results, p. 383",Simulation-based (one resample in which the top two models switched).

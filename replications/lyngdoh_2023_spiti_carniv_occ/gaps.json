@@ -1,0 +1,27 @@
+[
+ {
+  "rows": "nPars, AICc, est/se/z/p | all 60 Table S3 models scored, and the 4 Table 2 rows",
+  "cause": "eco_build",
+  "note": "Every model of Tables S3 and 2 carries the large-prey encounter rate on the dog's first-order natural parameter (f2 ~ Large_prey in the authors' script; the paper's Results: dog occupancy 'best explained by prey covariate'). eco does not ship the prey covariates (photo-capture rates from the same cameras; build script notShipped), so from eco alone f2 is intercept-only: every model has one parameter fewer (nPars 18/19 vs 19/20, all 60 miss), AICc is higher by a median 0.78 (range -0.61 to +8.09), and the pair coefficients move (of the 529 scored S3/Table 2 rows: 120 match, 127 near, 282 miss). Diagnostic, not scored: the same 60 models with the authors' Large_prey restored on f2 and nothing else changed give 509 match, 6 near, 8 miss and 6 rows with no SE in our fit; AICc agrees to within 0.05 in 59 of 60 models. So the model reading is right and the gap is the one missing covariate. Fix on the eco side would be shipping the prey rates as unit covariates with a note on their source, which the build script declined on purpose (indices from the same detectors)."
+ },
+ {
+  "rows": "Dog:Snow leopard | DEMmean; Dog:Snow leopard | Dist_settl+DEMmean; Snow leopard:Wolf | Dist_roadm+DEMmean (coefficients)",
+  "cause": "other",
+  "note": "Boundary fits: the pair parameter runs off to hundreds on the logit scale (published -304.1 SE 435.6; -96.4 with SE NaN; -591.7 SE 4293.7). The likelihood is flat there, so the stopping point depends on the optimizer. With the authors' Large_prey restored we reproduce -304.1 (SE 429.0 vs 435.6) and -591.68 / 227.99 exactly (SE NaN vs the printed 4293.7 / 864.8), but reach -303.4 instead of -96.4 for Dist_settl+DEMmean (AICc 1055.73 vs 1056.9: ours is the better optimum). From eco alone these fits are also at the boundary, at different values (e.g. -54 for DEMmean). One eco fit (Dog:Snow leopard | DEMmean+NDVImean) needed Nelder-Mead before BFGS because BFGS stopped on a non-finite gradient."
+ },
+ {
+  "rows": "se:Dist_roadm | T2 Snow leopard:Wolf | Dist_roadm+NDVImean",
+  "cause": "paper_error",
+  "note": "Table 2 prints SE 3.6 for this coefficient; Table S3 prints 3.8 for the same model and coefficient, and Table 2's own z (-3.0 = -11.4/3.8) implies 3.8. With the authors' Large_prey restored we get 3.78."
+ },
+ {
+  "rows": "p_det_se | dog, SL",
+  "cause": "other",
+  "note": "Detection probabilities of the null model match (0.13, 0.49, 0.23, 0.20 for dog, red fox, snow leopard, wolf; printed 0.1, 0.5, 0.2, 0.2). Our delta-method SEs are 0.058, 0.032, 0.047, 0.094 against the printed 0.05, 0.03, 0.04, 0.09: all four printed values equal ours truncated, not rounded, to two decimals. The same SEs come from the independent-species null (m0) and the interaction null (M0)."
+ },
+ {
+  "rows": "naive_occ | dog, SL",
+  "cause": "data_subset",
+  "note": "From the weekly detection matrices (eco equals the deposited DH_*.csv) naive occupancy is 15/97 = 0.155 for dogs and 30/97 = 0.309 for snow leopards (red fox 0.69 and wolf 0.07 match the printed 0.7 and 0.1). The printed 0.3 and 0.4 cannot come from those matrices; the authors probably counted camera records outside them (the matrices keep only full 7-day weeks), which the deposit does not hold. Not verifiable."
+ }
+]
