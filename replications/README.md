@@ -7,7 +7,7 @@ with page and table references). Each replication becomes one private artifact.
 Plan: ~/.claude/plans/i-want-to-map-moonlit-llama-*.md.
 
 Targets come from the paper itself, never from package vignettes or memory
-(Ben, 2026-12-17). PDFs go in `queue/papers/`.
+(Ben, 2026-12-17). PDFs go in `replications/papers/` (gitignored; the folder lives in the main Dropbox checkout and is symlinked into worktrees).
 
 ## Papers needed
 
