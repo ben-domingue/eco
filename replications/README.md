@@ -55,3 +55,7 @@ client cannot attach files under ~/eco-repl).
 - Every number entering a fit or a scored row comes from eco_fetch(). Authors' files only check eco.
 - Never execute downloaded code (authors' .R): read data out of it as text.
 - predict() row order is not time order (marked): select by occasion.
+
+## Feedback
+
+All feedback on the series and on individual replications: https://github.com/ben-domingue/eco/issues/218 (linked from every page).

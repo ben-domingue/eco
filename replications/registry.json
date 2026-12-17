@@ -7,7 +7,8 @@
   "short": "Lebreton et al. 1992, European dipper",
   "doi": "10.2307/2937171",
   "url": "https://claude.ai/artifact/J5ifY6PcJ5BDCzCrkpQHSX",
-  "status": "done"
+  "status": "done",
+  "slug": "8a540247-cbde-45e0-be8d-719d6972b630"
  },
  {
   "n": 2,
@@ -17,7 +18,8 @@
   "short": "Kéry, Royle & Schmid 2005, mallard",
   "doi": "10.1890/04-1120",
   "url": "https://claude.ai/artifact/2JXVYSk3SYF4b5CWhxr4CZ",
-  "status": "done"
+  "status": "done",
+  "slug": "0a8b92fd-51ae-4ea9-ab4d-4d62f689a7e2"
  },
  {
   "n": 3,
@@ -45,7 +47,9 @@
   "family": "removal",
   "short": "Chandler, King & DeStefano 2009, alder flycatcher",
   "doi": "10.1525/auk.2009.08083",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/KpbBMMVkThPj5Cbx7jn7UR",
+  "slug": "9869842c-0582-4bd1-802d-06934fcf7c36"
  },
  {
   "n": 6,
@@ -54,7 +58,9 @@
   "family": "distance sampling",
   "short": "Hamm 2013, Mitchell's satyr",
   "doi": "10.1111/icad.12017",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/7K1EndcaLJwgTuafg4d94j",
+  "slug": "331a5dc6-7275-4f2b-b90f-864d6e4aa628"
  },
  {
   "n": 7,

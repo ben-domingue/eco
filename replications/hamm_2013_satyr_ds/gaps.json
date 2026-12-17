@@ -1,0 +1,17 @@
+[
+  {
+    "rows": "n_observed | 7 July, all days; bin1_count..bin5_count | 7 July, 8 July, 12 July; N_HDS | 7 July, 8 July, 12 July",
+    "cause": "other",
+    "note": "The deposited files are not the data behind the paper for 7, 8 and 12 July. The paper's Fig. 3 histograms (all units walked that day) read 23, 14, 9, 9, 4 (7 July), 18, 14, 12, 10, 9 (8 July) and 6, 4, 2, 2, 1 (12 July); the deposit, and so eco, has 17, 23, 9, 9, 4; 18, 17, 9, 10, 9; 6, 4, 3, 2, 0. For 4 and 6 July the deposit reproduces Fig. 3 bin for bin. The author's script reads csv files named ds_Lib_4a, 6a, 7b, 8b and 12b, not the deposited xlsx: the 'b' days are the ones that differ. On 7 July the deposit has 3 more butterflies (62 vs 59 in Fig. 3; 48 vs the paper's 45 in units A and B); lengths agree on every day. The AIC-best model differs too: ours is H ~1 ~Unit (7 July), E ~Unit ~1 (8 July), H ~Unit ~1 (12 July); the author's script comments name E ~1 ~Unit, E ~Unit ~1 and H ~Unit ~Unit (detection formula first). Under those models eco gives 467, 544 and 520 against the published 439, 531 and 523."
+  },
+  {
+    "rows": "N_HDS | 6 July",
+    "cause": "other",
+    "note": "Unexplained. For 6 July the deposit reproduces Fig. 3b bin for bin and Table 1's length and count, and our AIC-best model is the one the author's script names (E ~1 ~Unit), yet exp(intercept) x 8.321 ha gives 415, not 469 (49.9 vs 56.4 butterflies/ha in unit A). Two things suggest the eco fit is otherwise the author's: its parametric-bootstrap 95% interval (1000 replicates, seed 8, notes only) is 198-724 against the published 181-723 (4 July: 937-1778 against 944-1798), and its model-averaged unit A density is 57.1/ha where Fig. 4 plots about 57. A slip in the reported point estimate is one reading; a 6a csv that splits the same bin totals differently among transects is another. The paper gives no way to tell."
+  },
+  {
+    "rows": "temp_c_min, temp_c_max | all days",
+    "cause": "other",
+    "note": "The deposit records one temperature per survey day (25.1, 26.9, 27, 27.8, 29.6 C over the five days); the paper says temperatures ranged between 24 and 29 C during the 1000-1300 h surveys, presumably from readings eco does not have. The day values do not reproduce that range."
+  }
+]

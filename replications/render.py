@@ -10,13 +10,14 @@ from pathlib import Path
 
 here = Path(__file__).resolve().parent
 SUMMARY_URL = "https://claude.ai/artifact/BMv5ndEDsanq3eCgibm3JM"  # the series summary artifact
+FEEDBACK_URL = "https://github.com/ben-domingue/eco/issues/218"  # all feedback, series and individual studies
 table = sys.argv[1]
 d = here / table
 r = json.loads((d / "result.json").read_text())
 code = (d / "replicate.R").read_text()
 e = lambda s: html.escape("" if s is None else str(s), quote=True)
 
-VERD = {"match": "Matches", "near": "Near", "miss": "Misses"}
+VERD = {"match": "Matches", "near": "Near", "miss": "Misses", "coding": "Not comparable (coding)"}
 OVER = {"match": "reproduced in full", "partial": "reproduced, with one or more near rows", "miss": "not reproduced"}
 
 def fmt(x, dig):
@@ -25,7 +26,8 @@ def fmt(x, dig):
 
 rows = r["rows"]
 n, k = r["n_rows"], r["n_match"]
-title_short = f"{r['paper'].split(',')[0]} et al. {r['paper'].split('(')[1][:4]}" if "(" in r["paper"] else table
+auth = r["paper"].split("(")[0]
+title_short = (f"{auth.split(',')[0]}{' et al.' if auth.count(',') > 1 or '&' in auth else ''} {r['paper'].split('(')[1][:4]}" if "(" in r["paper"] else table)
 headline = f"{k} of {n} published numbers reproduced from the eco table"
 if r["overall"] == "match":
     headline = f"All {n} published numbers reproduced from the eco table"
@@ -41,14 +43,14 @@ def bar(x):
     off = "" if abs(u) <= LIM else f' <b>{u:+.0f}</b>'
     return (f'<div class="pr v-{e(x["verdict"])}"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
             f'<span class="tr"><i class="band"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
-            f'<span class="pv">{u:+.1f}{off}</span></div>')
+            f'<span class="pv">{u:+.1f}{off}{"" if x.get("diff_se") is None else f" · {x['diff_se']:+.1f} SE"}</span></div>')
 probs = rows
 
 trs = "".join(
     f'<tr class="v-{e(x["verdict"])}"><td>{e(x["model"])}</td><td>{e(x["param"])}</td>'
     f'<td>{fmt(x["published"], x["digits"])}</td><td>{fmt(x.get("published_se"), 3)}</td>'
     f'<td>{fmt(x["ours"], x["digits"] + 2)}</td><td>{fmt(x.get("ours_se"), 3)}</td>'
-    f'<td>{x["diff"]:+.{x["digits"] + 2}f}</td><td><b>{VERD[x["verdict"]]}</b></td><td>{e(x["source"])}</td></tr>'
+    f'<td>{x["diff"]:+.{x["digits"] + 2}f}</td><td>{"" if x.get("diff_se") is None else f"{x['diff_se']:+.2f}"}</td><td><b>{VERD[x["verdict"]]}</b></td><td>{e(x["source"])}</td></tr>'
     for x in rows)
 gaps = "".join(f'<li><b>{e(g["rows"])}</b> ({e(g["cause"]).replace("_", " ")}): {e(g["note"])}</li>' for g in r.get("gap_causes", []))
 gaps = f"<ul>{gaps}</ul>" if gaps else "<p>None: every row matches.</p>"
@@ -58,12 +60,12 @@ uns_html = ('<div class="scroll"><table><thead><tr><th>Model</th><th>Quantity</t
     + '</tbody></table></div>') if uns else "<p>None.</p>"
 exc = r.get("excluded") or []
 exc_html = "<ul>" + "".join(f'<li><b>{e(x.get("what"))}</b> ({e(x.get("source"))}): {e(x.get("reason"))}</li>' for x in exc) + "</ul>" if exc else "<p>None.</p>"
-bad = [x for x in rows if x["verdict"] != "match"]
+bad = [x for x in rows if x["verdict"] in ("near", "miss")]
 callout = ("<div class=\"call\"><h2>Not reproduced</h2><ul>" + "".join(
     f'<li class="v-{e(x["verdict"])}"><b>{VERD[x["verdict"]]}</b> {e(x["param"])}, {e(x["model"])}: '
     f'published {fmt(x["published"], x["digits"])}, eco refit {fmt(x["ours"], x["digits"] + 2)}</li>' for x in bad)
     + "</ul><p class=\"mute\">Causes are under \u201cWhy any row differs\u201d below.</p></div>") if bad else \
-    "<div class=\"call ok\"><h2>Every published number reproduced</h2></div>"
+    "<div class=\"call ok\"><h2>Every comparable published number reproduced</h2></div>"
 blob = json.dumps(r, ensure_ascii=False).replace("</", "<\\/")
 
 page = f"""<!DOCTYPE html>
@@ -90,7 +92,7 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 .big{{font:500 clamp(56px,9vw,96px)/1 Spectral,Georgia,serif;color:var(--acc)}}
 .hero{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start;margin-top:28px}}
 @media(max-width:760px){{.hero{{grid-template-columns:minmax(0,1fr)}}}}
-.pr{{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}}
+.pr{{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}}
 .pl small{{display:block;font-size:13px}}
 .tr{{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%}}
 .chart{{max-height:640px;overflow-y:auto}}
@@ -98,7 +100,7 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 .tr .band{{left:45%;width:10%;height:100%;border-radius:0;transform:translateY(-50%);background:color-mix(in srgb,var(--acc) 18%,transparent)}}
 .tr .zero{{left:50%;width:1px;height:100%;border-radius:0;background:var(--ink)}}
 .tr .our{{width:14px;height:14px;border:2px solid var(--acc);background:var(--bg)}}
-.tr .our.v-near{{border-color:var(--near)}}.tr .our.v-miss{{border-color:var(--miss)}}
+.tr .our.v-near{{border-color:var(--near)}}.tr .our.v-coding{{border-color:var(--mute)}}.tr .our.v-miss{{border-color:var(--miss)}}
 .pv{{font-variant-numeric:tabular-nums;text-align:right;font-size:13px}}
 .key{{font-size:13px;color:var(--mute);margin-top:8px}}
 .key i{{display:inline-block;vertical-align:middle;border-radius:50%;margin:0 4px 0 10px}}
@@ -108,6 +110,7 @@ th,td{{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);whit
 th{{font-weight:600;border-bottom:2px solid var(--ink)}}
 tr.v-near td{{background:color-mix(in srgb,var(--near) 22%,transparent)}}
 tr.v-miss td{{background:color-mix(in srgb,var(--miss) 22%,transparent)}}
+tr.v-coding td{{background:color-mix(in srgb,var(--mute) 14%,transparent)}}tr.v-coding td b{{color:var(--mute)}}
 tr.v-near td b{{color:var(--near)}}tr.v-miss td b{{color:var(--miss)}}
 .call{{margin:18px 0 6px;padding:14px 18px;background:color-mix(in srgb,var(--miss) 10%,var(--bg))}}
 .call.ok{{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}
@@ -122,16 +125,16 @@ button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
 a{{color:var(--acc)}}
 </style></head><body>
 <header class="band top"><div class="wrap">
-<p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])}</p>
+<p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])} · <a href="{FEEDBACK_URL}">Feedback on this replication: GitHub issue #218</a></p>
 <h1>{e(headline)}</h1>
 <p class="cite">{e(r["paper"])} <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a></p>
 <ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
 <div class="hero">
-<div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.</p>
+<div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.{f" {r.get('n_coding', 0)} coefficient(s) are <em>not comparable</em>: the paper codes their covariate differently, and the model's likelihood matches." if r.get("n_coding") else ""}</p>
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div><div class="chart">{"".join(bar(x) for x in probs)}</div>
-<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out.</p></div>
+<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out. Where the paper prints an SE, the difference in published SEs follows.</p></div>
 </div></div></header>
 
 <section class="band"><div class="wrap two">
@@ -141,7 +144,7 @@ a{{color:var(--acc)}}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Every published number against the refit</h2>
-<div class="scroll"><table><thead><tr><th>Model</th><th>Parameter</th><th>Published</th><th>SE</th><th>eco refit</th><th>SE</th><th>Difference</th><th>Verdict</th><th>Source in paper</th></tr></thead><tbody>{trs}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Model</th><th>Parameter</th><th>Published</th><th>SE</th><th>eco refit</th><th>SE</th><th>Difference</th><th>In published SEs</th><th>Verdict</th><th>Source in paper</th></tr></thead><tbody>{trs}</tbody></table></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">

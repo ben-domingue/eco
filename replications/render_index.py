@@ -88,7 +88,7 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 .key{{font-size:13px;color:var(--mute)}} .key i{{display:inline-block;width:12px;height:12px;vertical-align:middle;margin:0 4px 0 12px}}
 </style></head><body>
 <header class="band top"><div class="wrap hero">
-<div><p class="mute" style="margin:0 0 10px">eco replication series · {len(done)} of {len(reg)} papers done</p>
+<div><p class="mute" style="margin:0 0 10px">eco replication series · {len(done)} of {len(reg)} papers done · <a href="https://github.com/ben-domingue/eco/issues/218">Feedback on the series or any replication: GitHub issue #218</a></p>
 <h1>Published ecological analyses, refit from eco tables and checked number by number</h1>
 <p>Each replication takes one table from the eco warehouse, refits the model the authors fit, and sets every estimate the paper prints beside the refit value. A row matches when the refit, rounded to the digits the paper prints, equals the published number. Every difference is traced to a cause, and one report per paper holds the full comparison and the script.</p></div>
 <div class="big"><dl class="figs">

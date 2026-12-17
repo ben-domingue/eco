@@ -1,0 +1,27 @@
+[
+  {
+    "rows": "lam_int, lam_FA1, lam_FA2, p_int, p_date, p_time, p_time_date and their _se rows, R2_Nagelkerke | lambda(Y+FA1+FA2) p(t*d)",
+    "cause": "eco_build",
+    "note": "The paper fits a repeated-count N-mixture model: p is the probability of detecting a bird on one survey, estimated from three surveys per plot. eco ships survey 1 only (notShipped: surveys_2_and_3), as within-survey removal counts, so from eco alone the model is a removal model and p is detection in one 5-min interval of one count, a different quantity (intercept 1.35 on the logit scale, 4.72 for the whole count); the scored rows are that fit. The deposited files hold surveys 2 and 3. The paper's model on all three surveys of the deposit (counts of individuals per survey, same covariates, pcount, K = 50) gives lam_int 0.33 (0.18), lam_FA1 0.16 (0.13), lam_FA2 0.42 (0.13), p_int -0.31 (0.30), p_date -0.78 (0.19), p_time -0.49 (0.18), p_time_date -0.28 (0.19). Its detection slopes all fall within the published SE of the paper's t, d and t*d (-0.46, -0.74, -0.27), and woody lands within the SE of FA2: the deposit carries the paper's detection signal, and eco's survey-1 cut loses it. Fix on the eco side: ship all three surveys (a gmultmix table with period = survey, or survey totals as counts)."
+  },
+  {
+    "rows": "lam_int, lam_FA1, lam_FA2, p_int, Np | lambda(Y+FA1+FA2) p(t*d)",
+    "cause": "data_subset",
+    "note": "The deposit (the unmarked package's alfl files) is not the paper's data set: 50 plots in 2005, against 89 plots in 37 meadows in 2005 and 2006 (p. 189), and it carries two raw microhabitat variables (woody cover, structure) instead of scores from the paper's factor analysis of 23 variables (p. 189), which cannot be rebuilt from it. We use structure for FA1 and woody cover for FA2, the variables that load on each factor in Fig. 2; the paper's coefficients are per unit of factor score, ours per SD of the raw variable. With one year there is no year effect: the paper's Y (-0.33, SE 0.17) is not scored, and our model has 7 parameters against the paper's 8. The package's own documentation describes 15-min counts in three 5-min intervals; the paper reports 10-min counts (p. 188). The paper's lambda intercept is for the reference year and plots at factor score 0; ours is for 2005 at the mean of the 50 plots."
+  },
+  {
+    "rows": "str_*, woodyU_* | Table 1 (plot summaries)",
+    "cause": "data_subset",
+    "note": "Table 1 summarises 89 plots; eco (the deposit) has 50 of them. Over those 50, structure is mean 8.94, SD 3.48, range 2.65-20.10 (paper 8.3, 3.2, 2.1-20.1) and woody cover, a proportion in eco taken x 100 for the paper's percent, mean 32.1, SD 20.1, range 0-80 (paper 33.1, 21.9, 0.0-85.0). The deposit's woody is read as the paper's woodyU (woody < 3 m); the package does not say which of the paper's woody variables it is. The two extremes that match (structure maximum 20.1, woody minimum 0) are consistent with the 50 plots being a subset of the 89."
+  },
+  {
+    "rows": "R2_Nagelkerke, lam_FA2_se | lambda(Y+FA1+FA2) p(t*d)",
+    "cause": "unstated_choice",
+    "note": "The paper names Nagelkerke's (1991) index but not its null model or sample size; ours is against lambda ~ 1, p ~ 1 with n = 50 plots: 0.274. lam_FA2_se matches only because the paper prints it to one decimal (0.1); ours is 0.143."
+  },
+  {
+    "rows": "p_time, p_date, p_time_date | lambda(Y+FA1+FA2) p(t*d)",
+    "cause": "unstated_choice",
+    "note": "The paper does not say how time of day and date were scaled; we standardise both (mean 0, SD 1 over the 50 plots, or over the 150 surveys in the three-survey fit in the notes)."
+  }
+]

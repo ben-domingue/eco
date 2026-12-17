@@ -1,0 +1,399 @@
+{
+  "table": "chandler_2009_alfl_removal",
+  "paper": "Chandler, R. B., King, D. I. & DeStefano, S. (2009). Scrub-shrub bird habitat associations at multiple spatial scales in beaver meadows in Massachusetts. The Auk 126(1), 186-197.",
+  "paper_doi": "10.1525/auk.2009.08083",
+  "tier": "easy",
+  "family": "N-mixture (removal)",
+  "eco_version": 27,
+  "engine": "unmarked 1.5.2 multinomPois(), removal",
+  "models": ["lambda(Y+FA1+FA2) p(t*d)"],
+  "authors_fit": "Binomial (repeated-count) N-mixture models, Poisson abundance, fit by maximum likelihood with nlm() in R 2.5.1, three 10-min point counts per plot per season at 89 plots in 37 beaver meadows, 2005 and 2006; lambda modelled on year, factor-analysis gradients of microhabitat (FA1 structure, FA2 composition) and patch and landscape variables, p on time of day, date, observer and time x date; models ranked by AICc and model-averaged. For ALFL one model holds w = 0.99: lambda(Y+FA1+FA2) p(t*d).",
+  "we_fit": "unmarked::multinomPois() removal model on the eco table alone (50 plots, survey 1 of 2005, individuals first detected in each of three 5-min intervals), lambda ~ structure + woody cover (for FA1 and FA2), p ~ time * date, covariates standardised. No year term (one year). The paper's own repeated-count model on the deposit's three surveys, which eco does not ship, is in the notes only.",
+  "data_check": "The eco table equals the deposited unmarked files: survey-1 first-detection counts by interval for all 50 plots (50 birds), and every woody, structure, time and date value. The paper's own data (89 plots, two years) are not deposited, so the eco table cannot be checked against the paper's counts (Appendix: 251 ALFL individuals in 98 surveys).",
+  "rows": [
+    {
+      "param": "lam_int",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.87,
+      "published_se": 0.29,
+      "diff_se": -3.4621657,
+      "ours": -0.13402805,
+      "ours_se": 0.16097891,
+      "diff": -1.00402805,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, beta0 lambda)"
+    },
+    {
+      "param": "lam_FA1",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.28,
+      "published_se": 0.08,
+      "diff_se": -1.76384211,
+      "ours": 0.13889263,
+      "ours_se": 0.13530031,
+      "diff": -0.14110737,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL)"
+    },
+    {
+      "param": "lam_FA2",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.36,
+      "published_se": 0.1,
+      "diff_se": 1.14226333,
+      "ours": 0.47422633,
+      "ours_se": 0.14340188,
+      "diff": 0.11422633,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL)"
+    },
+    {
+      "param": "p_int",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": -1.5,
+      "published_se": 0.35,
+      "diff_se": 8.13071232,
+      "ours": 1.34574931,
+      "ours_se": 0.37825313,
+      "diff": 2.84574931,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, beta0 p)"
+    },
+    {
+      "param": "p_date",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": -0.74,
+      "published_se": 0.11,
+      "diff_se": 8.80588639,
+      "ours": 0.2286475,
+      "ours_se": 0.54846981,
+      "diff": 0.9686475,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, d)"
+    },
+    {
+      "param": "p_time",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": -0.46,
+      "published_se": 0.12,
+      "diff_se": 3.46898895,
+      "ours": -0.04372133,
+      "ours_se": 0.38367839,
+      "diff": 0.41627867,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, t)"
+    },
+    {
+      "param": "p_time_date",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": -0.27,
+      "published_se": 0.11,
+      "diff_se": 0.45003467,
+      "ours": -0.22049619,
+      "ours_se": 0.64355175,
+      "diff": 0.04950381,
+      "digits": 2,
+      "verdict": "near",
+      "source": "Table 3, p. 191 (ALFL, t*d)"
+    },
+    {
+      "param": "Np",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 8,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 7,
+      "ours_se": null,
+      "diff": -1,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Table 2, p. 191 (ALFL, Parameters)"
+    },
+    {
+      "param": "lam_int_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.29,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.16097891,
+      "ours_se": null,
+      "diff": -0.12902109,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "lam_FA1_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.08,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.13530031,
+      "ours_se": null,
+      "diff": 0.05530031,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "lam_FA2_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.1,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.14340188,
+      "ours_se": null,
+      "diff": 0.04340188,
+      "digits": 1,
+      "verdict": "match",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "p_int_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.35,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.37825313,
+      "ours_se": null,
+      "diff": 0.02825313,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "p_date_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.11,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.54846981,
+      "ours_se": null,
+      "diff": 0.43846981,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "p_time_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.12,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.38367839,
+      "ours_se": null,
+      "diff": 0.26367839,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "p_time_date_se",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.11,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.64355175,
+      "ours_se": null,
+      "diff": 0.53355175,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 3, p. 191 (ALFL, SE)"
+    },
+    {
+      "param": "R2_Nagelkerke",
+      "model": "lambda(Y+FA1+FA2) p(t*d)",
+      "published": 0.57,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.27433137,
+      "ours_se": null,
+      "diff": -0.29566863,
+      "digits": 2,
+      "verdict": "miss",
+      "source": "Table 2, p. 191 (ALFL, R2, note b)"
+    },
+    {
+      "param": "str_mean",
+      "model": "Table 1 (plot summaries)",
+      "published": 8.3,
+      "published_se": 3.2,
+      "diff_se": 0.2009375,
+      "ours": 8.943,
+      "ours_se": null,
+      "diff": 0.643,
+      "digits": 1,
+      "verdict": "near",
+      "source": "Table 1, p. 190 (Structure 0-3 m, str; 89 plots)"
+    },
+    {
+      "param": "str_sd",
+      "model": "Table 1 (plot summaries)",
+      "published": 3.2,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 3.47684777,
+      "ours_se": null,
+      "diff": 0.27684777,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Table 1, p. 190 (str)"
+    },
+    {
+      "param": "str_min",
+      "model": "Table 1 (plot summaries)",
+      "published": 2.1,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 2.65,
+      "ours_se": null,
+      "diff": 0.55,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Table 1, p. 190 (str)"
+    },
+    {
+      "param": "str_max",
+      "model": "Table 1 (plot summaries)",
+      "published": 20.1,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 20.1,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 1,
+      "verdict": "match",
+      "source": "Table 1, p. 190 (str)"
+    },
+    {
+      "param": "woodyU_mean",
+      "model": "Table 1 (plot summaries)",
+      "published": 33.1,
+      "published_se": 21.9,
+      "diff_se": -0.0456621,
+      "ours": 32.1,
+      "ours_se": null,
+      "diff": -1,
+      "digits": 1,
+      "verdict": "near",
+      "source": "Table 1, p. 190 (Percent woody < 3 m, woodyU; 89 plots)"
+    },
+    {
+      "param": "woodyU_sd",
+      "model": "Table 1 (plot summaries)",
+      "published": 21.9,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 20.10406599,
+      "ours_se": null,
+      "diff": -1.79593401,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Table 1, p. 190 (woodyU)"
+    },
+    {
+      "param": "woodyU_min",
+      "model": "Table 1 (plot summaries)",
+      "published": 0,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 1,
+      "verdict": "match",
+      "source": "Table 1, p. 190 (woodyU)"
+    },
+    {
+      "param": "woodyU_max",
+      "model": "Table 1 (plot summaries)",
+      "published": 85,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 80,
+      "ours_se": null,
+      "diff": -5,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Table 1, p. 190 (woodyU)"
+    }
+  ],
+  "overall": "miss",
+  "n_rows": 24,
+  "n_match": 3,
+  "n_coding": 0,
+  "coding": [],
+  "gap_causes": [
+    {
+      "rows": "lam_int, lam_FA1, lam_FA2, p_int, p_date, p_time, p_time_date and their _se rows, R2_Nagelkerke | lambda(Y+FA1+FA2) p(t*d)",
+      "cause": "eco_build",
+      "note": "The paper fits a repeated-count N-mixture model: p is the probability of detecting a bird on one survey, estimated from three surveys per plot. eco ships survey 1 only (notShipped: surveys_2_and_3), as within-survey removal counts, so from eco alone the model is a removal model and p is detection in one 5-min interval of one count, a different quantity (intercept 1.35 on the logit scale, 4.72 for the whole count); the scored rows are that fit. The deposited files hold surveys 2 and 3. The paper's model on all three surveys of the deposit (counts of individuals per survey, same covariates, pcount, K = 50) gives lam_int 0.33 (0.18), lam_FA1 0.16 (0.13), lam_FA2 0.42 (0.13), p_int -0.31 (0.30), p_date -0.78 (0.19), p_time -0.49 (0.18), p_time_date -0.28 (0.19). Its detection slopes all fall within the published SE of the paper's t, d and t*d (-0.46, -0.74, -0.27), and woody lands within the SE of FA2: the deposit carries the paper's detection signal, and eco's survey-1 cut loses it. Fix on the eco side: ship all three surveys (a gmultmix table with period = survey, or survey totals as counts)."
+    },
+    {
+      "rows": "lam_int, lam_FA1, lam_FA2, p_int, Np | lambda(Y+FA1+FA2) p(t*d)",
+      "cause": "data_subset",
+      "note": "The deposit (the unmarked package's alfl files) is not the paper's data set: 50 plots in 2005, against 89 plots in 37 meadows in 2005 and 2006 (p. 189), and it carries two raw microhabitat variables (woody cover, structure) instead of scores from the paper's factor analysis of 23 variables (p. 189), which cannot be rebuilt from it. We use structure for FA1 and woody cover for FA2, the variables that load on each factor in Fig. 2; the paper's coefficients are per unit of factor score, ours per SD of the raw variable. With one year there is no year effect: the paper's Y (-0.33, SE 0.17) is not scored, and our model has 7 parameters against the paper's 8. The package's own documentation describes 15-min counts in three 5-min intervals; the paper reports 10-min counts (p. 188). The paper's lambda intercept is for the reference year and plots at factor score 0; ours is for 2005 at the mean of the 50 plots."
+    },
+    {
+      "rows": "str_*, woodyU_* | Table 1 (plot summaries)",
+      "cause": "data_subset",
+      "note": "Table 1 summarises 89 plots; eco (the deposit) has 50 of them. Over those 50, structure is mean 8.94, SD 3.48, range 2.65-20.10 (paper 8.3, 3.2, 2.1-20.1) and woody cover, a proportion in eco taken x 100 for the paper's percent, mean 32.1, SD 20.1, range 0-80 (paper 33.1, 21.9, 0.0-85.0). The deposit's woody is read as the paper's woodyU (woody < 3 m); the package does not say which of the paper's woody variables it is. The two extremes that match (structure maximum 20.1, woody minimum 0) are consistent with the 50 plots being a subset of the 89."
+    },
+    {
+      "rows": "R2_Nagelkerke, lam_FA2_se | lambda(Y+FA1+FA2) p(t*d)",
+      "cause": "unstated_choice",
+      "note": "The paper names Nagelkerke's (1991) index but not its null model or sample size; ours is against lambda ~ 1, p ~ 1 with n = 50 plots: 0.274. lam_FA2_se matches only because the paper prints it to one decimal (0.1); ours is 0.143."
+    },
+    {
+      "rows": "p_time, p_date, p_time_date | lambda(Y+FA1+FA2) p(t*d)",
+      "cause": "unstated_choice",
+      "note": "The paper does not say how time of day and date were scaled; we standardise both (mean 0, SD 1 over the 50 plots, or over the 150 surveys in the three-survey fit in the notes)."
+    }
+  ],
+  "unscored": [],
+  "excluded": [
+    {
+      "what": "ALFL year effect Y: -0.33 (SE 0.17)",
+      "source": "Table 3, p. 191",
+      "reason": "eco holds one year (2005); a year effect cannot be estimated from it"
+    },
+    {
+      "what": "ALFL Delta AICc 0.00 and AICc weight 0.99",
+      "source": "Table 2, p. 191",
+      "reason": "relative to the paper's candidate set, which is not printed and whose models use year and factor-analysis scores eco does not carry"
+    },
+    {
+      "what": "ALFL Appendix row: 98 surveys detected, 251 individuals, mean 1.78 (SD 1.70) per survey, cues 192 song, 53 call, 0 flyover, 6 visual",
+      "source": "Appendix, p. 196",
+      "reason": "computed over 89 plots, two years and three surveys; eco holds 50 plots, survey 1 of 2005, and no detection cues"
+    },
+    {
+      "what": "Table 1 rows for the other 25 microhabitat, patch and landscape variables (cattail ... residential)",
+      "source": "Table 1, p. 190",
+      "reason": "not in the eco table (the deposit carries only woody cover and structure)"
+    },
+    {
+      "what": "Rows of Tables 2 and 3 and the Appendix for the 8 other scrub-shrub species and the remaining 76 species",
+      "source": "Tables 2-3, p. 191; Appendix, pp. 196-197",
+      "reason": "not in the eco table (single species, ALFL)"
+    },
+    {
+      "what": "Study-wide counts: 3,849 individuals of 84 species, 89 plots in 37 meadows, 34.7% of variation in 23 microhabitat variables on two factors, best models explaining 8-70% of variation",
+      "source": "Results, p. 189",
+      "reason": "multi-species, two-year totals and a factor analysis eco cannot support"
+    },
+    {
+      "what": "Fig. 2 factor-analysis biplot; Figs. 3-4 fitted abundance and detection curves",
+      "source": "pp. 188, 192-193",
+      "reason": "plots only; no printed values"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "r_version": "R version 4.6.1 (2026-06-24)"
+}

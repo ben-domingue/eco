@@ -1,0 +1,8 @@
+what,source,reason
+"ALFL year effect Y: -0.33 (SE 0.17)","Table 3, p. 191","eco holds one year (2005); a year effect cannot be estimated from it"
+"ALFL Delta AICc 0.00 and AICc weight 0.99","Table 2, p. 191","relative to the paper's candidate set, which is not printed and whose models use year and factor-analysis scores eco does not carry"
+"ALFL Appendix row: 98 surveys detected, 251 individuals, mean 1.78 (SD 1.70) per survey, cues 192 song, 53 call, 0 flyover, 6 visual","Appendix, p. 196","computed over 89 plots, two years and three surveys; eco holds 50 plots, survey 1 of 2005, and no detection cues"
+"Table 1 rows for the other 25 microhabitat, patch and landscape variables (cattail ... residential)","Table 1, p. 190","not in the eco table (the deposit carries only woody cover and structure)"
+"Rows of Tables 2 and 3 and the Appendix for the 8 other scrub-shrub species and the remaining 76 species","Tables 2-3, p. 191; Appendix, pp. 196-197","not in the eco table (single species, ALFL)"
+"Study-wide counts: 3,849 individuals of 84 species, 89 plots in 37 meadows, 34.7% of variation in 23 microhabitat variables on two factors, best models explaining 8-70% of variation","Results, p. 189","multi-species, two-year totals and a factor analysis eco cannot support"
+"Fig. 2 factor-analysis biplot; Figs. 3-4 fitted abundance and detection curves","pp. 188, 192-193","plots only; no printed values"

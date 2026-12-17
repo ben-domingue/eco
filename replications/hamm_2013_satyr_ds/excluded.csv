@@ -1,0 +1,10 @@
+what,source,reason
+"Table 1 survey time per day (3, 2.5, 2.5, 3, 2 h) and 'each survey lasted no more than 3 h'","Table 1, p. 622; Results, p. 622","survey duration is not in the deposit or the eco table"
+"Table 1 'Units surveyed' (A, B, C / A, B / A, B / A, B, C / B, C)","Table 1, p. 622","categorical, not a number; used to decide which units Table 1 sums over (A-C; unit D left out)"
+"Fig. 4 model-averaged density and 95% CI by day and management unit","Fig. 4, p. 623","plot only; values cannot be read to a printed precision (the n labels are Table 1's counts, scored there)"
+"Fig. 1 half-normal detection function for 4 July","Fig. 1, p. 620","plot only; no printed values"
+"Goodness of fit: all AIC-best models passed the chi-squared test (P > 0.05)","Results, p. 622","a pass/fail statement from a parametric bootstrap, not a printed number"
+"Table 2 timed-meander counts and mark-release-recapture estimates, 1986-2009","Table 2, p. 624","other surveys and years, not in the eco table"
+"Site description: about 8 ha of fen, transects covering about 3.5 ha, survey hours 1000-1300, 20 m transect spacing, 2 m daily offset","Methods, p. 621-622","design facts, not in the eco table (the 8 ha enters the abundance as the author's script's 8.321 ha)"
+"Cost estimates (MRR 20160, TM 1890, HDS 1020 USD for 21 days; Fig. 5)","Results p. 622; Fig. 5","not data; arithmetic on assumed staffing"
+"Introduction and abstract counts (20 of 62 protected insects, 18 known sites, up to 3000 individuals by MRR, 240 by TM)","pp. 619-620, 624","not about this dataset"
