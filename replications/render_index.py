@@ -126,6 +126,7 @@ p{{max-width:70ch}} .mute{{color:var(--mute)}}
 .bar i{{display:block;height:100%}}.bar .m{{background:var(--acc)}}.bar .n{{background:var(--near)}}.bar .x{{background:var(--miss)}}.bar .c{{background:var(--mute)}}
 .big .bar{{height:18px}}
 ol.rules{{padding-left:1.2em;max-width:75ch}} ol.rules li{{margin:0 0 10px}}
+.ainote{{max-width:62rem;margin:22px auto 0;padding:10px 14px;font-size:13.5px;color:var(--mute);border-left:3px solid var(--rule)}}
 table.cost{{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0 14px}}table.cost tr.avg td{{font-weight:600;border-top:2px solid var(--ink)}}table.cost th,table.cost td{{padding:5px 14px 5px 0;border-bottom:1px solid var(--rule);text-align:left}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}}
 .card{{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--pan);color:var(--ink);text-decoration:none;border:1px solid transparent}}
@@ -140,7 +141,7 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <header class="band top"><div class="wrap hero">
 <div><p class="mute" style="margin:0 0 10px">eco replication series · {len(done)} of {len(reg)} papers done · <a href="https://github.com/ben-domingue/eco/issues/218">Feedback on the series or any replication: GitHub issue #218</a></p>
 <h1>Published ecological analyses, refit from eco tables and checked number by number</h1>
-<p>Each replication takes one table from the eco warehouse, refits the model the authors fit, and sets every estimate the paper prints beside the refit value. A row matches when the refit, rounded to the digits the paper prints, equals the published number. Every difference is traced to a cause, and one report per paper holds the full comparison and the script.</p></div>
+<p>Each replication takes one table from the eco warehouse, refits the model the authors fit, and sets every estimate the paper prints beside the refit value. A row matches when the refit, rounded to the digits the paper prints, equals the published number. Every difference is given a cause; where we could not explain one, it is filed as <em>other</em> and the note says what was tried. One report per paper holds the full comparison and the script.</p></div>
 <div class="big"><dl class="figs">
 <div><b>{n_match}<small>/{n_rows}</small></b><span>published numbers matched exactly</span></div>
 <div><b>{len(done)}</b><span>papers done, of {len(reg)} planned</span></div>
@@ -149,7 +150,8 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <div><b>{n_cod}</b><span>not comparable: covariate coded differently, likelihood matches</span></div></dl>
 <div class="bar"><i class="m" style="width:{100*n_match/max(n_rows,1):.1f}%"></i><i class="n" style="width:{100*n_near/max(n_rows,1):.1f}%"></i><i class="x" style="width:{100*n_miss/max(n_rows,1):.1f}%"></i><i class="c" style="width:{100*n_cod/max(n_rows,1):.1f}%"></i></div>
 <p class="key"><i style="background:var(--acc);margin-left:0"></i>match<i style="background:var(--near)"></i>near<i style="background:var(--miss)"></i>miss<i style="background:var(--mute)"></i>not comparable</p></div>
-</div></header>
+</div>
+<p class="ainote"><b>How this was made.</b> Every replication was carried out by AI (Claude) following the written method below: #1 and #2 by the coordinating session itself, row by row; the rest by agents, whose main claims the coordinating session checked, re-deriving each data problem and each eco issue independently, without re-deriving every scored row. Treat individual rows as unreviewed until a person has checked them. This is a pilot, updated as papers finish. Scripts: <a href="https://github.com/ben-domingue/eco/tree/replications/replications">branch <code>replications</code></a>.</p></header>
 
 <section class="band"><div class="wrap">
 <h2>The rules</h2>
@@ -157,7 +159,8 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <li><b>The data come from eco alone.</b> Every number that enters a fit or a scored row is read from the eco table at a pinned eco version with <code>eco_fetch()</code>. Authors' own data files, where deposited, are used only to check the eco table, never to fill it in.</li>
 <li><b>The targets come from the paper alone.</b> Published values are typed from the paper's own tables and text (or its archived appendices), with page and table references. Not from package vignettes, textbooks about the paper, or memory.</li>
 <li><b>Maximum likelihood only, for this pilot.</b> To keep each refit to minutes, the pilot covers analyses fit with likelihood software (unmarked, marked, RMark, secr). Bayesian analyses come later; the Kéry &amp; Royle crossbill (AHM2 ch. 4) waits for that round.</li>
-<li><b>One verdict rule for every paper.</b> <em>Match</em>: equal at the printed precision. <em>Near</em>: within the published SE, or within 1% where none is printed. <em>Miss</em>: otherwise. Misses are reported, never dropped.</li>
+<li><b>One verdict rule for every paper.</b> <em>Match</em>: equal at the printed precision. <em>Near</em>: within the published SE, or within 1% where none is printed. <em>Miss</em>: otherwise. Misses are reported, never dropped. A paper's verdict is "at least one row missed" if any row misses, so read it with its match share.</li>
+<li><b>Coefficients on a different scale are not counted against eco.</b> When a coefficient differs only because the paper codes its covariate differently (or does not say how), it is marked <em>not comparable</em>, but only if that model's likelihood (AIC, deviance, log-likelihood) matches at the printed digits or within 0.1. We never rescale our estimate to claim a match.</li>
 <li><b>Every difference gets a cause:</b> the eco build, an error in the paper, a choice the paper does not state, a software default, or a data subset. A cause on the eco side becomes an issue to fix in eco.</li>
 <li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
 </ol>

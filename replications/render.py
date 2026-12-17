@@ -18,7 +18,7 @@ code = (d / "replicate.R").read_text()
 e = lambda s: html.escape("" if s is None else str(s), quote=True)
 
 VERD = {"match": "Matches", "near": "Near", "miss": "Misses", "coding": "Not comparable (coding)"}
-OVER = {"match": "reproduced in full", "partial": "reproduced, with one or more near rows", "miss": "not reproduced"}
+OVER = {"match": "reproduced in full", "partial": "every row match or near", "miss": "at least one row missed"}
 
 def fmt(x, dig):
     if x is None: return ""
@@ -31,6 +31,12 @@ _names = [a.split(",")[0].strip() for a in auth.replace(" & ", ", ").split(".,")
 _names = [n for n in (x.split(",")[0].strip() for x in auth.replace("&", ",").split(",")) if n and not all(len(p.strip(".")) <= 1 for p in n.split())]
 _lead = _names[0] if len(_names) == 1 else (" & ".join(_names) if len(_names) == 2 else _names[0] + " et al.")
 title_short = f"{_lead} {r['paper'].split('(')[1][:4]}" if "(" in r["paper"] else table
+COORD = {"lebreton_1992_dipper_cjs", "kery_2005_mallard_count"}
+ainote = ('<p class="ainote"><b>How this page was made.</b> ' + (
+    "The coordinating Claude session (an AI) read the paper, wrote the targets, refit the models from the eco table and traced each gap itself, row by row, following the series' written method. "
+    if table in COORD else
+    "An AI agent (Claude) read the paper, wrote the targets, refit the models from the eco table and traced each gap, following the series' written method; a coordinating Claude session checked the page's main claims (each data problem and each eco issue was re-derived independently) but did not re-derive every row. ")
+  + "No person has yet checked individual rows. " + f'Feedback: <a href="{FEEDBACK_URL}">GitHub issue #218</a>. Scripts: <a href="https://github.com/ben-domingue/eco/tree/replications/replications/{table}">branch <code>replications</code></a>.</p>')
 headline = f"{k} of {n} published numbers reproduced from the eco table"
 if r["overall"] == "match":
     headline = f"All {n} published numbers reproduced from the eco table"
@@ -125,6 +131,7 @@ tr.v-near td{{background:color-mix(in srgb,var(--near) 22%,transparent)}}
 tr.v-miss td{{background:color-mix(in srgb,var(--miss) 22%,transparent)}}
 tr.v-coding td{{background:color-mix(in srgb,var(--mute) 14%,transparent)}}tr.v-coding td b{{color:var(--mute)}}
 tr.v-near td b{{color:var(--near)}}tr.v-miss td b{{color:var(--miss)}}
+.ainote{{max-width:62rem;margin:22px auto 0;padding:10px 14px;font-size:13.5px;color:var(--mute);border-left:3px solid var(--rule)}}
 .call li{{overflow-wrap:anywhere}}
 .call{{margin:18px 0 6px;padding:14px 18px;background:color-mix(in srgb,var(--miss) 10%,var(--bg))}}
 .call.ok{{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}
@@ -142,14 +149,14 @@ a{{color:var(--acc)}}
 <p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])} · <a href="{FEEDBACK_URL}">Feedback on this replication: GitHub issue #218</a></p>
 <h1>{e(headline)}</h1>
 <p class="cite">{e(r["paper"])}{f' <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a>' if r.get("paper_doi") else ""}</p>
-<ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
+<ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])} ({100*r["n_match"]/max(r["n_rows"],1):.0f}% match)</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
 <div class="hero">
 <div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.{f" {r.get('n_coding', 0)} coefficient(s) are <em>not comparable</em>: the paper codes their covariate differently, and the model's likelihood matches." if r.get("n_coding") else ""}</p>
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div><div class="chart">{"".join(bar(x) for x in probs)}</div>
 <p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the values at the edges (±5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge. The number at the right is the difference in digits; under it, where the paper prints an SE, the difference in published SEs.</p></div>
-</div></div></header>
+</div></div>{ainote}</header>
 
 <section class="band"><div class="wrap two">
 <div class="pan"><h2>What the authors fit</h2><p>{e(r.get("authors_fit", ""))}</p></div>
