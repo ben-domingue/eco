@@ -11,7 +11,7 @@
  },
  {
   "what": "Occupancy vignette cites AHM1 ch. 10-11 for the willow tit; the source is Royle & Dorazio 2008 ch. 3",
-  "status": "Fix after replication #3 lands.",
+  "status": "Replication #3 is done; fix the wording and point to it (Ben to decide when).",
   "issue": 224
  },
  {

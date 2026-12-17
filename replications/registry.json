@@ -28,7 +28,9 @@
   "family": "occupancy",
   "short": "Royle & Dorazio 2008 ch. 3, willow tit",
   "doi": "",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/2GxdWjsFmCtTJRb7hVzdwd",
+  "slug": "0a539400-1050-4638-84d2-a002245ef398"
  },
  {
   "n": 4,
@@ -82,7 +84,9 @@
   "family": "dynamic occupancy",
   "short": "Smith et al. 2024, tegus",
   "doi": "10.1656/058.023.0402",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/GfhvZVT8eZJd5rtGpwTSRw",
+  "slug": "7ee09029-7953-4c1f-9505-80efa3ee963a"
  },
  {
   "n": 9,

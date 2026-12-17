@@ -1,0 +1,6 @@
+param,model,note
+psi_length,OM2,"Route length. The book: length is 'the route length (km) walked through the quadrat' (Table 3.7, p. 115) and 'we have standardized these covariates to have mean 0 and variance 1' (p. 114). eco ships unit_length from unmarked's widewt.csv: mean 1.6, SD 0.28, not standardised (the build script header calls it standardised), apparently log km. We standardise it as shipped."
+psi_length,OM3,"Route length: book km, standardised (Table 3.7, p. 114); eco unit_length (widewt.csv) mean 1.6, SD 0.28, apparently log km; standardised as shipped."
+psi_length,OM4,"Route length: book km, standardised (Table 3.7, p. 114); eco unit_length (widewt.csv) mean 1.6, SD 0.28, apparently log km; standardised as shipped."
+psi_length,OM5,"Route length: book km, standardised (Table 3.7, p. 114); eco unit_length (widewt.csv) mean 1.6, SD 0.28, apparently log km; standardised as shipped."
+psi_length,OM10,"Route length: book km, standardised (Table 3.7, p. 114); eco unit_length (widewt.csv) mean 1.6, SD 0.28, apparently log km; standardised as shipped."

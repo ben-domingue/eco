@@ -1,0 +1,17 @@
+[
+ {
+  "rows": "aic | LR1-LR6",
+  "cause": "paper_error",
+  "note": "Table 3.2's 'AIC' is the negative log-likelihood plus 2 np, not minus twice the log-likelihood plus 2 np. The book's own nlm output for LR1 (p. 92) gives a minimum of 100.8872 with 4 parameters, and 100.8872 + 8 = 108.89, the printed AIC. Our negative log-likelihoods put into the book's convention give 108.89, 111.68, 116.05, 131.88, 135.15, 143.13, all six printed values to the digit; the standard AIC is 209.77, 217.37, 226.10, 259.76, 266.31, 284.26. The model ranking is unchanged, and Table 3.8 (p. 116) uses the standard AIC."
+ },
+ {
+  "rows": "psi_int, psi_elev, psi_elev2, psi_forest, p_int, p_intensity | OM2-OM5; psi_int, p_int, p_intensity, p_date, p_date2 | OM10 (and psi_length, listed in coding.csv)",
+  "cause": "eco_build",
+  "note": "The five Table 3.8 models with route length differ; the five without it match. Table 3.7 (p. 115) gives route length in km (3.1 to 7.9 in the rows shown) and p. 114 says the covariates were standardised. eco's unit_length comes from unmarked's widewt.csv with mean 1.6 and SD 0.28 (range 0.18 to 2.24): not standardised, and on what looks like a log-km scale; the build script header wrongly calls it standardised. Standardising eco's length as shipped gives AIC 434.108, 435.191, 436.496, 438.263, 534.271 against the printed 434.945, 436.086, 437.376, 439.145, 533.243. In a note (not scored), standardising exp(unit_length) instead gives exactly 434.945, 436.086, 437.376, 439.145, 533.243, and every coefficient of OM2-OM5 to the printed digits (OM10: 5 of 7, p_int 1.291 vs 1.292 and p_date 0.193 vs 0.192). Fix on the eco side: say in the willow tit build script and __dataset.json that unit_length is not standardised and appears to be log route length (km)."
+ },
+ {
+  "rows": "p_int | OM8",
+  "cause": "other",
+  "note": "Ours 1.1994, printed 1.200: a difference in the last printed digit; the model's other coefficients and its AIC (530.929) match. Not resolved. One candidate we cannot test from eco: the book may have standardised survey date over 669 cells (4 surveys have a date but no detection record in the source file) where eco has 665 survey rows."
+ }
+]

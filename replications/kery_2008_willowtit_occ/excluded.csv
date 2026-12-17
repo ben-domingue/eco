@@ -1,0 +1,13 @@
+what,source,reason
+"Table 3.1: raw territory counts and elevation (m) and forest (%) for 21 quadrats","Table 3.1, p. 88","raw data: eco holds detection (counts > 0 as 1) and standardised covariates; used as a data check (all 21 found by detection pattern and elevation), not scored"
+"Figures 3.1-3.5: maps of elevation, forest and predicted occurrence; fitted response curves","pp. 89, 93, 94, 109","figures; 3.3 and 3.5 on raw covariate scales, 3.4 over all Swiss quadrats, 3.5 from Bayesian fits"
+"nlm gradient of the LR1 fit","Section 3.1.1, p. 92","optimiser diagnostic, not a model quantity"
+"Rounded fitted response logit(pi) = -0.542 + 1.847 elev - 1.061 elev2 + 0.647 forest","p. 92","duplicates Table 3.2 LR1 (scored there)"
+"Mean elevation 1182.57 m, SD 646.33 m, optimum elevation 1744.87 m","p. 93","raw elevation is not in the eco table (standardised only); the optimum in SD units (0.870) is scored"
+"Forest SD 'about 0.27'","p. 93","raw forest cover is not in the eco table"
+"Aocc = 9932.58 km2 from the logistic regression","p. 96","sums predictions over all 41365 Swiss 1-km quadrats, whose covariates are not in the eco table"
+"Table 3.3: Bayesian logistic regression (Aocc, b0-b3)","Table 3.3, p. 98","Bayesian (WinBUGS), out of scope in the pilot"
+"Table 3.5 and text: Bayesian logistic and occupancy estimates, Aocc 9969 and 12080, p = 0.79, 1-(1-0.79)^3 = 0.99","Table 3.5 and text, pp. 107-108","Bayesian (WinBUGS), out of scope in the pilot"
+"Table 3.6: Bayesian posterior model probabilities","Table 3.6, p. 113","Bayesian, out of scope in the pilot"
+"Table 3.7: survey day, duration (min) and route length (km) for 20 quadrats","Table 3.7, p. 115","raw covariates not in the eco table (standardised date and intensity, length on another scale)"
+"Table 3.9: European crossbill 2001-2004","Table 3.9, p. 121","a different dataset (crossbill), not the willow tit table"

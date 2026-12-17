@@ -1,0 +1,10 @@
+what,source,reason
+"Mean distance from a camera to the nearest camera, 954 m (SD 983 m, 24-6014 m)","Methods, p. 430","needs camera coordinates; none were deposited, so none are in the eco table"
+"Live-trap programme: 1129 traps, 282 per year (249-314), 690 in the core management area, 18 within 100 m of the UF core trapping area","Methods, p. 433","the eco table holds only the nearest live trap per camera-year (id, distance, agency, CPUE), not the trap network"
+"Earliest detection 20 February, latest 7 November","Methods, p. 430","daily detection dates are not in the eco table (detections aggregated by the authors to 14-day windows, 15 Feb to 1-2 Nov; 7 Nov is outside the windows)"
+"Table 1: definitions and predicted effects of covariates","Table 1, p. 431","not results; the min-max column is scored"
+"Upper 95% CI bounds of the negative model-16 betas (psi distance to core, ordinal day, ordinal day^2, gamma distance to live trap)","Results text, pp. 435-436","printed as '-3.13-0.89' etc.: the minus sign of the upper bound cannot be read from the en-dash range, so left out"
+"Table 2: cumulative weight of model #2","Table 2, p. 435","printed blank"
+"Figures 1-5 (map, model-16 estimates, occupancy vs distance to core, detection vs ordinal day, occupancy by year)","pp. 430, 436-438","figures; Fig. 2 plots the model-16 values of Table 3 (scored there) and Fig. 5 the smoothed occupancy (scored from the text)"
+"Supplemental File 1: Supplemental Figs. 1-5","p. 431 and p. 437","supplement not obtained (eaglehill.us); figures only, per the text"
+"Detection probability 0.26 in the Discussion","Discussion, p. 440","repeats model-16 p from Table 3 and the Results (scored there)"

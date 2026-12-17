@@ -1,0 +1,37 @@
+[
+ {
+  "rows": "delta_AICc | #4",
+  "cause": "paper_error",
+  "note": "The deposited 2019 effort file labels camera C113-2B's row as C113-2 (a different camera, not surveyed in 2019). The authors' code joins effort to cameras by id, so in their fit C113-2B's 2019 windows got 0 camera-days and C113-2's unsurveyed 2019 windows got C113-2B's effort. The eco build corrects the label, which gives delta AICc 40.86 for the camera-effort model. Rebuilding the authors' mislabelled effort grid from the eco table (note in replicate.R, not scored) gives 67.62, the printed value. Only model #4 uses effort."
+ },
+ {
+  "rows": "K | #6, #7",
+  "cause": "paper_error",
+  "note": "Table 2 gives K = 4 for the temperature model (#6) and K = 5 for the null model (#7). colext with constant psi, gamma, epsilon and p has 4 parameters and adding temperature makes 5. The two delta AICc values (74.80 and 75.04) match ours under the printed labels, so the K values, not the rows, are swapped."
+ },
+ {
+  "rows": "gamma_lcl, gamma_ucl, eps_lcl, eps_ucl | #16 (text)",
+  "cause": "paper_error",
+  "note": "The Results text (p. 436) gives model 16 colonization 95% CI 0.10-0.31 and extinction 0.18-0.39; Table 3 gives 0.11-0.32 and 0.19-0.40 for the same model. Ours (0.110-0.317, 0.185-0.403) match Table 3. The text's colonization CI is the one Table 3 prints for model 17."
+ },
+ {
+  "rows": "beta_gamma_distnlt, beta_gamma_distnlt_lcl, beta_eps_distnlt | #16; beta_psi_distcore_lcl | #16 (near)",
+  "cause": "other",
+  "note": "Model 16's colonization slope on distance to the nearest live trap is -1.390 (95% CI -2.545 to -0.236) in our fit and -1.34 (-2.38 to -0.31) in the text; the extinction slope is 0.541 against 0.55, though its printed CI (-0.11, 1.20) matches ours; the occupancy slope's lower bound is -3.152 against -3.13. The same fit matches every Table 3 value of model 16, its delta AICc and the smoothed occupancy. Not resolved; the text betas may come from a different run than Table 3."
+ },
+ {
+  "rows": "psi | #17",
+  "cause": "other",
+  "note": "Ours 0.4646, printed 0.47. The printed CI (0.28-0.66) matches ours, and its logit-scale midpoint is 0.465: the printed point estimate is inconsistent with its own interval, by a rounding step."
+ },
+ {
+  "rows": "ordinal_day_min | Table 1; dist_core_min, dist_core_max, dist_urban_max, dist_source_max | Table 1 (near)",
+  "cause": "other",
+  "note": "Table 1 gives ordinal day 1-305; the window midpoints in the authors' Juliandate files (and the models) run 53-305, so 1 is not a value in the data. The distance minima and maxima differ from the deposited SiteData.csv (which the eco table equals, asserted) by 0.01 to 1 m: min distance to the UF core is 2894.17 m in the deposit and 2893.18 in Table 1; the maxima differ in the second decimal."
+ },
+ {
+  "rows": "none in this run (engine)",
+  "cause": "software_default",
+  "note": "These results use unmarked 1.2.5, the version the paper names. unmarked 1.5.1 rewrote colext ('Rewrite colext likelihood in TMB to improve speed and fix missing values bugs', unmarked NEWS), and this design is mostly missing windows (cameras not running, cameras not deployed in a year). The same eco frame and script on unmarked 1.5.2 matches 83 of 154 rows instead of 137: the step-1 delta AICc values move by up to 30 (e.g. CPUE model 39.83 vs the printed 6.05) and Table 3's null-model estimates all miss, while step 3 stays close. Which version is right is a question for unmarked, not this table; the paper's numbers are reproduced with the paper's version."
+ }
+]

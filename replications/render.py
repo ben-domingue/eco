@@ -141,7 +141,7 @@ a{{color:var(--acc)}}
 <header class="band top"><div class="wrap">
 <p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])} · <a href="{FEEDBACK_URL}">Feedback on this replication: GitHub issue #218</a></p>
 <h1>{e(headline)}</h1>
-<p class="cite">{e(r["paper"])} <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a></p>
+<p class="cite">{e(r["paper"])}{f' <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a>' if r.get("paper_doi") else ""}</p>
 <ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
 <div class="hero">
 <div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.{f" {r.get('n_coding', 0)} coefficient(s) are <em>not comparable</em>: the paper codes their covariate differently, and the model's likelihood matches." if r.get("n_coding") else ""}</p>

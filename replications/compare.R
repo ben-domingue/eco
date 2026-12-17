@@ -12,8 +12,8 @@
 #
 #   coding not comparable because a covariate is coded differently or unknowably in the paper
 #          (listed in coding.csv: param, model, note). Granted only when every scale-invariant row
-#          of the same model (aic, dev, loglik, lrt_*: the likelihood) is a match or
-#          near, and the model has at least one such row; otherwise the row stays a miss. Only the
+#          of the same model (aic, dev, loglik, lrt_*: the likelihood) matches at the printed digits or within 0.1
+#          (ignoring the 1% near rule), and the model has at least one such row; otherwise the row stays a miss. Only the
 #          likelihood rows count: fitted totals can differ for other reasons (e.g. missing units).
 #          Coding rows are counted separately and left out of `overall`.
 #
@@ -55,7 +55,7 @@ write_result <- function(dir, meta, ours, gap_causes = list()) {
   if (!is.null(cod)) for (i in seq_len(nrow(cod))) {
     k <- which(rows$param == cod$param[i] & rows$model == cod$model[i]); stopifnot(length(k) == 1)
     inv <- rows[rows$model == cod$model[i] & grepl(INV, rows$param, ignore.case = TRUE), ]
-    if (nrow(inv) > 0 && all(inv$verdict %in% c("match", "near")) && rows$verdict[k] != "match") rows$verdict[k] <- "coding"
+    if (nrow(inv) > 0 && all(inv$verdict == "match" | abs(inv$diff) <= 0.1) && rows$verdict[k] != "match") rows$verdict[k] <- "coding"
     else message("coding.csv: ", cod$param[i], " | ", cod$model[i], " stays ", rows$verdict[k], " (no matching scale-invariant rows for this model)")
   }
   side <- function(f) { p <- file.path(dir, f); if (file.exists(p)) read.csv(p, stringsAsFactors = FALSE, colClasses = "character") else NULL }
