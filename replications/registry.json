@@ -35,7 +35,7 @@
   "family": "dynamic occupancy",
   "short": "Croose et al. 2019, Michigan mustelids",
   "doi": "10.1002/ece3.5097",
-  "status": "open access",
+  "status": "in progress",
   "replaces": "kery_2010_crossbill_dynocc (AHM2 ch. 4, Bayesian): deferred to a later Bayesian round, not dropped"
  },
  {
@@ -90,7 +90,7 @@
   "family": "N-mixture + occupancy",
   "short": "Blount et al. 2025, Türkiye carnivores",
   "doi": "10.1371/journal.pone.0320768",
-  "status": "open access"
+  "status": "in progress"
  },
  {
   "n": 11,
@@ -99,7 +99,7 @@
   "family": "multi-species occupancy",
   "short": "Justa & Lyngdoh 2023, Spiti carnivores",
   "doi": "10.1002/ece3.10040",
-  "status": "open access"
+  "status": "in progress"
  },
  {
   "n": 12,
@@ -108,7 +108,7 @@
   "family": "multi-scale eDNA occupancy",
   "short": "Smith & Goldberg 2019, Columbia spotted frog eDNA",
   "doi": "10.1111/ecog.04743",
-  "status": "paper in hand"
+  "status": "in progress"
  },
  {
   "n": 13,
