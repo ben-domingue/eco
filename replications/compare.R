@@ -9,6 +9,17 @@
 #   miss   otherwise
 # overall: "match" if every row matches, "partial" if every row is match or near,
 #          "miss" if any row misses.
+#
+# Inclusion rule (every paper): published.csv scores EVERY number the paper prints about this
+# dataset that is a deterministic output of a model or summary the eco table supports (all models
+# in the paper's tables and appendices, coefficients, AIC/deviance, derived totals, observed fit
+# statistics, raw summaries). Two optional side files make the rest explicit:
+#   unscored.csv  param, model, published, ours, source, note
+#                 printed numbers that are simulation-based (bootstrap p-values and CIs, MCMC),
+#                 shown but not given a verdict; `ours` may be empty.
+#   excluded.csv  what, source, reason
+#                 printed results left out entirely, with the reason (e.g. "7 other species:
+#                 not in the eco table"; "Bayesian, out of scope in the pilot").
 suppressPackageStartupMessages(library(jsonlite))
 
 printed_digits <- function(s) { s <- trimws(as.character(s)); ifelse(grepl("\\.", s), nchar(sub(".*\\.", "", s)), 0L) }
@@ -31,10 +42,14 @@ verdict_rows <- function(pub, ours) {
 
 write_result <- function(dir, meta, ours, gap_causes = list()) {
   rows <- verdict_rows(file.path(dir, "published.csv"), ours)
+  side <- function(f) { p <- file.path(dir, f); if (file.exists(p)) read.csv(p, stringsAsFactors = FALSE, colClasses = "character") else NULL }
+  uns <- side("unscored.csv"); exc <- side("excluded.csv")
   overall <- if (all(rows$verdict == "match")) "match" else if (all(rows$verdict != "miss")) "partial" else "miss"
   res <- c(meta, list(rows = rows, overall = overall,
                       n_rows = nrow(rows), n_match = sum(rows$verdict == "match"),
                       gap_causes = gap_causes,
+                      unscored = if (is.null(uns)) list() else uns,
+                      excluded = if (is.null(exc)) list() else exc,
                       run_date = format(Sys.Date()), r_version = R.version.string))
   write_json(res, file.path(dir, "result.json"), auto_unbox = TRUE, digits = 8, pretty = TRUE, na = "null")
   print(rows[, c("param", "model", "published", "ours", "verdict")], digits = 6)

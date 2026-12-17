@@ -30,17 +30,19 @@ headline = f"{k} of {n} published numbers reproduced from the eco table"
 if r["overall"] == "match":
     headline = f"All {n} published numbers reproduced from the eco table"
 
-# Picture: every probability-scale estimate, published dot vs our ring, with the paper's SE.
-probs = [x for x in rows if x["published"] is not None and 0 <= x["published"] <= 1]
+# Picture: every scored row, as its difference from the published value in units of the paper's
+# last printed digit. A match sits inside +-0.5 (the shaded band); the axis runs to +-5, and
+# rows beyond that sit at the edge with their value written out.
+LIM = 5.0
+def dev(x):
+    return (x["ours"] - x["published"]) / (10 ** -x["digits"])
 def bar(x):
-    pub, ours, se = x["published"], x["ours"], x.get("published_se")
-    lo = max(0, pub - se) * 100 if se else None
-    hi = min(1, pub + se) * 100 if se else None
-    whisk = f'<i class="se" style="left:{lo:.2f}%;width:{hi - lo:.2f}%"></i>' if se else ""
+    u = dev(x); c = max(-LIM, min(LIM, u)); pos = 50 + 50 * c / LIM
+    off = "" if abs(u) <= LIM else f' <b>{u:+.0f}</b>'
     return (f'<div class="pr v-{e(x["verdict"])}"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
-            f'<span class="tr">{whisk}<i class="pub" style="left:{pub * 100:.2f}%"></i>'
-            f'<i class="our v-{e(x["verdict"])}" style="left:{ours * 100:.2f}%"></i></span>'
-            f'<span class="pv">{fmt(pub, x["digits"])} / {fmt(ours, x["digits"])}</span></div>')
+            f'<span class="tr"><i class="band"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
+            f'<span class="pv">{u:+.1f}{off}</span></div>')
+probs = rows
 
 trs = "".join(
     f'<tr class="v-{e(x["verdict"])}"><td>{e(x["model"])}</td><td>{e(x["param"])}</td>'
@@ -50,6 +52,12 @@ trs = "".join(
     for x in rows)
 gaps = "".join(f'<li><b>{e(g["rows"])}</b> ({e(g["cause"]).replace("_", " ")}): {e(g["note"])}</li>' for g in r.get("gap_causes", []))
 gaps = f"<ul>{gaps}</ul>" if gaps else "<p>None: every row matches.</p>"
+uns = r.get("unscored") or []
+uns_html = ('<div class="scroll"><table><thead><tr><th>Model</th><th>Quantity</th><th>Published</th><th>eco refit</th><th>Source</th><th>Note</th></tr></thead><tbody>'
+    + "".join(f'<tr><td>{e(x.get("model"))}</td><td>{e(x.get("param"))}</td><td>{e(x.get("published"))}</td><td>{e(x.get("ours") or "not computed")}</td><td>{e(x.get("source"))}</td><td>{e(x.get("note"))}</td></tr>' for x in uns)
+    + '</tbody></table></div>') if uns else "<p>None.</p>"
+exc = r.get("excluded") or []
+exc_html = "<ul>" + "".join(f'<li><b>{e(x.get("what"))}</b> ({e(x.get("source"))}): {e(x.get("reason"))}</li>' for x in exc) + "</ul>" if exc else "<p>None.</p>"
 bad = [x for x in rows if x["verdict"] != "match"]
 callout = ("<div class=\"call\"><h2>Not reproduced</h2><ul>" + "".join(
     f'<li class="v-{e(x["verdict"])}"><b>{VERD[x["verdict"]]}</b> {e(x["param"])}, {e(x["model"])}: '
@@ -85,10 +93,11 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 .pr{{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}}
 .pl small{{display:block;font-size:13px}}
 .tr{{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%}}
+.chart{{max-height:640px;overflow-y:auto}}
 .tr i{{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}}
-.tr .se{{height:4px;border-radius:2px;transform:translateY(-50%);background:var(--acc);opacity:.25}}
-.tr .pub{{width:10px;height:10px;background:var(--ink)}}
-.tr .our{{width:18px;height:18px;border:2px solid var(--acc)}}
+.tr .band{{left:45%;width:10%;height:100%;border-radius:0;transform:translateY(-50%);background:color-mix(in srgb,var(--acc) 18%,transparent)}}
+.tr .zero{{left:50%;width:1px;height:100%;border-radius:0;background:var(--ink)}}
+.tr .our{{width:14px;height:14px;border:2px solid var(--acc);background:var(--bg)}}
 .tr .our.v-near{{border-color:var(--near)}}.tr .our.v-miss{{border-color:var(--miss)}}
 .pv{{font-variant-numeric:tabular-nums;text-align:right;font-size:13px}}
 .key{{font-size:13px;color:var(--mute);margin-top:8px}}
@@ -121,8 +130,8 @@ a{{color:var(--acc)}}
 <div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.</p>
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
-<div>{"".join(bar(x) for x in probs)}
-<p class="key">Scale 0 to 1.<i style="width:9px;height:9px;background:var(--ink)"></i>published<i style="width:14px;height:14px;border:2px solid var(--acc)"></i>refit from eco<i style="width:18px;height:4px;border-radius:2px;background:var(--acc);opacity:.3"></i>published ± 1 SE</p></div>
+<div><div class="chart">{"".join(bar(x) for x in probs)}</div>
+<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out.</p></div>
 </div></div></header>
 
 <section class="band"><div class="wrap two">
@@ -137,6 +146,11 @@ a{{color:var(--acc)}}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Why any row differs</h2>{gaps}
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+<div><h2>Printed but not scored</h2><p class="mute">Simulation-based numbers (bootstrap, MCMC): shown for completeness, no verdict.</p>{uns_html}</div>
+<div><h2>Left out, and why</h2><p class="mute">Everything else the paper reports that this page does not compare.</p>{exc_html}</div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
