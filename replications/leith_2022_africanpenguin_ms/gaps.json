@@ -1,0 +1,37 @@
+[
+ {
+  "rows": "qaicc, qdev | all 101 models of Table S4",
+  "cause": "paper_error",
+  "note": "The authors fix p(nonbreeder, 2014) = 0 and psi(prebreeder -> nonbreeder) = 0 (their RMark code), but 38 birds marked as breeders in 2013 were encountered as nonbreeders in 2014 and 4 birds go directly from P to N: under those fixes these 42 histories have probability zero. Program MARK still returned a finite -2lnL; we leave the 42 histories out of the likelihood. The printed numbers then sit a constant distance from ours in every model: MARK's -2lnL implied by the printed QDeviance exceeds ours by {OFFSET} (interquartile range {OFFSET_IQR} over the 101 models), and the printed QAICc exceeds ours by {OFFQ}. Because the offset is the same in every model, the delta QAICc column reproduces (MARK effective sample size = {NEFF} releases, c-hat = 1.78; our saturated -2lnL for the deviance = {SAT}). The absolute QAICc and QDeviance are therefore not comparable and miss by construction; the 42 histories still enter the eco table as deposited."
+ },
+ {
+  "rows": "dqaicc | A13, A8, B33, B36, B37, C22, B6, B27",
+  "cause": "software_default",
+  "note": "In these models the two optimisers reached different maxima. After removing the constant offset, our -2lnL is lower than MARK's (a higher likelihood) by 2.3 (A13), 4.8 (A8, 126 parameters), 7.0 (B33), 1.1 (B36, B37) and 7.7 (C22); we keep the better of BFGS and nlminb, and MARK appears to have stopped short in these models (C22 and the biomass models use raw spawner biomass in the millions as design-matrix values; we rescale to millions, which leaves the likelihood unchanged). In B6 and B27 MARK's maximum is higher than ours by 0.24 and 0.39, so our optimisers stopped short there. Each delta QAICc shifts by the difference divided by 1.78. The dqaicc rows marked near differ by 0.005-0.007, the spread of the constant offset."
+ },
+ {
+  "rows": "chi2, p | GOF M.LTEC; chi2 | GOF M.ITEC; chi2 | GOF Overall JMV; c_hat",
+  "cause": "other",
+  "note": "R2ucare on the eco histories (both colonies pooled, states B = 1, N = 2, P = 3) reproduces 3G.SR, 3G.SM and 3G.WBWA to the printed digit, and the df of every test, but gives M.LTEC chi2 = -1.08 (P = 1) against 6.8 and M.ITEC 22.38 against 24.3, so the overall JMV statistic is 111.12 (c-hat 1.709) against 115.62 (1.78). The authors ran the tests on a separate file, prebreed_full_GOF, that is not deposited (their README: 'data files for goodness of fit tests not included'), and their own code comments record yet other values (M.ITEC 24.663 on 4 df). We use the paper's c-hat of 1.78 for every QAICc, as the authors did."
+ },
+ {
+  "rows": "phi_min, phi_max, n_years_phi_gt_0.8 | B32; cor_r_RI_SP, cor_t, cor_p | B32",
+  "cause": "unstated_choice",
+  "note": "The Results give annual survival ranges (0.62-0.89 Stony Point, 0.65-0.87 Robben Island) without naming the model, and Appendix S1 correlates 'annual survival estimates for breeders' from B32 on 4 df. B32 (survival time x colony) fits with the published likelihood (its delta QAICc matches), and its estimates are Robben 0.97, 0.78, 0.74, 0.77, 0.77, 0.63, 0.42 and Stony Point 0.66, 1.00, 0.90, 0.74, 0.75, 0.92, 0.94 for 2013-14 to 2019-20; breeder survival in the time x colony x state model (B35 = A10) is Robben 0.87-0.64 and Stony Point 0.66-1.00. Neither gives the printed ranges, and no choice of six intervals in either model gives r = -0.91 (B32, first six intervals: r = -0.66). Which estimates the text summarises (some boundary or confounded intervals presumably dropped) is not stated."
+ },
+ {
+  "rows": "encountered_nonbreeder | Table S2, 2017 Robben Island, 2015/2017/2019 Stony Point and totals",
+  "cause": "other",
+  "note": "Table S2 differs from the deposited histories (which eco reproduces exactly) by 1-2 birds in a few cells, in both directions: e.g. Stony Point nonbreeders 2017: table 38, deposit 40; Robben Island 2017: 54 vs 53. The breeder columns show the same pattern (Breeder + Probable Breeder vs eco B: Robben 2016 122 vs 121, 2018 116 vs 115; Stony Point 2014 33 vs 34, 2016 114 vs 115, 2018 167 vs 168). The table was evidently compiled from the field records before the final edits to the analysed file (e.g. the 5 birds removed, the prebreeder recode). Table S1 (marking) matches in every cell."
+ },
+ {
+  "rows": "phi_StonyPoint_se, phi_RobbenIsland_se | B10",
+  "cause": "software_default",
+  "note": "The B10 survival estimates match (0.816, 0.766) and the model's delta QAICc matches, but our standard errors (0.025, 0.149) do not (printed 0.01, 0.02). The B10 fit keeps transitions time x colony x state: 15 transition and 3 recapture estimates sit at 0 or 1, and marked's numerical Hessian over the 60 parameters is ill-conditioned there (some transition SEs on the probability scale exceed 8, which is impossible for a well-determined probability). MARK handles boundary parameters in its own way; we did not reproduce it."
+ },
+ {
+  "rows": "psi_BB_StonyPoint_se, psi_NN_*_se, psi_PP_*_se | C30",
+  "cause": "paper_error",
+  "note": "In each state only one transition is free (B->N, N->B, P->B), so a probability and its complement (B->B = 1 - B->N, and so on) must have the same standard error. Figure 5 prints different SEs for complements: Stony Point B->B 0.02 vs B->N 0.01; Robben N->N 0.07 vs N->B 0.06; Stony Point N->N 0.08 vs N->B 0.06; P->P 0.08 and 0.07 vs P->B 0.06 and 0.05. Ours are equal by construction (e.g. 0.0114 for both Stony Point breeder transitions) and match the printed SE of the free transition in every case; every C30 estimate matches."
+ }
+]

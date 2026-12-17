@@ -52,6 +52,14 @@
    "tokens": 174449,
    "minutes": 8.1,
    "tool_calls": 44
+  },
+  {
+   "papers": [
+    13
+   ],
+   "tokens": 278292,
+   "minutes": 94.8,
+   "tool_calls": 120
   }
  ],
  "coordinator": {

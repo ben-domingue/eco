@@ -151,7 +151,10 @@
   "family": "multistate",
   "short": "Leith et al. 2022, African penguin",
   "doi": "10.1002/ece3.9255",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/1qJXBmm6odKgALJeUbEKRs",
+  "slug": "06be7f91-b23b-4319-98ce-47d331cf6cf2",
+  "artifact_version": "1797542762-525a"
  },
  {
   "n": 14,

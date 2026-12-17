@@ -30,3 +30,4 @@ replications/papers
 replications/*/index.html
 replications/index.html
 replications/*/fits.rds
+replications/*/*.rds

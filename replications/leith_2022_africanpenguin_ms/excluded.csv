@@ -1,0 +1,9 @@
+what,source,reason
+"Table S2 'Breeder' and 'Probable Breeder' columns (16 year-colony cells and 4 totals)","Table S2, Appendix S2","eco (like the deposit) records one breeder state B; whether a breeder was confirmed at a nest or classified from >= 6 ground-reader reads is not in the data. The Nonbreeder column is scored."
+"Table S3 P values printed as '<0.001' (M.ITEC, Overall)","Table S3; Results","inequalities, not numbers; the statistics and df are scored"
+"Encounter, survival and transition estimates shown only as points and error bars","Figures 2, 3, 4","graphics only, no printed numbers"
+"'all estimable breeder encounter estimates >0.9 at Robben'; transitions 'all > 0.3 at Robben Island, all < 0.1 at Stony Point' (2017/18-2019/20)","Results 3.1, 3.3","qualitative statements with no printed count; the Stony Point count (4 of 6) is scored"
+"Abstract and Results restatements: survival 0.82 +- 0.01 and 0.77 +- 0.02; B->N ~0.22 and ~0.1; N->B 0.66 +- 0.06 and 0.69 +- 0.06; Discussion 0.77 +- 0.02","Abstract; Results 3.2, 3.3; Discussion 4.1","restatements of numbers scored once (constant model B10 and Figure 5)"
+"Correlations with regional breeding population sizes (rp = 0.79, t5 = 2.90, p = 0.034; rp = 0.84, t4 = 3.12, p = 0.036; rp = 0.18, t5 = 0.42, p = 0.69; rp = -0.70, t4 = -1.96, p = 0.12; rp = -0.52, t4 = -1.22, p = 0.29)","Appendix S1","need annual population counts from Sherley et al. (2020), not in the eco table"
+"Colony sizes (~2,575, ~2,000, ~1,350, ~600, ~1,250 pairs) and literature survival values","Appendix S1; Introduction; Discussion","from other studies, not this dataset"
+"4 double-marked birds and 1 inter-colony breeder removed","Methods 2.2","removed by the authors before deposit; not in the eco table"
