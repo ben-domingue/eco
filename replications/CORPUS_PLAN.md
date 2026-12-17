@@ -15,9 +15,22 @@ From `metadata/` at eco v27 (674 tables):
 A replication needs published numbers to match, so the unit of work is the **paper**, not the table:
 312 papers. A paper with several eco tables is one replication that fetches all of them.
 
-The 255 tables without a paper cannot be replicated in this sense. **D1:** leave them out, or give
-them a lighter check (reproduce the summary numbers on the source's own page or report, e.g. BBS
-route counts), which tests the build but not a model.
+The 255 tables without a linked paper are not one group:
+
+| Group | Tables | What they have |
+|---|---|---|
+| BBS partitions (USGS) | 74 | One national survey by BCR; only the BBS methods paper (Sauer et al., Condor), whose trend analyses are Bayesian and corpus-wide |
+| GBIF sampling-event datasets | 41 | Monitoring networks and institutional surveys published as data; no analysis attached |
+| Other USGS ScienceBase releases | 39 | Agency data releases, mostly 2024-2026; usually have a "related publication" not yet linked |
+| NEON | 29 | Standardised monitoring; no paper by design |
+| Other deposits (Zenodo, Dryad, Dataverse, EIDC, figshare, VLIZ) | 59 | 30 of the 59 dated 2025-2026: many likely in press or published after the build |
+| R package datasets (CRAN) | 13 | Textbook data (Efford skinks, Royle ovenbird, MacKenzie weta, Stokes bunting, Kery MHB, ...), each from a book or paper |
+
+**D1 (proposal):** CRAN datasets join the main list (replicable against the book or paper, like the
+willow tit); the 98 recent deposits and ScienceBase releases get a search for a linked paper first
+(Crossref/OpenAlex citations of the data DOI; ScienceBase related-publication field), which also fills
+`doi_paper` in eco; BBS, NEON and GBIF (144) get at most a light check against the source's own
+published summaries, which tests the build but not a model.
 
 ## 2. What the pilot taught us (and how the plan uses it)
 
