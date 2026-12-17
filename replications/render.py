@@ -9,6 +9,7 @@ import html, json, sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
+SUMMARY_URL = "https://claude.ai/artifact/BMv5ndEDsanq3eCgibm3JM"  # the series summary artifact
 table = sys.argv[1]
 d = here / table
 r = json.loads((d / "result.json").read_text())
@@ -112,7 +113,7 @@ button:focus-visible{{outline:3px solid var(--acc);outline-offset:2px}}
 a{{color:var(--acc)}}
 </style></head><body>
 <header class="band top"><div class="wrap">
-<p class="mute" style="margin:0 0 10px">eco replication series · {e(r["tier"])} tier · {e(r["family"])}</p>
+<p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])}</p>
 <h1>{e(headline)}</h1>
 <p class="cite">{e(r["paper"])} <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a></p>
 <ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
