@@ -1,0 +1,136 @@
+# Replicating the eco corpus: draft plan
+
+Draft, 2026-12-17, after the 17-paper pilot (summary: https://claude.ai/artifact/BMv5ndEDsanq3eCgibm3JM).
+For Ben to think through; nothing here is decided. Open decisions are marked **D1**, **D2**, ...
+
+## 1. What "the corpus" is
+
+From `metadata/` at eco v27 (674 tables):
+
+| | Tables | Papers |
+|---|---|---|
+| Linked to a paper (`doi_paper` in biblio.csv) | 419 | 312 distinct DOIs (73 papers feed more than one table; max 13) |
+| No paper (agency monitoring, data papers, deposits without an analysis) | 255 | none; 74 of these are partitions (BBS by BCR etc.) |
+
+A replication needs published numbers to match, so the unit of work is the **paper**, not the table:
+312 papers. A paper with several eco tables is one replication that fetches all of them.
+
+The 255 tables without a paper cannot be replicated in this sense. **D1:** leave them out, or give
+them a lighter check (reproduce the summary numbers on the source's own page or report, e.g. BBS
+route counts), which tests the build but not a model.
+
+## 2. What the pilot taught us (and how the plan uses it)
+
+1. **The method works and finds real problems.** 17 papers surfaced 12 eco issues (#219-#230), 9 of
+   them real build or documentation errors (covariates on the wrong rows, a survey shipped short by two
+   nights, two of three surveys dropped, covariates described as standardised that are not). That is
+   the main payoff: replication is the strongest test of an eco build we have.
+2. **Cost is roughly 120k agent tokens and 15-20 minutes per paper** (range 92k-278k; 8-95 minutes),
+   plus coordinator review. Hard papers (MARK models, mixtures, 100-model tables) cost 2-5 times the
+   median. Agents run in parallel; the pilot ran 5 at once on this machine without strain.
+3. **Review is the bottleneck, not fitting.** Every agent page needed its headline claims re-derived
+   (one agent's 'data problem' must be checked before it becomes an eco issue). That took the
+   coordinator 5-15 minutes a paper and is where errors were caught (a miscounted coding gate, a wrong
+   tier, a cached file committed).
+4. **Some papers cannot be fit as published:** Bayesian-only analyses (Blount: raw summaries only),
+   Program MARK (unavailable here; agents wrote the likelihoods, and checked them on simulated data),
+   old package versions (tegu needed unmarked 1.2.5; Croose's AICs depend on unmarked < 1.5.1).
+5. **Papers have errors too** (Lebreton CIs, Kéry SEs off by sqrt(2), weights summing to 1.03, MARK
+   local optima that flip a paper's top model). The series reports these; it does not adjudicate them.
+6. **Screen before replicating.** Blount cost a full agent run to learn it was Bayesian. A cheap
+   screening pass would have caught it.
+
+## 3. Pipeline
+
+### Stage 0: screen every paper (cheap, ~10-15k tokens each)
+One agent per batch of ~10 papers reads abstract + methods (not the whole paper) and records, per
+paper, in `replications/corpus/screen.csv`:
+
+- access: open access URL found (Unpaywall / PMC / Europe PMC) or paywalled
+- engine: ML in R (unmarked, marked, secr, ...), Program MARK / PRESENCE / Distance, Bayesian
+  (JAGS / NIMBLE / Stan / WinBUGS), other / none (a data paper)
+- targets: rough count of printed model numbers about the eco tables (tables, appendices)
+- fit: does eco support the analysis (the needed covariates and design are shipped)? A 'no' here is
+  itself a finding (e.g. Lyngdoh's prey covariates), filed as a data-fix candidate
+- tier: easy / hard / Bayesian / not replicable, with one line of reason
+- est. cost: from the pilot's cost model (targets x engine)
+
+Output: a ranked worklist and a budget, before any fitting. ~312 x 12k = ~4M tokens.
+
+### Stage 1: replicate, in batches
+- Batches of ~10 papers, 5 agents at a time, two papers per agent (as in the pilot).
+- Order: the screen's easy tier first (cheap, high yield for eco fixes), then hard, then Bayesian.
+- Each agent gets the same brief as the pilot (now written down: `README.md`, `compare.R`, the
+  inclusion rule, the coding rule, never execute downloaded code, eco-only inputs).
+- Each paper produces the same files and one page, as now.
+
+### Stage 2: review (coordinator, then people)
+- Coordinator: re-derive every claimed eco problem and every 'paper error' before it goes on a page
+  or into an issue; screenshot every page; validate every result.json. As in the pilot.
+- **D2: human review.** Proposal: a person checks a random 10% of scored rows per paper against the
+  PDF (the table lists page and table for each), plus every row labelled `paper_error`. The pilot has no
+  human-checked rows yet; this is the honest gap in it.
+
+### Stage 3: feed back into eco
+- Every eco problem becomes a `data fix` issue (as now), batched into the regular build batches.
+- After a fix ships, rerun that paper's `replicate.R` (minutes, cached fits) and update its page: the
+  series then documents the fix working (e.g. Smith eDNA should go from 18/50 to near-complete if eco
+  ships the .inp histories).
+
+## 4. Scale and cost (pilot rates; to revise after Stage 0)
+
+| | Papers | Agent tokens | Wall-clock at 5 agents |
+|---|---|---|---|
+| Screen | 312 | ~4M | ~1 day |
+| Replicate (easy + hard, ML) | ~200 (guess) | ~25-30M | ~1-1.5 weeks of agent time |
+| Bayesian round | ~60-80 (guess) | unknown: MCMC runs are hours each | weeks of compute |
+| Coordinator review | all | ~1M output + large cached context per batch | the real limit: ~20-30 papers a day |
+
+The 312 includes papers that are data papers or whose analysis is not about the eco table; the
+screen will cut the number. Bayesian share in the pilot: 1 of 17 fully Bayesian (plus the crossbill
+deferred), but the pilot was selected for ML; the corpus share is surely higher.
+
+## 5. Papers we cannot get
+
+About 96 of the 312 DOIs are in fully open-access journals (Ecology and Evolution alone is 56); many
+others have an open copy (PMC, author versions). **D3:** for the rest, does Ben fetch PDFs as in the
+pilot (about 100-150 papers by guess: too many to do by hand), use library access some other way, or
+do we score only what the open abstract, supplements and deposits print?
+
+## 6. Engines
+
+- **Program MARK.** Unreachable here (phidot.org times out). Pilot workaround: agents write the
+  likelihood, check it on simulated data, and check it against the authors' MARK output when deposited.
+  That worked (Hinneberg 34/36; Arso Civil survival matches) but costs more. **D4:** get MARK installed
+  (someone downloads it by hand; it is free), which would make MARK papers cheap.
+- **Old package versions.** Keep a library per version under `~/R/lib-<pkg>-<version>` (unmarked 1.2.5
+  is there now) and record it in the engine line.
+- **Bayesian.** **D5:** scope of the Bayesian round: rerun the authors' models (MCMC, long), or match
+  posterior summaries to a tolerance tied to Monte Carlo error. Needs its own verdict rule.
+
+## 7. Outputs
+
+- One page per paper and the summary, as now. At 300 papers the summary needs filters (family,
+  tier, verdict, eco-issue) and a table view instead of cards.
+- **D6:** do the pages stay as Claude artifacts, or move to the eco Quarto site (`site/replications/`),
+  built from the same `result.json` files? The site would make them part of eco's public record, with
+  a link from each table's landing page to its replication.
+- A paper-level `replication` field in each table's `__dataset.json` (verdict, match share, link)
+  would let users see at fetch time whether a table reproduces its paper.
+
+## 8. Contacting authors
+
+The pilot found errors in papers and deposits (wrong file deposited, row orders scrambled, local
+optima). **D7:** policy on telling authors. Proposal: only for problems that affect the deposit's use
+(e.g. Blount row order, Smith .inp vs CSV), using the existing outreach rules (check SENDS ledger;
+Thunderbird drafts; Ben sends).
+
+## 9. Before starting
+
+1. Ben's rulings on D1-D7.
+2. Merge the `replications` branch (or keep it separate: **D8**).
+3. Settle the pilot's open decisions (#222 #225 #226, vignette #224) so the rules are fixed before
+   scale.
+4. A human check of a sample of pilot rows (D2), to know the agents' error rate before trusting 300
+   papers of it.
+5. Write Stage 0's screening brief and run it on 20 papers to calibrate.
