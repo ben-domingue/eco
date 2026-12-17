@@ -33,7 +33,7 @@ PCOST = {p: (a["tokens"] / len(a["papers"]), a["minutes"] / len(a["papers"]), [q
 def cost_line(n):
     if n in PCOST:
         t, m, o = PCOST[n]
-        return f'<p class="why">Cost: about {t/1000:,.0f}k tokens and {m:.0f} min (half of one agent run{", shared with #" + ", #".join(map(str, o)) if o else ""})</p>'
+        return f'<p class="why">Cost: about {t/1000:,.0f}k tokens and {m:.0f} min ({"half of one agent run, shared with #" + ", #".join(map(str, o)) if o else "one agent run"})</p>'
     return '<p class="why">Cost: done by the coordinating session while the method was built; not measured separately</p>'
 
 def card(s):
@@ -93,7 +93,7 @@ if _per:
         if x["n"] in PCOST: _tiers.setdefault(x["tier"], []).append(PCOST[x["n"]])
     _tier_txt = "; ".join(f"{t} tier {sum(v[0] for v in L)/len(L)/1000:,.0f}k tokens and {sum(v[1] for v in L)/len(L):.0f} minutes per paper ({len(L)} papers)" for t, L in sorted(_tiers.items()))
     _co = _c["coordinator"]
-    cost_html = f"""<p>Each agent took two papers and worked unattended: it read the paper, wrote the targets, fit the models from eco, traced every gap and rendered the page. Measured so far over {_np} papers: <b>{_mean_t/1000:,.0f}k agent tokens and {_mean_m:.0f} minutes per paper</b> on average (range {_tk[0]/1000:,.0f}k to {_tk[-1]/1000:,.0f}k tokens, {_mn[0]:.0f} to {_mn[-1]:.0f} minutes). By tier: {_tier_txt}. Tokens are as the agent harness reports them; minutes are wall-clock, and agents run side by side (five at once here), so the calendar time for a batch is roughly the time of its slowest agent.</p>
+    cost_html = f"""<p>Each agent took one or two papers and worked unattended: it read the paper, wrote the targets, fit the models from eco, traced every gap and rendered the page. Measured so far over {_np} papers: <b>{_mean_t/1000:,.0f}k agent tokens and {_mean_m:.0f} minutes per paper</b> on average (range {_tk[0]/1000:,.0f}k to {_tk[-1]/1000:,.0f}k tokens, {_mn[0]:.0f} to {_mn[-1]:.0f} minutes). By tier: {_tier_txt}. Tokens are as the agent harness reports them; minutes are wall-clock, and agents run side by side (five at once here), so the calendar time for a batch is roughly the time of its slowest agent.</p>
 <div class="scroll"><table class="cost"><thead><tr><th>Papers</th><th>Agent tokens</th><th>Minutes</th><th>Tool calls</th><th>Tokens per paper</th><th>Minutes per paper</th></tr></thead><tbody>{_rows}</tbody></table></div>
 <p>On top of that, a coordinating session designed the method and the pages, replicated #1 and #2 itself, and checked, rendered and created the page for every agent's papers: {_co["output_tokens"]/1000:,.0f}k output tokens and {_co["cache_read_tokens"]/1e6:,.0f}M cached input tokens over {_co["minutes"]} minutes ({_co["span"]}). Most of that is one-off set-up; the recurring part is review, about one check of the agent's main claims and one page per paper.</p>
 <p><b>For the whole corpus:</b> what drives cost is the number of printed numbers and models, not the model family: the two papers with 300 to 600 scored numbers (Betancur, Hastings) cost about 1.5 times the others. Papers fit only with Bayesian software cost little and yield little in this pilot (Blount). Fetching paywalled PDFs, and the rulings on what the issues mean, are human time and are not counted here.</p>"""

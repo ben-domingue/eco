@@ -1,0 +1,37 @@
+param,model,published,published_se,source
+n_hibernacula,A,31,,"Section 3 (Results); Table 1 (minimum larva number)"
+n_hibernacula,B,17,,"Section 3 (Results); Table 1 (minimum larva number)"
+n_hibernacula,C,27,,"Section 3 (Results); Table 1 (minimum larva number)"
+n_surveyors,A,10,,"Section 2.2; Section 3"
+n_surveyors,B,9,,"Section 2.2; Section 3"
+n_surveyors,C,10,,"Section 2.2; Section 3"
+n_surveyors,all,13,,Section 2.2
+n_experts,all,6,,Section 2.2
+n_novices,all,7,,Section 2.2
+n_surveyors_3plots,all,7,,Section 2.2
+n_surveyors_2plots,all,2,,Section 2.2
+n_surveyors_1plot,all,4,,Section 2.2
+n_hibernacula,all,75,,Section 3 (Results)
+n_reducta,all,39,,Section 3 (Results)
+n_camilla,all,2,,Section 3 (Results)
+n_empty,all,34,,Section 3 (Results)
+pct_empty,all,47,,"Discussion 4.4 ('47% empty hibernacula of Limenitis')"
+N,"full effort p(time), plot A",32,,"Table 1"
+N_lcl,"full effort p(time), plot A",31,,"Table 1"
+N_ucl,"full effort p(time), plot A",37,,"Table 1"
+N,"full effort p(time), plot B",18,,"Table 1"
+N_lcl,"full effort p(time), plot B",17,,"Table 1"
+N_ucl,"full effort p(time), plot B",22,,"Table 1"
+N,"full effort p(time), plot C",28,,"Table 1"
+N_lcl,"full effort p(time), plot C",27,,"Table 1"
+N_ucl,"full effort p(time), plot C",33,,"Table 1"
+p_max_pct,"full effort p(time)",51,,"Section 3 (Results: 'Even the most successful expert could on average not detect more than 51%')"
+p_novice_pct,"full effort p(experience)",16,,"Section 3 (Results); Discussion 4.2"
+p_expert_pct,"full effort p(experience)",35,,"Section 3 (Results); Discussion 4.2"
+density_min,"L. reducta larvae per 100 m2",0.95,,"Section 3 (Results)"
+density_max,"L. reducta larvae per 100 m2",3.03,,"Section 3 (Results)"
+n_models,"reduced effort, 2-6 experts",140,,"Section 3 (Results)"
+n_valid,"reduced effort, 2-6 experts",136,,"Section 3 (Results)"
+mean_rel_error_pct,"reduced effort, 3 experts",17,,"Section 3 (Results)"
+mean_rel_ciwidth_pct,"reduced effort, 3 experts",83,,"Section 3 (Results)"
+mean_rel_ciwidth_pct,"reduced effort, 4 experts",53,,"Section 3 (Results)"

@@ -1,0 +1,27 @@
+[
+  {
+    "rows": "pct_empty | all",
+    "cause": "unstated_choice",
+    "note": "The paper says '47% empty hibernacula of Limenitis'. Of all 75 Limenitis hibernacula, 34 are empty: 45.33%. Leaving out the 2 L. camilla hibernacula, 34 of 73 (L. reducta plus empty) is 46.58%, the printed 47%. The denominator the authors used is not stated."
+  },
+  {
+    "rows": "density_max | L. reducta larvae per 100 m2",
+    "cause": "other",
+    "note": "Rounded inputs: the density is N-hat x reducta/(reducta + camilla) / area x 100 (empty hibernacula assigned at the species ratio of the full ones; this reading reproduces both printed ends from the printed N-hat). From the printed N-hat of plot A (32) it is 32 x 13/15 / 916 x 100 = 3.028, the printed 3.03; from our unrounded N-hat 32.207 (which equals the authors' own full_effort_estimate) it is 3.047. Plot C gives 0.95 either way (0.949 from 28, 0.949 unrounded); plot B, not printed, is 2.21."
+  },
+  {
+    "rows": "context (rows match): n_valid and the reduced-effort means",
+    "cause": "unstated_choice",
+    "note": "The paper excludes reduced-effort estimates 'as indicated by extremely large standard errors' without a threshold. Our rule: invalid if SE(N-hat) > N-hat or SE(N-hat) < 0.01. It flags 4 models: plot A S2+S7 (N-hat 7360000, SE 3e+08); plot A S2+S8 (N-hat 4100000, SE 4e+08); plot B S1+S10 (N-hat 4740000, SE 3.4e+08); plot B S6+S7+S10 (N-hat 10, SE 0.0011). Three have no recapture between the two surveyors (N-hat unbounded); the fourth (S6+S7+S10, plot B) sits on the boundary with N-hat = M(t+1) = 10 and SE 0.0011, so it is degenerate rather than 'extremely large'. These are the same four the authors flagged validEST = 'no' in their deposited results file. With N-hat_f unrounded, the means of |N-hat_i - N-hat_f|/N-hat_f and of (ucl - lcl)/N-hat_i over the valid models reproduce all printed values."
+  },
+  {
+    "rows": "context: engine",
+    "cause": "other",
+    "note": "Program MARK could not be installed (phidot.org unreachable), so RMark, the authors' engine, was not run. The Huggins likelihood, MARK's derived N-hat, its variance and its log-normal CI are written out in replicate.R. Our 140 reduced-effort fits against the authors' MARK output (deposited resultsfile.xlsx): the same 4 models fail our validity rule as the authors flagged validEST = 'no'; for the 136 valid ones N-hat agrees within 1.4e-05 and the CI limits within 6.6e-05. Our full-effort N-hat agree with the authors' full_effort_estimate column within 8.5e-08. The paper prints no AICc or parameter counts, so MARK's AICc conventions do not enter any scored row."
+  },
+  {
+    "rows": "context (unscored): removal method",
+    "cause": "other",
+    "note": "The removal-method estimates are medians and 2.5/97.5% quantiles over 10,000 random surveyor orders. With the seed in the authors' script (set.seed(123), plots A, B, C in turn, one sample() of the surveyor columns per iteration) we get A 32.16 (28.11-47.26), B 17.50 (14.23-37.49), C 27.56 (24.29-36.25) against the printed 32 (28-47), 18 (14-38), 28 (24-36): 8 of 9 round to the printed integer (off: B 97.5%). Monte Carlo quantiles; the authors' run may not have drawn the plots in one sequence."
+  }
+]

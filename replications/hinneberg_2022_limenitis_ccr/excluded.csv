@@ -1,0 +1,9 @@
+what,source,reason
+"Mean relative error with four experts 'less than 12%'",Section 3 (Results),"An inequality, not a value; ours (computed in replicate.R, printed in the run log) is 11.5%, which satisfies it."
+"Three of 78 hibernacula (4%) disappeared during the study",Section 2.2; Discussion 4.4,"The three disappeared hibernacula were removed by the authors before deposit and are not in the eco table."
+"13-24 caterpillars per 100 suitable host plants",Discussion 4.2,"Needs the number of host plants per plot, which the paper gives only as 'about 100 to 150' and which the eco table does not carry."
+"Recruitment of 1-3 adults per plot, 7-24 adults per hectare",Discussion 4.4,"Rests on an unpublished 92% overwinter-to-adult mortality; a rounded projection, not an estimate from these data."
+"Restatements: 18-32 larvae, one to three per 100 m2, one undetected hibernaculum per plot, 35% vs 16%",Discussion 4.2 and 4.4; Figure 4 caption,"Rounded restatements of Table 1, the density range and the experience model, scored there."
+"Figure 3 (surveyor-specific p with 95% CIs), Figures 5-7 (individual reduced-effort errors and CI widths, single-expert scaling)",Figures 3 and 5-7,"Plotted values without printed numbers; the means the text prints are scored."
+"Equal-detectability check: observed vs simulated detection frequencies",Figure 4; Section 2.3,"Simulation (10,000 random draws) shown only as a figure, no printed numbers."
+"Single-expert estimates scaled by group- or surveyor-specific p ('similar accuracy as CMR with two surveyors')",Section 3 (Results); Figure 7,"Qualitative comparison; no printed number."

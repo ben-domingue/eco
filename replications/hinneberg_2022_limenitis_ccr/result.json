@@ -1,0 +1,633 @@
+{
+  "table": "hinneberg_2022_limenitis_ccr",
+  "paper": "Hinneberg, H., Döring, J., Hermann, G., Markl, G., Theobald, J., Aust, I., Bamann, T., Bertscheit, R., Budach, D., Niedermayer, J., Rissi, A. & Gottschalk, T. K. (2022). Multi-surveyor capture-mark-recapture as a powerful tool for butterfly population monitoring in the pre-imaginal stage. Ecology and Evolution 12, e9140.",
+  "paper_doi": "10.1002/ece3.9140",
+  "tier": "hard",
+  "family": "Closed capture-recapture (Huggins)",
+  "eco_version": 27,
+  "engine": "Huggins conditional likelihood written in R, maximised with optim (BFGS) then nlminb on the logit scale; MARK's derived N-hat, Huggins (1989) variance and log-normal CI on f0. Program MARK/RMark (the authors' engine) is not available here.",
+  "models": ["full effort p(time), plot as group", "full effort p(experience), plot as group", "reduced effort: 140 Huggins models on subsets of 2-6 experts per plot", "removal method (permutation; unscored)"],
+  "authors_fit": "RMark/MARK Huggins closed models on all 75 hibernacula with p = c shared: surveyor-specific p (13 surveyors as occasions, '.' where a surveyor did not search a plot) and experience-specific p, plot as group for N per plot. Reduced effort: the same model (p(.) for two surveyors, p(time) otherwise) on every subset of 2-6 experts per plot; estimates with extremely large SEs excluded. Removal method: Leslie-Davis regressions over 10,000 random surveyor orders.",
+  "we_fit": "The same likelihood written out and maximised directly, on histories built from the eco table (occasion = surveyor, obs_experience for the experience model, cluster_id = plot, unit_contents for species); N-hat, SE and CI computed as MARK derives them.",
+  "data_check": "eco table = the deposited RMark_Input sheet: every detection, every unsearched surveyor-plot ('.'), plot and contents (75 hibernacula x 13 surveyors). Our 140 reduced-effort fits against the authors' MARK output (deposited resultsfile.xlsx): the same 4 models fail our validity rule as the authors flagged validEST = 'no'; for the 136 valid ones N-hat agrees within 1.4e-05 and the CI limits within 6.6e-05. Our full-effort N-hat agree with the authors' full_effort_estimate column within 8.5e-08.",
+  "rows": [
+    {
+      "param": "n_hibernacula",
+      "model": "A",
+      "published": 31,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 31,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results); Table 1 (minimum larva number)"
+    },
+    {
+      "param": "n_hibernacula",
+      "model": "B",
+      "published": 17,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 17,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results); Table 1 (minimum larva number)"
+    },
+    {
+      "param": "n_hibernacula",
+      "model": "C",
+      "published": 27,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 27,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results); Table 1 (minimum larva number)"
+    },
+    {
+      "param": "n_surveyors",
+      "model": "A",
+      "published": 10,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 10,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2; Section 3"
+    },
+    {
+      "param": "n_surveyors",
+      "model": "B",
+      "published": 9,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 9,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2; Section 3"
+    },
+    {
+      "param": "n_surveyors",
+      "model": "C",
+      "published": 10,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 10,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2; Section 3"
+    },
+    {
+      "param": "n_surveyors",
+      "model": "all",
+      "published": 13,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 13,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_experts",
+      "model": "all",
+      "published": 6,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 6,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_novices",
+      "model": "all",
+      "published": 7,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 7,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_surveyors_3plots",
+      "model": "all",
+      "published": 7,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 7,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_surveyors_2plots",
+      "model": "all",
+      "published": 2,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 2,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_surveyors_1plot",
+      "model": "all",
+      "published": 4,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 4,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 2.2"
+    },
+    {
+      "param": "n_hibernacula",
+      "model": "all",
+      "published": 75,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 75,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "n_reducta",
+      "model": "all",
+      "published": 39,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 39,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "n_camilla",
+      "model": "all",
+      "published": 2,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 2,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "n_empty",
+      "model": "all",
+      "published": 34,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 34,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "pct_empty",
+      "model": "all",
+      "published": 47,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 45.33333333,
+      "ours_se": null,
+      "diff": -1.66666667,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Discussion 4.4 ('47% empty hibernacula of Limenitis')"
+    },
+    {
+      "param": "N",
+      "model": "full effort p(time), plot A",
+      "published": 32,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 32.20689059,
+      "ours_se": 1.16738845,
+      "diff": 0.20689059,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_lcl",
+      "model": "full effort p(time), plot A",
+      "published": 31,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 31.24542251,
+      "ours_se": null,
+      "diff": 0.24542251,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_ucl",
+      "model": "full effort p(time), plot A",
+      "published": 37,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 36.93500931,
+      "ours_se": null,
+      "diff": -0.06499069,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N",
+      "model": "full effort p(time), plot B",
+      "published": 18,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 17.85196018,
+      "ours_se": 0.97277538,
+      "diff": -0.14803982,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_lcl",
+      "model": "full effort p(time), plot B",
+      "published": 17,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 17.14217101,
+      "ours_se": null,
+      "diff": 0.14217101,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_ucl",
+      "model": "full effort p(time), plot B",
+      "published": 22,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 22.10537396,
+      "ours_se": null,
+      "diff": 0.10537396,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N",
+      "model": "full effort p(time), plot C",
+      "published": 28,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 28.02107594,
+      "ours_se": 1.07059627,
+      "diff": 0.02107594,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_lcl",
+      "model": "full effort p(time), plot C",
+      "published": 27,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 27.18880295,
+      "ours_se": null,
+      "diff": 0.18880295,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "N_ucl",
+      "model": "full effort p(time), plot C",
+      "published": 33,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 32.52213857,
+      "ours_se": null,
+      "diff": -0.47786143,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Table 1"
+    },
+    {
+      "param": "p_max_pct",
+      "model": "full effort p(time)",
+      "published": 51,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 51.22955777,
+      "ours_se": null,
+      "diff": 0.22955777,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results: 'Even the most successful expert could on average not detect more than 51%')"
+    },
+    {
+      "param": "p_novice_pct",
+      "model": "full effort p(experience)",
+      "published": 16,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 15.74584425,
+      "ours_se": null,
+      "diff": -0.25415575,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results); Discussion 4.2"
+    },
+    {
+      "param": "p_expert_pct",
+      "model": "full effort p(experience)",
+      "published": 35,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 35.32583159,
+      "ours_se": null,
+      "diff": 0.32583159,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results); Discussion 4.2"
+    },
+    {
+      "param": "density_min",
+      "model": "L. reducta larvae per 100 m2",
+      "published": 0.95,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 0.94922344,
+      "ours_se": null,
+      "diff": -0.00077656,
+      "digits": 2,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "density_max",
+      "model": "L. reducta larvae per 100 m2",
+      "published": 3.03,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 3.04723128,
+      "ours_se": null,
+      "diff": 0.01723128,
+      "digits": 2,
+      "verdict": "near",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "n_models",
+      "model": "reduced effort, 2-6 experts",
+      "published": 140,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 140,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "n_valid",
+      "model": "reduced effort, 2-6 experts",
+      "published": 136,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 136,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "mean_rel_error_pct",
+      "model": "reduced effort, 3 experts",
+      "published": 17,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 17.18681886,
+      "ours_se": null,
+      "diff": 0.18681886,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "mean_rel_ciwidth_pct",
+      "model": "reduced effort, 3 experts",
+      "published": 83,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 82.88630923,
+      "ours_se": null,
+      "diff": -0.11369077,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    },
+    {
+      "param": "mean_rel_ciwidth_pct",
+      "model": "reduced effort, 4 experts",
+      "published": 53,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 52.88759718,
+      "ours_se": null,
+      "diff": -0.11240282,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Section 3 (Results)"
+    }
+  ],
+  "overall": "miss",
+  "n_rows": 36,
+  "n_match": 34,
+  "n_coding": 0,
+  "coding": [],
+  "gap_causes": [
+    {
+      "rows": "pct_empty | all",
+      "cause": "unstated_choice",
+      "note": "The paper says '47% empty hibernacula of Limenitis'. Of all 75 Limenitis hibernacula, 34 are empty: 45.33%. Leaving out the 2 L. camilla hibernacula, 34 of 73 (L. reducta plus empty) is 46.58%, the printed 47%. The denominator the authors used is not stated."
+    },
+    {
+      "rows": "density_max | L. reducta larvae per 100 m2",
+      "cause": "other",
+      "note": "Rounded inputs: the density is N-hat x reducta/(reducta + camilla) / area x 100 (empty hibernacula assigned at the species ratio of the full ones; this reading reproduces both printed ends from the printed N-hat). From the printed N-hat of plot A (32) it is 32 x 13/15 / 916 x 100 = 3.028, the printed 3.03; from our unrounded N-hat 32.207 (which equals the authors' own full_effort_estimate) it is 3.047. Plot C gives 0.95 either way (0.949 from 28, 0.949 unrounded); plot B, not printed, is 2.21."
+    },
+    {
+      "rows": "context (rows match): n_valid and the reduced-effort means",
+      "cause": "unstated_choice",
+      "note": "The paper excludes reduced-effort estimates 'as indicated by extremely large standard errors' without a threshold. Our rule: invalid if SE(N-hat) > N-hat or SE(N-hat) < 0.01. It flags 4 models: plot A S2+S7 (N-hat 7360000, SE 3e+08); plot A S2+S8 (N-hat 4100000, SE 4e+08); plot B S1+S10 (N-hat 4740000, SE 3.4e+08); plot B S6+S7+S10 (N-hat 10, SE 0.0011). Three have no recapture between the two surveyors (N-hat unbounded); the fourth (S6+S7+S10, plot B) sits on the boundary with N-hat = M(t+1) = 10 and SE 0.0011, so it is degenerate rather than 'extremely large'. These are the same four the authors flagged validEST = 'no' in their deposited results file. With N-hat_f unrounded, the means of |N-hat_i - N-hat_f|/N-hat_f and of (ucl - lcl)/N-hat_i over the valid models reproduce all printed values."
+    },
+    {
+      "rows": "context: engine",
+      "cause": "other",
+      "note": "Program MARK could not be installed (phidot.org unreachable), so RMark, the authors' engine, was not run. The Huggins likelihood, MARK's derived N-hat, its variance and its log-normal CI are written out in replicate.R. Our 140 reduced-effort fits against the authors' MARK output (deposited resultsfile.xlsx): the same 4 models fail our validity rule as the authors flagged validEST = 'no'; for the 136 valid ones N-hat agrees within 1.4e-05 and the CI limits within 6.6e-05. Our full-effort N-hat agree with the authors' full_effort_estimate column within 8.5e-08. The paper prints no AICc or parameter counts, so MARK's AICc conventions do not enter any scored row."
+    },
+    {
+      "rows": "context (unscored): removal method",
+      "cause": "other",
+      "note": "The removal-method estimates are medians and 2.5/97.5% quantiles over 10,000 random surveyor orders. With the seed in the authors' script (set.seed(123), plots A, B, C in turn, one sample() of the surveyor columns per iteration) we get A 32.16 (28.11-47.26), B 17.50 (14.23-37.49), C 27.56 (24.29-36.25) against the printed 32 (28-47), 18 (14-38), 28 (24-36): 8 of 9 round to the printed integer (off: B 97.5%). Monte Carlo quantiles; the authors' run may not have drawn the plots in one sequence."
+    }
+  ],
+  "unscored": [
+    {
+      "param": "N_median",
+      "model": "removal, plot A",
+      "published": "32",
+      "ours": "32.16",
+      "source": "Table 1",
+      "note": "median of the Leslie-Davis removal estimate over 10,000 random surveyor orders (permutation-based)"
+    },
+    {
+      "param": "N_q025",
+      "model": "removal, plot A",
+      "published": "28",
+      "ours": "28.11",
+      "source": "Table 1",
+      "note": "2.5% quantile over the permutations"
+    },
+    {
+      "param": "N_q975",
+      "model": "removal, plot A",
+      "published": "47",
+      "ours": "47.26",
+      "source": "Table 1",
+      "note": "97.5% quantile over the permutations"
+    },
+    {
+      "param": "N_median",
+      "model": "removal, plot B",
+      "published": "18",
+      "ours": "17.50",
+      "source": "Table 1",
+      "note": "median over 10,000 random surveyor orders"
+    },
+    {
+      "param": "N_q025",
+      "model": "removal, plot B",
+      "published": "14",
+      "ours": "14.23",
+      "source": "Table 1",
+      "note": "2.5% quantile over the permutations"
+    },
+    {
+      "param": "N_q975",
+      "model": "removal, plot B",
+      "published": "38",
+      "ours": "37.49",
+      "source": "Table 1",
+      "note": "97.5% quantile over the permutations"
+    },
+    {
+      "param": "N_median",
+      "model": "removal, plot C",
+      "published": "28",
+      "ours": "27.56",
+      "source": "Table 1",
+      "note": "median over 10,000 random surveyor orders"
+    },
+    {
+      "param": "N_q025",
+      "model": "removal, plot C",
+      "published": "24",
+      "ours": "24.29",
+      "source": "Table 1",
+      "note": "2.5% quantile over the permutations"
+    },
+    {
+      "param": "N_q975",
+      "model": "removal, plot C",
+      "published": "36",
+      "ours": "36.25",
+      "source": "Table 1",
+      "note": "97.5% quantile over the permutations"
+    }
+  ],
+  "excluded": [
+    {
+      "what": "Mean relative error with four experts 'less than 12%'",
+      "source": "Section 3 (Results)",
+      "reason": "An inequality, not a value; ours (computed in replicate.R, printed in the run log) is 11.5%, which satisfies it."
+    },
+    {
+      "what": "Three of 78 hibernacula (4%) disappeared during the study",
+      "source": "Section 2.2; Discussion 4.4",
+      "reason": "The three disappeared hibernacula were removed by the authors before deposit and are not in the eco table."
+    },
+    {
+      "what": "13-24 caterpillars per 100 suitable host plants",
+      "source": "Discussion 4.2",
+      "reason": "Needs the number of host plants per plot, which the paper gives only as 'about 100 to 150' and which the eco table does not carry."
+    },
+    {
+      "what": "Recruitment of 1-3 adults per plot, 7-24 adults per hectare",
+      "source": "Discussion 4.4",
+      "reason": "Rests on an unpublished 92% overwinter-to-adult mortality; a rounded projection, not an estimate from these data."
+    },
+    {
+      "what": "Restatements: 18-32 larvae, one to three per 100 m2, one undetected hibernaculum per plot, 35% vs 16%",
+      "source": "Discussion 4.2 and 4.4; Figure 4 caption",
+      "reason": "Rounded restatements of Table 1, the density range and the experience model, scored there."
+    },
+    {
+      "what": "Figure 3 (surveyor-specific p with 95% CIs), Figures 5-7 (individual reduced-effort errors and CI widths, single-expert scaling)",
+      "source": "Figures 3 and 5-7",
+      "reason": "Plotted values without printed numbers; the means the text prints are scored."
+    },
+    {
+      "what": "Equal-detectability check: observed vs simulated detection frequencies",
+      "source": "Figure 4; Section 2.3",
+      "reason": "Simulation (10,000 random draws) shown only as a figure, no printed numbers."
+    },
+    {
+      "what": "Single-expert estimates scaled by group- or surveyor-specific p ('similar accuracy as CMR with two surveyors')",
+      "source": "Section 3 (Results); Figure 7",
+      "reason": "Qualitative comparison; no printed number."
+    }
+  ],
+  "run_date": "2026-12-17",
+  "r_version": "R version 4.6.1 (2026-06-24)"
+}
