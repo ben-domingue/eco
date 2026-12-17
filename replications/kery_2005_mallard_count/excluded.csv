@@ -1,0 +1,5 @@
+what,source,reason
+"The other seven species (Hawfinch, Skylark, Willow Tit, Common Buzzard, Eurasian Jay, Blackbird, Coal Tit)","Table 1, Table B1, Figs. 1-3","Not in this eco table, which holds the Mallard only."
+"Fig. 3, Mallard covariate response curves",p. 1455,Graphical; the curves follow from the Table B1 coefficients scored here.
+"Appendix A, habitat and occupancy summary",Ecological Archives A015-040-A1,"Species descriptors from the literature and the MHB, not outputs of these data."
+N_mapping 0.41 and the ratio N_quadrat / N_mapping 1.05,"Table 1, p. 1453","The territory-mapping density is a separate field product (territories delineated from all visits), not in the deposit or in eco. No function of the per-survey counts gives it: mean of the largest count per quadrat 0.32, mean of the summed counts 0.66, mean count per survey 0.24."

@@ -45,7 +45,7 @@ def bar(x):
             f'<span class="tw"><span class="tr"><i class="zone"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
             f'<span class="tk"><span style="left:50%">{x["published"]:.{x["digits"]}f}</span>'
             f'<span style="left:100%">{x["published"] + LIM * 10 ** -x["digits"]:.{x["digits"]}f}</span></span></span>'
-            f'<span class="pv">{u:+.1f}{off}{"" if x.get("diff_se") is None else f" · {x['diff_se']:+.1f} SE"}</span></div>')
+            f'<span class="pv">{u:+.1f}{"" if x.get("diff_se") is None else f"<small>{x['diff_se']:+.1f} SE</small>"}</span></div>')
 probs = rows
 import csv as _csv
 _iss = list(_csv.DictReader(open(d / "issues.csv"))) if (d / "issues.csv").exists() else []
@@ -101,7 +101,7 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 @media(max-width:760px){{.hero{{grid-template-columns:minmax(0,1fr)}}}}
 .pr{{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule);font-size:14px}}
 .pl small{{display:block;font-size:13px}}
-.tr{{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%}}
+.tr{{display:block;position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%}}
 .chart{{max-height:640px;overflow-y:auto}}
 .tw{{display:block;padding:0 1.6em}}
 .tk{{position:relative;display:block;height:14px;font-size:10.5px;line-height:14px;color:var(--mute);font-variant-numeric:tabular-nums}}
@@ -111,7 +111,7 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 .tr .zero{{left:50%;width:1px;height:100%;border-radius:0;background:var(--ink)}}
 .tr .our{{width:14px;height:14px;border:2px solid var(--acc);background:var(--bg)}}
 .tr .our.v-near{{border-color:var(--near)}}.tr .our.v-coding{{border-color:var(--mute)}}.tr .our.v-miss{{border-color:var(--miss)}}
-.pv{{font-variant-numeric:tabular-nums;text-align:right;font-size:13px}}
+.pv{{font-variant-numeric:tabular-nums;text-align:right;font-size:13px}}.pv small{{display:block;font-size:11.5px;color:var(--mute)}}
 .key{{font-size:13px;color:var(--mute);margin-top:8px}}
 .key i{{display:inline-block;vertical-align:middle;border-radius:50%;margin:0 4px 0 10px}}
 .scroll{{overflow-x:auto}}
@@ -144,7 +144,7 @@ a{{color:var(--acc)}}
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div><div class="chart">{"".join(bar(x) for x in probs)}</div>
-<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the value at the right edge (+5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out. Where the paper prints an SE, the difference in published SEs follows.</p></div>
+<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the value at the right edge (+5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge. The number at the right is the difference in digits; under it, where the paper prints an SE, the difference in published SEs.</p></div>
 </div></div></header>
 
 <section class="band"><div class="wrap two">

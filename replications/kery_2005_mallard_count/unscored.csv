@@ -1,0 +1,10 @@
+param,model,published,ours,source,note
+gof_bootstrap_p,Poisson B1,0.006,,"Table 1, p. 1452","Parametric bootstrap, 500 replicates: simulation-based"
+N_total_CI,Poisson B1,70-119,,"Table 1, p. 1453",From the bootstrap distribution of N_total: simulation-based
+gof_bootstrap_p,NB B1,0.104,,"Table 1, p. 1452","Parametric bootstrap, 500 replicates: simulation-based"
+N_total_CI,NB B1,67-152,,"Table 1, p. 1453",From the bootstrap distribution of N_total: simulation-based
+gof_bootstrap_p,Poisson null,<0.001,,"Table 1, p. 1452","Parametric bootstrap, 500 replicates: simulation-based"
+N_total_CI,Poisson null,66-102,,"Table 1, p. 1453",From the bootstrap distribution of N_total: simulation-based
+gof_bootstrap_p,NB null,0.170,,"Table 1, p. 1452","Parametric bootstrap, 500 replicates: simulation-based"
+N_total_CI,NB null,65-179,,"Table 1, p. 1453",From the bootstrap distribution of N_total: simulation-based
+N_quadrat_CI,NB B1,0.28-0.64,,"Table 1, p. 1453",From the bootstrap distribution: simulation-based

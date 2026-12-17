@@ -91,11 +91,18 @@
             "enum": [
               "match",
               "near",
-              "miss"
+              "miss",
+              "coding"
             ]
           },
           "source": {
             "type": "string"
+          },
+          "diff_se": {
+            "type": [
+              "number",
+              "null"
+            ]
           }
         }
       }

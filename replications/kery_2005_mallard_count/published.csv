@@ -1,34 +1,146 @@
 param,model,published,published_se,source
-aic,Poisson cov,506.8,,"Table 1, p. 1452; Table B1"
-aic,NB cov,472.7,,"Table 1, p. 1452; Table B1"
+aic,Poisson B1,506.8,,"Table B1; Table 1, p. 1452"
+np,Poisson B1,10,,Table B1
+dAIC,Poisson B1,0.00,,Table B1
+N_quadrat,Poisson B1,0.38,,Table B1
+lam_const,Poisson B1,0.68,,Table B1
+lam_length,Poisson B1,-1.50,,Table B1
+lam_elev,Poisson B1,-1.17,,Table B1
+lam_forest,Poisson B1,-0.75,,Table B1
+p_const,Poisson B1,0.32,,Table B1
+p_effort,Poisson B1,0.28,,Table B1
+p_date,Poisson B1,-0.40,,Table B1
+p_date2,Poisson B1,-0.398,,Table B1
+p_date_elev,Poisson B1,-0.110,,Table B1
+p_date2_elev,Poisson B1,-0.465,,Table B1
+aic,Poisson B2,507.6,,Table B1
+np,Poisson B2,9,,Table B1
+dAIC,Poisson B2,0.88,,Table B1
+N_quadrat,Poisson B2,0.39,,Table B1
+lam_const,Poisson B2,0.96,,Table B1
+lam_length,Poisson B2,-1.67,,Table B1
+lam_elev,Poisson B2,-1.14,,Table B1
+lam_forest,Poisson B2,-0.77,,Table B1
+p_const,Poisson B2,0.31,,Table B1
+p_date,Poisson B2,-0.42,,Table B1
+p_date2,Poisson B2,-0.359,,Table B1
+p_date_elev,Poisson B2,-0.113,,Table B1
+p_date2_elev,Poisson B2,-0.424,,Table B1
+aic,Poisson B3,507.7,,Table B1
+np,Poisson B3,11,,Table B1
+dAIC,Poisson B3,0.94,,Table B1
+N_quadrat,Poisson B3,0.41,,Table B1
+lam_const,Poisson B3,0.60,,Table B1
+lam_length,Poisson B3,-1.54,,Table B1
+lam_elev,Poisson B3,-1.01,,Table B1
+lam_elev2,Poisson B3,0.30,,Table B1
+lam_forest,Poisson B3,-0.71,,Table B1
+p_const,Poisson B3,0.30,,Table B1
+p_effort,Poisson B3,0.26,,Table B1
+p_date,Poisson B3,-0.48,,Table B1
+p_date2,Poisson B3,-0.401,,Table B1
+p_date_elev,Poisson B3,-0.191,,Table B1
+p_date2_elev,Poisson B3,-0.472,,Table B1
+aic,Poisson B4,508.2,,Table B1
+np,Poisson B4,10,,Table B1
+dAIC,Poisson B4,1.46,,Table B1
+N_quadrat,Poisson B4,0.42,,Table B1
+lam_const,Poisson B4,0.86,,Table B1
+lam_length,Poisson B4,-1.71,,Table B1
+lam_elev,Poisson B4,-0.97,,Table B1
+lam_elev2,Poisson B4,0.34,,Table B1
+lam_forest,Poisson B4,-0.72,,Table B1
+p_const,Poisson B4,0.29,,Table B1
+p_date,Poisson B4,-0.49,,Table B1
+p_date2,Poisson B4,-0.363,,Table B1
+p_date_elev,Poisson B4,-0.193,,Table B1
+p_date2_elev,Poisson B4,-0.431,,Table B1
+aic,Poisson B5,509.2,,Table B1
+np,Poisson B5,7,,Table B1
+dAIC,Poisson B5,2.42,,Table B1
+N_quadrat,Poisson B5,0.37,,Table B1
+lam_const,Poisson B5,0.32,,Table B1
+lam_length,Poisson B5,-1.44,,Table B1
+lam_elev,Poisson B5,-1.50,,Table B1
+lam_forest,Poisson B5,-0.71,,Table B1
+p_const,Poisson B5,0.27,,Table B1
+p_effort,Poisson B5,0.30,,Table B1
+p_date,Poisson B5,-0.38,,Table B1
+aic,NB B1,472.7,,"Table B1; Table 1, p. 1452"
+np,NB B1,9,,Table B1
+dAIC,NB B1,0.00,,Table B1
+N_quadrat,NB B1,0.43,,"Table B1; Table 1, p. 1453"
+lam_const,NB B1,-1.47,,Table B1
+log_alpha,NB B1,-0.81,,Table B1
+lam_elev,NB B1,-0.92,,Table B1
+lam_forest,NB B1,-0.81,,Table B1
+p_const,NB B1,0.01,,Table B1
+p_date,NB B1,-0.37,,Table B1
+p_date2,NB B1,-0.326,,Table B1
+p_date_elev,NB B1,-0.142,,Table B1
+p_date2_elev,NB B1,-0.379,,Table B1
+aic,NB B2,473.3,,Table B1
+np,NB B2,6,,Table B1
+dAIC,NB B2,0.67,,Table B1
+N_quadrat,NB B2,0.43,,Table B1
+lam_const,NB B2,-1.73,,Table B1
+log_alpha,NB B2,-0.84,,Table B1
+lam_elev,NB B2,-1.27,,Table B1
+lam_forest,NB B2,-0.76,,Table B1
+p_const,NB B2,-0.10,,Table B1
+p_date,NB B2,-0.30,,Table B1
+aic,NB B3,473.4,,Table B1
+np,NB B3,10,,Table B1
+dAIC,NB B3,0.73,,Table B1
+N_quadrat,NB B3,0.42,,Table B1
+lam_const,NB B3,-0.13,,Table B1
+log_alpha,NB B3,-0.68,,Table B1
+lam_length,NB B3,-0.86,,Table B1
+lam_elev,NB B3,-1.01,,Table B1
+lam_forest,NB B3,-0.74,,Table B1
+p_const,NB B3,0.02,,Table B1
+p_date,NB B3,-0.36,,Table B1
+p_date2,NB B3,-0.334,,Table B1
+p_date_elev,NB B3,-0.128,,Table B1
+p_date2_elev,NB B3,-0.386,,Table B1
+aic,NB B4,473.5,,Table B1
+np,NB B4,10,,Table B1
+dAIC,NB B4,0.85,,Table B1
+N_quadrat,NB B4,0.42,,Table B1
+lam_const,NB B4,-1.49,,Table B1
+log_alpha,NB B4,-0.75,,Table B1
+lam_elev,NB B4,-0.95,,Table B1
+lam_forest,NB B4,-0.78,,Table B1
+p_const,NB B4,0.07,,Table B1
+p_effort,NB B4,0.22,,Table B1
+p_date,NB B4,-0.36,,Table B1
+p_date2,NB B4,-0.341,,Table B1
+p_date_elev,NB B4,-0.130,,Table B1
+p_date2_elev,NB B4,-0.400,,Table B1
+aic,NB B5,474.0,,Table B1
+np,NB B5,11,,Table B1
+dAIC,NB B5,1.29,,Table B1
+N_quadrat,NB B5,0.46,,Table B1
+lam_const,NB B5,-0.03,,Table B1
+log_alpha,NB B5,-0.65,,Table B1
+lam_length,NB B5,-1.11,,Table B1
+lam_elev,NB B5,-0.92,,Table B1
+lam_elev2,NB B5,0.44,,Table B1
+lam_forest,NB B5,-0.66,,Table B1
+p_const,NB B5,0.01,,Table B1
+p_date,NB B5,-0.44,,Table B1
+p_date2,NB B5,-0.334,,Table B1
+p_date_elev,NB B5,-0.206,,Table B1
+p_date2_elev,NB B5,-0.387,,Table B1
+sse,Poisson B1,61.53,,"Table 1, p. 1452"
+N_total,Poisson B1,91.0,,"Table 1, p. 1453"
+sse,NB B1,60.15,,"Table 1, p. 1452"
+N_total,NB B1,103.7,,"Table 1, p. 1453"
+sse,Poisson null,86.89,,"Table 1, p. 1452"
+N_total,Poisson null,82.7,,"Table 1, p. 1453"
+sse,NB null,67.57,,"Table 1, p. 1452"
+N_total,NB null,112.5,,"Table 1, p. 1453"
 aic,Poisson null,631.9,,"Table 1, p. 1452"
 aic,NB null,525.4,,"Table 1, p. 1452"
-N_total,Poisson cov,91.0,,"Table 1, p. 1453"
-N_total,NB cov,103.7,,"Table 1, p. 1453"
-N_total,Poisson null,82.7,,"Table 1, p. 1453"
-N_total,NB null,112.5,,"Table 1, p. 1453"
-N_quadrat,NB cov,0.43,,"Table 1, p. 1453; Table B1"
-N_quadrat,Poisson cov,0.38,,"Table B1"
-P_star,NB cov,0.88,0.036,"Table 1, p. 1453"
-Np,Poisson cov,10,,"Table B1"
-Np,NB cov,9,,"Table B1"
-lam_const,Poisson cov,0.68,,"Table B1"
-lam_length,Poisson cov,-1.50,,"Table B1"
-lam_elev,Poisson cov,-1.17,,"Table B1"
-lam_forest,Poisson cov,-0.75,,"Table B1"
-p_const,Poisson cov,0.32,,"Table B1"
-p_effort,Poisson cov,0.28,,"Table B1"
-p_date,Poisson cov,-0.40,,"Table B1"
-p_date2,Poisson cov,-0.398,,"Table B1"
-p_date_elev,Poisson cov,-0.110,,"Table B1"
-p_date2_elev,Poisson cov,-0.465,,"Table B1"
-lam_const,NB cov,-1.47,,"Table B1"
-log_alpha,NB cov,-0.81,,"Table B1"
-lam_elev,NB cov,-0.92,,"Table B1"
-lam_forest,NB cov,-0.81,,"Table B1"
-p_const,NB cov,0.01,,"Table B1"
-p_date,NB cov,-0.37,,"Table B1"
-p_date2,NB cov,-0.326,,"Table B1"
-p_date_elev,NB cov,-0.142,,"Table B1"
-p_date2_elev,NB cov,-0.379,,"Table B1"
-P_star_se,NB cov,0.036,,"Table 1, p. 1453"
+P_star,NB B1,0.88,0.036,"Table 1, p. 1453"
+P_star_se,NB B1,0.036,,"Table 1, p. 1453"

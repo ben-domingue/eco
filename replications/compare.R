@@ -10,6 +10,13 @@
 # overall: "match" if every row matches, "partial" if every row is match or near,
 #          "miss" if any row misses.
 #
+#   coding not comparable because a covariate is coded differently or unknowably in the paper
+#          (listed in coding.csv: param, model, note). Granted only when every scale-invariant row
+#          of the same model (aic, dev, loglik, lrt_*: the likelihood) is a match or
+#          near, and the model has at least one such row; otherwise the row stays a miss. Only the
+#          likelihood rows count: fitted totals can differ for other reasons (e.g. missing units).
+#          Coding rows are counted separately and left out of `overall`.
+#
 # Inclusion rule (every paper): published.csv scores EVERY number the paper prints about this
 # dataset that is a deterministic output of a model or summary the eco table supports (all models
 # in the paper's tables and appendices, coefficients, AIC/deviance, derived totals, observed fit
@@ -35,18 +42,29 @@ verdict_rows <- function(pub, ours) {
   d   <- ours$ours - pv
   tol <- ifelse(is.na(se), 0.01 * abs(pv), se)
   v   <- ifelse(round(ours$ours, dig) == pv, "match", ifelse(abs(d) <= tol, "near", "miss"))
-  data.frame(param = pub$param, model = pub$model, published = pv, published_se = se,
+  z <- ifelse(is.na(se) | se == 0, NA_real_, d / se)
+  data.frame(param = pub$param, model = pub$model, published = pv, published_se = se, diff_se = z,
              ours = ours$ours, ours_se = ours$ours_se, diff = d, digits = dig,
              verdict = v, source = pub$source, stringsAsFactors = FALSE)
 }
 
 write_result <- function(dir, meta, ours, gap_causes = list()) {
   rows <- verdict_rows(file.path(dir, "published.csv"), ours)
+  INV <- "^(aic|dev|loglik|lrt_)"   # the likelihood: identical under any covariate coding
+  cod <- if (file.exists(file.path(dir, "coding.csv"))) read.csv(file.path(dir, "coding.csv"), stringsAsFactors = FALSE) else NULL
+  if (!is.null(cod)) for (i in seq_len(nrow(cod))) {
+    k <- which(rows$param == cod$param[i] & rows$model == cod$model[i]); stopifnot(length(k) == 1)
+    inv <- rows[rows$model == cod$model[i] & grepl(INV, rows$param), ]
+    if (nrow(inv) > 0 && all(inv$verdict %in% c("match", "near")) && rows$verdict[k] != "match") rows$verdict[k] <- "coding"
+    else message("coding.csv: ", cod$param[i], " | ", cod$model[i], " stays ", rows$verdict[k], " (no matching scale-invariant rows for this model)")
+  }
   side <- function(f) { p <- file.path(dir, f); if (file.exists(p)) read.csv(p, stringsAsFactors = FALSE, colClasses = "character") else NULL }
   uns <- side("unscored.csv"); exc <- side("excluded.csv")
-  overall <- if (all(rows$verdict == "match")) "match" else if (all(rows$verdict != "miss")) "partial" else "miss"
+  sc <- rows$verdict[rows$verdict != "coding"]
+  overall <- if (all(sc == "match")) "match" else if (all(sc != "miss")) "partial" else "miss"
   res <- c(meta, list(rows = rows, overall = overall,
-                      n_rows = nrow(rows), n_match = sum(rows$verdict == "match"),
+                      n_rows = nrow(rows), n_match = sum(rows$verdict == "match"), n_coding = sum(rows$verdict == "coding"),
+                      coding = if (is.null(cod)) list() else cod,
                       gap_causes = gap_causes,
                       unscored = if (is.null(uns)) list() else uns,
                       excluded = if (is.null(exc)) list() else exc,
