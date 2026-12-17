@@ -1,0 +1,9 @@
+what,source,reason
+"Multistate sex-specific models: number of parameters, AICc, delta AICc, AICc weight and residual deviance of the 11 models shown","Supporting Information Table S2; Results 3.2","not fitted in this replication: the eco table supports them (unit_sex and unit_sexed_period rebuild the deposited multistate histories exactly), but Program MARK is unavailable and a hand-written multistate likelihood with MARK's transition constraints (psi(., t), psi(sex, t)) was out of scope for this pass; the paper does not state which transitions were fixed"
+"Sex-specific survival: female 0.962 (0.941-0.976), male 0.942 (0.904-0.966), unknown 0.939 (0.923-0.952); male and female mortality 5.8% and 3.8% per year","Table 1; Results 3.2; Discussion 4.2","from the multistate models above, not fitted"
+"Sex-specific survival trends","Figure 4","graphic from multistate model 5, not fitted"
+"Adults-only dataset: delta QAICc = 4.4 favouring constant survival","Results 3.1","the adults-only restriction (148 dolphins, first 6 or 3 years of sightings dropped by age class at first sighting) is not in eco: age class at first sighting is not deposited per dolphin (notShipped)"
+"Calf survival: Table S3 (13 CJS models), Table 1 calf rows, 116 / 56 calves, recapture 0.954 (0.914-0.975), third-year survival 0.708, bias bound 0.832","Table S3; Table 1; Results 3.3; Discussion 4.3","calves are the sibling eco table arsocivil_2019_scotland_dolphincalf_cjs, a separate replication"
+"Survival trend curve 1990-2015 with intervals","Figure 3","graphic; its end points (1990, 2015) are scored from the Results text"
+"Earlier survival estimates for this population (0.942, SE 0.015; 0.93, SE 0.029) and other populations","Introduction; Discussion 4.1","literature values, not this analysis"
+"Study area map","Figure 2","graphic, no printed numbers"

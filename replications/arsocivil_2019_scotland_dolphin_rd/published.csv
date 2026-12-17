@@ -1,0 +1,98 @@
+param,model,published,published_se,source
+n_dolphins,raw,205,,Results 3.1
+males,raw,43,,Results 3.2
+females,raw,66,,Results 3.2
+unknown_sex,raw,96,,Results 3.2
+c_hat,raw,1.629,,Methods 2.2 (U-CARE)
+np,1: S(trend) g''(.) g'(.) p(txs) pi,191,,Table S1
+qaicc,1: S(trend) g''(.) g'(.) p(txs) pi,618.87,,Table S1
+delta_qaicc,1: S(trend) g''(.) g'(.) p(txs) pi,0.00,,Table S1
+weight,1: S(trend) g''(.) g'(.) p(txs) pi,0.989,,Table S1
+qdev,1: S(trend) g''(.) g'(.) p(txs) pi,5246,,Table S1
+np,2: S(.) g''(.) g'(.) p(txs) pi,190,,Table S1
+qaicc,2: S(.) g''(.) g'(.) p(txs) pi,628.43,,Table S1
+delta_qaicc,2: S(.) g''(.) g'(.) p(txs) pi,9.57,,Table S1
+weight,2: S(.) g''(.) g'(.) p(txs) pi,0.008,,Table S1
+qdev,2: S(.) g''(.) g'(.) p(txs) pi,5258,,Table S1
+np,3: S(.) g''=g'=0 p(txs) pi,188,,Table S1
+qaicc,3: S(.) g''=g'=0 p(txs) pi,630.70,,Table S1
+delta_qaicc,3: S(.) g''=g'=0 p(txs) pi,11.84,,Table S1
+weight,3: S(.) g''=g'=0 p(txs) pi,0.003,,Table S1
+qdev,3: S(.) g''=g'=0 p(txs) pi,5265,,Table S1
+np,4: S(.) g''(.)=g'(.) p(txs) pi,189,,Table S1
+qaicc,4: S(.) g''(.)=g'(.) p(txs) pi,646.08,,Table S1
+delta_qaicc,4: S(.) g''(.)=g'(.) p(txs) pi,27.21,,Table S1
+weight,4: S(.) g''(.)=g'(.) p(txs) pi,0.000,,Table S1
+qdev,4: S(.) g''(.)=g'(.) p(txs) pi,5278,,Table S1
+np,5: S(.) g''(.) g'(t) p(txs) pi,214,,Table S1
+qaicc,5: S(.) g''(.) g'(t) p(txs) pi,652.01,,Table S1
+delta_qaicc,5: S(.) g''(.) g'(t) p(txs) pi,33.14,,Table S1
+weight,5: S(.) g''(.) g'(t) p(txs) pi,0.000,,Table S1
+qdev,5: S(.) g''(.) g'(t) p(txs) pi,5228,,Table S1
+np,6: S(.) g''(t)=g'(t) p(txs) pi,213,,Table S1
+qaicc,6: S(.) g''(t)=g'(t) p(txs) pi,652.85,,Table S1
+delta_qaicc,6: S(.) g''(t)=g'(t) p(txs) pi,33.98,,Table S1
+weight,6: S(.) g''(t)=g'(t) p(txs) pi,0.000,,Table S1
+qdev,6: S(.) g''(t)=g'(t) p(txs) pi,5231,,Table S1
+np,7: S(.) g''(t) g'(.) p(txs) pi,214,,Table S1
+qaicc,7: S(.) g''(t) g'(.) p(txs) pi,658.16,,Table S1
+delta_qaicc,7: S(.) g''(t) g'(.) p(txs) pi,39.29,,Table S1
+weight,7: S(.) g''(t) g'(.) p(txs) pi,0.000,,Table S1
+qdev,7: S(.) g''(t) g'(.) p(txs) pi,5234,,Table S1
+np,8: S(.) g''(t) g'(t) p(txs) pi,238,,Table S1
+qaicc,8: S(.) g''(t) g'(t) p(txs) pi,673.86,,Table S1
+delta_qaicc,8: S(.) g''(t) g'(t) p(txs) pi,54.99,,Table S1
+weight,8: S(.) g''(t) g'(t) p(txs) pi,0.000,,Table S1
+qdev,8: S(.) g''(t) g'(t) p(txs) pi,5195,,Table S1
+np,9: S(.) g''(t)=g'(t) p(txs),186,,Table S1
+qaicc,9: S(.) g''(t)=g'(t) p(txs),824.39,,Table S1
+delta_qaicc,9: S(.) g''(t)=g'(t) p(txs),205.52,,Table S1
+weight,9: S(.) g''(t)=g'(t) p(txs),0.000,,Table S1
+qdev,9: S(.) g''(t)=g'(t) p(txs),5463,,Table S1
+np,10: S(.) g''(t) g'(t) p(txs),211,,Table S1
+qaicc,10: S(.) g''(t) g'(t) p(txs),837.76,,Table S1
+delta_qaicc,10: S(.) g''(t) g'(t) p(txs),218.89,,Table S1
+weight,10: S(.) g''(t) g'(t) p(txs),0.000,,Table S1
+qdev,10: S(.) g''(t) g'(t) p(txs),5420,,Table S1
+np,11: S(.) g''(t) g'(.) p(txs),187,,Table S1
+qaicc,11: S(.) g''(t) g'(.) p(txs),838.36,,Table S1
+delta_qaicc,11: S(.) g''(t) g'(.) p(txs),219.50,,Table S1
+weight,11: S(.) g''(t) g'(.) p(txs),0.000,,Table S1
+qdev,11: S(.) g''(t) g'(.) p(txs),5475,,Table S1
+np,12: S(.) g''(.) g'(.) p(txs),163,,Table S1
+qaicc,12: S(.) g''(.) g'(.) p(txs),900.63,,Table S1
+delta_qaicc,12: S(.) g''(.) g'(.) p(txs),281.76,,Table S1
+weight,12: S(.) g''(.) g'(.) p(txs),0.000,,Table S1
+qdev,12: S(.) g''(.) g'(.) p(txs),5590,,Table S1
+np,13: S(.) g''(.) g'(t) p(txs),187,,Table S1
+qaicc,13: S(.) g''(.) g'(t) p(txs),902.46,,Table S1
+delta_qaicc,13: S(.) g''(.) g'(t) p(txs),283.59,,Table S1
+weight,13: S(.) g''(.) g'(t) p(txs),0.000,,Table S1
+qdev,13: S(.) g''(.) g'(t) p(txs),5539,,Table S1
+np,14: S(.) g''(.)=g'(.) p(txs),162,,Table S1
+qaicc,14: S(.) g''(.)=g'(.) p(txs),909.40,,Table S1
+delta_qaicc,14: S(.) g''(.)=g'(.) p(txs),290.53,,Table S1
+weight,14: S(.) g''(.)=g'(.) p(txs),0.000,,Table S1
+qdev,14: S(.) g''(.)=g'(.) p(txs),5601,,Table S1
+np,15: S(.) g''=g'=0 p(txs),159,,Table S1
+qaicc,15: S(.) g''=g'=0 p(txs),970.41,,Table S1
+delta_qaicc,15: S(.) g''=g'=0 p(txs),351.54,,Table S1
+weight,15: S(.) g''=g'=0 p(txs),0.000,,Table S1
+qdev,15: S(.) g''=g'=0 p(txs),5668,,Table S1
+delta_qaicc_vs_model2,1: S(trend) g''(.) g'(.) p(txs) pi,9.6,,Results 3.1
+gamma_dprime,1: S(trend) g''(.) g'(.) p(txs) pi,0.017,,Results 3.1
+gamma_dprime_lcl,1: S(trend) g''(.) g'(.) p(txs) pi,0.006,,Results 3.1
+gamma_dprime_ucl,1: S(trend) g''(.) g'(.) p(txs) pi,0.047,,Results 3.1
+gamma_prime,1: S(trend) g''(.) g'(.) p(txs) pi,0.712,,Results 3.1
+gamma_prime_lcl,1: S(trend) g''(.) g'(.) p(txs) pi,0.358,,Results 3.1
+gamma_prime_ucl,1: S(trend) g''(.) g'(.) p(txs) pi,0.915,,Results 3.1
+S_1990,1: S(trend) g''(.) g'(.) p(txs) pi,0.931,,Results 3.1
+S_1990_lcl,1: S(trend) g''(.) g'(.) p(txs) pi,0.886,,Results 3.1
+S_1990_ucl,1: S(trend) g''(.) g'(.) p(txs) pi,0.958,,Results 3.1
+S_2015,1: S(trend) g''(.) g'(.) p(txs) pi,0.960,,Results 3.1
+S_2015_lcl,1: S(trend) g''(.) g'(.) p(txs) pi,0.932,,Results 3.1
+S_2015_ucl,1: S(trend) g''(.) g'(.) p(txs) pi,0.977,,Results 3.1
+S,2: S(.) g''(.) g'(.) p(txs) pi,0.948,,Results 3.1; Table 1; Discussion 4.1
+S_lcl,2: S(.) g''(.) g'(.) p(txs) pi,0.933,,Results 3.1; Table 1; Discussion 4.1
+S_ucl,2: S(.) g''(.) g'(.) p(txs) pi,0.959,,Results 3.1; Table 1
+S_ucl_discussion,2: S(.) g''(.) g'(.) p(txs) pi,0.960,,"Discussion 4.1 (same estimate, upper limit printed as 0.960)"
