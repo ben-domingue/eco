@@ -43,3 +43,15 @@ Open access (fetch directly): 7 betancur (10.59517/oc.e383), 9 hastings
 
 Copy index.html into the session scratchpad before publish_files (the artifact
 client cannot attach files under ~/eco-repl).
+
+## Artifacts (private)
+
+- Series summary: slug 53e6f9ab-4e51-4ab0-8af9-f3b19c07a816 (render_index.py; links live in registry.json)
+- 1 dipper: 8a540247-cbde-45e0-be8d-719d6972b630 (22/23)
+- 2 mallard: 0a8b92fd-51ae-4ea9-ab4d-4d62f689a7e2 (24/33; all fit inputs from eco; N_total gap = eco lacks the 4 unsurveyed quadrats' covariates)
+
+## Rules learned
+
+- Every number entering a fit or a scored row comes from eco_fetch(). Authors' files only check eco.
+- Never execute downloaded code (authors' .R): read data out of it as text.
+- predict() row order is not time order (marked): select by occasion.
