@@ -1,0 +1,9 @@
+{
+ "agents": [
+  {"papers": [5, 6], "tokens": 191430, "minutes": 18.3, "tool_calls": 64},
+  {"papers": [4, 10], "tokens": 183647, "minutes": 22.6, "tool_calls": 68},
+  {"papers": [7, 9], "tokens": 292976, "minutes": 37.0, "tool_calls": 127}
+ ],
+ "coordinator": {"papers": [1, 2], "span": "2026-12-17 18:27-19:58 UTC", "output_tokens": 540752, "cache_read_tokens": 104771156, "cache_write_tokens": 1192581, "minutes": 91,
+   "covers": "designing the method and the pages, replicating #1 and #2 directly, then checking, rendering and creating the pages for every agent's papers"}
+}

@@ -71,6 +71,19 @@ for s_ in reg:
 def _glist(k): return "".join(f'<li><b>{e(sh)}</b> ({e(rw)}): {e(nt)}</li>' for sh, rw, nt in _found[k]) or "<li>None so far.</li>"
 paper_list, soft_list = _glist("paper_error"), _glist("software_default")
 iss_list = "".join(f'<li><a href="https://github.com/ben-domingue/eco/issues/{n}">#{n}</a> {e(sh)}: {e(t)}</li>' for n, t, sh in sorted(_iss))
+_c = json.load(open(here / "costs.json"))
+_per = [(a["tokens"] / len(a["papers"]), a["minutes"] / len(a["papers"])) for a in _c["agents"]]
+_np = sum(len(a["papers"]) for a in _c["agents"])
+if _per:
+    _tk = sorted(t for t, _ in _per); _mn = sorted(m for _, m in _per)
+    _mean_t = sum(a["tokens"] for a in _c["agents"]) / _np; _mean_m = sum(a["minutes"] for a in _c["agents"]) / _np
+    _rows = "".join(f'<tr><td>{", ".join("#" + str(p) for p in a["papers"])}</td><td>{a["tokens"]:,}</td><td>{a["minutes"]:.0f}</td><td>{a["tool_calls"]}</td></tr>' for a in _c["agents"])
+    _co = _c["coordinator"]
+    cost_html = f"""<p>Each agent took two papers and worked unattended: it read the paper, wrote the targets, fit the models from eco, traced every gap and rendered the page. Measured so far over {_np} papers: <b>{_mean_t/1000:,.0f}k agent tokens and {_mean_m:.0f} minutes per paper</b> on average (range {_tk[0]/1000:,.0f}k to {_tk[-1]/1000:,.0f}k tokens, {_mn[0]:.0f} to {_mn[-1]:.0f} minutes). Tokens are as the agent harness reports them; minutes are wall-clock, and agents run side by side (five at once here), so the calendar time for a batch is roughly the time of its slowest agent.</p>
+<div class="scroll"><table class="cost"><thead><tr><th>Papers</th><th>Agent tokens</th><th>Minutes</th><th>Tool calls</th></tr></thead><tbody>{_rows}</tbody></table></div>
+<p>On top of that, a coordinating session designed the method and the pages, replicated #1 and #2 itself, and checked, rendered and created the page for every agent's papers: {_co["output_tokens"]/1000:,.0f}k output tokens and {_co["cache_read_tokens"]/1e6:,.0f}M cached input tokens over {_co["minutes"]} minutes ({_co["span"]}). Most of that is one-off set-up; the recurring part is review, about one check of the agent's main claims and one page per paper.</p>
+<p><b>For the whole corpus:</b> what drives cost is the number of printed numbers and models, not the model family: the two papers with 300 to 600 scored numbers (Betancur, Hastings) cost about 1.5 times the others. Papers fit only with Bayesian software cost little and yield little in this pilot (Blount). Fetching paywalled PDFs, and the rulings on what the issues mean, are human time and are not counted here.</p>"""
+else: cost_html = "<p>No agent runs measured yet.</p>"
 cause_list = "".join(f'<li><b>{e(CAUSE.get(c, c))}</b>: {e("; ".join(v))}</li>' for c, v in sorted(causes.items()))
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -99,6 +112,7 @@ p{{max-width:70ch}} .mute{{color:var(--mute)}}
 .bar i{{display:block;height:100%}}.bar .m{{background:var(--acc)}}.bar .n{{background:var(--near)}}.bar .x{{background:var(--miss)}}.bar .c{{background:var(--mute)}}
 .big .bar{{height:18px}}
 ol.rules{{padding-left:1.2em;max-width:75ch}} ol.rules li{{margin:0 0 10px}}
+table.cost{{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:8px 0 14px}}table.cost th,table.cost td{{padding:5px 14px 5px 0;border-bottom:1px solid var(--rule);text-align:left}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}}
 .card{{display:flex;flex-direction:column;gap:4px;padding:16px 18px;background:var(--pan);color:var(--ink);text-decoration:none;border:1px solid transparent}}
 a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
@@ -133,6 +147,7 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <li><b>Every difference gets a cause:</b> the eco build, an error in the paper, a choice the paper does not state, a software default, or a data subset. A cause on the eco side becomes an issue to fix in eco.</li>
 <li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
 </ol>
+<h2 style="margin-top:28px">What a replication costs</h2>{cost_html}
 <h2 style="margin-top:28px">Open decisions</h2><ul>{dec_list}</ul>
 <h2 style="margin-top:28px">Everything the series has surfaced</h2>
 <h3>In eco: issues filed</h3><p class="mute">Each carries the <a href="https://github.com/ben-domingue/eco/issues?q=label%3A%22data+fix%22">data fix</a> label.</p><ul>{iss_list}</ul>
