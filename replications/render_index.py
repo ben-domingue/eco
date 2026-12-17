@@ -58,6 +58,18 @@ _iss = []
 for s_ in reg:
     p = here / s_["table"] / "issues.csv"
     if p.exists(): _iss += [(int(i["number"]), i["title"], s_["short"]) for i in _csv.DictReader(open(p))]
+_seen = {n for n, _, _ in _iss}
+_iss += [(d["issue"], d["what"], "Series") for d in _dec if d["issue"] and d["issue"] not in _seen]
+def _first(t, n=220):
+    t = t.split(". ")[0]; return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
+_found = {"paper_error": [], "software_default": []}
+for s_ in reg:
+    r_ = res.get(s_["table"])
+    if not r_: continue
+    for g in r_.get("gap_causes", []):
+        if g["cause"] in _found: _found[g["cause"]].append((s_["short"], g["rows"], _first(g["note"])))
+def _glist(k): return "".join(f'<li><b>{e(sh)}</b> ({e(rw)}): {e(nt)}</li>' for sh, rw, nt in _found[k]) or "<li>None so far.</li>"
+paper_list, soft_list = _glist("paper_error"), _glist("software_default")
 iss_list = "".join(f'<li><a href="https://github.com/ben-domingue/eco/issues/{n}">#{n}</a> {e(sh)}: {e(t)}</li>' for n, t, sh in sorted(_iss))
 cause_list = "".join(f'<li><b>{e(CAUSE.get(c, c))}</b>: {e("; ".join(v))}</li>' for c, v in sorted(causes.items()))
 page = f"""<!DOCTYPE html>
@@ -122,7 +134,10 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
 </ol>
 <h2 style="margin-top:28px">Open decisions</h2><ul>{dec_list}</ul>
-<h2 style="margin-top:28px">Fixes filed against eco</h2><p class="mute">Every issue the series raises carries the <a href="https://github.com/ben-domingue/eco/issues?q=label%3A%22data+fix%22">data fix</a> label.</p><ul>{iss_list}</ul>
+<h2 style="margin-top:28px">Everything the series has surfaced</h2>
+<h3>In eco: issues filed</h3><p class="mute">Each carries the <a href="https://github.com/ben-domingue/eco/issues?q=label%3A%22data+fix%22">data fix</a> label.</p><ul>{iss_list}</ul>
+<h3>In the papers: errors the refit exposes</h3><ul>{paper_list}</ul>
+<h3>In the software: defaults and versions that move published numbers</h3><ul>{soft_list}</ul>
 <h2 style="margin-top:28px">What the differences so far trace to</h2>
 <ul>{cause_list or "<li>None yet.</li>"}</ul>
 </div></section>
