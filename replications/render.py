@@ -42,9 +42,16 @@ def bar(x):
     u = dev(x); c = max(-LIM, min(LIM, u)); pos = 50 + 50 * c / LIM
     off = "" if abs(u) <= LIM else f' <b>{u:+.0f}</b>'
     return (f'<div class="pr v-{e(x["verdict"])}"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
-            f'<span class="tr"><i class="band"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
+            f'<span class="tw"><span class="tr"><i class="zone"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
+            f'<span class="tk"><span style="left:50%">{x["published"]:.{x["digits"]}f}</span>'
+            f'<span style="left:100%">{x["published"] + LIM * 10 ** -x["digits"]:.{x["digits"]}f}</span></span></span>'
             f'<span class="pv">{u:+.1f}{off}{"" if x.get("diff_se") is None else f" · {x['diff_se']:+.1f} SE"}</span></div>')
 probs = rows
+import csv as _csv
+_iss = list(_csv.DictReader(open(d / "issues.csv"))) if (d / "issues.csv").exists() else []
+issues_html = ("<h3>Fixes filed against eco</h3><ul>" + "".join(
+    f'<li><a href="https://github.com/ben-domingue/eco/issues/{e(i["number"])}">eco issue #{e(i["number"])}</a>: {e(i["title"])}</li>' for i in _iss)
+    + "</ul>") if _iss else ""
 
 trs = "".join(
     f'<tr class="v-{e(x["verdict"])}"><td>{e(x["model"])}</td><td>{e(x["param"])}</td>'
@@ -96,8 +103,11 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 .pl small{{display:block;font-size:13px}}
 .tr{{position:relative;height:22px;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/10% 100%}}
 .chart{{max-height:640px;overflow-y:auto}}
+.tw{{display:block;padding:0 1.6em}}
+.tk{{position:relative;display:block;height:14px;font-size:10.5px;line-height:14px;color:var(--mute);font-variant-numeric:tabular-nums}}
+.tk span{{position:absolute;transform:translateX(-50%);white-space:nowrap}}
 .tr i{{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%}}
-.tr .band{{left:45%;width:10%;height:100%;border-radius:0;transform:translateY(-50%);background:color-mix(in srgb,var(--acc) 18%,transparent)}}
+.tr .zone{{left:45%;width:10%;height:100%;border-radius:0;transform:translateY(-50%);background:color-mix(in srgb,var(--acc) 18%,transparent)}}
 .tr .zero{{left:50%;width:1px;height:100%;border-radius:0;background:var(--ink)}}
 .tr .our{{width:14px;height:14px;border:2px solid var(--acc);background:var(--bg)}}
 .tr .our.v-near{{border-color:var(--near)}}.tr .our.v-coding{{border-color:var(--mute)}}.tr .our.v-miss{{border-color:var(--miss)}}
@@ -134,7 +144,7 @@ a{{color:var(--acc)}}
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div><div class="chart">{"".join(bar(x) for x in probs)}</div>
-<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out. Where the paper prints an SE, the difference in published SEs follows.</p></div>
+<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the value at the right edge (+5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge with the number written out. Where the paper prints an SE, the difference in published SEs follows.</p></div>
 </div></div></header>
 
 <section class="band"><div class="wrap two">
@@ -148,7 +158,7 @@ a{{color:var(--acc)}}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-<h2>Why any row differs</h2>{gaps}
+<h2>Why any row differs</h2>{gaps}{issues_html}
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap two">
