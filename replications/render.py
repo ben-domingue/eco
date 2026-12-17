@@ -36,7 +36,7 @@ def bar(x):
     lo = max(0, pub - se) * 100 if se else None
     hi = min(1, pub + se) * 100 if se else None
     whisk = f'<i class="se" style="left:{lo:.2f}%;width:{hi - lo:.2f}%"></i>' if se else ""
-    return (f'<div class="pr"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
+    return (f'<div class="pr v-{e(x["verdict"])}"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
             f'<span class="tr">{whisk}<i class="pub" style="left:{pub * 100:.2f}%"></i>'
             f'<i class="our v-{e(x["verdict"])}" style="left:{ours * 100:.2f}%"></i></span>'
             f'<span class="pv">{fmt(pub, x["digits"])} / {fmt(ours, x["digits"])}</span></div>')
@@ -49,6 +49,12 @@ trs = "".join(
     for x in rows)
 gaps = "".join(f'<li><b>{e(g["rows"])}</b> ({e(g["cause"]).replace("_", " ")}): {e(g["note"])}</li>' for g in r.get("gap_causes", []))
 gaps = f"<ul>{gaps}</ul>" if gaps else "<p>None: every row matches.</p>"
+bad = [x for x in rows if x["verdict"] != "match"]
+callout = ("<div class=\"call\"><h2>Not reproduced</h2><ul>" + "".join(
+    f'<li class="v-{e(x["verdict"])}"><b>{VERD[x["verdict"]]}</b> {e(x["param"])}, {e(x["model"])}: '
+    f'published {fmt(x["published"], x["digits"])}, eco refit {fmt(x["ours"], x["digits"] + 2)}</li>' for x in bad)
+    + "</ul><p class=\"mute\">Causes are under \u201cWhy any row differs\u201d below.</p></div>") if bad else \
+    "<div class=\"call ok\"><h2>Every published number reproduced</h2></div>"
 blob = json.dumps(r, ensure_ascii=False).replace("</", "<\\/")
 
 page = f"""<!DOCTYPE html>
@@ -90,8 +96,14 @@ p{{max-width:70ch}} small,.mute{{color:var(--mute)}}
 table{{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}}
 th,td{{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}}
 th{{font-weight:600;border-bottom:2px solid var(--ink)}}
-tr.v-near td{{background:color-mix(in srgb,var(--near) 12%,transparent)}}
-tr.v-miss td{{background:color-mix(in srgb,var(--miss) 12%,transparent)}}
+tr.v-near td{{background:color-mix(in srgb,var(--near) 22%,transparent)}}
+tr.v-miss td{{background:color-mix(in srgb,var(--miss) 22%,transparent)}}
+tr.v-near td b{{color:var(--near)}}tr.v-miss td b{{color:var(--miss)}}
+.call{{margin:18px 0 6px;padding:14px 18px;background:color-mix(in srgb,var(--miss) 10%,var(--bg))}}
+.call.ok{{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}
+.call h2{{font-size:20px;margin:0 0 6px}}.call ul{{margin:0;padding-left:1.1em}}.call li{{margin:4px 0}}
+.call li.v-near b{{color:var(--near)}}.call li.v-miss b{{color:var(--miss)}}.call p{{margin:8px 0 0;font-size:14px}}
+.pr.v-near .pl,.pr.v-near .pv{{color:var(--near);font-weight:600}}.pr.v-miss .pl,.pr.v-miss .pv{{color:var(--miss);font-weight:600}}
 .two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}}
 .pan{{background:var(--pan);padding:18px 20px}}
 pre{{overflow-x:auto;background:var(--pan);padding:16px;font-size:13px;line-height:1.45}}
@@ -106,6 +118,7 @@ a{{color:var(--acc)}}
 <ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Verdict</b>{e(OVER[r["overall"]])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
 <div class="hero">
 <div><div class="big">{k}/{n}</div><p>published numbers match to the digits the paper prints. A <em>near</em> row is within the published SE, or within 1% where no SE is printed.</p>
+{callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div>{"".join(bar(x) for x in probs)}
 <p class="key">Scale 0 to 1.<i style="width:9px;height:9px;background:var(--ink)"></i>published<i style="width:14px;height:14px;border:2px solid var(--acc)"></i>refit from eco<i style="width:18px;height:4px;border-radius:2px;background:var(--acc);opacity:.3"></i>published ± 1 SE</p></div>
