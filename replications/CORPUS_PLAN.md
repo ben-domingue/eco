@@ -147,3 +147,20 @@ Thunderbird drafts; Ben sends).
 4. A human check of a sample of pilot rows (D2), to know the agents' error rate before trusting 300
    papers of it.
 5. Write Stage 0's screening brief and run it on 20 papers to calibrate.
+
+## 10. To ponder: does the agent model matter?
+
+Idea (Ben, 2026-12-17; not decided). The pilot agents all ran on Opus 5.5. Before scaling, re-run a
+few papers with the most capable model (Fable) to see whether model choice changes findings, error
+rate, or cost per correct finding.
+
+- **Papers:** ones where the answer is known and non-obvious: Blount (row-order mismatch), Moinet
+  (10 vs 12 nights), Arso Civil (MARK local optima), Smith eDNA (CSV vs .inp), Croose or tegu (unmarked
+  version dependence), plus one easy paper as a baseline.
+- **Blind:** same brief as the pilot, no hint of what was found, output to a separate folder.
+- **Score:** known finding surfaced? row-by-row agreement with the pilot (and who is right where they
+  differ)? new true findings? claims that fail the coordinator's re-derivation? tokens and minutes.
+- **Ideally 2 runs per model** per paper, to separate model from run-to-run variation.
+- **Cost:** ~5 papers x 2 models x ~150k tokens = ~1.5M tokens (more if replicated; Fable costs more per token).
+- **Caveat:** the papers are chosen for surprises, so the test leans to hard cases, which is where a
+  stronger model would matter.
