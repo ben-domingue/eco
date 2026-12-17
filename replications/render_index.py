@@ -51,6 +51,14 @@ def tier(t, title, blurb):
     return (f'<section class="band"><div class="wrap"><h2>{title} <small>{nd} of {len(ss)} done</small></h2><p>{blurb}</p>'
             f'<div class="grid">{"".join(card(s) for s in ss)}</div></div></section>')
 
+import csv as _csv
+_dec = json.load(open(here / "decisions.json"))
+dec_list = "".join(f'<li><b>{e(d["what"])}</b> — {e(d["status"])}' + (f' <a href="https://github.com/ben-domingue/eco/issues/{d["issue"]}">#{d["issue"]}</a>' if d["issue"] else "") + "</li>" for d in _dec)
+_iss = []
+for s_ in reg:
+    p = here / s_["table"] / "issues.csv"
+    if p.exists(): _iss += [(int(i["number"]), i["title"], s_["short"]) for i in _csv.DictReader(open(p))]
+iss_list = "".join(f'<li><a href="https://github.com/ben-domingue/eco/issues/{n}">#{n}</a> {e(sh)}: {e(t)}</li>' for n, t, sh in sorted(_iss))
 cause_list = "".join(f'<li><b>{e(CAUSE.get(c, c))}</b>: {e("; ".join(v))}</li>' for c, v in sorted(causes.items()))
 page = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -113,6 +121,8 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <li><b>Every difference gets a cause:</b> the eco build, an error in the paper, a choice the paper does not state, a software default, or a data subset. A cause on the eco side becomes an issue to fix in eco.</li>
 <li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
 </ol>
+<h2 style="margin-top:28px">Open decisions</h2><ul>{dec_list}</ul>
+<h2 style="margin-top:28px">Fixes filed against eco</h2><p class="mute">Every issue the series raises carries the <a href="https://github.com/ben-domingue/eco/issues?q=label%3A%22data+fix%22">data fix</a> label.</p><ul>{iss_list}</ul>
 <h2 style="margin-top:28px">What the differences so far trace to</h2>
 <ul>{cause_list or "<li>None yet.</li>"}</ul>
 </div></section>
