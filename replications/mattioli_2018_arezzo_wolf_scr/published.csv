@@ -1,0 +1,107 @@
+param,model,published,published_se,source
+sigma,2014 NE_NULL,1173.51,152.14,Table 4b
+sigma_se,2014 NE_NULL,152.14,,Table 4b
+sigma_lcl,2014 NE_NULL,911.16,,Table 4b
+sigma_ucl,2014 NE_NULL,1511.4,,Table 4b
+g0,2014 NE_NULL,0.6879,0.2985,Table 4b
+g0_se,2014 NE_NULL,0.2985,,Table 4b
+g0_lcl,2014 NE_NULL,0.13,,Table 4b
+g0_ucl,2014 NE_NULL,0.97,,Table 4b
+density,2014 NE_NULL,1.21,0.4,Table 4b
+density_se,2014 NE_NULL,0.4,,Table 4b
+density_lcl,2014 NE_NULL,0.64,,Table 4b
+density_ucl,2014 NE_NULL,2.26,,Table 4b
+sigma,2015 HN_NULL,2428.29,133.35,Table 4b
+sigma_se,2015 HN_NULL,133.35,,Table 4b
+sigma_lcl,2015 HN_NULL,2180.665,,Table 4b
+sigma_ucl,2015 HN_NULL,2704.03,,Table 4b
+g0,2015 HN_NULL,0.1162,0.0156,Table 4b
+g0_se,2015 HN_NULL,0.0156,,Table 4b
+g0_lcl,2015 HN_NULL,0.0898,,Table 4b
+g0_ucl,2015 HN_NULL,0.15054,,Table 4b
+density,2015 HN_NULL,1.15,0.34,Table 4b
+density_se,2015 HN_NULL,0.34,,Table 4b
+density_lcl,2015 HN_NULL,0.65,,Table 4b
+density_ucl,2015 HN_NULL,2.04,,Table 4b
+density_min,secr 2014 (4 models),1.21,0.39,"Results, Wolf density"
+density_min_se,secr 2014 (4 models),0.39,,"Results, Wolf density"
+density_max,secr 2014 (4 models),1.27,0.41,"Results, Wolf density"
+density_max_se,secr 2014 (4 models),0.41,,"Results, Wolf density"
+density_min,secr 2015 (4 models),1.08,0.32,"Results, Wolf density"
+density_min_se,secr 2015 (4 models),0.32,,"Results, Wolf density"
+density_max,secr 2015 (4 models),1.16,0.34,"Results, Wolf density"
+density_max_se,secr 2015 (4 models),0.34,,"Results, Wolf density"
+mcp_km2,session 2014,414,,Table 1
+camera_stations,session 2014,26,,Table 1
+occasions,session 2014,71,,Table 1
+mean_occasions_per_trap,session 2014,58.9,,Table 1
+sd_occasions_per_trap,session 2014,12.5,,Table 1
+trap_days,session 2014,1533,,Table 1
+ce_focal,session 2014,98,,Table 1
+mcp_km2,session 2015,560,,Table 1
+camera_stations,session 2015,45,,Table 1
+occasions,session 2015,153,,Table 1
+mean_occasions_per_trap,session 2015,55.9,,Table 1
+sd_occasions_per_trap,session 2015,12.6,,Table 1
+trap_days,session 2015,2570,,Table 1
+ce_focal,session 2015,128,,Table 1
+captures_rank01,session 2014,1,,Table 2
+captures_rank02,session 2014,3,,Table 2
+captures_rank03,session 2014,5,,Table 2
+captures_rank04,session 2014,8,,Table 2
+captures_rank05,session 2014,8,,Table 2
+captures_rank06,session 2014,12,,Table 2
+captures_rank07,session 2014,12,,Table 2
+captures_rank08,session 2014,13,,Table 2
+captures_rank09,session 2014,15,,Table 2
+captures_rank10,session 2014,21,,Table 2
+distinct_traps_rank01,session 2014,1,,Table 2
+distinct_traps_rank02,session 2014,1,,Table 2
+distinct_traps_rank03,session 2014,1,,Table 2
+distinct_traps_rank04,session 2014,2,,Table 2
+distinct_traps_rank05,session 2014,2,,Table 2
+distinct_traps_rank06,session 2014,3,,Table 2
+distinct_traps_rank07,session 2014,4,,Table 2
+distinct_traps_rank08,session 2014,4,,Table 2
+distinct_traps_rank09,session 2014,5,,Table 2
+distinct_traps_rank10,session 2014,6,,Table 2
+captures_total,session 2014,98,,Table 2
+focal_animals,session 2014,10,,Table 2
+captures_rank01,session 2015,3,,Table 2
+captures_rank02,session 2015,3,,Table 2
+captures_rank03,session 2015,4,,Table 2
+captures_rank04,session 2015,6,,Table 2
+captures_rank05,session 2015,10,,Table 2
+captures_rank06,session 2015,11,,Table 2
+captures_rank07,session 2015,13,,Table 2
+captures_rank08,session 2015,14,,Table 2
+captures_rank09,session 2015,14,,Table 2
+captures_rank10,session 2015,15,,Table 2
+captures_rank11,session 2015,17,,Table 2
+captures_rank12,session 2015,18,,Table 2
+distinct_traps_rank01,session 2015,1,,Table 2
+distinct_traps_rank02,session 2015,2,,Table 2
+distinct_traps_rank03,session 2015,2,,Table 2
+distinct_traps_rank04,session 2015,2,,Table 2
+distinct_traps_rank05,session 2015,3,,Table 2
+distinct_traps_rank06,session 2015,4,,Table 2
+distinct_traps_rank07,session 2015,4,,Table 2
+distinct_traps_rank08,session 2015,4,,Table 2
+distinct_traps_rank09,session 2015,5,,Table 2
+distinct_traps_rank10,session 2015,5,,Table 2
+distinct_traps_rank11,session 2015,5,,Table 2
+distinct_traps_rank12,session 2015,6,,Table 2
+captures_total,session 2015,128,,Table 2
+focal_animals,session 2015,12,,Table 2
+ce_per_100_trapdays_focal,session 2014,6.4,,"Results, Capture rate section"
+ce_per_100_trapdays_focal,session 2015,5.0,,"Results, Capture rate section"
+animals_at_more_than_one_trap,session 2014,7,,"Results, Capture rate section"
+animals_at_more_than_one_trap,session 2015,11,,"Results, Capture rate section"
+mean_traps_per_animal,session 2014,2.9,,"Results, Capture rate section"
+mean_traps_per_animal,session 2015,4.2,,"Results, Capture rate section"
+mmdm_km,session 2014,8.16,3.12,"Results, Capture rate section"
+mmdm_sd_km,session 2014,3.12,,"Results, Capture rate section"
+mmdm_n,session 2014,7,,"Results, Capture rate section"
+mmdm_km,session 2015,7.56,2.15,"Results, Capture rate section"
+mmdm_sd_km,session 2015,2.15,,"Results, Capture rate section"
+mmdm_n,session 2015,11,,"Results, Capture rate section"

@@ -196,6 +196,9 @@
   "family": "SCR",
   "short": "Mattioli et al. 2018, wolves",
   "doi": "10.1186/s12983-018-0281-x",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/Y5GY28NBiLsDPW31CNXkoD",
+  "slug": "fba3d8e2-d694-471b-9b3b-d36702436e64",
+  "artifact_version": "1797547724-6f59"
  }
 ]
