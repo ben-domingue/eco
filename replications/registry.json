@@ -1,19 +1,158 @@
 [
- {"n":1,"table":"lebreton_1992_dipper_cjs","tier":"easy","family":"CJS","short":"Lebreton et al. 1992, European dipper","doi":"10.2307/2937171","url":"https://claude.ai/artifact/J5ifY6PcJ5BDCzCrkpQHSX","status":"done"},
- {"n":2,"table":"kery_2005_mallard_count","tier":"easy","family":"N-mixture","short":"Kéry, Royle & Schmid 2005, mallard","doi":"10.1890/04-1120","url":"https://claude.ai/artifact/2JXVYSk3SYF4b5CWhxr4CZ","status":"done"},
- {"n":3,"table":"kery_2008_willowtit_occ","tier":"easy","family":"occupancy","short":"Royle & Dorazio 2008 ch. 3, willow tit","doi":"","status":"paper in hand"},
- {"n":4,"table":"kery_2010_crossbill_dynocc","tier":"easy","family":"dynamic occupancy","short":"Kéry & Royle 2021 AHM2 ch. 4, crossbill","doi":"","status":"paper needed"},
- {"n":5,"table":"chandler_2009_alfl_removal","tier":"easy","family":"removal","short":"Chandler, King & DeStefano 2009, alder flycatcher","doi":"10.1525/auk.2009.08083","status":"paper in hand"},
- {"n":6,"table":"hamm_2013_satyr_ds","tier":"easy","family":"distance sampling","short":"Hamm 2013, Mitchell's satyr","doi":"10.1111/icad.12017","status":"paper in hand"},
- {"n":7,"table":"betancur_2021_antioquia_birds_count","tier":"easy","family":"occupancy","short":"Betancur et al. 2021, Colombian endemics","doi":"10.59517/oc.e383","status":"open access"},
- {"n":8,"table":"smith_2024_florida_tegu_dynocc","tier":"easy","family":"dynamic occupancy","short":"Smith et al. 2024, tegus","doi":"10.1656/058.023.0402","status":"paper in hand"},
- {"n":9,"table":"hastings_2018_seak_sealion_cjs","tier":"easy","family":"CJS","short":"Hastings et al. 2018, Steller sea lions","doi":"10.1098/rsos.170665","status":"open access"},
- {"n":10,"table":"blount_2025_neturkiye_carniv_count","tier":"hard","family":"N-mixture + occupancy","short":"Blount et al. 2025, Türkiye carnivores","doi":"10.1371/journal.pone.0320768","status":"open access"},
- {"n":11,"table":"lyngdoh_2023_spiti_carniv_occ","tier":"hard","family":"multi-species occupancy","short":"Justa & Lyngdoh 2023, Spiti carnivores","doi":"10.1002/ece3.10040","status":"open access"},
- {"n":12,"table":"smith_2019_greatbasin_csf_edna","tier":"hard","family":"multi-scale eDNA occupancy","short":"Smith & Goldberg 2019, Columbia spotted frog eDNA","doi":"10.1111/ecog.04743","status":"paper in hand"},
- {"n":13,"table":"leith_2022_africanpenguin_ms","tier":"hard","family":"multistate","short":"Leith et al. 2022, African penguin","doi":"10.1002/ece3.9255","status":"open access"},
- {"n":14,"table":"arsocivil_2019_scotland_dolphin_rd","tier":"hard","family":"robust design","short":"Arso Civil et al. 2019, bottlenose dolphins","doi":"10.1002/ece3.4772","status":"open access"},
- {"n":15,"table":"hinneberg_2022_limenitis_ccr","tier":"hard","family":"closed capture","short":"Hinneberg et al. 2022, white admiral larvae","doi":"10.1002/ece3.9140","status":"open access"},
- {"n":16,"table":"moinet_2024_nz_mouse_scr","tier":"hard","family":"SCR","short":"Moinet et al. 2024, house mice","doi":"10.1111/1365-2664.14714","status":"paper in hand"},
- {"n":17,"table":"mattioli_2018_arezzo_wolf_scr","tier":"hard","family":"SCR","short":"Mattioli et al. 2018, wolves","doi":"10.1186/s12983-018-0281-x","status":"open access"}
+ {
+  "n": 1,
+  "table": "lebreton_1992_dipper_cjs",
+  "tier": "easy",
+  "family": "CJS",
+  "short": "Lebreton et al. 1992, European dipper",
+  "doi": "10.2307/2937171",
+  "url": "https://claude.ai/artifact/J5ifY6PcJ5BDCzCrkpQHSX",
+  "status": "done"
+ },
+ {
+  "n": 2,
+  "table": "kery_2005_mallard_count",
+  "tier": "easy",
+  "family": "N-mixture",
+  "short": "Kéry, Royle & Schmid 2005, mallard",
+  "doi": "10.1890/04-1120",
+  "url": "https://claude.ai/artifact/2JXVYSk3SYF4b5CWhxr4CZ",
+  "status": "done"
+ },
+ {
+  "n": 3,
+  "table": "kery_2008_willowtit_occ",
+  "tier": "easy",
+  "family": "occupancy",
+  "short": "Royle & Dorazio 2008 ch. 3, willow tit",
+  "doi": "",
+  "status": "in progress"
+ },
+ {
+  "n": 4,
+  "table": "croose_2019_michigan_mustelid_dynocc",
+  "tier": "easy",
+  "family": "dynamic occupancy",
+  "short": "Croose et al. 2019, Michigan mustelids",
+  "doi": "10.1002/ece3.5097",
+  "status": "open access",
+  "replaces": "kery_2010_crossbill_dynocc (AHM2 ch. 4, Bayesian): deferred to a later Bayesian round, not dropped"
+ },
+ {
+  "n": 5,
+  "table": "chandler_2009_alfl_removal",
+  "tier": "easy",
+  "family": "removal",
+  "short": "Chandler, King & DeStefano 2009, alder flycatcher",
+  "doi": "10.1525/auk.2009.08083",
+  "status": "in progress"
+ },
+ {
+  "n": 6,
+  "table": "hamm_2013_satyr_ds",
+  "tier": "easy",
+  "family": "distance sampling",
+  "short": "Hamm 2013, Mitchell's satyr",
+  "doi": "10.1111/icad.12017",
+  "status": "in progress"
+ },
+ {
+  "n": 7,
+  "table": "betancur_2021_antioquia_birds_count",
+  "tier": "easy",
+  "family": "occupancy",
+  "short": "Betancur et al. 2021, Colombian endemics",
+  "doi": "10.59517/oc.e383",
+  "status": "in progress"
+ },
+ {
+  "n": 8,
+  "table": "smith_2024_florida_tegu_dynocc",
+  "tier": "easy",
+  "family": "dynamic occupancy",
+  "short": "Smith et al. 2024, tegus",
+  "doi": "10.1656/058.023.0402",
+  "status": "in progress"
+ },
+ {
+  "n": 9,
+  "table": "hastings_2018_seak_sealion_cjs",
+  "tier": "easy",
+  "family": "CJS",
+  "short": "Hastings et al. 2018, Steller sea lions",
+  "doi": "10.1098/rsos.170665",
+  "status": "in progress"
+ },
+ {
+  "n": 10,
+  "table": "blount_2025_neturkiye_carniv_count",
+  "tier": "hard",
+  "family": "N-mixture + occupancy",
+  "short": "Blount et al. 2025, Türkiye carnivores",
+  "doi": "10.1371/journal.pone.0320768",
+  "status": "open access"
+ },
+ {
+  "n": 11,
+  "table": "lyngdoh_2023_spiti_carniv_occ",
+  "tier": "hard",
+  "family": "multi-species occupancy",
+  "short": "Justa & Lyngdoh 2023, Spiti carnivores",
+  "doi": "10.1002/ece3.10040",
+  "status": "open access"
+ },
+ {
+  "n": 12,
+  "table": "smith_2019_greatbasin_csf_edna",
+  "tier": "hard",
+  "family": "multi-scale eDNA occupancy",
+  "short": "Smith & Goldberg 2019, Columbia spotted frog eDNA",
+  "doi": "10.1111/ecog.04743",
+  "status": "paper in hand"
+ },
+ {
+  "n": 13,
+  "table": "leith_2022_africanpenguin_ms",
+  "tier": "hard",
+  "family": "multistate",
+  "short": "Leith et al. 2022, African penguin",
+  "doi": "10.1002/ece3.9255",
+  "status": "open access"
+ },
+ {
+  "n": 14,
+  "table": "arsocivil_2019_scotland_dolphin_rd",
+  "tier": "hard",
+  "family": "robust design",
+  "short": "Arso Civil et al. 2019, bottlenose dolphins",
+  "doi": "10.1002/ece3.4772",
+  "status": "open access"
+ },
+ {
+  "n": 15,
+  "table": "hinneberg_2022_limenitis_ccr",
+  "tier": "hard",
+  "family": "closed capture",
+  "short": "Hinneberg et al. 2022, white admiral larvae",
+  "doi": "10.1002/ece3.9140",
+  "status": "open access"
+ },
+ {
+  "n": 16,
+  "table": "moinet_2024_nz_mouse_scr",
+  "tier": "hard",
+  "family": "SCR",
+  "short": "Moinet et al. 2024, house mice",
+  "doi": "10.1111/1365-2664.14714",
+  "status": "paper in hand"
+ },
+ {
+  "n": 17,
+  "table": "mattioli_2018_arezzo_wolf_scr",
+  "tier": "hard",
+  "family": "SCR",
+  "short": "Mattioli et al. 2018, wolves",
+  "doi": "10.1186/s12983-018-0281-x",
+  "status": "open access"
+ }
 ]

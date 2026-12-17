@@ -25,7 +25,7 @@ for s in done:
         causes.setdefault(g["cause"], []).append(s["short"])
 CAUSE = {"eco_build": "eco build", "paper_error": "error in the paper", "unstated_choice": "choice the paper does not state",
          "software_default": "software default", "data_subset": "data subset", "other": "other"}
-STAT = {"done": "Done", "paper in hand": "Paper in hand", "open access": "Open access, to fetch", "paper needed": "Paper needed"}
+STAT = {"done": "Done", "in progress": "In progress", "paper in hand": "Paper in hand", "open access": "Open access, to fetch", "paper needed": "Paper needed"}
 
 def card(s):
     r = res.get(s["table"])
@@ -105,7 +105,7 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <ol class="rules">
 <li><b>The data come from eco alone.</b> Every number that enters a fit or a scored row is read from the eco table at a pinned eco version with <code>eco_fetch()</code>. Authors' own data files, where deposited, are used only to check the eco table, never to fill it in.</li>
 <li><b>The targets come from the paper alone.</b> Published values are typed from the paper's own tables and text (or its archived appendices), with page and table references. Not from package vignettes, textbooks about the paper, or memory.</li>
-<li><b>Maximum likelihood only.</b> The series covers analyses fit with likelihood software (unmarked, marked, RMark, secr); Bayesian analyses are out of scope.</li>
+<li><b>Maximum likelihood only, for this pilot.</b> To keep each refit to minutes, the pilot covers analyses fit with likelihood software (unmarked, marked, RMark, secr). Bayesian analyses come later; the Kéry &amp; Royle crossbill (AHM2 ch. 4) waits for that round.</li>
 <li><b>One verdict rule for every paper.</b> <em>Match</em>: equal at the printed precision. <em>Near</em>: within the published SE, or within 1% where none is printed. <em>Miss</em>: otherwise. Misses are reported, never dropped.</li>
 <li><b>Every difference gets a cause:</b> the eco build, an error in the paper, a choice the paper does not state, a software default, or a data subset. A cause on the eco side becomes an issue to fix in eco.</li>
 <li><b>Two tiers.</b> Easy: well-documented results from textbook data or deposits with the authors' code. Hard: models to rebuild from the methods text, spatial masks, multistate or robust-design likelihoods.</li>
