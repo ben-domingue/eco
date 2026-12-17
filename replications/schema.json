@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "eco replication result",
+  "type": "object",
+  "required": ["table", "paper", "paper_doi", "tier", "family", "eco_version", "engine", "rows", "overall"],
+  "properties": {
+    "table": {"type": "string"},
+    "paper": {"type": "string"},
+    "paper_doi": {"type": "string"},
+    "tier": {"enum": ["easy", "hard"]},
+    "family": {"type": "string"},
+    "eco_version": {"type": "integer"},
+    "engine": {"type": "string"},
+    "models": {"type": "array", "items": {"type": "string"}},
+    "rows": {"type": "array", "items": {"type": "object",
+      "required": ["param", "model", "published", "ours", "verdict", "source"],
+      "properties": {
+        "param": {"type": "string"}, "model": {"type": "string"},
+        "published": {"type": "number"}, "published_se": {"type": ["number", "null"]},
+        "ours": {"type": "number"}, "ours_se": {"type": ["number", "null"]},
+        "diff": {"type": "number"}, "digits": {"type": "integer"},
+        "verdict": {"enum": ["match", "near", "miss"]}, "source": {"type": "string"}}}},
+    "overall": {"enum": ["match", "partial", "miss"]},
+    "gap_causes": {"type": "array", "items": {"type": "object",
+      "properties": {"rows": {"type": "string"}, "cause": {"enum": ["data_subset", "unstated_choice", "software_default", "eco_build", "paper_error", "other"]}, "note": {"type": "string"}}}}
+  }
+}

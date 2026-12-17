@@ -34,4 +34,12 @@ Open access (fetch directly): 7 betancur (10.59517/oc.e383), 9 hastings
 
 | # | table | fit | target | verdict |
 |---|---|---|---|---|
-| 1 | lebreton_1992_dipper_cjs | done (marked) | awaiting PDF | -2lnL 666.8377 equals the marked vignette's print; not yet checked against the paper |
+| 1 | lebreton_1992_dipper_cjs | done (marked) | Tables 10-12, pp. 87-88 | partial, 22/23 match; CJS AIC off by 2 (parameter count, software default). Artifact 8a540247-cbde-45e0-be8d-719d6972b630 |
+
+## Building a page
+
+    Rscript replications/<table>/replicate.R      # writes result.json (via compare.R)
+    python3 replications/render.py <table>        # writes index.html (gitignored)
+
+Copy index.html into the session scratchpad before publish_files (the artifact
+client cannot attach files under ~/eco-repl).
