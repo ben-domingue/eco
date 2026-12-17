@@ -1,0 +1,13 @@
+what,source,reason
+"Table 1: breeding-rookery fidelity of adult males by natal rookery (proportions and counts)","Table 1","Built from territorial-male observations (caphist2.prn, multi-state) that eco does not ship: the build script leaves caphist2 out because its state codes Z and S and the coh column are defined in neither the deposit nor the paper."
+"Table 2: survival from age 10 to 11 of F-born males by territorial status (multi-state model), and section 3.3 numbers (+0.20, +0.12, +0.05; 63% and 71% territorial at age 14; natal philopatry 0.60-1.0)","Table 2; Results 3.3; Discussion","Same: multi-state territoriality data not in eco."
+"ESM Tables S4 and S5 (multi-state model selection; transition probabilities psi)","ESM Tables S4-S5","Same: multi-state territoriality data not in eco."
+"ESM Report S1 (breeding behaviour of males)","ESM Report S1","Behavioural observations, not in the deposit or eco."
+"QAICc weights of the 18 models in Table S2-A","ESM Table S2-A","Each weight is relative to all 513 models fitted (171 p models x 3 S models), of which the table lists 18. The 171 p models are described (9 age structures x no nr effect or 6 nr effects x 3 nr groupings), but fitting all 513 (about 45 s each) was not run in this pilot. The QAICc and nPar of the 18 listed models are scored."
+"QAICc ranges 754-756, 722-724, 720-722 and 'QAICc weight of top five models ranged 0.06-0.11'","Results 3.1","Restate Table S2-A (the QAICc values are scored there; the weights are excluded above)."
+"QAICc weights 0.76, 0.23, 0.01 and 0.79 vs 0.10","Results 3.1-3.2","Restate Table S2-B and S2-C, scored there."
+"'Less than 6 males remained after age 14, compared to 44-22 females per age' and the per-age sample sizes under figure 2a","Results 3.1; figure 2","Ambiguous count ('remained': known alive, resighted at that age, or at risk); the figure's numbers are not printed as text."
+"Figure 2a points (S model 1 and 2 estimates) and figure 2b comparison with Russian Steller and California sea lions","Figure 2","Graphical only; 2b uses other studies' data. The model 3 estimates behind the figure are scored from Table S3."
+"Figure 3 annual survival estimates","Figure 3","Graphical only; summarised by the scored +/- ranges in section 3.2."
+"Population growth r-hat +0.011 and -0.003 from a Leslie matrix","Discussion","Needs inputs from outside this dataset (first-year survival from [59], reproductive rate 0.35)."
+"100 of 1207 misshapen brands resolved, 39 randomly assigned, 58 females/42 males; 11 animals assigned a sex at random","Section 2","Brand-reading records are not in the deposit or eco (the build script notes the 11 random sexes cannot be identified)."

@@ -1,0 +1,588 @@
+param,model,published,published_se,source
+nPar,S1-p146,77,,ESM Table S2-A
+QAICc,S1-p146,754.56,,ESM Table S2-A
+nPar,S1-p70,78,,ESM Table S2-A
+QAICc,S1-p70,754.68,,ESM Table S2-A
+nPar,S1-p127,79,,ESM Table S2-A
+QAICc,S1-p127,754.99,,ESM Table S2-A
+nPar,S1-p51,80,,ESM Table S2-A
+QAICc,S1-p51,755.38,,ESM Table S2-A
+nPar,S1-p108,80,,ESM Table S2-A
+QAICc,S1-p108,755.42,,ESM Table S2-A
+nPar,S1-p32,81,,ESM Table S2-A
+QAICc,S1-p32,755.81,,ESM Table S2-A
+nPar,S2-p70,55,,ESM Table S2-A
+QAICc,S2-p70,722.29,,ESM Table S2-A
+nPar,S2-p51,57,,ESM Table S2-A
+QAICc,S2-p51,722.51,,ESM Table S2-A
+nPar,S2-p32,58,,ESM Table S2-A
+QAICc,S2-p32,722.88,,ESM Table S2-A
+nPar,S2-p127,56,,ESM Table S2-A
+QAICc,S2-p127,722.89,,ESM Table S2-A
+nPar,S2-p146,54,,ESM Table S2-A
+QAICc,S2-p146,722.97,,ESM Table S2-A
+nPar,S2-p108,57,,ESM Table S2-A
+QAICc,S2-p108,723.26,,ESM Table S2-A
+nPar,S3-p127,53,,ESM Table S2-A
+QAICc,S3-p127,720.61,,ESM Table S2-A
+nPar,S3-p108,54,,ESM Table S2-A
+QAICc,S3-p108,720.93,,ESM Table S2-A
+nPar,S3-p51,54,,ESM Table S2-A
+QAICc,S3-p51,720.93,,ESM Table S2-A
+nPar,S3-p32,55,,ESM Table S2-A
+QAICc,S3-p32,721.25,,ESM Table S2-A
+nPar,S3-p146,51,,ESM Table S2-A
+QAICc,S3-p146,721.25,,ESM Table S2-A
+nPar,S3-p70,52,,ESM Table S2-A
+QAICc,S3-p70,721.30,,ESM Table S2-A
+QAICc_weight_B,S2-p32,0.76,,ESM Table S2-B
+nPar,model 172,55,,ESM Table S2-B
+QAICc,model 172,725.19,,ESM Table S2-B
+QAICc_weight_B,model 172,0.23,,ESM Table S2-B
+nPar,model 173,56,,ESM Table S2-B
+QAICc,model 173,751.01,,ESM Table S2-B
+QAICc_weight_B,model 173,0.01,,ESM Table S2-B
+nPar,model 180,65,,ESM Table S2-C
+QAICc,model 180,716.85,,ESM Table S2-C
+QAICc_weight_C,model 180,0.79,,ESM Table S2-C
+nPar,model 184,59,,ESM Table S2-C
+QAICc,model 184,720.93,,ESM Table S2-C
+QAICc_weight_C,model 184,0.10,,ESM Table S2-C
+QAICc_weight_C,S3-p32,0.09,,ESM Table S2-C
+nPar,model 188,65,,ESM Table S2-C
+QAICc,model 188,723.78,,ESM Table S2-C
+QAICc_weight_C,model 188,0.02,,ESM Table S2-C
+nPar,model 176,65,,ESM Table S2-C
+QAICc,model 176,732.22,,ESM Table S2-C
+QAICc_weight_C,model 176,0.00,,ESM Table S2-C
+nPar,model 183,67,,ESM Table S2-C
+QAICc,model 183,734.22,,ESM Table S2-C
+QAICc_weight_C,model 183,0.00,,ESM Table S2-C
+nPar,model 182,71,,ESM Table S2-C
+QAICc,model 182,734.59,,ESM Table S2-C
+QAICc_weight_C,model 182,0.00,,ESM Table S2-C
+nPar,model 178,80,,ESM Table S2-C
+QAICc,model 178,735.64,,ESM Table S2-C
+QAICc_weight_C,model 178,0.00,,ESM Table S2-C
+nPar,model 185,67,,ESM Table S2-C
+QAICc,model 185,736.12,,ESM Table S2-C
+QAICc_weight_C,model 185,0.00,,ESM Table S2-C
+nPar,model 179,70,,ESM Table S2-C
+QAICc,model 179,736.82,,ESM Table S2-C
+QAICc_weight_C,model 179,0.00,,ESM Table S2-C
+nPar,model 187,70,,ESM Table S2-C
+QAICc,model 187,739.21,,ESM Table S2-C
+QAICc_weight_C,model 187,0.00,,ESM Table S2-C
+nPar,model 175,70,,ESM Table S2-C
+QAICc,model 175,739.36,,ESM Table S2-C
+QAICc_weight_C,model 175,0.00,,ESM Table S2-C
+nPar,model 181,70,,ESM Table S2-C
+QAICc,model 181,741.65,,ESM Table S2-C
+QAICc_weight_C,model 181,0.00,,ESM Table S2-C
+nPar,model 177,70,,ESM Table S2-C
+QAICc,model 177,743.40,,ESM Table S2-C
+QAICc_weight_C,model 177,0.00,,ESM Table S2-C
+nPar,model 189,70,,ESM Table S2-C
+QAICc,model 189,745.26,,ESM Table S2-C
+QAICc_weight_C,model 189,0.00,,ESM Table S2-C
+nPar,model 186,80,,ESM Table S2-C
+QAICc,model 186,747.06,,ESM Table S2-C
+QAICc_weight_C,model 186,0.00,,ESM Table S2-C
+nPar,model 174,80,,ESM Table S2-C
+QAICc,model 174,752.28,,ESM Table S2-C
+QAICc_weight_C,model 174,0.00,,ESM Table S2-C
+S,S3-p32 female F age 0,0.561,0.031,ESM Table S3
+se,S3-p32 female F age 0,0.031,,ESM Table S3
+lcl,S3-p32 female F age 0,0.500,,ESM Table S3
+ucl,S3-p32 female F age 0,0.620,,ESM Table S3
+S,S3-p32 female H age 0,0.573,0.033,ESM Table S3
+se,S3-p32 female H age 0,0.033,,ESM Table S3
+lcl,S3-p32 female H age 0,0.507,,ESM Table S3
+ucl,S3-p32 female H age 0,0.637,,ESM Table S3
+S,S3-p32 female W age 0,0.663,0.032,ESM Table S3
+se,S3-p32 female W age 0,0.032,,ESM Table S3
+lcl,S3-p32 female W age 0,0.597,,ESM Table S3
+ucl,S3-p32 female W age 0,0.723,,ESM Table S3
+S,S3-p32 female G age 0,0.720,0.039,ESM Table S3
+se,S3-p32 female G age 0,0.039,,ESM Table S3
+lcl,S3-p32 female G age 0,0.639,,ESM Table S3
+ucl,S3-p32 female G age 0,0.789,,ESM Table S3
+S,S3-p32 female F age 1,0.763,0.017,ESM Table S3
+se,S3-p32 female F age 1,0.017,,ESM Table S3
+lcl,S3-p32 female F age 1,0.729,,ESM Table S3
+ucl,S3-p32 female F age 1,0.793,,ESM Table S3
+S,S3-p32 female H age 1,0.771,0.024,ESM Table S3
+se,S3-p32 female H age 1,0.024,,ESM Table S3
+lcl,S3-p32 female H age 1,0.722,,ESM Table S3
+ucl,S3-p32 female H age 1,0.814,,ESM Table S3
+S,S3-p32 female W age 1,0.832,0.016,ESM Table S3
+se,S3-p32 female W age 1,0.016,,ESM Table S3
+lcl,S3-p32 female W age 1,0.798,,ESM Table S3
+ucl,S3-p32 female W age 1,0.861,,ESM Table S3
+S,S3-p32 female G age 1,0.866,0.022,ESM Table S3
+se,S3-p32 female G age 1,0.022,,ESM Table S3
+lcl,S3-p32 female G age 1,0.817,,ESM Table S3
+ucl,S3-p32 female G age 1,0.904,,ESM Table S3
+S,S3-p32 female F age 2,0.864,0.012,ESM Table S3
+se,S3-p32 female F age 2,0.012,,ESM Table S3
+lcl,S3-p32 female F age 2,0.839,,ESM Table S3
+ucl,S3-p32 female F age 2,0.886,,ESM Table S3
+S,S3-p32 female H age 2,0.874,0.013,ESM Table S3
+se,S3-p32 female H age 2,0.013,,ESM Table S3
+lcl,S3-p32 female H age 2,0.846,,ESM Table S3
+ucl,S3-p32 female H age 2,0.897,,ESM Table S3
+S,S3-p32 female W age 2,0.907,0.010,ESM Table S3
+se,S3-p32 female W age 2,0.010,,ESM Table S3
+lcl,S3-p32 female W age 2,0.885,,ESM Table S3
+ucl,S3-p32 female W age 2,0.926,,ESM Table S3
+S,S3-p32 female G age 2,0.934,0.012,ESM Table S3
+se,S3-p32 female G age 2,0.012,,ESM Table S3
+lcl,S3-p32 female G age 2,0.907,,ESM Table S3
+ucl,S3-p32 female G age 2,0.953,,ESM Table S3
+S,S3-p32 female F age 3,0.911,0.009,ESM Table S3
+se,S3-p32 female F age 3,0.009,,ESM Table S3
+lcl,S3-p32 female F age 3,0.892,,ESM Table S3
+ucl,S3-p32 female F age 3,0.928,,ESM Table S3
+S,S3-p32 female H age 3,0.918,0.009,ESM Table S3
+se,S3-p32 female H age 3,0.009,,ESM Table S3
+lcl,S3-p32 female H age 3,0.897,,ESM Table S3
+ucl,S3-p32 female H age 3,0.935,,ESM Table S3
+S,S3-p32 female W age 3,0.941,0.007,ESM Table S3
+se,S3-p32 female W age 3,0.007,,ESM Table S3
+lcl,S3-p32 female W age 3,0.924,,ESM Table S3
+ucl,S3-p32 female W age 3,0.954,,ESM Table S3
+S,S3-p32 female G age 3,0.958,0.008,ESM Table S3
+se,S3-p32 female G age 3,0.008,,ESM Table S3
+lcl,S3-p32 female G age 3,0.940,,ESM Table S3
+ucl,S3-p32 female G age 3,0.971,,ESM Table S3
+S,S3-p32 female F age 4,0.933,0.007,ESM Table S3
+se,S3-p32 female F age 4,0.007,,ESM Table S3
+lcl,S3-p32 female F age 4,0.918,,ESM Table S3
+ucl,S3-p32 female F age 4,0.946,,ESM Table S3
+S,S3-p32 female H age 4,0.938,0.007,ESM Table S3
+se,S3-p32 female H age 4,0.007,,ESM Table S3
+lcl,S3-p32 female H age 4,0.922,,ESM Table S3
+ucl,S3-p32 female H age 4,0.951,,ESM Table S3
+S,S3-p32 female W age 4,0.955,0.006,ESM Table S3
+se,S3-p32 female W age 4,0.006,,ESM Table S3
+lcl,S3-p32 female W age 4,0.943,,ESM Table S3
+ucl,S3-p32 female W age 4,0.965,,ESM Table S3
+S,S3-p32 female G age 4,0.968,0.006,ESM Table S3
+se,S3-p32 female G age 4,0.006,,ESM Table S3
+lcl,S3-p32 female G age 4,0.955,,ESM Table S3
+ucl,S3-p32 female G age 4,0.978,,ESM Table S3
+S,S3-p32 female F age 5,0.942,0.006,ESM Table S3
+se,S3-p32 female F age 5,0.006,,ESM Table S3
+lcl,S3-p32 female F age 5,0.930,,ESM Table S3
+ucl,S3-p32 female F age 5,0.953,,ESM Table S3
+S,S3-p32 female H age 5,0.947,0.006,ESM Table S3
+se,S3-p32 female H age 5,0.006,,ESM Table S3
+lcl,S3-p32 female H age 5,0.934,,ESM Table S3
+ucl,S3-p32 female H age 5,0.957,,ESM Table S3
+S,S3-p32 female W age 5,0.962,0.005,ESM Table S3
+se,S3-p32 female W age 5,0.005,,ESM Table S3
+lcl,S3-p32 female W age 5,0.951,,ESM Table S3
+ucl,S3-p32 female W age 5,0.970,,ESM Table S3
+S,S3-p32 female G age 5,0.973,0.005,ESM Table S3
+se,S3-p32 female G age 5,0.005,,ESM Table S3
+lcl,S3-p32 female G age 5,0.961,,ESM Table S3
+ucl,S3-p32 female G age 5,0.981,,ESM Table S3
+S,S3-p32 female F age 6,0.945,0.005,ESM Table S3
+se,S3-p32 female F age 6,0.005,,ESM Table S3
+lcl,S3-p32 female F age 6,0.933,,ESM Table S3
+ucl,S3-p32 female F age 6,0.954,,ESM Table S3
+S,S3-p32 female H age 6,0.949,0.006,ESM Table S3
+se,S3-p32 female H age 6,0.006,,ESM Table S3
+lcl,S3-p32 female H age 6,0.937,,ESM Table S3
+ucl,S3-p32 female H age 6,0.959,,ESM Table S3
+S,S3-p32 female W age 6,0.963,0.005,ESM Table S3
+se,S3-p32 female W age 6,0.005,,ESM Table S3
+lcl,S3-p32 female W age 6,0.953,,ESM Table S3
+ucl,S3-p32 female W age 6,0.971,,ESM Table S3
+S,S3-p32 female G age 6,0.974,0.005,ESM Table S3
+se,S3-p32 female G age 6,0.005,,ESM Table S3
+lcl,S3-p32 female G age 6,0.963,,ESM Table S3
+ucl,S3-p32 female G age 6,0.982,,ESM Table S3
+S,S3-p32 female F age 7,0.943,0.006,ESM Table S3
+se,S3-p32 female F age 7,0.006,,ESM Table S3
+lcl,S3-p32 female F age 7,0.930,,ESM Table S3
+ucl,S3-p32 female F age 7,0.953,,ESM Table S3
+S,S3-p32 female H age 7,0.947,0.006,ESM Table S3
+se,S3-p32 female H age 7,0.006,,ESM Table S3
+lcl,S3-p32 female H age 7,0.934,,ESM Table S3
+ucl,S3-p32 female H age 7,0.958,,ESM Table S3
+S,S3-p32 female W age 7,0.962,0.005,ESM Table S3
+se,S3-p32 female W age 7,0.005,,ESM Table S3
+lcl,S3-p32 female W age 7,0.951,,ESM Table S3
+ucl,S3-p32 female W age 7,0.971,,ESM Table S3
+S,S3-p32 female G age 7,0.973,0.005,ESM Table S3
+se,S3-p32 female G age 7,0.005,,ESM Table S3
+lcl,S3-p32 female G age 7,0.961,,ESM Table S3
+ucl,S3-p32 female G age 7,0.982,,ESM Table S3
+S,S3-p32 female F age 8,0.938,0.007,ESM Table S3
+se,S3-p32 female F age 8,0.007,,ESM Table S3
+lcl,S3-p32 female F age 8,0.923,,ESM Table S3
+ucl,S3-p32 female F age 8,0.950,,ESM Table S3
+S,S3-p32 female H age 8,0.943,0.007,ESM Table S3
+se,S3-p32 female H age 8,0.007,,ESM Table S3
+lcl,S3-p32 female H age 8,0.927,,ESM Table S3
+ucl,S3-p32 female H age 8,0.955,,ESM Table S3
+S,S3-p32 female W age 8,0.959,0.006,ESM Table S3
+se,S3-p32 female W age 8,0.006,,ESM Table S3
+lcl,S3-p32 female W age 8,0.946,,ESM Table S3
+ucl,S3-p32 female W age 8,0.969,,ESM Table S3
+S,S3-p32 female G age 8,0.971,0.006,ESM Table S3
+se,S3-p32 female G age 8,0.006,,ESM Table S3
+lcl,S3-p32 female G age 8,0.957,,ESM Table S3
+ucl,S3-p32 female G age 8,0.980,,ESM Table S3
+S,S3-p32 female F age 9,0.931,0.008,ESM Table S3
+se,S3-p32 female F age 9,0.008,,ESM Table S3
+lcl,S3-p32 female F age 9,0.913,,ESM Table S3
+ucl,S3-p32 female F age 9,0.946,,ESM Table S3
+S,S3-p32 female H age 9,0.936,0.009,ESM Table S3
+se,S3-p32 female H age 9,0.009,,ESM Table S3
+lcl,S3-p32 female H age 9,0.917,,ESM Table S3
+ucl,S3-p32 female H age 9,0.951,,ESM Table S3
+S,S3-p32 female W age 9,0.954,0.007,ESM Table S3
+se,S3-p32 female W age 9,0.007,,ESM Table S3
+lcl,S3-p32 female W age 9,0.939,,ESM Table S3
+ucl,S3-p32 female W age 9,0.966,,ESM Table S3
+S,S3-p32 female G age 9,0.968,0.006,ESM Table S3
+se,S3-p32 female G age 9,0.006,,ESM Table S3
+lcl,S3-p32 female G age 9,0.952,,ESM Table S3
+ucl,S3-p32 female G age 9,0.978,,ESM Table S3
+S,S3-p32 female F age 10,0.925,0.009,ESM Table S3
+se,S3-p32 female F age 10,0.009,,ESM Table S3
+lcl,S3-p32 female F age 10,0.905,,ESM Table S3
+ucl,S3-p32 female F age 10,0.940,,ESM Table S3
+S,S3-p32 female H age 10,0.930,0.010,ESM Table S3
+se,S3-p32 female H age 10,0.010,,ESM Table S3
+lcl,S3-p32 female H age 10,0.909,,ESM Table S3
+ucl,S3-p32 female H age 10,0.947,,ESM Table S3
+S,S3-p32 female W age 10,0.950,0.008,ESM Table S3
+se,S3-p32 female W age 10,0.008,,ESM Table S3
+lcl,S3-p32 female W age 10,0.933,,ESM Table S3
+ucl,S3-p32 female W age 10,0.963,,ESM Table S3
+S,S3-p32 female G age 10,0.964,0.007,ESM Table S3
+se,S3-p32 female G age 10,0.007,,ESM Table S3
+lcl,S3-p32 female G age 10,0.947,,ESM Table S3
+ucl,S3-p32 female G age 10,0.976,,ESM Table S3
+S,S3-p32 female F age 11,0.920,0.010,ESM Table S3
+se,S3-p32 female F age 11,0.010,,ESM Table S3
+lcl,S3-p32 female F age 11,0.899,,ESM Table S3
+ucl,S3-p32 female F age 11,0.937,,ESM Table S3
+S,S3-p32 female H age 11,0.926,0.010,ESM Table S3
+se,S3-p32 female H age 11,0.010,,ESM Table S3
+lcl,S3-p32 female H age 11,0.903,,ESM Table S3
+ucl,S3-p32 female H age 11,0.944,,ESM Table S3
+S,S3-p32 female W age 11,0.946,0.008,ESM Table S3
+se,S3-p32 female W age 11,0.008,,ESM Table S3
+lcl,S3-p32 female W age 11,0.928,,ESM Table S3
+ucl,S3-p32 female W age 11,0.960,,ESM Table S3
+S,S3-p32 female G age 11,0.962,0.008,ESM Table S3
+se,S3-p32 female G age 11,0.008,,ESM Table S3
+lcl,S3-p32 female G age 11,0.944,,ESM Table S3
+ucl,S3-p32 female G age 11,0.975,,ESM Table S3
+S,S3-p32 female F age 12,0.916,0.011,ESM Table S3
+se,S3-p32 female F age 12,0.011,,ESM Table S3
+lcl,S3-p32 female F age 12,0.893,,ESM Table S3
+ucl,S3-p32 female F age 12,0.935,,ESM Table S3
+S,S3-p32 female H age 12,0.923,0.012,ESM Table S3
+se,S3-p32 female H age 12,0.012,,ESM Table S3
+lcl,S3-p32 female H age 12,0.897,,ESM Table S3
+ucl,S3-p32 female H age 12,0.943,,ESM Table S3
+S,S3-p32 female W age 12,0.944,0.009,ESM Table S3
+se,S3-p32 female W age 12,0.009,,ESM Table S3
+lcl,S3-p32 female W age 12,0.924,,ESM Table S3
+ucl,S3-p32 female W age 12,0.959,,ESM Table S3
+S,S3-p32 female G age 12,0.960,0.008,ESM Table S3
+se,S3-p32 female G age 12,0.008,,ESM Table S3
+lcl,S3-p32 female G age 12,0.940,,ESM Table S3
+ucl,S3-p32 female G age 12,0.974,,ESM Table S3
+S,S3-p32 female F age 13,0.914,0.013,ESM Table S3
+se,S3-p32 female F age 13,0.013,,ESM Table S3
+lcl,S3-p32 female F age 13,0.884,,ESM Table S3
+ucl,S3-p32 female F age 13,0.936,,ESM Table S3
+S,S3-p32 female H age 13,0.920,0.014,ESM Table S3
+se,S3-p32 female H age 13,0.014,,ESM Table S3
+lcl,S3-p32 female H age 13,0.889,,ESM Table S3
+ucl,S3-p32 female H age 13,0.943,,ESM Table S3
+S,S3-p32 female F age 14,0.910,0.016,ESM Table S3
+se,S3-p32 female F age 14,0.016,,ESM Table S3
+lcl,S3-p32 female F age 14,0.872,,ESM Table S3
+ucl,S3-p32 female F age 14,0.937,,ESM Table S3
+S,S3-p32 female F age 15,0.903,0.019,ESM Table S3
+se,S3-p32 female F age 15,0.019,,ESM Table S3
+lcl,S3-p32 female F age 15,0.858,,ESM Table S3
+ucl,S3-p32 female F age 15,0.935,,ESM Table S3
+S,S3-p32 female F age 16,0.892,0.022,ESM Table S3
+se,S3-p32 female F age 16,0.022,,ESM Table S3
+lcl,S3-p32 female F age 16,0.842,,ESM Table S3
+ucl,S3-p32 female F age 16,0.928,,ESM Table S3
+S,S3-p32 female F age 17,0.874,0.025,ESM Table S3
+se,S3-p32 female F age 17,0.025,,ESM Table S3
+lcl,S3-p32 female F age 17,0.817,,ESM Table S3
+ucl,S3-p32 female F age 17,0.915,,ESM Table S3
+S,S3-p32 female F age 18,0.842,0.034,ESM Table S3
+se,S3-p32 female F age 18,0.034,,ESM Table S3
+lcl,S3-p32 female F age 18,0.762,,ESM Table S3
+ucl,S3-p32 female F age 18,0.898,,ESM Table S3
+S,S3-p32 female F age 19,0.788,0.065,ESM Table S3
+se,S3-p32 female F age 19,0.065,,ESM Table S3
+lcl,S3-p32 female F age 19,0.634,,ESM Table S3
+ucl,S3-p32 female F age 19,0.889,,ESM Table S3
+S,S3-p32 female F age 20,0.699,0.134,ESM Table S3
+se,S3-p32 female F age 20,0.134,,ESM Table S3
+lcl,S3-p32 female F age 20,0.400,,ESM Table S3
+ucl,S3-p32 female F age 20,0.890,,ESM Table S3
+S,S3-p32 male F age 0,0.511,0.031,ESM Table S3
+se,S3-p32 male F age 0,0.031,,ESM Table S3
+lcl,S3-p32 male F age 0,0.450,,ESM Table S3
+ucl,S3-p32 male F age 0,0.571,,ESM Table S3
+S,S3-p32 male H age 0,0.523,0.033,ESM Table S3
+se,S3-p32 male H age 0,0.033,,ESM Table S3
+lcl,S3-p32 male H age 0,0.458,,ESM Table S3
+ucl,S3-p32 male H age 0,0.587,,ESM Table S3
+S,S3-p32 male W age 0,0.617,0.034,ESM Table S3
+se,S3-p32 male W age 0,0.034,,ESM Table S3
+lcl,S3-p32 male W age 0,0.549,,ESM Table S3
+ucl,S3-p32 male W age 0,0.680,,ESM Table S3
+S,S3-p32 male G age 0,0.678,0.042,ESM Table S3
+se,S3-p32 male G age 0,0.042,,ESM Table S3
+lcl,S3-p32 male G age 0,0.592,,ESM Table S3
+ucl,S3-p32 male G age 0,0.753,,ESM Table S3
+S,S3-p32 male F age 1,0.692,0.020,ESM Table S3
+se,S3-p32 male F age 1,0.020,,ESM Table S3
+lcl,S3-p32 male F age 1,0.652,,ESM Table S3
+ucl,S3-p32 male F age 1,0.729,,ESM Table S3
+S,S3-p32 male H age 1,0.702,0.028,ESM Table S3
+se,S3-p32 male H age 1,0.028,,ESM Table S3
+lcl,S3-p32 male H age 1,0.645,,ESM Table S3
+ucl,S3-p32 male H age 1,0.754,,ESM Table S3
+S,S3-p32 male W age 1,0.776,0.020,ESM Table S3
+se,S3-p32 male W age 1,0.020,,ESM Table S3
+lcl,S3-p32 male W age 1,0.735,,ESM Table S3
+ucl,S3-p32 male W age 1,0.812,,ESM Table S3
+S,S3-p32 male G age 1,0.819,0.028,ESM Table S3
+se,S3-p32 male G age 1,0.028,,ESM Table S3
+lcl,S3-p32 male G age 1,0.757,,ESM Table S3
+ucl,S3-p32 male G age 1,0.868,,ESM Table S3
+S,S3-p32 male F age 2,0.797,0.017,ESM Table S3
+se,S3-p32 male F age 2,0.017,,ESM Table S3
+lcl,S3-p32 male F age 2,0.762,,ESM Table S3
+ucl,S3-p32 male F age 2,0.828,,ESM Table S3
+S,S3-p32 male H age 2,0.810,0.018,ESM Table S3
+se,S3-p32 male H age 2,0.018,,ESM Table S3
+lcl,S3-p32 male H age 2,0.772,,ESM Table S3
+ucl,S3-p32 male H age 2,0.843,,ESM Table S3
+S,S3-p32 male W age 2,0.858,0.015,ESM Table S3
+se,S3-p32 male W age 2,0.015,,ESM Table S3
+lcl,S3-p32 male W age 2,0.826,,ESM Table S3
+ucl,S3-p32 male W age 2,0.885,,ESM Table S3
+S,S3-p32 male G age 2,0.896,0.017,ESM Table S3
+se,S3-p32 male G age 2,0.017,,ESM Table S3
+lcl,S3-p32 male G age 2,0.857,,ESM Table S3
+ucl,S3-p32 male G age 2,0.926,,ESM Table S3
+S,S3-p32 male F age 3,0.850,0.013,ESM Table S3
+se,S3-p32 male F age 3,0.013,,ESM Table S3
+lcl,S3-p32 male F age 3,0.823,,ESM Table S3
+ucl,S3-p32 male F age 3,0.874,,ESM Table S3
+S,S3-p32 male H age 3,0.861,0.014,ESM Table S3
+se,S3-p32 male H age 3,0.014,,ESM Table S3
+lcl,S3-p32 male H age 3,0.832,,ESM Table S3
+ucl,S3-p32 male H age 3,0.886,,ESM Table S3
+S,S3-p32 male W age 3,0.897,0.011,ESM Table S3
+se,S3-p32 male W age 3,0.011,,ESM Table S3
+lcl,S3-p32 male W age 3,0.873,,ESM Table S3
+ucl,S3-p32 male W age 3,0.917,,ESM Table S3
+S,S3-p32 male G age 3,0.926,0.013,ESM Table S3
+se,S3-p32 male G age 3,0.013,,ESM Table S3
+lcl,S3-p32 male G age 3,0.897,,ESM Table S3
+ucl,S3-p32 male G age 3,0.947,,ESM Table S3
+S,S3-p32 male F age 4,0.875,0.011,ESM Table S3
+se,S3-p32 male F age 4,0.011,,ESM Table S3
+lcl,S3-p32 male F age 4,0.852,,ESM Table S3
+ucl,S3-p32 male F age 4,0.894,,ESM Table S3
+S,S3-p32 male H age 4,0.884,0.011,ESM Table S3
+se,S3-p32 male H age 4,0.011,,ESM Table S3
+lcl,S3-p32 male H age 4,0.860,,ESM Table S3
+ucl,S3-p32 male H age 4,0.904,,ESM Table S3
+S,S3-p32 male W age 4,0.915,0.009,ESM Table S3
+se,S3-p32 male W age 4,0.009,,ESM Table S3
+lcl,S3-p32 male W age 4,0.895,,ESM Table S3
+ucl,S3-p32 male W age 4,0.931,,ESM Table S3
+S,S3-p32 male G age 4,0.939,0.010,ESM Table S3
+se,S3-p32 male G age 4,0.010,,ESM Table S3
+lcl,S3-p32 male G age 4,0.915,,ESM Table S3
+ucl,S3-p32 male G age 4,0.956,,ESM Table S3
+S,S3-p32 male F age 5,0.881,0.011,ESM Table S3
+se,S3-p32 male F age 5,0.011,,ESM Table S3
+lcl,S3-p32 male F age 5,0.858,,ESM Table S3
+ucl,S3-p32 male F age 5,0.901,,ESM Table S3
+S,S3-p32 male H age 5,0.890,0.011,ESM Table S3
+se,S3-p32 male H age 5,0.011,,ESM Table S3
+lcl,S3-p32 male H age 5,0.866,,ESM Table S3
+ucl,S3-p32 male H age 5,0.910,,ESM Table S3
+S,S3-p32 male W age 5,0.920,0.009,ESM Table S3
+se,S3-p32 male W age 5,0.009,,ESM Table S3
+lcl,S3-p32 male W age 5,0.900,,ESM Table S3
+ucl,S3-p32 male W age 5,0.936,,ESM Table S3
+S,S3-p32 male G age 5,0.942,0.010,ESM Table S3
+se,S3-p32 male G age 5,0.010,,ESM Table S3
+lcl,S3-p32 male G age 5,0.920,,ESM Table S3
+ucl,S3-p32 male G age 5,0.959,,ESM Table S3
+S,S3-p32 male F age 6,0.875,0.013,ESM Table S3
+se,S3-p32 male F age 6,0.013,,ESM Table S3
+lcl,S3-p32 male F age 6,0.848,,ESM Table S3
+ucl,S3-p32 male F age 6,0.898,,ESM Table S3
+S,S3-p32 male H age 6,0.884,0.013,ESM Table S3
+se,S3-p32 male H age 6,0.013,,ESM Table S3
+lcl,S3-p32 male H age 6,0.856,,ESM Table S3
+ucl,S3-p32 male H age 6,0.907,,ESM Table S3
+S,S3-p32 male W age 6,0.915,0.011,ESM Table S3
+se,S3-p32 male W age 6,0.011,,ESM Table S3
+lcl,S3-p32 male W age 6,0.892,,ESM Table S3
+ucl,S3-p32 male W age 6,0.934,,ESM Table S3
+S,S3-p32 male G age 6,0.939,0.011,ESM Table S3
+se,S3-p32 male G age 6,0.011,,ESM Table S3
+lcl,S3-p32 male G age 6,0.914,,ESM Table S3
+ucl,S3-p32 male G age 6,0.957,,ESM Table S3
+S,S3-p32 male F age 7,0.857,0.015,ESM Table S3
+se,S3-p32 male F age 7,0.015,,ESM Table S3
+lcl,S3-p32 male F age 7,0.826,,ESM Table S3
+ucl,S3-p32 male F age 7,0.883,,ESM Table S3
+S,S3-p32 male H age 7,0.867,0.015,ESM Table S3
+se,S3-p32 male H age 7,0.015,,ESM Table S3
+lcl,S3-p32 male H age 7,0.834,,ESM Table S3
+ucl,S3-p32 male H age 7,0.894,,ESM Table S3
+S,S3-p32 male W age 7,0.902,0.012,ESM Table S3
+se,S3-p32 male W age 7,0.012,,ESM Table S3
+lcl,S3-p32 male W age 7,0.875,,ESM Table S3
+ucl,S3-p32 male W age 7,0.924,,ESM Table S3
+S,S3-p32 male G age 7,0.930,0.013,ESM Table S3
+se,S3-p32 male G age 7,0.013,,ESM Table S3
+lcl,S3-p32 male G age 7,0.901,,ESM Table S3
+ucl,S3-p32 male G age 7,0.951,,ESM Table S3
+S,S3-p32 male F age 8,0.826,0.015,ESM Table S3
+se,S3-p32 male F age 8,0.015,,ESM Table S3
+lcl,S3-p32 male F age 8,0.793,,ESM Table S3
+ucl,S3-p32 male F age 8,0.854,,ESM Table S3
+S,S3-p32 male H age 8,0.838,0.017,ESM Table S3
+se,S3-p32 male H age 8,0.017,,ESM Table S3
+lcl,S3-p32 male H age 8,0.802,,ESM Table S3
+ucl,S3-p32 male H age 8,0.868,,ESM Table S3
+S,S3-p32 male W age 8,0.879,0.014,ESM Table S3
+se,S3-p32 male W age 8,0.014,,ESM Table S3
+lcl,S3-p32 male W age 8,0.850,,ESM Table S3
+ucl,S3-p32 male W age 8,0.904,,ESM Table S3
+S,S3-p32 male G age 8,0.913,0.015,ESM Table S3
+se,S3-p32 male G age 8,0.015,,ESM Table S3
+lcl,S3-p32 male G age 8,0.879,,ESM Table S3
+ucl,S3-p32 male G age 8,0.938,,ESM Table S3
+S,S3-p32 male F age 9,0.783,0.019,ESM Table S3
+se,S3-p32 male F age 9,0.019,,ESM Table S3
+lcl,S3-p32 male F age 9,0.743,,ESM Table S3
+ucl,S3-p32 male F age 9,0.818,,ESM Table S3
+S,S3-p32 male H age 9,0.797,0.021,ESM Table S3
+se,S3-p32 male H age 9,0.021,,ESM Table S3
+lcl,S3-p32 male H age 9,0.754,,ESM Table S3
+ucl,S3-p32 male H age 9,0.834,,ESM Table S3
+S,S3-p32 male W age 9,0.847,0.018,ESM Table S3
+se,S3-p32 male W age 9,0.018,,ESM Table S3
+lcl,S3-p32 male W age 9,0.810,,ESM Table S3
+ucl,S3-p32 male W age 9,0.879,,ESM Table S3
+S,S3-p32 male G age 9,0.888,0.019,ESM Table S3
+se,S3-p32 male G age 9,0.019,,ESM Table S3
+lcl,S3-p32 male G age 9,0.846,,ESM Table S3
+ucl,S3-p32 male G age 9,0.920,,ESM Table S3
+S,S3-p32 male F age 10,0.733,0.027,ESM Table S3
+se,S3-p32 male F age 10,0.027,,ESM Table S3
+lcl,S3-p32 male F age 10,0.677,,ESM Table S3
+ucl,S3-p32 male F age 10,0.782,,ESM Table S3
+S,S3-p32 male H age 10,0.749,0.028,ESM Table S3
+se,S3-p32 male H age 10,0.028,,ESM Table S3
+lcl,S3-p32 male H age 10,0.690,,ESM Table S3
+ucl,S3-p32 male H age 10,0.800,,ESM Table S3
+S,S3-p32 male W age 10,0.808,0.024,ESM Table S3
+se,S3-p32 male W age 10,0.024,,ESM Table S3
+lcl,S3-p32 male W age 10,0.756,,ESM Table S3
+ucl,S3-p32 male W age 10,0.852,,ESM Table S3
+S,S3-p32 male G age 10,0.858,0.025,ESM Table S3
+se,S3-p32 male G age 10,0.025,,ESM Table S3
+lcl,S3-p32 male G age 10,0.801,,ESM Table S3
+ucl,S3-p32 male G age 10,0.901,,ESM Table S3
+S,S3-p32 male F age 11,0.683,0.034,ESM Table S3
+se,S3-p32 male F age 11,0.034,,ESM Table S3
+lcl,S3-p32 male F age 11,0.613,,ESM Table S3
+ucl,S3-p32 male F age 11,0.746,,ESM Table S3
+S,S3-p32 male H age 11,0.701,0.036,ESM Table S3
+se,S3-p32 male H age 11,0.036,,ESM Table S3
+lcl,S3-p32 male H age 11,0.627,,ESM Table S3
+ucl,S3-p32 male H age 11,0.766,,ESM Table S3
+S,S3-p32 male W age 11,0.768,0.032,ESM Table S3
+se,S3-p32 male W age 11,0.032,,ESM Table S3
+lcl,S3-p32 male W age 11,0.701,,ESM Table S3
+ucl,S3-p32 male W age 11,0.824,,ESM Table S3
+S,S3-p32 male G age 11,0.826,0.032,ESM Table S3
+se,S3-p32 male G age 11,0.032,,ESM Table S3
+lcl,S3-p32 male G age 11,0.754,,ESM Table S3
+ucl,S3-p32 male G age 11,0.881,,ESM Table S3
+S,S3-p32 male F age 12,0.645,0.042,ESM Table S3
+se,S3-p32 male F age 12,0.042,,ESM Table S3
+lcl,S3-p32 male F age 12,0.558,,ESM Table S3
+ucl,S3-p32 male F age 12,0.724,,ESM Table S3
+S,S3-p32 male H age 12,0.664,0.044,ESM Table S3
+se,S3-p32 male H age 12,0.044,,ESM Table S3
+lcl,S3-p32 male H age 12,0.574,,ESM Table S3
+ucl,S3-p32 male H age 12,0.744,,ESM Table S3
+S,S3-p32 male W age 12,0.737,0.040,ESM Table S3
+se,S3-p32 male W age 12,0.040,,ESM Table S3
+lcl,S3-p32 male W age 12,0.652,,ESM Table S3
+ucl,S3-p32 male W age 12,0.807,,ESM Table S3
+S,S3-p32 male G age 12,0.801,0.039,ESM Table S3
+se,S3-p32 male G age 12,0.039,,ESM Table S3
+lcl,S3-p32 male G age 12,0.712,,ESM Table S3
+ucl,S3-p32 male G age 12,0.867,,ESM Table S3
+S,S3-p32 male F age 13,0.632,0.071,ESM Table S3
+se,S3-p32 male F age 13,0.071,,ESM Table S3
+lcl,S3-p32 male F age 13,0.486,,ESM Table S3
+ucl,S3-p32 male F age 13,0.757,,ESM Table S3
+S,S3-p32 male H age 13,0.651,0.071,ESM Table S3
+se,S3-p32 male H age 13,0.071,,ESM Table S3
+lcl,S3-p32 male H age 13,0.503,,ESM Table S3
+ucl,S3-p32 male H age 13,0.775,,ESM Table S3
+S,S3-p32 male F age 14,0.652,0.130,ESM Table S3
+se,S3-p32 male F age 14,0.130,,ESM Table S3
+lcl,S3-p32 male F age 14,0.378,,ESM Table S3
+ucl,S3-p32 male F age 14,0.852,,ESM Table S3
+S,S3-p32 male F age 15+,0.570,0.148,ESM Table S3
+se,S3-p32 male F age 15+,0.148,,ESM Table S3
+lcl,S3-p32 male F age 15+,0.289,,ESM Table S3
+ucl,S3-p32 male F age 15+,0.812,,ESM Table S3
+S_drop_3to14_vs_17to18,S2-p32 female F,0.11,,"Results 3.1 ('a 0.11 drop in S from ages 3-15 to 17-19', categorical model)"
+S_min_ages3to7,S3-p32 male F,0.85,,"Results 3.1 ('male S ranged 0.85-0.88 at ages 3-7', B-splines model)"
+S_max_ages3to7,S3-p32 male F,0.88,,Results 3.1
+S_mean_drop_per_age_8to12,S3-p32 male F,0.05,,Results 3.1 ('dropped an average of 0.05/age from ages 8-12')
+S_mean_ages12to14,S3-p32 male F,0.67,,Results 3.1 ('to a low of 0.67 for ages 12-14')
+annual_S_halfrange_age3,model 174 female F,0.07,,"Results 3.2 (models 174 and 178, figure 3) ('Annual S ranged +/-')"
+annual_S_halfrange_age3,model 174 female W,0.14,,"Results 3.2 (models 174 and 178, figure 3) ('Annual S ranged +/-')"
+annual_S_halfrange_age3,model 178 male F,0.18,,"Results 3.2 (models 174 and 178, figure 3) ('Annual S ranged +/-')"
+annual_S_halfrange_age3,model 178 male W,0.28,,"Results 3.2 (models 174 and 178, figure 3) ('Annual S ranged +/-')"
+n_pups,data,2795,,Section 2
+n_resighted_after_birth_year,data,1207,,Section 2
+n_marked,data F,1795,,Section 2
+n_cohorts,data F,6,,Section 2
+min_per_year,data F,141,,Section 2
+max_per_year,data F,400,,Section 2
+n_marked,data H,539,,Section 2
+n_cohorts,data H,3,,Section 2
+min_per_year,data H,101,,Section 2
+max_per_year,data H,225,,Section 2
+n_marked,data W,368,,Section 2
+n_cohorts,data W,3,,Section 2
+min_per_year,data W,94,,Section 2
+max_per_year,data W,147,,Section 2
+n_marked,data G,93,,Section 2
+n_cohorts,data G,2,,Section 2
+min_per_year,data G,43,,Section 2
+max_per_year,data G,50,,Section 2

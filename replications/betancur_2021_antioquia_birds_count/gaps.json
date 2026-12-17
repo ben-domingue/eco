@@ -1,0 +1,57 @@
+[
+ {
+  "rows": "aicw | CAPHYP all: every model (Table 1)",
+  "cause": "paper_error",
+  "note": "The eleven printed weights sum to 1.03, so they cannot be normalised weights. Weights computed from the paper's own printed AICc column are 0.577, 0.086, 0.074, 0.071, 0.046, 0.030, 0.029, 0.025, 0.025, 0.024, 0.014; ours are 0.578, 0.086, 0.074, 0.071, 0.045, 0.030, 0.028, 0.025, 0.025, 0.024, 0.014. Ours agree with the paper's AICc column, not with its printed weights 0.608, 0.08, 0.078, 0.075, ..."
+ },
+ {
+  "rows": "aicc, daicc | CAPHYP all: psi(Predation)p(year); HABGUT all: psi(Predation)p(year+Prec); aicc | CAPHYP logistic: Detection ~ Depredation, HABGUT logistic: Detection ~ Depredation",
+  "cause": "paper_error",
+  "note": "The paper (pp. 05-06) and the authors' scripts define predation as the maximum of the two years' nests depredated. That is what we score (eco ships period_nests_depredated for each year): AICc 237.18 (CAPHYP) and 263.91 (HABGUT) against the printed 237.13 and 264.07. The sum (equivalently the mean) of the two years gives 237.131 and 264.069, both printed values exactly. 2014 alone gives 235.09 / 265.14, and 2015 alone 236.59 / 262.39. So the published fits used the two-year sum or mean, not the stated maximum. We do not use it for the scored rows, because the paper says maximum. The logistic regressions of Appendix 4 show the same pattern: with the stated maximum we get AICc 98.38 (CAPHYP) and 99.40 (HABGUT), and with the two-year sum 98.333 and 99.484, the printed 98.33 and 99.48."
+ },
+ {
+  "rows": "aicc, daicc | CAPHYP all: psi(Forest)p(year), psi(Mosaic)p(year); HABGUT all: psi(Forest)p(year+Prec); aic, daic | CAPHYP 2014: psi(Forest)p(.), psi(Mosaic)p(.); CAPHYP 2015: psi(Forest)p(Prec); aicc | CAPHYP logistic: Detection ~ Forest, ~ Mosaic; HABGUT logistic: Detection ~ Forest",
+  "cause": "other",
+  "note": "Differences of 0.01 to 0.03 in the information criterion, only in models with forest or mosaic cover (e.g. CAPHYP all Mosaic 236.22 vs 236.19; CAPHYP 2014 Mosaic 137.07 vs 137.04, Forest 137.02 vs 137.01). The eco table equals the Dryad deposit, which gives both covers to two decimals, and every model without these covariates matches. This fits the authors having used unrounded cover values, but the deposit cannot show it. The Appendix 4 logistic regressions agree: forest and mosaic models are off by 0.01 to 0.04 (CAPHYP Mosaic 97.39 vs 97.35, Forest 96.45 vs 96.44; HABGUT Forest 99.23 vs 99.25), and every other logistic AICc matches."
+ },
+ {
+  "rows": "aicc | CAPHYP all: psi(.)p(year), HABGUT all: psi(.)p(year); p_2015, p_2015_se | CAPHYP top model; p_2015 | HABGUT top model; aicw | CAPHYP 2014: psi(Dist.str)p(.), psi(Elev)p(.)",
+  "cause": "other",
+  "note": "In places the paper seems to truncate rather than round: ours 234.9458 (printed 234.94), 263.8882 (263.88), CAPHYP p_2015 0.2178 (0.21) with SE 0.0557 (0.05), HABGUT p_2015 0.1781 (0.17), AICw 0.886 (0.88) and 0.0356 (0.03). Each printed value is ours truncated to the printed digits. Other values in the same tables are rounded (e.g. p_2014 0.38 and the Table 3 coefficients), so the verdict keeps the series' rounding rule."
+ },
+ {
+  "rows": "daicc, K | HABGUT all (Table 2); aicc | HABGUT all: psi(.)p(Temp)",
+  "cause": "paper_error",
+  "note": "For six models, Table 2's dAICc column does not equal its own AICc column minus 243.38. The printed AICc values imply 19.46, 20.50, 23.51, 25.66, 26.37, 27.09 where the table prints 19.78, 21.08, 24.09, 26.23, 27.14, 27.67. Ours (19.46, 20.51, 23.51, 25.66, 26.37, 26.88) follow the AICc column. K is printed as 5 for psi(.)p(year), which has 3 parameters (psi intercept, p intercept, year), and as 3 for psi(Dist.str)p(year+Prec), which has 5; the authors' script fits both models as named. For psi(.)p(Temp) we get 270.26, the paper prints 270.47, and its printed delta 27.67 implies 271.05; we cannot reconcile the three."
+ },
+ {
+  "rows": "aic, daic, aicw | all per-year rows (Appendix 3, Tables SM1, SM3)",
+  "cause": "unstated_choice",
+  "note": "The per-year tables head their column AICc, but the SM3 caption orders the models 'based on AIC values', and the numbers are AIC. For CAPHYP 2014 every printed value equals our AIC (127.95, 134.38, 135.66, 136.54, 136.66, ...) and is exactly one AICc correction, 2K(K+1)/(70-K-1), below our AICc (0.364 for K = 3, 0.179 for K = 2). CAPHYP 2015 behaves the same way (99.18, 101.99, 102.74, 102.95, 103.50, 103.97, 105.49). We score these rows as AIC."
+ },
+ {
+  "rows": "K, aic, daic | HABGUT 2014 (Table SM1)",
+  "cause": "paper_error",
+  "note": "The 2014 rows of Table SM1 carry the wrong labels. Our AICs: Elev 142.18 (printed 142.18); Forest 155.80 (printed against Mosaic as 155.81); psi(.)p(.) 156.68 with K = 2 (printed against Dist.str as 156.68 with K = 2); Dist.str 158.50 (printed against p(prec) as 158.50); Mosaic 158.55 (printed against Dist.imp as 158.55); Dist.imp and p(Temp) both 158.61 (printed 158.61 against Temp). Two of our values, p(Prec) 154.39 and p(H.max) 158.16, are not in the table, which has 158.40 and 158.64 instead (see the next entry)."
+ },
+ {
+  "rows": "aic, daic, aicw | HABGUT 2014 and 2015: psi(.)p(Prec), psi(.)p(H.max); HABGUT 2015: psi(Elev)p(.), psi(Mosaic)p(.), psi(Dist.str)p(.), psi(.)p(Temp)",
+  "cause": "other",
+  "note": "For HABGUT only, the per-year models with a detection covariate do not reproduce. Ours: p(Prec) 154.39 (2014) and 113.17 (2015), p(H.max) 158.16 and 115.74. No row of ours reaches the printed values (2014: 158.40, 158.64; 2015: 115.39, 117.14). Standardising Prec or H.max within the year or over both years cannot matter, because a linear rescaling leaves the likelihood unchanged. The same covariates reproduce CAPHYP's per-year table, so the HABGUT per-year detection covariates were probably bound differently; the authors' per-year script is not in the deposit. 2015: the printed 109.73 for psi(Elev)p(.) conflicts with the table's own deltas (114.35 - 4.97 = 109.38); ours is 109.37, so 109.73 looks like transposed digits. Still unexplained: Mosaic 114.21 vs 114.35, Dist.str 114.85 vs 114.95, and p(Temp) 117.19 vs 117.00. psi(.)p(.) (115.19), Forest (116.04) and Dist.imp (116.56) match or nearly match."
+ },
+ {
+  "rows": "aic, daic, aicw, Dist.str, Prec, psi_int, p_int | CAPHYP 2015: psi(Dist.str)p(Prec); coefficients | CAPHYP 2015: psi(Dist.imp)p(Prec)",
+  "cause": "software_default",
+  "note": "Table SM4 says the 2015 models did not converge. Occupancy is on the boundary (psi intercept 12 to 54 on the logit scale), so the estimates depend on where the optimiser stops. Our psi(Dist.str)p(Prec) also stops at the iteration limit (convergence code 1): AIC 100.59 vs printed 100.77, Dist.str 52.4 vs 33.0. Our psi(Dist.imp)p(Prec) converges (AIC 99.18, as printed), with coefficients 18.8, -0.69, 12.1, -1.89 against the printed 18.70, -0.58, 11.90, -1.76, all within the printed SEs."
+ },
+ {
+  "rows": "psi_mean, psi_sd | all points, Punchina, San Lorenzo (both species)",
+  "cause": "unstated_choice",
+  "note": "The paper (p. 06) averages 'predicted occupancy for all sample units within each region'. We score this as psi-hat from the top model at the 70 surveyed points (Punchiná = the 35 points in San Carlos). HABGUT: 0.976 (SD 0.023) Punchiná, 0.311 (0.221) San Lorenzo, 0.643 (0.369) overall, against the printed 0.97 (0.053), 0.39 (0.23), 0.61 (0.33). CAPHYP: 0.485 (0.189) Punchiná, 0.565 (0.198) San Lorenzo, 0.525 (0.196) overall, against 0.47 (0.17), 0.73 (0.25), 0.63 (0.25). Conditional occupancy (empirical-Bayes ranef) is no closer: HABGUT 0.972 (0.063), 0.315 (0.413), 0.643; CAPHYP 0.440, 0.609, 0.525. The sentence sits beside the occupancy maps (Fig. 3), so the 'sample units' may be map cells of the buffer zones. The elevation and stream rasters that reading needs are in neither the deposit nor eco."
+ },
+ {
+  "rows": "detections | HABGUT data",
+  "cause": "paper_error",
+  "note": "The paper reports 73 detections in 280 visits for HABGUT and 44 for CAPHYP. In the eco table (which equals the deposit), HABGUT has 55 visits with a detection and 73 individuals counted; CAPHYP has 44 visits with a detection and 65 individuals. So the CAPHYP figure counts visits and the HABGUT figure counts individuals. We score visits with a detection, following the paper's wording ('detections in 280 visits'). The site counts (33, 28) and naive occupancy (0.47, 0.4) match."
+ }
+]

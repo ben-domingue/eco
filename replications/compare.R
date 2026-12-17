@@ -54,7 +54,7 @@ write_result <- function(dir, meta, ours, gap_causes = list()) {
   cod <- if (file.exists(file.path(dir, "coding.csv"))) read.csv(file.path(dir, "coding.csv"), stringsAsFactors = FALSE) else NULL
   if (!is.null(cod)) for (i in seq_len(nrow(cod))) {
     k <- which(rows$param == cod$param[i] & rows$model == cod$model[i]); stopifnot(length(k) == 1)
-    inv <- rows[rows$model == cod$model[i] & grepl(INV, rows$param), ]
+    inv <- rows[rows$model == cod$model[i] & grepl(INV, rows$param, ignore.case = TRUE), ]
     if (nrow(inv) > 0 && all(inv$verdict %in% c("match", "near")) && rows$verdict[k] != "match") rows$verdict[k] <- "coding"
     else message("coding.csv: ", cod$param[i], " | ", cod$model[i], " stays ", rows$verdict[k], " (no matching scale-invariant rows for this model)")
   }

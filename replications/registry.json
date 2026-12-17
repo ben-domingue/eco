@@ -71,7 +71,9 @@
   "family": "occupancy",
   "short": "Betancur et al. 2021, Colombian endemics",
   "doi": "10.59517/oc.e383",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/1VNhG41PNGJgDhiHcPeC1q",
+  "slug": "03f631ee-4bd8-4fbd-939f-971ea21cb344"
  },
  {
   "n": 8,
@@ -89,7 +91,9 @@
   "family": "CJS",
   "short": "Hastings et al. 2018, Steller sea lions",
   "doi": "10.1098/rsos.170665",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/Cvu73KCbcmzY7PwcKKxwRp",
+  "slug": "609b0e2d-affc-4a2c-bd99-3e5f7262c1ef"
  },
  {
   "n": 10,
@@ -127,7 +131,7 @@
   "family": "multistate",
   "short": "Leith et al. 2022, African penguin",
   "doi": "10.1002/ece3.9255",
-  "status": "open access"
+  "status": "in progress"
  },
  {
   "n": 14,
@@ -136,7 +140,7 @@
   "family": "robust design",
   "short": "Arso Civil et al. 2019, bottlenose dolphins",
   "doi": "10.1002/ece3.4772",
-  "status": "open access"
+  "status": "in progress"
  },
  {
   "n": 15,
@@ -145,7 +149,7 @@
   "family": "closed capture",
   "short": "Hinneberg et al. 2022, white admiral larvae",
   "doi": "10.1002/ece3.9140",
-  "status": "open access"
+  "status": "in progress"
  },
  {
   "n": 16,
@@ -154,7 +158,7 @@
   "family": "SCR",
   "short": "Moinet et al. 2024, house mice",
   "doi": "10.1111/1365-2664.14714",
-  "status": "paper in hand"
+  "status": "in progress"
  },
  {
   "n": 17,
@@ -163,6 +167,6 @@
   "family": "SCR",
   "short": "Mattioli et al. 2018, wolves",
   "doi": "10.1186/s12983-018-0281-x",
-  "status": "open access"
+  "status": "in progress"
  }
 ]

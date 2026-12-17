@@ -1,0 +1,2 @@
+param,model,published,ours,source,note
+c_hat,most complex CJS model,1.25,,"Results 3.1","Median c-hat procedure in MARK (simulation-based). Not refitted; the printed value is used as the overdispersion constant in our QAICc."

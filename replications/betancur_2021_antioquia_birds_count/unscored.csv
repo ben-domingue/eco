@@ -1,0 +1,5 @@
+param,model,published,ours,source,note
+gof_p,CAPHYP all: psi(Dist.str)p(year),0.877,,"Appendix 7, Fig. SM5, p. 24","Bootstrap p-value of the MacKenzie-Bailey test (1000 parametric bootstrap samples); simulation-based. The observed chi-square is scored."
+c_hat,CAPHYP all: psi(Dist.str)p(year),0.59,,"Appendix 7, Fig. SM5, p. 24","Observed chi-square over the mean of the bootstrap statistics; simulation-based."
+gof_p,HABGUT all: psi(Elevation)p(year+Prec),0.371,,"Appendix 7, Fig. SM6, p. 24","Bootstrap p-value (1000 samples); simulation-based. The text heads it psi(Dist.str)p(year), the figure caption says the best model."
+c_hat,HABGUT all: psi(Elevation)p(year+Prec),1.08,,"Appendix 7, Fig. SM6, p. 24","Simulation-based."

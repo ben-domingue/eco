@@ -1,0 +1,12 @@
+what,source,reason
+"Moran's I of logistic-regression residuals by distance class (I, expectation, variance, standard deviate, p; 3 lags x 2 species) and Fig. SM4","Appendix 5, Tables SM9-SM10, p. 22","Needs the points' exact coordinates; eco coarsens them to 0.1 degree (flagged species, E7), which collapses the 0.1-1 km distance classes. Coordinates not used."
+"Occupancy model sets without intermediate point counts (K, AICc, dAICc, AICw of 11 CAPHYP and 12 HABGUT models)","Appendix 6, Tables SM11-SM12, p. 23","The paper does not say which points were dropped, and the deposit does not mark them. Natural subsets (drop transect positions 2 and 4, keep 2 and 4, drop 3, keep the ends) give psi(.)p(.) AICc of 146.5, 93.6, 139.4, 102.6 for CAPHYP against the printed 114.36, and 152.3, 121.1, 174.0, 99.1 for HABGUT against 141.81, so none of them is the paper's subset."
+"AICw printed as '≈1', '≈1.00' or '<0.001'","Table 2 p. 06; Table SM1 p. 17","Not numbers; the matching AICc and delta rows are scored."
+"Detection probability curve against precipitation and occupancy curves against elevation and distance to streams","Fig. 2, p. 07","Graphical only; the coefficients behind the curves are scored (Table 3)."
+"Occupancy maps of the buffer zones","Fig. 3, p. 08","Need elevation and stream rasters that are in neither the deposit nor eco."
+"Share of auditory detections (56.16%, 63.63%), 4 of 32 visual detections with army ants, group sizes","Results, p. 06","Detection type and behaviour are not in the deposit or eco."
+"'Detection probabilities ... (>0.4)' (abstract), 'range = 0.17 - 0.38', '~0.4 for 2014, ~0.2 for 2015'","Abstract p. 01; Discussion pp. 09-10","Restate the per-year detection probabilities scored from the Results (p. 08)."
+"'AICw for neither the Sooty Ant-Tanager nor the White-Mantled Barbet (0.08)'","Discussion, p. 09","Ambiguous: does not say which models' weights are summed, for which species."
+"Summed AIC weight of predation models '< 5%'","Results, p. 08","An inequality, not a value; the predation model weights are scored in Tables 1 and 2."
+"Ordinary least squares of nest predation on elevation and forest cover","Discussion, p. 09","No number printed."
+"Study design counts (70 points, 14 transects, 35 per impoundment, 280 visits, elevation band 580-1420 m)","Methods, p. 04","Design facts asserted when building the table, not model or summary outputs."
