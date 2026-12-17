@@ -8,7 +8,8 @@
   "doi": "10.2307/2937171",
   "url": "https://claude.ai/artifact/J5ifY6PcJ5BDCzCrkpQHSX",
   "status": "done",
-  "slug": "8a540247-cbde-45e0-be8d-719d6972b630"
+  "slug": "8a540247-cbde-45e0-be8d-719d6972b630",
+  "artifact_version": "1797539438-b91a"
  },
  {
   "n": 2,
@@ -19,7 +20,8 @@
   "doi": "10.1890/04-1120",
   "url": "https://claude.ai/artifact/2JXVYSk3SYF4b5CWhxr4CZ",
   "status": "done",
-  "slug": "0a8b92fd-51ae-4ea9-ab4d-4d62f689a7e2"
+  "slug": "0a8b92fd-51ae-4ea9-ab4d-4d62f689a7e2",
+  "artifact_version": "1797539439-6657"
  },
  {
   "n": 3,
@@ -30,7 +32,8 @@
   "doi": "",
   "status": "done",
   "url": "https://claude.ai/artifact/2GxdWjsFmCtTJRb7hVzdwd",
-  "slug": "0a539400-1050-4638-84d2-a002245ef398"
+  "slug": "0a539400-1050-4638-84d2-a002245ef398",
+  "artifact_version": "1797539461-5049"
  },
  {
   "n": 4,
@@ -42,7 +45,8 @@
   "status": "done",
   "replaces": "kery_2010_crossbill_dynocc (AHM2 ch. 4, Bayesian): deferred to a later Bayesian round, not dropped",
   "url": "https://claude.ai/artifact/YJxLSt7mV6jTuNpdopATrt",
-  "slug": "fd8d0b4b-f0ad-4103-bcec-48e5580f488d"
+  "slug": "fd8d0b4b-f0ad-4103-bcec-48e5580f488d",
+  "artifact_version": "1797539443-e1b3"
  },
  {
   "n": 5,
@@ -53,7 +57,8 @@
   "doi": "10.1525/auk.2009.08083",
   "status": "done",
   "url": "https://claude.ai/artifact/KpbBMMVkThPj5Cbx7jn7UR",
-  "slug": "9869842c-0582-4bd1-802d-06934fcf7c36"
+  "slug": "9869842c-0582-4bd1-802d-06934fcf7c36",
+  "artifact_version": "1797539440-93ae"
  },
  {
   "n": 6,
@@ -64,7 +69,8 @@
   "doi": "10.1111/icad.12017",
   "status": "done",
   "url": "https://claude.ai/artifact/7K1EndcaLJwgTuafg4d94j",
-  "slug": "331a5dc6-7275-4f2b-b90f-864d6e4aa628"
+  "slug": "331a5dc6-7275-4f2b-b90f-864d6e4aa628",
+  "artifact_version": "1797539441-9f7b"
  },
  {
   "n": 7,
@@ -75,7 +81,8 @@
   "doi": "10.59517/oc.e383",
   "status": "done",
   "url": "https://claude.ai/artifact/1VNhG41PNGJgDhiHcPeC1q",
-  "slug": "03f631ee-4bd8-4fbd-939f-971ea21cb344"
+  "slug": "03f631ee-4bd8-4fbd-939f-971ea21cb344",
+  "artifact_version": "1797539455-95ca"
  },
  {
   "n": 8,
@@ -86,7 +93,8 @@
   "doi": "10.1656/058.023.0402",
   "status": "done",
   "url": "https://claude.ai/artifact/GfhvZVT8eZJd5rtGpwTSRw",
-  "slug": "7ee09029-7953-4c1f-9505-80efa3ee963a"
+  "slug": "7ee09029-7953-4c1f-9505-80efa3ee963a",
+  "artifact_version": "1797539462-02fd"
  },
  {
   "n": 9,
@@ -97,7 +105,8 @@
   "doi": "10.1098/rsos.170665",
   "status": "done",
   "url": "https://claude.ai/artifact/Cvu73KCbcmzY7PwcKKxwRp",
-  "slug": "609b0e2d-affc-4a2c-bd99-3e5f7262c1ef"
+  "slug": "609b0e2d-affc-4a2c-bd99-3e5f7262c1ef",
+  "artifact_version": "1797539457-b686"
  },
  {
   "n": 10,
@@ -108,7 +117,8 @@
   "doi": "10.1371/journal.pone.0320768",
   "status": "done",
   "url": "https://claude.ai/artifact/JQ6qRNsNdpo4oU3gsZC21q",
-  "slug": "8ce50f4d-4bd7-4082-95ab-82011d8cc40c"
+  "slug": "8ce50f4d-4bd7-4082-95ab-82011d8cc40c",
+  "artifact_version": "1797539444-f2e6"
  },
  {
   "n": 11,
@@ -119,7 +129,8 @@
   "doi": "10.1002/ece3.10040",
   "status": "done",
   "url": "https://claude.ai/artifact/5z9ZharZrFvydpSkjREiHD",
-  "slug": "285f3a26-a1cb-4470-b2d3-e929e79aca78"
+  "slug": "285f3a26-a1cb-4470-b2d3-e929e79aca78",
+  "artifact_version": "1797539459-0be6"
  },
  {
   "n": 12,
@@ -130,7 +141,8 @@
   "doi": "10.1111/ecog.04743",
   "status": "done",
   "url": "https://claude.ai/artifact/DetJBfggfsn7ihjyrJhvLz",
-  "slug": "6677cbbd-9f41-4430-b378-d3568a919deb"
+  "slug": "6677cbbd-9f41-4430-b378-d3568a919deb",
+  "artifact_version": "1797539458-a5db"
  },
  {
   "n": 13,
@@ -159,7 +171,8 @@
   "doi": "10.1002/ece3.9140",
   "status": "done",
   "url": "https://claude.ai/artifact/2AdWQ4NnS28qTMLBN89sTD",
-  "slug": "097154ab-4554-4c0d-af60-26a52d10efc8"
+  "slug": "097154ab-4554-4c0d-af60-26a52d10efc8",
+  "artifact_version": "1797539463-9458"
  },
  {
   "n": 16,
