@@ -1,0 +1,72 @@
+param,model,published,published_se,source
+detections_2013,Marten,45,,Table 1
+nondetections_2013,Marten,200,,Table 1
+detections_2014,Marten,52,,Table 1
+nondetections_2014,Marten,198,,Table 1
+detections_2015,Marten,49,,Table 1
+nondetections_2015,Marten,206,,Table 1
+detections_2013,Fisher,48,,Table 1
+nondetections_2013,Fisher,197,,Table 1
+detections_2014,Fisher,51,,Table 1
+nondetections_2014,Fisher,199,,Table 1
+detections_2015,Fisher,45,,Table 1
+nondetections_2015,Fisher,210,,Table 1
+cells_detected,Marten,33,,"Results, section 3"
+cells_detected,Fisher,38,,"Results, section 3"
+n_cells,raw,64,,"Results, section 3; section 2.2"
+n_occasions,raw,750,,"Results, section 3"
+both_detected,raw,50,,"Results, section 3"
+neither_detected,raw,510,,"Results, section 3"
+detected_alone,Marten,96,,"Results, section 3 ('each detected alone ... 96 times')"
+detected_alone,Fisher,96,,"Results, section 3 ('each detected alone ... 96 times')"
+p_mean,Marten,0.53,,"Results, section 3"
+p_mean,Fisher,0.54,,"Results, section 3"
+aic,marten 2013 m1: ~hydro+dist+dea,183.73,,"Table 2, 2013 block, row 1"
+waic,marten 2013 m1: ~hydro+dist+dea,0.43,,"Table 2, 2013 block, row 1"
+aic,marten 2013 m2: ~hydro+dist+dea+ever,184.29,,"Table 2, 2013 block, row 2"
+waic,marten 2013 m2: ~hydro+dist+dea+ever,0.33,,"Table 2, 2013 block, row 2"
+aic,marten 2013 m3: ~road+hydro+dist+dea+ever,185.86,,"Table 2, 2013 block, row 3"
+waic,marten 2013 m3: ~road+hydro+dist+dea+ever,0.15,,"Table 2, 2013 block, row 3"
+aic,marten 2013 m4: ~road+hydro+dist+dea+ever+wet,187.10,,"Table 2, 2013 block, row 4"
+waic,marten 2013 m4: ~road+hydro+dist+dea+ever+wet,0.08,,"Table 2, 2013 block, row 4"
+aic,marten 2013 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,191.10,,"Table 2, 2013 block, row 5"
+waic,marten 2013 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,0.01,,"Table 2, 2013 block, row 5"
+aic,marten 2014 m1: ~dea+ever+wet,150.40,,"Table 2, 2014 block, row 1"
+waic,marten 2014 m1: ~dea+ever+wet,0.59,,"Table 2, 2014 block, row 1"
+aic,marten 2014 m2: ~hydro+dea+ever+wet,151.95,,"Table 2, 2014 block, row 2"
+waic,marten 2014 m2: ~hydro+dea+ever+wet,0.27,,"Table 2, 2014 block, row 2"
+aic,marten 2014 m3: ~hydro+dist+dea+ever+wet,153.71,,"Table 2, 2014 block, row 3"
+waic,marten 2014 m3: ~hydro+dist+dea+ever+wet,0.11,,"Table 2, 2014 block, row 3"
+aic,marten 2014 m4: ~road+hydro+dist+dea+ever+mixg+wet,157.12,,"Table 2, 2014 block, row 4"
+waic,marten 2014 m4: ~road+hydro+dist+dea+ever+mixg+wet,0.02,,"Table 2, 2014 block, row 4"
+aic,marten 2014 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,159.11,,"Table 2, 2014 block, row 5"
+waic,marten 2014 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,0.01,,"Table 2, 2014 block, row 5"
+aic,marten 2015 m1: ~hydro+dea+mixg+aspen,148.95,,"Table 2, 2015 block, row 1"
+waic,marten 2015 m1: ~hydro+dea+mixg+aspen,0.39,,"Table 2, 2015 block, row 1"
+aic,marten 2015 m2: ~hydro+dist+dea+mixg+aspen,149.25,,"Table 2, 2015 block, row 2"
+waic,marten 2015 m2: ~hydro+dist+dea+mixg+aspen,0.34,,"Table 2, 2015 block, row 2"
+aic,marten 2015 m3: ~hydro+dist+dea+mixg+wet+aspen,150.60,,"Table 2, 2015 block, row 3"
+waic,marten 2015 m3: ~hydro+dist+dea+mixg+wet+aspen,0.17,,"Table 2, 2015 block, row 3"
+aic,marten 2015 m4: ~road+hydro+dist+dea+mixg+wet+aspen,152.44,,"Table 2, 2015 block, row 4"
+waic,marten 2015 m4: ~road+hydro+dist+dea+mixg+wet+aspen,0.07,,"Table 2, 2015 block, row 4"
+aic,marten 2015 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,154.24,,"Table 2, 2015 block, row 5"
+waic,marten 2015 m5: ~road+hydro+dist+dea+ever+mixg+wet+aspen,0.03,,"Table 2, 2015 block, row 5"
+aic,fisher m1: ~road+dea ~marten+year ~1 ~effort,548.12,,"Table 3, row 1"
+waic,fisher m1: ~road+dea ~marten+year ~1 ~effort,0.49,,"Table 3, row 1"
+aic,fisher m2: ~road+dea+ever ~marten+year ~1 ~effort,549.27,,"Table 3, row 2"
+waic,fisher m2: ~road+dea+ever ~marten+year ~1 ~effort,0.28,,"Table 3, row 2"
+aic,fisher m3: ~road+hydro+dea+ever ~marten+year ~1 ~effort,550.56,,"Table 3, row 3"
+waic,fisher m3: ~road+hydro+dea+ever ~marten+year ~1 ~effort,0.14,,"Table 3, row 3"
+aic,fisher m4: ~road+hydro+dea+ever+wet ~marten+year ~1 ~effort,552.48,,"Table 3, row 4"
+waic,fisher m4: ~road+hydro+dea+ever+wet ~marten+year ~1 ~effort,0.06,,"Table 3, row 4"
+aic,fisher m5: ~road+hydro+dea+ever+wet+aspen ~marten+year ~1 ~effort,554.41,,"Table 3, row 5"
+waic,fisher m5: ~road+hydro+dea+ever+wet+aspen ~marten+year ~1 ~effort,0.02,,"Table 3, row 5"
+aic,fisher m6: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~1 ~effort,556.21,,"Table 3, row 6"
+waic,fisher m6: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~1 ~effort,0.01,,"Table 3, row 6"
+aic,fisher m7: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~year ~effort,558.18,,"Table 3, row 7"
+waic,fisher m7: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~year ~effort,0.00,,"Table 3, row 7"
+aic,fisher m8: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~marten+year ~effort,560.17,,"Table 3, row 8"
+waic,fisher m8: ~road+hydro+dea+ever+mixg+wet+aspen ~marten+year ~marten+year ~effort,0.00,,"Table 3, row 8"
+aic,fisher m9: ~road+hydro+dist+dea+ever+mixg+wet+aspen ~marten+year ~marten+year ~effort,562.17,,"Table 3, row 9"
+waic,fisher m9: ~road+hydro+dist+dea+ever+mixg+wet+aspen ~marten+year ~marten+year ~effort,0.00,,"Table 3, row 9"
+gof_chisq,fisher m1: ~road+dea ~marten+year ~1 ~effort,114.19,,"Section 3.1"

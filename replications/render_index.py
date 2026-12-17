@@ -18,11 +18,12 @@ for s in reg:
 done = [s for s in reg if s["table"] in res]
 rows_all = [x for s in done for x in res[s["table"]]["rows"]]
 n_rows = len(rows_all); n_match = sum(x["verdict"] == "match" for x in rows_all)
-n_near = sum(x["verdict"] == "near" for x in rows_all); n_miss = n_rows - n_match - n_near
+n_near = sum(x["verdict"] == "near" for x in rows_all); n_cod = sum(x["verdict"] == "coding" for x in rows_all)
+n_miss = n_rows - n_match - n_near - n_cod
 causes = {}
 for s in done:
     for g in res[s["table"]].get("gap_causes", []):
-        causes.setdefault(g["cause"], []).append(s["short"])
+        if s["short"] not in causes.setdefault(g["cause"], []): causes[g["cause"]].append(s["short"])
 CAUSE = {"eco_build": "eco build", "paper_error": "error in the paper", "unstated_choice": "choice the paper does not state",
          "software_default": "software default", "data_subset": "data subset", "other": "other"}
 STAT = {"done": "Done", "in progress": "In progress", "paper in hand": "Paper in hand", "open access": "Open access, to fetch", "paper needed": "Paper needed"}
@@ -31,14 +32,14 @@ def card(s):
     r = res.get(s["table"])
     if r:
         k, n = r["n_match"], r["n_rows"]
-        nn = sum(x["verdict"] == "near" for x in r["rows"]); nm = n - k - nn
+        nn = sum(x["verdict"] == "near" for x in r["rows"]); nc = sum(x["verdict"] == "coding" for x in r["rows"]); nm = n - k - nn - nc
         bar = (f'<div class="bar"><i class="m" style="width:{100*k/n:.1f}%"></i><i class="n" style="width:{100*nn/n:.1f}%"></i>'
                f'<i class="x" style="width:{100*nm/n:.1f}%"></i></div>')
         cs = sorted({CAUSE.get(g["cause"], g["cause"]) for g in r.get("gap_causes", [])})
         why = f'<p class="why">Differences: {e(", ".join(cs))}</p>' if cs else '<p class="why">No differences</p>'
         return (f'<a class="card" href="{e(s["url"])}"><span class="num">{s["n"]}</span><b>{e(s["short"])}</b>'
                 f'<span class="fam">{e(s["family"])} · <code>{e(s["table"])}</code></span>'
-                f'<span class="score"><strong>{k}/{n}</strong> match{f", {nn} near" if nn else ""}{f", {nm} miss" if nm else ""}</span>{bar}{why}'
+                f'<span class="score"><strong>{k}/{n}</strong> match{f", {nn} near" if nn else ""}{f", {nm} miss" if nm else ""}{f", {nc} not comparable" if nc else ""}</span>{bar}{why}'
                 f'<span class="go">Open the replication</span></a>')
     return (f'<div class="card todo"><span class="num">{s["n"]}</span><b>{e(s["short"])}</b>'
             f'<span class="fam">{e(s["family"])} · <code>{e(s["table"])}</code></span>'
@@ -70,11 +71,12 @@ p{{max-width:70ch}} .mute{{color:var(--mute)}}
 .top{{border-bottom:1px solid var(--rule)}}
 .hero{{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:start}}
 @media(max-width:820px){{.hero{{grid-template-columns:minmax(0,1fr)}}}}
-.figs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;margin:0}}
+.figs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px;margin:0}}
 .figs div b{{display:block;font:500 clamp(44px,6vw,64px)/1 Spectral,Georgia,serif;color:var(--acc)}}
+.figs div b small{{font-size:.5em;color:var(--mute)}}
 .figs div span{{font-size:14px;color:var(--mute)}}
 .bar{{display:flex;height:10px;background:var(--rule);margin:10px 0 6px}}
-.bar i{{display:block;height:100%}}.bar .m{{background:var(--acc)}}.bar .n{{background:var(--near)}}.bar .x{{background:var(--miss)}}
+.bar i{{display:block;height:100%}}.bar .m{{background:var(--acc)}}.bar .n{{background:var(--near)}}.bar .x{{background:var(--miss)}}.bar .c{{background:var(--mute)}}
 .big .bar{{height:18px}}
 ol.rules{{padding-left:1.2em;max-width:75ch}} ol.rules li{{margin:0 0 10px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:18px}}
@@ -92,12 +94,13 @@ a.card:hover,a.card:focus-visible{{border-color:var(--acc);outline:none}}
 <h1>Published ecological analyses, refit from eco tables and checked number by number</h1>
 <p>Each replication takes one table from the eco warehouse, refits the model the authors fit, and sets every estimate the paper prints beside the refit value. A row matches when the refit, rounded to the digits the paper prints, equals the published number. Every difference is traced to a cause, and one report per paper holds the full comparison and the script.</p></div>
 <div class="big"><dl class="figs">
-<div><b>{n_match}/{n_rows}</b><span>published numbers matched exactly</span></div>
+<div><b>{n_match}<small>/{n_rows}</small></b><span>published numbers matched exactly</span></div>
 <div><b>{len(done)}</b><span>papers done, of {len(reg)} planned</span></div>
 <div><b>{n_near}</b><span>near: within the published SE or 1%</span></div>
-<div><b>{n_miss}</b><span>misses, every one explained</span></div></dl>
-<div class="bar"><i class="m" style="width:{100*n_match/max(n_rows,1):.1f}%"></i><i class="n" style="width:{100*n_near/max(n_rows,1):.1f}%"></i><i class="x" style="width:{100*n_miss/max(n_rows,1):.1f}%"></i></div>
-<p class="key"><i style="background:var(--acc);margin-left:0"></i>match<i style="background:var(--near)"></i>near<i style="background:var(--miss)"></i>miss</p></div>
+<div><b>{n_miss}</b><span>misses, each with a stated cause</span></div>
+<div><b>{n_cod}</b><span>not comparable: covariate coded differently, likelihood matches</span></div></dl>
+<div class="bar"><i class="m" style="width:{100*n_match/max(n_rows,1):.1f}%"></i><i class="n" style="width:{100*n_near/max(n_rows,1):.1f}%"></i><i class="x" style="width:{100*n_miss/max(n_rows,1):.1f}%"></i><i class="c" style="width:{100*n_cod/max(n_rows,1):.1f}%"></i></div>
+<p class="key"><i style="background:var(--acc);margin-left:0"></i>match<i style="background:var(--near)"></i>near<i style="background:var(--miss)"></i>miss<i style="background:var(--mute)"></i>not comparable</p></div>
 </div></header>
 
 <section class="band"><div class="wrap">

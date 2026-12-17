@@ -1,0 +1,12 @@
+[
+ {"rows": "detected_alone | Fisher", "cause": "paper_error",
+  "note": "The paper says marten and fisher 'were each detected alone ... 96 times'. That holds for marten (96). For fisher the paper's own Table 1 gives 48 + 51 + 45 = 144 fisher detections, of which 50 were joint with marten, so fisher alone = 94, as eco gives; 50 + 510 + 96 + 94 = 750, the paper's total of occasions."},
+ {"rows": "aic | marten 2015 m5", "cause": "software_default",
+  "note": "The full year-3 model sits on a flat ridge (psi coefficients beyond +-40, SEs about 20-30: the land-cover proportions nearly separate the detected cells). With unmarked's default optimiser settings (BFGS, maxit 100) the AIC is 154.27; with maxit = 5000 it is 154.24, the published value; with a tighter tolerance it falls to 154.22. Every other Table 2 row matches with default settings, which we keep for all rows."},
+ {"rows": "aic | all nine fisher models (Table 3); waic | fisher m2", "cause": "software_default",
+  "note": "TABLE3_NOTE"},
+ {"rows": "gof_chisq | fisher m1", "cause": "software_default",
+  "note": "AICcmodavg mb.gof.test() on our colext fit gives an observed chi-square of 113.28 (seasons 24, 51, 39) against 114.19; the bootstrap p (0.084 with 1000 samples vs 0.09) and c-hat (1.41 vs 1.42) agree closely (unscored.csv). The small difference in the observed statistic is likely the same unmarked-version difference as Table 3 (the fitted values differ slightly: col(marten) -2.34 now vs -2.60 under unmarked 1.4.3), but this was not confirmed: AICcmodavg failed to simulate under 1.4.3."},
+ {"rows": "context (all rows match): Mixed grassland and Wetland coding in Tables 2 and 3", "cause": "unstated_choice",
+  "note": "Section 2.3 defines 'mixed shrub-herbaceous' as shrubs, scrubs, grassland and herbaceous, and 'wetland' as woody plus emergent herbaceous wetland. The deposit has separate Mixed, Shrub, Grass, WW and EHW columns. Of the five codings tried (Shrub+Grass; Mixed+Shrub+Grass; Mixed alone; each with WW+EHW or WW alone for wetland), only Mixed + Shrub + Grass with wetland = WW + EHW reproduces all 15 Table 2 AICs (14 to the printed digit); the text's definition (Shrub+Grass) misses 7 of 15. The deposit's DEA column (eco unit_dea_std) is a raw proportion, not a z-score."}
+]

@@ -37,8 +37,10 @@
   "family": "dynamic occupancy",
   "short": "Croose et al. 2019, Michigan mustelids",
   "doi": "10.1002/ece3.5097",
-  "status": "in progress",
-  "replaces": "kery_2010_crossbill_dynocc (AHM2 ch. 4, Bayesian): deferred to a later Bayesian round, not dropped"
+  "status": "done",
+  "replaces": "kery_2010_crossbill_dynocc (AHM2 ch. 4, Bayesian): deferred to a later Bayesian round, not dropped",
+  "url": "https://claude.ai/artifact/YJxLSt7mV6jTuNpdopATrt",
+  "slug": "fd8d0b4b-f0ad-4103-bcec-48e5580f488d"
  },
  {
   "n": 5,
@@ -96,7 +98,9 @@
   "family": "N-mixture + occupancy",
   "short": "Blount et al. 2025, Türkiye carnivores",
   "doi": "10.1371/journal.pone.0320768",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/JQ6qRNsNdpo4oU3gsZC21q",
+  "slug": "8ce50f4d-4bd7-4082-95ab-82011d8cc40c"
  },
  {
   "n": 11,

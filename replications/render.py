@@ -43,7 +43,7 @@ def bar(x):
     off = "" if abs(u) <= LIM else f' <b>{u:+.0f}</b>'
     return (f'<div class="pr v-{e(x["verdict"])}"><span class="pl">{e(x["param"])} <small>{e(x["model"])}</small></span>'
             f'<span class="tw"><span class="tr"><i class="zone"></i><i class="zero"></i><i class="our v-{e(x["verdict"])}" style="left:{pos:.2f}%"></i></span>'
-            f'<span class="tk"><span style="left:50%">{x["published"]:.{x["digits"]}f}</span>'
+            f'<span class="tk"><span style="left:0%">{x["published"] - LIM * 10 ** -x["digits"]:.{x["digits"]}f}</span><span style="left:50%">{x["published"]:.{x["digits"]}f}</span>'
             f'<span style="left:100%">{x["published"] + LIM * 10 ** -x["digits"]:.{x["digits"]}f}</span></span></span>'
             f'<span class="pv">{u:+.1f}{"" if x.get("diff_se") is None else f"<small>{x['diff_se']:+.1f} SE</small>"}</span></div>')
 probs = rows
@@ -122,6 +122,7 @@ tr.v-near td{{background:color-mix(in srgb,var(--near) 22%,transparent)}}
 tr.v-miss td{{background:color-mix(in srgb,var(--miss) 22%,transparent)}}
 tr.v-coding td{{background:color-mix(in srgb,var(--mute) 14%,transparent)}}tr.v-coding td b{{color:var(--mute)}}
 tr.v-near td b{{color:var(--near)}}tr.v-miss td b{{color:var(--miss)}}
+.call li{{overflow-wrap:anywhere}}
 .call{{margin:18px 0 6px;padding:14px 18px;background:color-mix(in srgb,var(--miss) 10%,var(--bg))}}
 .call.ok{{background:color-mix(in srgb,var(--acc) 10%,var(--bg))}}
 .call h2{{font-size:20px;margin:0 0 6px}}.call ul{{margin:0;padding-left:1.1em}}.call li{{margin:4px 0}}
@@ -144,7 +145,7 @@ a{{color:var(--acc)}}
 {callout}
 <p class="mute">{e(r.get("data_check", ""))}</p></div>
 <div><div class="chart">{"".join(bar(x) for x in probs)}</div>
-<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the value at the right edge (+5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge. The number at the right is the difference in digits; under it, where the paper prints an SE, the difference in published SEs.</p></div>
+<p class="key">Every scored number: refit minus published, in units of the last digit the paper prints. Under each track: the published value at the centre and the values at the edges (±5 digits). Inside the shaded band (±0.5) the refit rounds to the published value; the axis runs to ±5 and values beyond sit at the edge. The number at the right is the difference in digits; under it, where the paper prints an SE, the difference in published SEs.</p></div>
 </div></div></header>
 
 <section class="band"><div class="wrap two">

@@ -1,0 +1,325 @@
+{
+  "table": "blount_2025_neturkiye_carniv_count",
+  "paper": "Blount, J. D., Green, A. M., Chynoweth, M., Coban, E., Kusak, J. & Sekercioglu, C. H. (2025). Combining N-mixture and occupancy analysis offers a more complete picture of carnivore habitat use in Northeastern Turkiye. PLOS ONE 20(5), e0320768.",
+  "paper_doi": "10.1371/journal.pone.0320768",
+  "tier": "hard",
+  "family": "N-mixture / occupancy (Bayesian; raw summaries only)",
+  "eco_version": 27,
+  "engine": "none (no model refit: the paper's models are Bayesian, out of scope in the ML pilot); base R summaries",
+  "models": [
+    "raw data summaries"
+  ],
+  "authors_fit": "Multi-species N-mixture model (Poisson abundance, binomial detection with replicate-specific intercepts and an observation-level overdispersion random effect) and multi-species occupancy model, both with community hyperpriors, fit in JAGS via jagsUI (N-mixture: 3 chains x 200,000 iterations; occupancy: 3 x 400,000). Seven standardised site covariates, weekly occasions, 229 deployments at 151 sites.",
+  "we_fit": "No model fit (ML only in this pilot). Raw summaries from the eco table alone: deployments, sites (camera locations merged within 15 m by single linkage on eco coordinates), deployments per site, surveyed weeks x 7 as survey days, detections, deployment length, years, and nearest-neighbour distance between sites.",
+  "data_check": "The eco wolf and bear counts equal the deposited count matrices cell by cell under the build's row-order alignment. The alignment itself is doubtful: see gaps.json.",
+  "rows": [
+    {
+      "param": "n_sites",
+      "model": "raw",
+      "published": 151,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 148,
+      "ours_se": null,
+      "diff": -3,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "n_deployments",
+      "model": "raw",
+      "published": 229,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 216,
+      "ours_se": null,
+      "diff": -13,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "sites_sampled_4",
+      "model": "raw",
+      "published": 6,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 5,
+      "ours_se": null,
+      "diff": -1,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "sites_sampled_3",
+      "model": "raw",
+      "published": 10,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 10,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "sites_sampled_2",
+      "model": "raw",
+      "published": 28,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 33,
+      "ours_se": null,
+      "diff": 5,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "sites_sampled_1",
+      "model": "raw",
+      "published": 107,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 100,
+      "ours_se": null,
+      "diff": -7,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "survey_days",
+      "model": "raw",
+      "published": 25471,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 24780,
+      "ours_se": null,
+      "diff": -691,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "detections",
+      "model": "Bear",
+      "published": 688,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 637,
+      "ours_se": null,
+      "diff": -51,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "detections",
+      "model": "Wolf",
+      "published": 652,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 614,
+      "ours_se": null,
+      "diff": -38,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Results, Survey efforts"
+    },
+    {
+      "param": "deployment_days_mean",
+      "model": "raw",
+      "published": 111.2,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 114.72222222,
+      "ours_se": null,
+      "diff": 3.52222222,
+      "digits": 1,
+      "verdict": "miss",
+      "source": "Methods, Camera trap assays"
+    },
+    {
+      "param": "deployment_days_min",
+      "model": "raw",
+      "published": 1,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 7,
+      "ours_se": null,
+      "diff": 6,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Methods, Camera trap assays"
+    },
+    {
+      "param": "deployment_days_max",
+      "model": "raw",
+      "published": 728,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 728,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Methods, Camera trap assays"
+    },
+    {
+      "param": "first_year",
+      "model": "raw",
+      "published": 2010,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 2009,
+      "ours_se": null,
+      "diff": -1,
+      "digits": 0,
+      "verdict": "near",
+      "source": "Methods, Camera trap assays ('deployed between 2010 and 2023')"
+    },
+    {
+      "param": "last_year",
+      "model": "raw",
+      "published": 2023,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 2023,
+      "ours_se": null,
+      "diff": 0,
+      "digits": 0,
+      "verdict": "match",
+      "source": "Methods, Camera trap assays"
+    },
+    {
+      "param": "site_nn_dist_mean_m",
+      "model": "raw",
+      "published": 886,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 885.06313352,
+      "ours_se": null,
+      "diff": -0.93686648,
+      "digits": 0,
+      "verdict": "near",
+      "source": "Methods, Camera trap assays ('located at an average of 886 m ... from each other')"
+    },
+    {
+      "param": "site_nn_dist_min_m",
+      "model": "raw",
+      "published": 183,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 15.3217853,
+      "ours_se": null,
+      "diff": -167.6782147,
+      "digits": 0,
+      "verdict": "miss",
+      "source": "Methods, Camera trap assays"
+    },
+    {
+      "param": "site_nn_dist_max_m",
+      "model": "raw",
+      "published": 3745,
+      "published_se": null,
+      "diff_se": null,
+      "ours": 3745.8862232,
+      "ours_se": null,
+      "diff": 0.8862232,
+      "digits": 0,
+      "verdict": "near",
+      "source": "Methods, Camera trap assays"
+    }
+  ],
+  "overall": "miss",
+  "n_rows": 17,
+  "n_match": 3,
+  "n_coding": 0,
+  "coding": [],
+  "gap_causes": [
+    {
+      "rows": "n_deployments",
+      "cause": "eco_build",
+      "note": "eco has rows only for deployments with at least one surveyed week (E4): 216 of the deposit's 229 matrix rows; 13 rows are entirely NA. The paper counts 229. Its own deployments-per-site figures (6x4 + 10x3 + 28x2 + 107x1) sum to 217, not 229."
+    },
+    {
+      "rows": "n_sites; sites_sampled_1, sites_sampled_2, sites_sampled_4",
+      "cause": "eco_build",
+      "note": "Sites rebuilt from eco coordinates by merging locations within 15 m (single linkage, the paper's rule): 148 sites over the 216 eco deployments, sampled 1/2/3/4 times by 100/33/10/5 (sum 216). The paper's 151 sites (107/28/10/6) include locations of deployments eco has no rows for, and the paper's per-site counts sum to 217 deployments, so they cannot be exactly reconciled with 229 either. The eco build counts 157 distinct coordinate pairs over all 229 deposited rows."
+    },
+    {
+      "rows": "survey_days; deployment_days_mean; deployment_days_min",
+      "cause": "eco_build",
+      "note": "eco carries seven-day occasions, not days, so survey days are taken as 7 x surveyed weeks: 3,540 weeks = 24,780 days over 216 deployments (mean 114.7, min 7). The paper's mean 111.2 equals 25,471 / 229, i.e. it averages over all 229 deployments including the 13 with no surveyed week. Day-level effort (and a 1-day deployment) cannot be recovered from weekly occasions; the maximum (104 weeks = 728 days) matches."
+    },
+    {
+      "rows": "detections | Bear; detections | Wolf",
+      "cause": "eco_build",
+      "note": "The eco counts are the deposited weekly matrices summed: 637 bear and 614 wolf detections, against 688 and 652 in the paper. The deposit itself sums to these values (asserted in the build script), so the difference lies between the authors' detection records and their deposited matrices (possibly detections outside the retained deployments or weeks); eco reproduces the deposit exactly."
+    },
+    {
+      "rows": "first_year",
+      "cause": "other",
+      "note": "One eco deployment is dated 2009 (unit_year 2009; deployment id 176A_001_20.01.2009-27.01.2009); the paper says cameras were deployed from 2010. 'near' only because of the 1% tolerance on a calendar year."
+    },
+    {
+      "rows": "site_nn_dist_min_m",
+      "cause": "unstated_choice",
+      "note": "Read as the nearest-neighbour distance between sites. Mean (885 vs 886 m) and maximum (3,746 vs 3,745 m) agree; the minimum does not: after the 15-m merge two eco sites remain 15.3 m apart, while the paper's minimum is 183 m. The paper does not say how the distances were computed or over which set of locations."
+    },
+    {
+      "rows": "none scored (affects every covariate model of this table)",
+      "cause": "eco_build",
+      "note": "The deposited count matrices and the covariate sheet share no ids; the build aligns them by row order. The covariate sheet's deployment_id carries each deployment's start and end dates, and the sheet is sorted by that span (Spearman 0.92 between row and span). The matrices do not follow it: over the 172 deployments with a parseable span and at least one surveyed week, surveyed weeks equal ceiling(span / 7) in only 13, and Spearman(span, weeks) is 0.28. The matrix row with 104 surveyed weeks (the paper's 728-day deployment) sits on a sheet row whose id spans 86 days; the sheet row spanning 729 days has 9 surveyed weeks; the 13 all-NA matrix rows sit on sheet rows spanning 2, 13, 16, 16, ?, 13, 21, 22, 40, ?, 86, 89, 83 days. So the unit ids and every unit_ covariate in this eco table may be attached to the wrong detection histories. No scored row here uses covariates, but any covariate model fit to this table (and to blount_2025_neturkiye_lynx_occ, built the same way) is suspect until the order is confirmed with the authors."
+    }
+  ],
+  "unscored": [],
+  "excluded": [
+    {
+      "what": "N-mixture expected count per species with 95% CI (bears 2.94, wolves 2.20, lynx 1.06) and replicate-specific detection probabilities (12 values with CIs)",
+      "source": "Table 2; Results, Abundance and detection probability; Fig 2; Fig 3",
+      "reason": "Bayesian (JAGS/MCMC): out of scope in the ML pilot"
+    },
+    {
+      "what": "Occupancy site-use probability per species (0.96, 0.86, 0.57; 0.91 for bears in Model comparison) and replicate-specific detection probabilities (12 values with CIs; ranges 0.09-0.18, 0.08-0.17, 0.06-0.16)",
+      "source": "Table 2; Results, Occupancy model; Model comparison; Fig 2; Fig 3",
+      "reason": "Bayesian (JAGS/MCMC): out of scope in the ML pilot"
+    },
+    {
+      "what": "Bayesian p-values (0.65 N-mixture, 0.49 occupancy), C-hat 0.97, Gelman-Rubin mean/max (1, 1.07; 1.0, 1.04)",
+      "source": "Results, Fit; Occupancy model",
+      "reason": "Bayesian (JAGS/MCMC): out of scope in the ML pilot"
+    },
+    {
+      "what": "Community and species covariate effects (posterior means, e.g. 0.47, 0.24, 0.34, -0.35, 0.42, 0.21, 0.19, 0.38, -0.43, -0.36, 0.28, 0.66, 0.50, 1.33, -0.08, -0.3, -0.09, -0.32, 0.23, 0.13, -0.13, 0.38, -0.31, -0.40) and counts of significant results (10, 10, 6, 2)",
+      "source": "Results, Community effects; Habitat Use; Model comparison; Figs 4-6; Tables S1-S4",
+      "reason": "Bayesian (JAGS/MCMC): out of scope in the ML pilot"
+    },
+    {
+      "what": "Lynx detections 190 and the three-species total 1,530",
+      "source": "Results, Survey efforts",
+      "reason": "lynx counts are not in eco: the deposited Lynx.Count file (215 x 472, no ids) cannot be aligned to the deployments and was not shipped; the sibling table blount_2025_neturkiye_lynx_occ carries lynx 0/1 weeks only (128 detection-weeks)"
+    },
+    {
+      "what": "Covariate correlation threshold |r| > .7 and which covariates were correlated (ruggedness, 1 km and 10 km forest cover)",
+      "source": "Methods, Covariate selection",
+      "reason": "ruggedness and 1 km / 10 km forest cover are not in the deposit or the eco table"
+    },
+    {
+      "what": "Independence intervals (30 min wolf, 10 min bear), 7-day occasion length, camera heights (3, 1.5, 0.3 m), 2 km2 grid cells, 15 m merge distance, cap of four deployments per site",
+      "source": "Methods, Camera trap assays",
+      "reason": "design settings, not outputs of the data; the 7-day occasions and 15-m merge are used in the scored rows"
+    },
+    {
+      "what": "Study area facts: ~550 km2, park area 225.2 km2, 22.07% / 49.69 km2 forested, 328.38 km2 forest, elevation 1,900-3,120 m, climate, town population, wolf density 3.0 per 100 km2 (1.2-6.4), 28 wolves, 59 and 91 bears, lynx 2.1 per 100 km2, wolf home ranges",
+      "source": "Methods, Study site; Discussion",
+      "reason": "describe the study area or cite other studies, not this deposit"
+    }
+  ],
+  "run_date": "2026-12-17",
+  "r_version": "R version 4.6.1 (2026-06-24)"
+}

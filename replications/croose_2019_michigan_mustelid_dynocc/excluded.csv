@@ -1,0 +1,5 @@
+what,source,reason
+"Temporal overlap Delta4 2013-2015 and by year, with bootstrap CIs (0.81, 0.73, 0.76, 0.82 and intervals)",Table 4; Results section 3.2; Figure 2,"needs the photo date-times (Temporal data sheet), which the eco table does not ship (notShipped: temporal_data)"
+Marten dynamic-model GOF chi-square 85.09,Section 3.1,"the marten dynamic model is not specified anywhere in the paper (no covariates, no table), so it cannot be refit"
+Maps of predicted marten and fisher occupancy by cell and year,Figure 1,"graphic only, no printed numbers"
+"Study-area land cover percentages (deciduous 38%, woody wetlands 29%, ...), climate figures, body masses",Section 2.1; Introduction,"describe the whole 400-km2 study area or cite literature, not the 64 surveyed cells"

@@ -1,0 +1,16 @@
+[
+ {"rows": "n_deployments", "cause": "eco_build",
+  "note": "eco has rows only for deployments with at least one surveyed week (E4): 216 of the deposit's 229 matrix rows; 13 rows are entirely NA. The paper counts 229. Its own deployments-per-site figures (6x4 + 10x3 + 28x2 + 107x1) sum to 217, not 229."},
+ {"rows": "n_sites; sites_sampled_1, sites_sampled_2, sites_sampled_4", "cause": "eco_build",
+  "note": "Sites rebuilt from eco coordinates by merging locations within 15 m (single linkage, the paper's rule): 148 sites over the 216 eco deployments, sampled 1/2/3/4 times by 100/33/10/5 (sum 216). The paper's 151 sites (107/28/10/6) include locations of deployments eco has no rows for, and the paper's per-site counts sum to 217 deployments, so they cannot be exactly reconciled with 229 either. The eco build counts 157 distinct coordinate pairs over all 229 deposited rows."},
+ {"rows": "survey_days; deployment_days_mean; deployment_days_min", "cause": "eco_build",
+  "note": "eco carries seven-day occasions, not days, so survey days are taken as 7 x surveyed weeks: 3,540 weeks = 24,780 days over 216 deployments (mean 114.7, min 7). The paper's mean 111.2 equals 25,471 / 229, i.e. it averages over all 229 deployments including the 13 with no surveyed week. Day-level effort (and a 1-day deployment) cannot be recovered from weekly occasions; the maximum (104 weeks = 728 days) matches."},
+ {"rows": "detections | Bear; detections | Wolf", "cause": "eco_build",
+  "note": "The eco counts are the deposited weekly matrices summed: 637 bear and 614 wolf detections, against 688 and 652 in the paper. The deposit itself sums to these values (asserted in the build script), so the difference lies between the authors' detection records and their deposited matrices (possibly detections outside the retained deployments or weeks); eco reproduces the deposit exactly."},
+ {"rows": "first_year", "cause": "other",
+  "note": "One eco deployment is dated 2009 (unit_year 2009; deployment id 176A_001_20.01.2009-27.01.2009); the paper says cameras were deployed from 2010. 'near' only because of the 1% tolerance on a calendar year."},
+ {"rows": "site_nn_dist_min_m", "cause": "unstated_choice",
+  "note": "Read as the nearest-neighbour distance between sites. Mean (885 vs 886 m) and maximum (3,746 vs 3,745 m) agree; the minimum does not: after the 15-m merge two eco sites remain 15.3 m apart, while the paper's minimum is 183 m. The paper does not say how the distances were computed or over which set of locations."},
+ {"rows": "none scored (affects every covariate model of this table)", "cause": "eco_build",
+  "note": "ALIGNMENT_NOTE"}
+]
