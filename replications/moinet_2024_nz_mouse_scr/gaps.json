@@ -1,0 +1,37 @@
+[
+ {
+  "rows": "trap_nights | A3 Grid1, A3 Grid2 and total; loglik, aic, aicc | all 13 models (Table 3); daicc | 9 models",
+  "cause": "eco_build",
+  "note": "The eco table gives session A3 (spring 2017, the deposit's session 4) ten trapping nights per grid, where the paper's Table 1 prints 432 trap nights for each of its grids (36 traps x 12 nights) and the authors' own script sets noccasions = c(10,10,10,10,12,12,12,12), that is 12 nights for session 4. The build script's session table assigns 10 nights to deposit session 4 and 12 to session 5, swapping the two: __periods reads nights = 10 for period 3 and 12 for period 4. No capture is lost (no mouse was caught on night 11 or 12 of that session, which is why the build's assertion night <= nights passed), but 2 of 12 nights of survey effort are missing from both grids, so every likelihood is computed over the wrong survey set. Refitting the same models with 12 nights in that session, on the same eco data otherwise, reproduces the published numbers exactly: model a1 gives logLik -1362.1162, AIC 2746.2320, AICc 2747.4430 against the printed -1362.12, 2746.23, 2747.44, and model b1 gives -1349.5480, 2733.0960, 2735.9830 against -1349.55, 2733.09, 2735.98. With eco as shipped the same models give -1360.26 / 2742.52 / 2743.73 and -1347.22 / 2728.44 / 2731.33. All 13 npar values match, the top model of each panel is the same as printed (every daicc = 0 row matches), and no logLik, AIC or AICc row is off by more than 0.2 per cent, which is why they score as near rather than miss."
+ },
+ {
+  "rows": "detections, animals, adults, phase_I_only, not_sampled | A3 Grid1 and total; chisq and p | age x phase; t, df and p | first capture: phase I only vs both; t, df and p | first capture: age",
+  "cause": "data_subset",
+  "note": "The paper's Table 1 counts 345 captures of 231 mice, 12 captures of 11 animals in A3 Grid1; the Dryad deposit holds 344 captures of 230 mice, 11 of 10 in A3 Grid1, and the eco table equals the deposit row for row (data check). The missing animal is the mouse the Results describe as preyed upon by a weasel in a trap in spring 2017, 'counted in the capture history' but with sex and Leptospira status unknown: the deposit does not carry it. It was an adult caught in phase I only and not sampled, which is exactly the set of Table 1 columns that are short by one, and it also shifts the statistics computed over all mice: the age-by-phase chi-square is 2.851 (p = 0.240) over 230 mice against the printed 3.05 (p = 0.22), and the t test of first capture for phase I only against both phases has 93.00 degrees of freedom against 94.08, with t = -0.263 against -0.43 (one extra phase-I-only mouse caught early in the session moves t in the printed direction). The sex-by-phase test matches exactly, because that mouse's sex is unknown and the paper could not have used it there either."
+ },
+ {
+  "rows": "culture_tested, culture_pct, culture_ci_low, culture_ci_high | A1",
+  "cause": "paper_error",
+  "note": "Table 2 gives culture 10/24 for A1 (spring 2016), but Table 1 of the same paper counts 23 mice tested by culture and/or PCR in that session (10 on Grid1, 13 on Grid2), and 22 by MAT. The eco table agrees with Table 1: 24 mice sampled, 23 with a culture result, 10 of them positive, so 43.5 per cent [23.2, 65.5] against the printed 42 per cent [22, 63]. The numerator matches; only the denominator and the three numbers derived from it differ, and Table 2's denominator of 24 exceeds the number its own Table 1 reports as tested."
+ },
+ {
+  "rows": "chisq and p | seropositivity x phase (both vs II only)",
+  "cause": "unstated_choice",
+  "note": "The paper does not say whether its 2x2 chi-square tests use Yates's continuity correction. We use R's default (corrected) throughout. Four of the five printed 2x2 tests match that choice to the printed digits (seropositivity by age 9.625 against 9.63, shedding by age 8.534 against 8.53, seropositivity by sex 0.0000 against 7.71e-31, shedding by sex 0.0099 against 0.0099); the fifth, seropositivity by phase, matches only without the correction: on the same counts (24/48 and 42/130, both reproduced from eco) the corrected statistic is 3.9756 (p = 0.0462) and the uncorrected is 4.7034 (p = 0.0301), against the printed 4.70 (p = 0.030). The paper therefore mixes the two conventions; we keep one convention for every row."
+ },
+ {
+  "rows": "t | first capture: shedding, first capture: seropositivity",
+  "cause": "unstated_choice",
+  "note": "These t statistics match in magnitude and differ only in sign: the paper prints t = 0.23 for shedders against non-shedders and t = -2.91 for seropositive against seronegative mice, with group means 5.4 and 6.6 nights which we reproduce exactly (5.4 and 6.6, SD 2.7 and 2.7). The group order is not stated for every test, so replicate.R now orders each comparison as the text names it (shedders first, seropositive first); both rows then match. No scored row depends on the sign convention any more; this note records the choice."
+ },
+ {
+  "rows": "g0, g0_lcl, g0_ucl | Table 4 (96 rows); sigma, area_ha, area_lcl, area_ucl | Table 5 (64 rows); density_min, density_max | d1",
+  "cause": "software_default",
+  "note": "The estimates of the top shedding hybrid mixture model (d1) are close to but not equal to Tables 4 and 5: g0 agrees to the printed three decimals in 38 of 96 rows and sigma to about one to five per cent (worst in the sparsest session, A1 Grid2 with 22 captures of 17 mice: 29.6 against 32.31). Two causes separate cleanly. The missing two nights (see the first gap) account for part of it, but not all: refitting d1 with 12 nights in session A3 still gives g0 0.034 against 0.036 and sigma 15.8 against 15.56 for A1 Grid1, and session densities of 4.41 to 63.2 mice per hectare against the printed 3.6 to 56 (eco as shipped gives 6.17 to 63.1). The rest is the fit itself: the corrected d1 reaches logLik -1455.3122 against the paper's -1455.39, that is a slightly higher likelihood than the published fit, so secr 5.6.1 is finding a marginally better optimum on a flat surface than secr 3.2.0 did, and the parameter estimates shift with it. (The paper itself notes a limitation of hybrid mixtures in secr 3.2.0.) Accordingly nothing here points to the eco detections, which the data check shows equal the deposit; shedder densities are also derived here as derived(d1, groups = 'cultpcr'), as the authors' script does, and the paper does not say how Figure 3's totals were derived."
+ },
+ {
+  "rows": "context (all rows): the mask",
+  "cause": "unstated_choice",
+  "note": "eco ships no habitat mask, and neither the paper nor the authors' deposited script specifies one: the script calls secr.fit() without a mask or buffer argument, so secr's own default applies (buffer 100 m around the traps, nx = 64). We do the same, over the eco trap coordinates. The likelihood, and so every AIC in Table 3, depends on that mask, so this is a shared assumption rather than a reconstruction: no printed number in the paper would let us check it."
+ }
+]

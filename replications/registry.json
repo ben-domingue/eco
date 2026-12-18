@@ -187,7 +187,10 @@
   "family": "SCR",
   "short": "Moinet et al. 2024, house mice",
   "doi": "10.1111/1365-2664.14714",
-  "status": "in progress"
+  "status": "done",
+  "url": "https://claude.ai/artifact/JGnZ4kL9zNsnMqSSjRNcEe",
+  "slug": "8bdf9632-3684-4e7e-8c99-f06f819688cb",
+  "artifact_version": "1797563287-cb82"
  },
  {
   "n": 17,

@@ -1,0 +1,489 @@
+param,model,published,published_se,source
+g0,d1 | A1 Grid1 Adult Non-shedder,0.036,,Table 4
+g0_lcl,d1 | A1 Grid1 Adult Non-shedder,0.009,,Table 4
+g0_ucl,d1 | A1 Grid1 Adult Non-shedder,0.127,,Table 4
+g0,d1 | A1 Grid1 Adult Shedder,0.016,,Table 4
+g0_lcl,d1 | A1 Grid1 Adult Shedder,0.005,,Table 4
+g0_ucl,d1 | A1 Grid1 Adult Shedder,0.051,,Table 4
+g0,d1 | A1 Grid1 Juvenile Non-shedder,0.015,,Table 4
+g0_lcl,d1 | A1 Grid1 Juvenile Non-shedder,0.004,,Table 4
+g0_ucl,d1 | A1 Grid1 Juvenile Non-shedder,0.056,,Table 4
+g0,d1 | A1 Grid1 Juvenile Shedder,0.007,,Table 4
+g0_lcl,d1 | A1 Grid1 Juvenile Shedder,0.002,,Table 4
+g0_ucl,d1 | A1 Grid1 Juvenile Shedder,0.022,,Table 4
+g0,d1 | A1 Grid2 Adult Non-shedder,0.012,,Table 4
+g0_lcl,d1 | A1 Grid2 Adult Non-shedder,0.003,,Table 4
+g0_ucl,d1 | A1 Grid2 Adult Non-shedder,0.051,,Table 4
+g0,d1 | A1 Grid2 Adult Shedder,0.005,,Table 4
+g0_lcl,d1 | A1 Grid2 Adult Shedder,0.001,,Table 4
+g0_ucl,d1 | A1 Grid2 Adult Shedder,0.02,,Table 4
+g0,d1 | A1 Grid2 Juvenile Non-shedder,0.005,,Table 4
+g0_lcl,d1 | A1 Grid2 Juvenile Non-shedder,0.001,,Table 4
+g0_ucl,d1 | A1 Grid2 Juvenile Non-shedder,0.022,,Table 4
+g0,d1 | A1 Grid2 Juvenile Shedder,0.002,,Table 4
+g0_lcl,d1 | A1 Grid2 Juvenile Shedder,0.001,,Table 4
+g0_ucl,d1 | A1 Grid2 Juvenile Shedder,0.009,,Table 4
+g0,d1 | A2 Grid1 Adult Non-shedder,0.128,,Table 4
+g0_lcl,d1 | A2 Grid1 Adult Non-shedder,0.072,,Table 4
+g0_ucl,d1 | A2 Grid1 Adult Non-shedder,0.216,,Table 4
+g0,d1 | A2 Grid1 Adult Shedder,0.061,,Table 4
+g0_lcl,d1 | A2 Grid1 Adult Shedder,0.034,,Table 4
+g0_ucl,d1 | A2 Grid1 Adult Shedder,0.108,,Table 4
+g0,d1 | A2 Grid1 Juvenile Non-shedder,0.056,,Table 4
+g0_lcl,d1 | A2 Grid1 Juvenile Non-shedder,0.029,,Table 4
+g0_ucl,d1 | A2 Grid1 Juvenile Non-shedder,0.105,,Table 4
+g0,d1 | A2 Grid1 Juvenile Shedder,0.026,,Table 4
+g0_lcl,d1 | A2 Grid1 Juvenile Shedder,0.013,,Table 4
+g0_ucl,d1 | A2 Grid1 Juvenile Shedder,0.051,,Table 4
+g0,d1 | A2 Grid2 Adult Non-shedder,0.146,,Table 4
+g0_lcl,d1 | A2 Grid2 Adult Non-shedder,0.086,,Table 4
+g0_ucl,d1 | A2 Grid2 Adult Non-shedder,0.236,,Table 4
+g0,d1 | A2 Grid2 Adult Shedder,0.07,,Table 4
+g0_lcl,d1 | A2 Grid2 Adult Shedder,0.035,,Table 4
+g0_ucl,d1 | A2 Grid2 Adult Shedder,0.138,,Table 4
+g0,d1 | A2 Grid2 Juvenile Non-shedder,0.064,,Table 4
+g0_lcl,d1 | A2 Grid2 Juvenile Non-shedder,0.037,,Table 4
+g0_ucl,d1 | A2 Grid2 Juvenile Non-shedder,0.109,,Table 4
+g0,d1 | A2 Grid2 Juvenile Shedder,0.03,,Table 4
+g0_lcl,d1 | A2 Grid2 Juvenile Shedder,0.014,,Table 4
+g0_ucl,d1 | A2 Grid2 Juvenile Shedder,0.062,,Table 4
+g0,d1 | A3 Grid1 Adult Non-shedder,0.014,,Table 4
+g0_lcl,d1 | A3 Grid1 Adult Non-shedder,0.002,,Table 4
+g0_ucl,d1 | A3 Grid1 Adult Non-shedder,0.106,,Table 4
+g0,d1 | A3 Grid1 Adult Shedder,0.006,,Table 4
+g0_lcl,d1 | A3 Grid1 Adult Shedder,0.001,,Table 4
+g0_ucl,d1 | A3 Grid1 Adult Shedder,0.052,,Table 4
+g0,d1 | A3 Grid1 Juvenile Non-shedder,0.006,,Table 4
+g0_lcl,d1 | A3 Grid1 Juvenile Non-shedder,0.001,,Table 4
+g0_ucl,d1 | A3 Grid1 Juvenile Non-shedder,0.048,,Table 4
+g0,d1 | A3 Grid1 Juvenile Shedder,0.002,,Table 4
+g0_lcl,d1 | A3 Grid1 Juvenile Shedder,0,,Table 4
+g0_ucl,d1 | A3 Grid1 Juvenile Shedder,0.023,,Table 4
+g0,d1 | A3 Grid2 Adult Non-shedder,0.241,,Table 4
+g0_lcl,d1 | A3 Grid2 Adult Non-shedder,0.096,,Table 4
+g0_ucl,d1 | A3 Grid2 Adult Non-shedder,0.487,,Table 4
+g0,d1 | A3 Grid2 Adult Shedder,0.124,,Table 4
+g0_lcl,d1 | A3 Grid2 Adult Shedder,0.058,,Table 4
+g0_ucl,d1 | A3 Grid2 Adult Shedder,0.245,,Table 4
+g0,d1 | A3 Grid2 Juvenile Non-shedder,0.114,,Table 4
+g0_lcl,d1 | A3 Grid2 Juvenile Non-shedder,0.042,,Table 4
+g0_ucl,d1 | A3 Grid2 Juvenile Non-shedder,0.273,,Table 4
+g0,d1 | A3 Grid2 Juvenile Shedder,0.054,,Table 4
+g0_lcl,d1 | A3 Grid2 Juvenile Shedder,0.024,,Table 4
+g0_ucl,d1 | A3 Grid2 Juvenile Shedder,0.117,,Table 4
+g0,d1 | A4 Grid1 Adult Non-shedder,0.044,,Table 4
+g0_lcl,d1 | A4 Grid1 Adult Non-shedder,0.018,,Table 4
+g0_ucl,d1 | A4 Grid1 Adult Non-shedder,0.104,,Table 4
+g0,d1 | A4 Grid1 Adult Shedder,0.02,,Table 4
+g0_lcl,d1 | A4 Grid1 Adult Shedder,0.007,,Table 4
+g0_ucl,d1 | A4 Grid1 Adult Shedder,0.052,,Table 4
+g0,d1 | A4 Grid1 Juvenile Non-shedder,0.018,,Table 4
+g0_lcl,d1 | A4 Grid1 Juvenile Non-shedder,0.007,,Table 4
+g0_ucl,d1 | A4 Grid1 Juvenile Non-shedder,0.047,,Table 4
+g0,d1 | A4 Grid1 Juvenile Shedder,0.008,,Table 4
+g0_lcl,d1 | A4 Grid1 Juvenile Shedder,0.003,,Table 4
+g0_ucl,d1 | A4 Grid1 Juvenile Shedder,0.024,,Table 4
+g0,d1 | A4 Grid2 Adult Non-shedder,0.038,,Table 4
+g0_lcl,d1 | A4 Grid2 Adult Non-shedder,0.015,,Table 4
+g0_ucl,d1 | A4 Grid2 Adult Non-shedder,0.089,,Table 4
+g0,d1 | A4 Grid2 Adult Shedder,0.017,,Table 4
+g0_lcl,d1 | A4 Grid2 Adult Shedder,0.006,,Table 4
+g0_ucl,d1 | A4 Grid2 Adult Shedder,0.044,,Table 4
+g0,d1 | A4 Grid2 Juvenile Non-shedder,0.015,,Table 4
+g0_lcl,d1 | A4 Grid2 Juvenile Non-shedder,0.006,,Table 4
+g0_ucl,d1 | A4 Grid2 Juvenile Non-shedder,0.039,,Table 4
+g0,d1 | A4 Grid2 Juvenile Shedder,0.007,,Table 4
+g0_lcl,d1 | A4 Grid2 Juvenile Shedder,0.002,,Table 4
+g0_ucl,d1 | A4 Grid2 Juvenile Shedder,0.02,,Table 4
+sigma,d1 | A1 Grid1 Non-shedder,15.56,,Table 5
+area_ha,d1 | A1 Grid1 Non-shedder,0.46,,Table 5
+area_lcl,d1 | A1 Grid1 Non-shedder,0.07,,Table 5
+area_ucl,d1 | A1 Grid1 Non-shedder,2.91,,Table 5
+sigma,d1 | A1 Grid1 Shedder,36.93,,Table 5
+area_ha,d1 | A1 Grid1 Shedder,2.57,,Table 5
+area_lcl,d1 | A1 Grid1 Shedder,0.53,,Table 5
+area_ucl,d1 | A1 Grid1 Shedder,12.41,,Table 5
+sigma,d1 | A1 Grid2 Non-shedder,32.31,,Table 5
+area_ha,d1 | A1 Grid2 Non-shedder,1.97,,Table 5
+area_lcl,d1 | A1 Grid2 Non-shedder,0.11,,Table 5
+area_ucl,d1 | A1 Grid2 Non-shedder,34.14,,Table 5
+sigma,d1 | A1 Grid2 Shedder,76.68,,Table 5
+area_ha,d1 | A1 Grid2 Shedder,11.09,,Table 5
+area_lcl,d1 | A1 Grid2 Shedder,0.68,,Table 5
+area_ucl,d1 | A1 Grid2 Shedder,179.60,,Table 5
+sigma,d1 | A2 Grid1 Non-shedder,9.02,,Table 5
+area_ha,d1 | A2 Grid1 Non-shedder,0.15,,Table 5
+area_lcl,d1 | A2 Grid1 Non-shedder,0.07,,Table 5
+area_ucl,d1 | A2 Grid1 Non-shedder,0.33,,Table 5
+sigma,d1 | A2 Grid1 Shedder,21.41,,Table 5
+area_ha,d1 | A2 Grid1 Shedder,0.86,,Table 5
+area_lcl,d1 | A2 Grid1 Shedder,0.51,,Table 5
+area_ucl,d1 | A2 Grid1 Shedder,1.46,,Table 5
+sigma,d1 | A2 Grid2 Non-shedder,8.33,,Table 5
+area_ha,d1 | A2 Grid2 Non-shedder,0.13,,Table 5
+area_lcl,d1 | A2 Grid2 Non-shedder,0.08,,Table 5
+area_ucl,d1 | A2 Grid2 Non-shedder,0.20,,Table 5
+sigma,d1 | A2 Grid2 Shedder,19.77,,Table 5
+area_ha,d1 | A2 Grid2 Shedder,0.74,,Table 5
+area_lcl,d1 | A2 Grid2 Shedder,0.25,,Table 5
+area_ucl,d1 | A2 Grid2 Shedder,2.16,,Table 5
+sigma,d1 | A3 Grid1 Non-shedder,23.25,,Table 5
+area_ha,d1 | A3 Grid1 Non-shedder,1.02,,Table 5
+area_lcl,d1 | A3 Grid1 Non-shedder,0.09,,Table 5
+area_ucl,d1 | A3 Grid1 Non-shedder,11.71,,Table 5
+sigma,d1 | A3 Grid1 Shedder,55.18,,Table 5
+area_ha,d1 | A3 Grid1 Shedder,5.74,,Table 5
+area_lcl,d1 | A3 Grid1 Shedder,0.41,,Table 5
+area_ucl,d1 | A3 Grid1 Shedder,79.94,,Table 5
+sigma,d1 | A3 Grid2 Non-shedder,9.37,,Table 5
+area_ha,d1 | A3 Grid2 Non-shedder,0.17,,Table 5
+area_lcl,d1 | A3 Grid2 Non-shedder,0.04,,Table 5
+area_ucl,d1 | A3 Grid2 Non-shedder,0.65,,Table 5
+sigma,d1 | A3 Grid2 Shedder,22.24,,Table 5
+area_ha,d1 | A3 Grid2 Shedder,0.93,,Table 5
+area_lcl,d1 | A3 Grid2 Shedder,0.35,,Table 5
+area_ucl,d1 | A3 Grid2 Shedder,2.50,,Table 5
+sigma,d1 | A4 Grid1 Non-shedder,12.11,,Table 5
+area_ha,d1 | A4 Grid1 Non-shedder,0.28,,Table 5
+area_lcl,d1 | A4 Grid1 Non-shedder,0.10,,Table 5
+area_ucl,d1 | A4 Grid1 Non-shedder,0.76,,Table 5
+sigma,d1 | A4 Grid1 Shedder,28.74,,Table 5
+area_ha,d1 | A4 Grid1 Shedder,1.56,,Table 5
+area_lcl,d1 | A4 Grid1 Shedder,0.39,,Table 5
+area_ucl,d1 | A4 Grid1 Shedder,6.26,,Table 5
+sigma,d1 | A4 Grid2 Non-shedder,14.69,,Table 5
+area_ha,d1 | A4 Grid2 Non-shedder,0.41,,Table 5
+area_lcl,d1 | A4 Grid2 Non-shedder,0.14,,Table 5
+area_ucl,d1 | A4 Grid2 Non-shedder,1.16,,Table 5
+sigma,d1 | A4 Grid2 Shedder,34.87,,Table 5
+area_ha,d1 | A4 Grid2 Shedder,2.29,,Table 5
+area_lcl,d1 | A4 Grid2 Shedder,0.56,,Table 5
+area_ucl,d1 | A4 Grid2 Shedder,9.47,,Table 5
+npar,a1: g0~year sigma~session,11,,Table 3
+loglik,a1: g0~year sigma~session,-1362.12,,Table 3
+aic,a1: g0~year sigma~session,2746.23,,Table 3
+aicc,a1: g0~year sigma~session,2747.44,,Table 3
+daicc,a1: g0~year sigma~session,0.00,,Table 3
+npar,a2: g0~session sigma~session,16,,Table 3
+loglik,a2: g0~session sigma~session,-1357.28,,Table 3
+aic,a2: g0~session sigma~session,2746.56,,Table 3
+aicc,a2: g0~session sigma~session,2749.11,,Table 3
+daicc,a2: g0~session sigma~session,1.67,,Table 3
+npar,a3: g0~season+year sigma~session,12,,Table 3
+loglik,a3: g0~season+year sigma~session,-1362.11,,Table 3
+aic,a3: g0~season+year sigma~session,2748.22,,Table 3
+aicc,a3: g0~season+year sigma~session,2749.66,,Table 3
+daicc,a3: g0~season+year sigma~session,2.22,,Table 3
+npar,b1: g0~session+age sigma~session,17,,Table 3
+loglik,b1: g0~session+age sigma~session,-1349.55,,Table 3
+aic,b1: g0~session+age sigma~session,2733.09,,Table 3
+aicc,b1: g0~session+age sigma~session,2735.98,,Table 3
+daicc,b1: g0~session+age sigma~session,0.00,,Table 3
+npar,b2: g0~session+age sigma~session+age,18,,Table 3
+loglik,b2: g0~session+age sigma~session+age,-1348.96,,Table 3
+aic,b2: g0~session+age sigma~session+age,2733.92,,Table 3
+aicc,b2: g0~session+age sigma~session+age,2737.16,,Table 3
+daicc,b2: g0~session+age sigma~session+age,1.18,,Table 3
+npar,b3: g0~year+age sigma~session,12,,Table 3
+loglik,b3: g0~year+age sigma~session,-1355.96,,Table 3
+aic,b3: g0~year+age sigma~session,2735.92,,Table 3
+aicc,b3: g0~year+age sigma~session,2737.36,,Table 3
+daicc,b3: g0~year+age sigma~session,1.38,,Table 3
+npar,c1: ballum: g0~session+age sigma~session+h2 pmix~ts,22,,Table 3
+loglik,c1: ballum: g0~session+age sigma~session+h2 pmix~ts,-1443.26,,Table 3
+aic,c1: ballum: g0~session+age sigma~session+h2 pmix~ts,2930.52,,Table 3
+aicc,c1: ballum: g0~session+age sigma~session+h2 pmix~ts,2935.40,,Table 3
+daicc,c1: ballum: g0~session+age sigma~session+h2 pmix~ts,0.00,,Table 3
+npar,c2: ballum: g0~session+age+h2 sigma~session+h2 pmix~ts,23,,Table 3
+loglik,c2: ballum: g0~session+age+h2 sigma~session+h2 pmix~ts,-1442.75,,Table 3
+aic,c2: ballum: g0~session+age+h2 sigma~session+h2 pmix~ts,2931.49,,Table 3
+aicc,c2: ballum: g0~session+age+h2 sigma~session+h2 pmix~ts,2936.85,,Table 3
+daicc,c2: ballum: g0~session+age+h2 sigma~session+h2 pmix~ts,1.45,,Table 3
+npar,c3: ballum: g0~year+age sigma~session+h2 pmix~ts,17,,Table 3
+loglik,c3: ballum: g0~year+age sigma~session+h2 pmix~ts,-1450.37,,Table 3
+aic,c3: ballum: g0~year+age sigma~session+h2 pmix~ts,2934.73,,Table 3
+aicc,c3: ballum: g0~year+age sigma~session+h2 pmix~ts,2937.62,,Table 3
+daicc,c3: ballum: g0~year+age sigma~session+h2 pmix~ts,2.22,,Table 3
+npar,d1: shedder: g0~session+age+h2 sigma~session+h2 pmix~ts,23,,Table 3
+loglik,d1: shedder: g0~session+age+h2 sigma~session+h2 pmix~ts,-1455.39,,Table 3
+aic,d1: shedder: g0~session+age+h2 sigma~session+h2 pmix~ts,2956.78,,Table 3
+aicc,d1: shedder: g0~session+age+h2 sigma~session+h2 pmix~ts,2962.14,,Table 3
+daicc,d1: shedder: g0~session+age+h2 sigma~session+h2 pmix~ts,0.00,,Table 3
+npar,d2: shedder: g0~year+age+h2 sigma~session+h2 pmix~ts,18,,Table 3
+loglik,d2: shedder: g0~year+age+h2 sigma~session+h2 pmix~ts,-1461.96,,Table 3
+aic,d2: shedder: g0~year+age+h2 sigma~session+h2 pmix~ts,2959.91,,Table 3
+aicc,d2: shedder: g0~year+age+h2 sigma~session+h2 pmix~ts,2963.16,,Table 3
+daicc,d2: shedder: g0~year+age+h2 sigma~session+h2 pmix~ts,1.01,,Table 3
+npar,d3: shedder: g0~year+age sigma~session+h2 pmix~ts,17,,Table 3
+loglik,d3: shedder: g0~year+age sigma~session+h2 pmix~ts,-1463.75,,Table 3
+aic,d3: shedder: g0~year+age sigma~session+h2 pmix~ts,2961.49,,Table 3
+aicc,d3: shedder: g0~year+age sigma~session+h2 pmix~ts,2964.38,,Table 3
+daicc,d3: shedder: g0~year+age sigma~session+h2 pmix~ts,2.24,,Table 3
+npar,d4: shedder: g0~session+age sigma~session+h2 pmix~ts,22,,Table 3
+loglik,d4: shedder: g0~session+age sigma~session+h2 pmix~ts,-1457.84,,Table 3
+aic,d4: shedder: g0~session+age sigma~session+h2 pmix~ts,2959.69,,Table 3
+aicc,d4: shedder: g0~session+age sigma~session+h2 pmix~ts,2964.58,,Table 3
+daicc,d4: shedder: g0~session+age sigma~session+h2 pmix~ts,2.43,,Table 3
+trap_nights,A1 Grid1,360,,Table 1
+detections,A1 Grid1,19,,Table 1
+animals,A1 Grid1,15,,Table 1
+adults,A1 Grid1,9,,Table 1
+juveniles,A1 Grid1,6,,Table 1
+phase_I_only,A1 Grid1,6,,Table 1
+phase_II_only,A1 Grid1,7,,Table 1
+both_phases,A1 Grid1,2,,Table 1
+not_sampled,A1 Grid1,5,,Table 1
+mat_tested,A1 Grid1,8,,Table 1
+cultpcr_tested,A1 Grid1,10,,Table 1
+trap_nights,A1 Grid2,360,,Table 1
+detections,A1 Grid2,22,,Table 1
+animals,A1 Grid2,17,,Table 1
+adults,A1 Grid2,14,,Table 1
+juveniles,A1 Grid2,3,,Table 1
+phase_I_only,A1 Grid2,2,,Table 1
+phase_II_only,A1 Grid2,12,,Table 1
+both_phases,A1 Grid2,3,,Table 1
+not_sampled,A1 Grid2,3,,Table 1
+mat_tested,A1 Grid2,14,,Table 1
+cultpcr_tested,A1 Grid2,13,,Table 1
+trap_nights,A2 Grid1,360,,Table 1
+detections,A2 Grid1,95,,Table 1
+animals,A2 Grid1,55,,Table 1
+adults,A2 Grid1,37,,Table 1
+juveniles,A2 Grid1,18,,Table 1
+phase_I_only,A2 Grid1,16,,Table 1
+phase_II_only,A2 Grid1,25,,Table 1
+both_phases,A2 Grid1,14,,Table 1
+not_sampled,A2 Grid1,16,,Table 1
+mat_tested,A2 Grid1,34,,Table 1
+cultpcr_tested,A2 Grid1,39,,Table 1
+trap_nights,A2 Grid2,360,,Table 1
+detections,A2 Grid2,82,,Table 1
+animals,A2 Grid2,48,,Table 1
+adults,A2 Grid2,17,,Table 1
+juveniles,A2 Grid2,31,,Table 1
+phase_I_only,A2 Grid2,8,,Table 1
+phase_II_only,A2 Grid2,24,,Table 1
+both_phases,A2 Grid2,16,,Table 1
+not_sampled,A2 Grid2,8,,Table 1
+mat_tested,A2 Grid2,39,,Table 1
+cultpcr_tested,A2 Grid2,40,,Table 1
+trap_nights,A3 Grid1,432,,Table 1
+detections,A3 Grid1,12,,Table 1
+animals,A3 Grid1,11,,Table 1
+adults,A3 Grid1,9,,Table 1
+juveniles,A3 Grid1,2,,Table 1
+phase_I_only,A3 Grid1,1,,Table 1
+phase_II_only,A3 Grid1,9,,Table 1
+both_phases,A3 Grid1,1,,Table 1
+not_sampled,A3 Grid1,1,,Table 1
+mat_tested,A3 Grid1,10,,Table 1
+cultpcr_tested,A3 Grid1,10,,Table 1
+trap_nights,A3 Grid2,432,,Table 1
+detections,A3 Grid2,27,,Table 1
+animals,A3 Grid2,14,,Table 1
+adults,A3 Grid2,11,,Table 1
+juveniles,A3 Grid2,3,,Table 1
+phase_I_only,A3 Grid2,3,,Table 1
+phase_II_only,A3 Grid2,5,,Table 1
+both_phases,A3 Grid2,6,,Table 1
+not_sampled,A3 Grid2,2,,Table 1
+mat_tested,A3 Grid2,12,,Table 1
+cultpcr_tested,A3 Grid2,12,,Table 1
+trap_nights,A4 Grid1,432,,Table 1
+detections,A4 Grid1,45,,Table 1
+animals,A4 Grid1,37,,Table 1
+adults,A4 Grid1,26,,Table 1
+juveniles,A4 Grid1,11,,Table 1
+phase_I_only,A4 Grid1,3,,Table 1
+phase_II_only,A4 Grid1,30,,Table 1
+both_phases,A4 Grid1,4,,Table 1
+not_sampled,A4 Grid1,1,,Table 1
+mat_tested,A4 Grid1,35,,Table 1
+cultpcr_tested,A4 Grid1,36,,Table 1
+trap_nights,A4 Grid2,432,,Table 1
+detections,A4 Grid2,43,,Table 1
+animals,A4 Grid2,34,,Table 1
+adults,A4 Grid2,19,,Table 1
+juveniles,A4 Grid2,15,,Table 1
+phase_I_only,A4 Grid2,5,,Table 1
+phase_II_only,A4 Grid2,22,,Table 1
+both_phases,A4 Grid2,7,,Table 1
+not_sampled,A4 Grid2,3,,Table 1
+mat_tested,A4 Grid2,31,,Table 1
+cultpcr_tested,A4 Grid2,31,,Table 1
+trap_nights,total,3168,,Table 1
+detections,total,345,,Table 1
+animals,total,231,,Table 1
+adults,total,142,,Table 1
+juveniles,total,89,,Table 1
+phase_I_only,total,44,,Table 1
+phase_II_only,total,134,,Table 1
+both_phases,total,53,,Table 1
+not_sampled,total,39,,Table 1
+mat_tested,total,183,,Table 1
+cultpcr_tested,total,191,,Table 1
+n_sampled,A1,24,,Table 2
+culture_positive,A1,10,,Table 2
+culture_tested,A1,24,,Table 2
+culture_pct,A1,42,,Table 2
+culture_ci_low,A1,22,,Table 2
+culture_ci_high,A1,63,,Table 2
+pcr_positive,A1,19,,Table 2
+pcr_tested,A1,23,,Table 2
+pcr_pct,A1,83,,Table 2
+pcr_ci_low,A1,61,,Table 2
+pcr_ci_high,A1,95,,Table 2
+ballum_positive,A1,13,,Table 2
+ballum_tested,A1,22,,Table 2
+ballum_pct,A1,59,,Table 2
+ballum_ci_low,A1,36,,Table 2
+ballum_ci_high,A1,79,,Table 2
+mat_overall_positive,A1,13,,Table 2
+mat_overall_tested,A1,22,,Table 2
+mat_overall_pct,A1,59,,Table 2
+mat_overall_ci_low,A1,36,,Table 2
+mat_overall_ci_high,A1,79,,Table 2
+n_sampled,A2,79,,Table 2
+culture_positive,A2,16,,Table 2
+culture_tested,A2,61,,Table 2
+culture_pct,A2,26,,Table 2
+culture_ci_low,A2,16,,Table 2
+culture_ci_high,A2,39,,Table 2
+pcr_positive,A2,23,,Table 2
+pcr_tested,A2,74,,Table 2
+pcr_pct,A2,31,,Table 2
+pcr_ci_low,A2,21,,Table 2
+pcr_ci_high,A2,43,,Table 2
+ballum_positive,A2,18,,Table 2
+ballum_tested,A2,73,,Table 2
+ballum_pct,A2,25,,Table 2
+ballum_ci_low,A2,15,,Table 2
+ballum_ci_high,A2,36,,Table 2
+mat_overall_positive,A2,18,,Table 2
+mat_overall_tested,A2,73,,Table 2
+mat_overall_pct,A2,25,,Table 2
+mat_overall_ci_low,A2,15,,Table 2
+mat_overall_ci_high,A2,36,,Table 2
+n_sampled,A3,22,,Table 2
+culture_positive,A3,16,,Table 2
+culture_tested,A3,22,,Table 2
+culture_pct,A3,73,,Table 2
+culture_ci_low,A3,50,,Table 2
+culture_ci_high,A3,89,,Table 2
+pcr_positive,A3,19,,Table 2
+pcr_tested,A3,22,,Table 2
+pcr_pct,A3,86,,Table 2
+pcr_ci_low,A3,65,,Table 2
+pcr_ci_high,A3,97,,Table 2
+ballum_positive,A3,17,,Table 2
+ballum_tested,A3,22,,Table 2
+ballum_pct,A3,77,,Table 2
+ballum_ci_low,A3,55,,Table 2
+ballum_ci_high,A3,92,,Table 2
+mat_overall_positive,A3,17,,Table 2
+mat_overall_tested,A3,22,,Table 2
+mat_overall_pct,A3,77,,Table 2
+mat_overall_ci_low,A3,55,,Table 2
+mat_overall_ci_high,A3,92,,Table 2
+n_sampled,A4,67,,Table 2
+culture_positive,A4,21,,Table 2
+culture_tested,A4,67,,Table 2
+culture_pct,A4,31,,Table 2
+culture_ci_low,A4,21,,Table 2
+culture_ci_high,A4,44,,Table 2
+pcr_positive,A4,25,,Table 2
+pcr_tested,A4,67,,Table 2
+pcr_pct,A4,37,,Table 2
+pcr_ci_low,A4,26,,Table 2
+pcr_ci_high,A4,50,,Table 2
+ballum_positive,A4,20,,Table 2
+ballum_tested,A4,66,,Table 2
+ballum_pct,A4,30,,Table 2
+ballum_ci_low,A4,20,,Table 2
+ballum_ci_high,A4,43,,Table 2
+mat_overall_positive,A4,21,,Table 2
+mat_overall_tested,A4,66,,Table 2
+mat_overall_pct,A4,32,,Table 2
+mat_overall_ci_low,A4,21,,Table 2
+mat_overall_ci_high,A4,44,,Table 2
+phase_I_only_sampled,raw,12,,"Results, section 3"
+sampled_all_three_tests,phase I only,4,,"Results, section 3"
+sampled_serology_only,phase I only,1,,"Results, section 3"
+sampled_culture_and_pcr_only,phase I only,2,,"Results, section 3"
+sampled_culture_only,phase I only,4,,"Results, section 3"
+tested_total,raw,192,,"Results, section 3"
+positive_any,raw,104,,"Results, section 3"
+chisq,sex x phase,0.62,,"Results, section 3"
+df,sex x phase,2,,"Results, section 3"
+p,sex x phase,0.73,,"Results, section 3"
+chisq,age x phase,3.05,,"Results, section 3"
+df,age x phase,2,,"Results, section 3"
+p,age x phase,0.22,,"Results, section 3"
+seropositive_adults,raw,52,,"Results, section 3"
+adults_tested_mat,raw,112,,"Results, section 3"
+seropositive_juveniles,raw,16,,"Results, section 3"
+juveniles_tested_mat,raw,71,,"Results, section 3"
+chisq,seropositivity x age,9.63,,"Results, section 3"
+df,seropositivity x age,1,,"Results, section 3"
+p,seropositivity x age,0.0019,,"Results, section 3"
+shedding_adults,raw,69,,"Results, section 3"
+adults_tested_cultpcr,raw,118,,"Results, section 3"
+shedding_juveniles,raw,26,,"Results, section 3"
+juveniles_tested_cultpcr,raw,73,,"Results, section 3"
+chisq,shedding x age,8.53,,"Results, section 3"
+df,shedding x age,1,,"Results, section 3"
+p,shedding x age,0.0035,,"Results, section 3"
+seropositive_females,raw,23,,"Results, section 3"
+females_tested_mat,raw,62,,"Results, section 3"
+seropositive_males,raw,45,,"Results, section 3"
+males_tested_mat,raw,121,,"Results, section 3"
+df,seropositivity x sex,1,,"Results, section 3"
+p,seropositivity x sex,1,,"Results, section 3"
+shedding_females,raw,32,,"Results, section 3"
+females_tested_cultpcr,raw,66,,"Results, section 3"
+shedding_males,raw,63,,"Results, section 3"
+males_tested_cultpcr,raw,125,,"Results, section 3"
+chisq,shedding x sex,0.0099,,"Results, section 3"
+df,shedding x sex,1,,"Results, section 3"
+p,shedding x sex,0.92,,"Results, section 3"
+seropositive_both_phases,raw,24,,"Results, section 3"
+tested_both_phases,raw,48,,"Results, section 3"
+seroprevalence_pct,both phases,50,,"Results, section 3"
+seropositive_phase_II_only,raw,42,,"Results, section 3"
+tested_phase_II_only,raw,130,,"Results, section 3"
+seroprevalence_pct,phase II only,32,,"Results, section 3"
+chisq,seropositivity x phase (both vs II only),4.7,,"Results, section 3"
+df,seropositivity x phase (both vs II only),1,,"Results, section 3"
+p,seropositivity x phase (both vs II only),0.03,,"Results, section 3"
+t,first capture: age,-0.76,,"Results, section 3"
+df,first capture: age,201.05,,"Results, section 3"
+p,first capture: age,0.45,,"Results, section 3"
+t,first capture: sex,-0.14,,"Results, section 3"
+df,first capture: sex,174.43,,"Results, section 3"
+p,first capture: sex,0.89,,"Results, section 3"
+t,first capture: shedding,0.23,,"Results, section 3"
+df,first capture: shedding,188.77,,"Results, section 3"
+p,first capture: shedding,0.82,,"Results, section 3"
+t,first capture: phase I only vs both,-0.43,,"Results, section 3"
+df,first capture: phase I only vs both,94.08,,"Results, section 3"
+p,first capture: phase I only vs both,0.67,,"Results, section 3"
+mean_first_capture,seropositive,5.4,,"Results, section 3"
+sd_first_capture,seropositive,2.7,,"Results, section 3"
+mean_first_capture,seronegative,6.6,,"Results, section 3"
+sd_first_capture,seronegative,2.7,,"Results, section 3"
+t,first capture: seropositivity,-2.91,,"Results, section 3"
+df,first capture: seropositivity,140.16,,"Results, section 3"
+p,first capture: seropositivity,0.0042,,"Results, section 3"
+silent_shedders,raw,33,,"Results, section 3"
+shedding_with_both_statuses,raw,92,,"Results, section 3"
+silent_shedder_pct,raw,36,,"Results, section 3"
+silent_shedders_juv,autumn 2017,7,,"Results, section 3"
+shedding_juv,autumn 2017,10,,"Results, section 3"
+silent_shedders_juv,autumn 2018,5,,"Results, section 3"
+shedding_juv,autumn 2018,7,,"Results, section 3"
+silent_shedder_pct,juveniles autumn,71,,"Results, section 3"
+density_min,d1 all mice,3.6,,"Results, section 3 (Figure 3)"
+density_max,d1 all mice,56,,"Results, section 3 (Figure 3)"
+density_min,d1 shedders,3,,"Results, section 3 (Figure 3)"
+density_max,d1 shedders,8,,"Results, section 3 (Figure 3)"
