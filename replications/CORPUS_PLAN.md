@@ -206,6 +206,45 @@ do not collide with D1-D8. Started 2026-12-18.
   authors' own tree set is deposited; those rows would be unscored (simulation-based) even with (a).
 - **Recommendation:** (a), a crosswalk plus a helper, following #35.
 
+### How much data is out there (quick survey, 2026-12-18)
+Orders of magnitude only: repository counts come from DataCite title and description searches (datasets
+only), which over- and under-count; external figures are from the projects' own pages or papers.
+
+**X1 and its relatives: repeated measurements of marked individuals**
+| Source | Scale | Access | Note |
+|---|---|---|---|
+| eco itself | 24 capture-recapture tables already carry a size at each capture (`obs_length_mm`, `obs_weight_g`, `obs_svl_mm`, plant `obs_height_cm`): trout, toads, salamanders, NEON small mammals (12), two rare plants | shipped | growth of marked animals and plants is already in eco as covariates: a growth replication could run today without changing the standard |
+| NEON vegetation structure (DP1.10098) | tagged trees remeasured for DBH at every NEON terrestrial site | open, CC BY, same API and token as eco's 29 NEON tables | the natural trunk-diameter pilot if X1(b) or (c) is ever taken |
+| US Forest Inventory and Analysis (FIA) | national grid of permanent plots, every tree remeasured on a 5-10 year cycle | open, public domain | very large; one deposit by itself would dwarf eco |
+| ForestGEO | 71 plots in 27 countries, ~7.3M trees, every stem 1 cm DBH and up, recensused about every 5 years (84 sites listed now) | by request per plot | not an open deposit |
+| Dryad/Zenodo/figshare deposits | ~40 titled tree-diameter remeasurement datasets; ~110 whose description mentions DBH with remeasurement or permanent plots | open | the scale of a normal eco batch |
+| Marked-animal growth deposits | ~70 capture-recapture datasets with growth, size or length in the title | open | mostly fits eco now (size as `obs_`) |
+| Plant demography censuses (raw) | ~140 deposits titled plant demography or vital rates | open | size + survival of tagged plants (IPM data); eco holds two (Astragalus, Sclerocactus). COMPADRE/COMADRE hold matrices, i.e. model outputs: out of scope |
+| Tree rings and dendrometers | ~54,000 DataCite records (mostly NOAA ITRDB series, one DOI each) | open | continuous growth of cores, no survey: a different kind of data altogether |
+
+**X2 and its relatives: taxon-level information**
+| Source | Scale | Note |
+|---|---|---|
+| Open Tree of Life synthesis | ~2.4M tips, ~113k of them placed by a published phylogeny (v14.7) | covers every eco taxon, but most invertebrate placements are taxonomy only |
+| VertLife posterior trees | birds (Jetz et al. 2012), mammals (Upham et al. 2019), amphibians, squamates, sharks: thousands of species each, with posterior samples | covers eco's birds (253 tables) and mammals (207) almost entirely; this is what Frishkoff 2014 used |
+| Fish Tree of Life (Rabosky et al. 2018); plant megatrees (Smith & Brown 2018, V.PhyloMaker) | most fish species; ~350k seed plants | covers eco's fish (36 tables) and plants (21) |
+| Repositories | ~11,000 Dryad/Zenodo/figshare datasets with phylogeny in the title; ~60 explicitly dated species-level trees | study-specific trees: the source for invertebrate groups the megatrees miss |
+| Traits (#35: AVONET, COMBINE, EltonTraits) | birds and mammals complete | the same join-at-use-time pattern, so one crosswalk serves both |
+
+**Coverage of eco by group** (tables): birds 253, mammals 207, invertebrates 71, amphibians 55,
+fish 36, plants 21, reptiles 18, multiple 13. A crosswalk to VertLife, the Fish Tree and a plant megatree
+would cover about 9 tables in 10. Invertebrates (71 tables, but 15,000 taxon-table pairs, mostly
+community surveys) are the gap.
+
+**What the survey suggests**
+- X1 is mostly already here for animals and rare plants (size at capture). What is missing is trees, and
+  NEON vegetation structure would be the low-cost way in, through a pipeline eco already runs.
+- X2 is a join, not a data build: the trees exist and are open; the work is a name crosswalk from
+  `__taxa` (GBIF keys) to tip labels, plus a helper. It would serve both phylogenies and traits.
+- New entries for this list: **X3 growth of marked animals** (no standard change needed: a vignette or
+  replication on the 24 tables); **X4 plant demography censuses** (size + fate of tagged plants, ~140
+  deposits; in scope as marked-plant capture histories with size covariates).
+
 ### Rows these would unlock in the pilot
 | Extension | Paper | Rows excluded today |
 |---|---|---|
