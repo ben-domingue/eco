@@ -164,3 +164,50 @@ rate, or cost per correct finding.
 - **Cost:** ~5 papers x 2 models x ~150k tokens = ~1.5M tokens (more if replicated; Fable costs more per token).
 - **Caveat:** the papers are chosen for surprises, so the test leans to hard cases, which is where a
   stronger model would matter.
+
+## 11. Proposed eco extensions (from the series)
+
+A running list of things the replication series would need eco to hold that the standard (E9 scope)
+does not cover today. Each entry: what it is, which papers asked for it, what it would unlock, and the
+decision it needs. None is decided; each is an open decision for Ben, numbered **X1, X2, ...** so they
+do not collide with D1-D8. Started 2026-12-18.
+
+### X1. Trunk diameters (repeat measurements of marked trees)
+- **Asked for by:** Katz et al. 2026, *Ecol Appl*, doi:10.1002/eap.70391 (tree growth after thinning
+  and burning; 18,400 trees, 7 Sierra Nevada sites, 30 years). Not replicable now: no eco table.
+- **What it is:** a continuous `y` (diameter, cm) per tagged tree per remeasurement. No current
+  `responseType` fits, and none of E9's core likelihoods applies; it fails the E9 admission test
+  (likelihood from key + `y` + one metadata field).
+- **Options:**
+  - (a) out of scope: log against `design_landscape.md` table C, as E9 says for held designs;
+  - (b) admit what already fits: alive/dead at each remeasurement as a marked-plant
+    capture-history table (in scope since the 2026-11-02 plants ruling), diameter as an `obs_` or
+    `unit_` covariate. Unlocks survival and mortality papers, not growth papers;
+  - (c) widen the standard: a new `responseType` (e.g. `measurement`) and a growth family in E9.
+    Opens a large new domain (forest inventory, body-size series, biomass) that has its own homes,
+    and dilutes eco's focus on imperfect detection.
+- **Recommendation:** (a) for growth, (b) where a deposit has tagged-tree histories.
+
+### X2. Phylogenies (a tree per taxon set)
+- **Asked for by:** Frishkoff et al. 2014, *Science* 345:1343 (table `frishkoff_2014_costarica_birds_binom`):
+  18 of the 20 Table S5 rows (PD, MPD, MNTD, evolutionary distinctiveness, diversification rates)
+  need the bird phylogeny (medians over 500 trees from the Jetz et al. 2012 posterior). Frishkoff,
+  de Valpine & M'Gonigle 2017 (*Ecology*, the phylogenetic occupancy model) is simulation-only, so it
+  asks for nothing.
+- **What it is:** taxon-level information, not survey data: it would sit beside `__taxa` (which already
+  carries GBIF keys), like the trait joins of #35.
+- **Options:**
+  - (a) a corpus-level side resource keyed on `__taxa`, e.g. a tip-name crosswalk to
+    published trees (Jetz birds, Upham mammals, Smith & Brown plants), with the trees fetched at use time
+    (the #35 pattern: joined at use time, not stored);
+  - (b) ship a tree per table (heavy, duplicates published trees, licence per source);
+  - (c) leave it out: such rows stay excluded.
+- **Caveat for replication:** papers that sample many posterior trees cannot be refit exactly unless the
+  authors' own tree set is deposited; those rows would be unscored (simulation-based) even with (a).
+- **Recommendation:** (a), a crosswalk plus a helper, following #35.
+
+### Rows these would unlock in the pilot
+| Extension | Paper | Rows excluded today |
+|---|---|---|
+| X1 (option b only) | Katz 2026 | none scorable (growth is the target) |
+| X2 | Frishkoff 2014 | 18 of 20 Table S5 rows (plus PGLS tables S2, S3, S6) |
