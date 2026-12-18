@@ -210,4 +210,4 @@ do not collide with D1-D8. Started 2026-12-18.
 | Extension | Paper | Rows excluded today |
 |---|---|---|
 | X1 (option b only) | Katz 2026 | none scorable (growth is the target) |
-| X2 | Frishkoff 2014 | 18 of 20 Table S5 rows (plus PGLS tables S2, S3, S6) |
+| X2 | Frishkoff 2014 | 18 of 20 Table S5 rows (Tables S2, S3, S6 also need the Bayesian habitat-affinity scores) |
