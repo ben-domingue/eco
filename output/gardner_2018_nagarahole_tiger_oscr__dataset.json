@@ -21,7 +21,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (population closed within a primary period of 33-197 days; open between the ten periods, 1991-2000)",
-  "periodKind": "session",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Central Nagarahole Reserve (Nagarahole / Rajiv Gandhi National Park), Karnataka, southwestern India; station coordinates in __traps are centred local metres, no geographic position deposited",

@@ -96,7 +96,7 @@ dataset <- list(
   samplingProtocolCode = "eDNA", surveyEvidence = "sample_table",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "qPCR replicates of one extract; sampling events (periods) are about a month apart",
-  periodKind = "session", occasionKind = "spatial", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "spatial", taxonInclusion = "single",
   geographicCoverage = "USGS streamgages below American Falls, Grand Coulee, Hungry Horse, Island Park, Jackson Lake, Owyhee, Palisades and Ririe reservoirs (Idaho, Montana, Oregon, Washington, Wyoming) and at Lees Ferry, Arizona (Colorado River); no coordinates in this file",
   temporalCoverage = "2018-05/2018-09",
   covariateNote = "obs_sq_copies: estimated copies per 25-ul reaction (0 where no amplification). obs_inhibited: 1 if the sample was inhibited. obs_blank_positive: 1 on every row of an event whose field blank amplified in any of its four DRE16S replicates (Jackson Lake and Palisades June, Grand Coulee June, Owyhee July_1, Lees Ferry July_2).",

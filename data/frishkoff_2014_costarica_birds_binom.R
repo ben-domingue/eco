@@ -122,7 +122,7 @@ dataset <- list(
   surveyEvidenceNote = "A transect x year x season is a survey iff the deposit has at least one detection row for it (1,048 of 1,056 cells); three bird surveys of a transect never record nothing, and the eight absent cells are all wet-season cells of the three H-SI transects. Within a surveyed cell an unlisted species is y = 0.",
   effortColumn = "obs_trials",
   responseType = "binomial_count", unitKind = "site",
-  closure = "none", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
+  closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "recorded",
   closureNote = "period = one season of one year (three surveys, collapsed by the authors); occupancy may change between seasons and years",
   geographicCoverage = "Costa Rica, four regions coded GU, LC, PV and SI (cluster_id); no coordinates deposited",
   temporalCoverage = "2001/2012",

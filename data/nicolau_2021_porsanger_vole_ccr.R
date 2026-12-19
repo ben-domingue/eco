@@ -93,7 +93,7 @@ dataset <- list(
   samplingProtocol = "Live trapping at fixed stations spaced along a road, two capture visits per session, sessions in spring and autumn; voles identified within a session, weighed and sexed; animals dead on the first visit excluded by the authors.",
   samplingProtocolCode = "live_trap", surveyEvidence = "row_presence",
   responseType = "detection", unitKind = "individual",
-  closure = "closed", periodKind = "session", occasionKind = "time", taxonInclusion = "single",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "each station x session is a closed population over its two visits (the paper's model); identities are not linked across sessions, so a vole has rows only in its own session",
   geographicCoverage = "Porsanger, Finnmark, northern Norway (about 70 N, 25 E), stations from Lillefjord to Karasjok",
   temporalCoverage = "2000/2017",

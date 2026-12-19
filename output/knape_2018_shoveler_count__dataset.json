@@ -22,7 +22,10 @@
   "taxonInclusion": "single",
   "geographicCoverage": "Southern to east-central Sweden (RT90 northings 6.18-6.71 million m); no eastings or site names deposited",
   "temporalCoverage": "one breeding season, Julian days 124-158; the year is not stated in the deposit",
-  "coordinatesCoarsened": null,
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; a single RT90 axis, not a coordinate pair"
+  },
   "covariateNote": "unit_water_ha = wetland water area (ha); unit_reedcover_frac = share of wetland area covered by reeds (0-1; the record calls it a percentage); unit_rt90_northing_m = northing in the Swedish RT90 grid, a single axis and not a coordinate pair. obs_julian_day is the day of year of the visit; one surveyed cell (site 12, visit 5) has no date and carries NA. Visit columns are labels: within a site the dates are not in calendar order.",
   "notes": "Columns in count.csv and date.csv are visit labels 1-10, kept as occasion; order visits by obs_julian_day for a time-ordered analysis. Six cells have a date but no count and are treated as not surveyed. The same data are bundled as nmixgof::shoveler.",
   "notShipped": {

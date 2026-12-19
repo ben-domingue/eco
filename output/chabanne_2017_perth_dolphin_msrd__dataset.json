@@ -20,7 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: sites closed within a season, open between seasons)",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "stateKind": "location",
   "occasionKind": "time",
   "taxonInclusion": "single",

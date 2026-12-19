@@ -284,7 +284,7 @@ emit <- function(r, exact) {
     surveyEvidenceNote = sprintf("A survey is an extract x primer set with rows in %s_metabarcodeTaxonomy (the laboratory's bioinformatics output for it), from a field sample in %s_fieldData with samplingImpractical blank and a sequencing record NEON marks Pass. A 0 arises where such a survey reported no sequence variant assigned to a name of the site's pool. The pool is derived from detections (ruling 19; metabarcoding ruling of 2026-11-13): every name the laboratory assigned at the site in any sample by either primer set (__survey_taxa), not a list NEON deposited.", S$pre, S$pre),
     responseType = "detection", unitKind = "site",
     closure = "closed", closureNote = "occasion = field sample x primer set within one bout (samples taken on one day at the site; each primer set is a separate amplification and sequencing of the sample's extract); period = the sequenced (midsummer) bout, one a year per site, indexed globally by date",
-    periodKind = "session", occasionKind = c("spatial", "method"),
+    periodKind = "year_or_season", occasionKind = c("spatial", "method"),
     taxonInclusion = "recorded",
     geographicCoverage = sprintf("%d NEON %s in the United States (contiguous states, Alaska, Puerto Rico); coordinates of the most recent sample's named location in __units (WGS 84); latitude %.1f to %.1f, longitude %.1f to %.1f",
                                  nrow(ut), if (inv) "aquatic sites (wadeable streams, rivers, lakes)" else "lakes", min(ut$decimalLatitude), max(ut$decimalLatitude), min(ut$decimalLongitude), max(ut$decimalLongitude)),

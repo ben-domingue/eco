@@ -99,6 +99,8 @@ build <- function(sheet, taxon, sci, vern, table) {
   long <- order_eco(long)
 
   taxa <- make_taxa(taxon, sci, vernacularName = vern)
+  iu <- iucn_category(taxa$taxonID, taxa$scientificName); print(iu)   # E7: a CR/EN/VU taxon would need its trap coordinates coarsened
+  stopifnot(length(iu) == 1, !iu %in% c("CR", "EN", "VU"))
   periods <- copy(SESSIONS)[, .(period, label, month, year, note = "trapping session, 5 consecutive nights; calendar day not deposited")]
   dataset <- list(
     title = sprintf("Spatial capture-recapture of %s (%s) in 60-trap Elliott grids at four Tasmanian forest sites, 6 sessions 2009-2011", vern, sci),
@@ -115,7 +117,8 @@ build <- function(sheet, taxon, sci, vern, table) {
     responseType = "detection", unitKind = "individual", closure = "closed", closureNote = "period (population closed within a 5-night session; open between sessions)", periodKind = "session", occasionKind = "time", taxonInclusion = "single",
     geographicCoverage = "Four forest sites in southern Tasmania, Australia: Southwest (SW), Mt Field (MtF), Wellington Ranges (WR), Tasman Peninsula (TP); Elliott trap coordinates in __traps",
     temporalCoverage = "2009-03/2011-05",
-    crs = "EPSG:32755", coordinatesCoarsened = NA,
+    crs = "EPSG:32755",
+    coordinatesCoarsened = list(value = FALSE, method = sprintf("Elliott trap coordinates as published; %s is IUCN %s, not flagged by E7", sci, iu)),
     designNote = "Experimental list of E9: spatial capture-recapture with a trap key and a __traps side table (easting/northing, WGS 84 / UTM zone 55S as the readme states WGS 84 and the coordinate range places). cluster_id = site is the trapping grid. One species per table because E4.2 reads an individual-unit table with two taxa as a community table.",
     notShipped = list(TD_capt_FC_capt = "camera-trap captures of Sarcophilus harrisii and Felis catus: camera-night usage per session not deposited (recorded nights per site-session span 2-20), coordinates masked by the source; held for a predator table once effort is known",
                       Camera_coords_masked = "with the camera captures",

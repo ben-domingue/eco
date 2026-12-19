@@ -20,7 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (population assumed closed within a 90-day session; identities not linked across sessions)",
-  "periodKind": "session",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

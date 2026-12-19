@@ -18,7 +18,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "closed",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "Robust design: period = season, occasion = one of three consecutive-day visits to the frog's site.",

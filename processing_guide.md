@@ -303,7 +303,10 @@ contract. Required: `title`, `creator`, `pubDate`, `citation`, `sourceURL`,
 `territory_survey`, ...), `responseType`, `unitKind`, `closure` and `occasionKind` (one of the E8 values; prose
 goes in `closureNote`), `taxonInclusion` (`recorded` | `target` | `single`, E10),
 `surveyEvidence`, `temporalCoverage` (`YYYY/YYYY` or `YYYY-MM/YYYY-MM`),
-`geographicCoverage`. Conditional: `stateCodes`, `multinomialType` or
+`geographicCoverage`. Conditional: `periodKind` (exactly when there is a `period`
+column; decided by count, E8: `visit`, then `year_or_season` if no unit has two periods in a
+year, then `session` for designed rounds, else `other` with `periodKindNote`), `stateKind`
+(exactly when `responseType = state`, E2), `stateCodes`, `multinomialType` or
 `distanceBreaks`, `coordinatesCoarsened`, `surveyEvidenceNote`, `crs`, `effortColumn`,
 `taxaWithheld`, `detectionCertainty`, `subsampleColumn`. Recommended:
 `abstract`, `paperDOI`, `notShipped` (a named list: what and why), `notes`.

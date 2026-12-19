@@ -19,6 +19,7 @@
   "closure": "closed",
   "closureNote": "occasion = method within a year's visit (electrofishing; surface and deep netting at the four reservoir stations); period = year",
   "periodKind": "year_or_season",
+  "effortColumn": "obs_effort",
   "occasionKind": "method",
   "taxonInclusion": "target",
   "geographicCoverage": "Lower Sabor river basin and reservoirs (Douro), Bragança district, northeast Portugal",
