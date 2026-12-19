@@ -20,10 +20,13 @@
 #   the authors kept full weeks only), identically for all four species: those weeks are not
 #   surveys. unit_site, unit_trap_nights, and the scaled habitat covariates. Survey evidence:
 #   deposited_matrix with det_covs.
-#   Not shipped: Small_prey / Large_prey (prey availability per cell; the deposit does not say how
-#   they were measured, and the README's spatial-overlap folder computes RAIs from the same cameras:
-#   indices from the same detectors are not shipped); the co-occurrence and RAI tables (summaries
-#   of the same detections); diet overlap and detection times (not survey data). Snow leopard is
+#   unit_small_prey_std, unit_large_prey_std: Small_prey / Large_prey as deposited (scaled; the
+#   README calls them prey availability for the 1-km cell and does not say how they were measured;
+#   the paper treats them as prey encounter rates, presumably photo-capture rates of prey species at
+#   the same cameras). Shipped from December 2026 (#226): they summarise detections of other species,
+#   not the four carnivores in y, and are not model outputs, so the rule against covariates derived
+#   from the same detections does not apply; every model in the paper uses Large_prey.
+#   Not shipped: the co-occurrence and RAI tables (summaries of the same detections); diet overlap and detection times (not survey data). Snow leopard is
 #   IUCN VU; no coordinates are deposited.
 for (p in c("lib/eco_common.R", "../lib/eco_common.R")) if (file.exists(p)) { source(p); break }
 TABLE <- "lyngdoh_2023_spiti_carniv_occ"
@@ -44,7 +47,11 @@ Y <- array(NA_integer_, dim = c(97, 6, 4), dimnames = list(as.character(1:97), N
 for (k in names(SP)) Y[, , k] <- D[[k]]
 sitec <- data.frame(site = c(CT = "Chandratal", Kibber = "Kibber", Pin = "Pin")[trimws(sc$Site)], trap_nights = sc$Trap_nights,
   dist_drainage_std = sc$Dist_Drain, dist_mainroad_std = sc$Dist_roadm, dist_settlement_std = sc$Dist_settl, slope_std = sc$Slopemean,
-  elevation_std = sc$DEMmean, ndvi_std = sc$NDVImean, ruggedness_std = sc$Trimean)
+  elevation_std = sc$DEMmean, ndvi_std = sc$NDVImean, ruggedness_std = sc$Trimean,
+  small_prey_std = sc$Small_prey, large_prey_std = sc$Large_prey)
+# prey covariates as deposited: scaled (mean 0; sd 1 and 0.89), no NA (#226)
+stopifnot(!anyNA(sc$Small_prey), !anyNA(sc$Large_prey), abs(mean(sc$Small_prey)) < 1e-3, abs(mean(sc$Large_prey)) < 1e-3,
+          abs(sd(sc$Small_prey) - 1) < 0.01, abs(sd(sc$Large_prey) - 0.89) < 0.01)
 long <- order_eco(array_to_eco(Y, site_ids = as.character(1:97), site_covs = sitec))
 stopifnot(nrow(long) == 4 * sum(!is.na(D[[1]])), sum(long$y) == sum(sapply(D, sum, na.rm = TRUE)))
 taxa <- make_taxa(names(SP), c("Canis familiaris", "Vulpes vulpes", "Panthera uncia", "Canis lupus"),
@@ -62,9 +69,9 @@ dataset <- list(
   closure = "closed", closureNote = "one deployment of up to six weeks per station (the authors' single-season occupancy)", occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "Spiti Valley, Himachal Pradesh, India (Chandratal, Kibber, Pin); no coordinates deposited",
   temporalCoverage = "survey years not stated in the deposit (paper 2023)",
-  notShipped = list(prey = "Small_prey and Large_prey cell covariates (prey availability; source undocumented, likely from the same cameras)",
-                    summaries = "co-occurrence and RAI tables per station (summaries of the same detections)", other = "diet overlap tables and detection times"),
-  notes = "Partial weeks (1-6 camera-days) are missing in the deposit and are not rows; unit_trap_nights counts all camera-days, including those partial weeks.")
+  notShipped = list(summaries = "co-occurrence and RAI tables per station (summaries of the same detections)", other = "diet overlap tables and detection times"),
+  notes = paste("Partial weeks (1-6 camera-days) are missing in the deposit and are not rows; unit_trap_nights counts all camera-days, including those partial weeks.",
+                "unit_small_prey_std and unit_large_prey_std are the deposit's Small_prey and Large_prey, scaled as deposited (sd 1 and 0.89). The README calls them prey availability for the cell without saying how they were measured; the paper uses them as prey encounter rates, presumably photo-capture rates of prey species at the same cameras. They are not derived from the four carnivores' detections. Added in December 2026 (#226); every model in the paper uses Large_prey."))
 ds <- write_table(long, TABLE, dataset, taxa = taxa, script = "data/lyngdoh_2023_spiti_carniv_occ.R")
 stage_dict_row(TABLE, description = "Weekly camera-trap detections of free-ranging dog, red fox, snow leopard and Himalayan wolf at 97 stations in the Spiti Valley, trans-Himalayan India.",
   url = "https://doi.org/10.5061/dryad.547d7wmd9", reference = "Justa, P., & Lyngdoh, S. (2023). Understanding carnivore interactions in a cold arid trans-Himalayan landscape: What drives co-existence patterns within predator guild along varying resource gradients? Ecology and Evolution, 13.",

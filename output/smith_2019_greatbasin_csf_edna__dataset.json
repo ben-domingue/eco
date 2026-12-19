@@ -8,8 +8,10 @@
   "occasionKind": "spatial",
   "taxonInclusion": "single",
   "designNote": "Experimental list of E9 (multi-scale / eDNA): cluster_id = watershed is the coarse scale (psi), unit = site the fine scale (theta), occasion = filter sample (p). Watershed covariates are repeated on every site of the watershed with the unit_ws_ prefix. Which of the two field seasons a site belongs to is not deposited.",
+  "notes": "Detection histories from Smith_Goldberg_MARK.inp, the file the paper analysed (until eco v28 they came from Smith_Goldberg_MARK_input.csv). The two deposited files have identical covariates but differ in 4 samples, positive in the CSV and negative in the .inp: W22_3 samples 1 and 3, W53_2 samples 1 and 2 (so W53_2 is eDNA-positive only in the CSV; 63 positive sites here, 64 in the CSV). The paper's Table 2 AICc values reproduce on the .inp histories, not on the CSV. The deposit does not say which file is correct; the authors have been asked (#225). The companion qPCR table is the deposited false-positive input, a third version (153 positive samples at sample level).",
   "notShipped": {
-    "MARK_inp_copies": "Smith_Goldberg_MARK.inp and final_dcomp*.inp/.txt are MARK copies and the 30 false-positive resamples (derived data)",
+    "csv_histories": "Smith_Goldberg_MARK_input.csv's histories: they differ from the .inp the paper analysed in the 4 samples listed in notes; its covariates are the ones shipped (identical in both)",
+    "MARK_copies": "final_dcomp*.inp/.txt are the 30 false-positive resamples (derived data)",
     "site_identity": "site names, coordinates and survey year are not in the deposit; the link to the qPCR-level file is not deposited"
   },
   "creator": "Smith, Matthew M.; Goldberg, Caren S.",
@@ -36,15 +38,16 @@
     "n_occasions": 3,
     "n_surveys": 504,
     "y_values": "0,1",
-    "prop_zero": 0.692,
+    "prop_zero": 0.7,
     "n_traps": 1,
-    "n_zero": 349,
-    "n_positive": 155,
-    "n_units_detected": 64,
+    "n_zero": 353,
+    "n_positive": 151,
+    "n_units_detected": 63,
     "max_y": 1
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "occasion", "cluster_id", "unit_water_temp_c", "unit_ph", "unit_emergent_veg_class", "unit_livestock_class", "unit_ppt", "unit_temp", "unit_elev", "unit_pond", "unit_stream", "unit_bpond", "unit_ws_ppt_mean", "unit_ws_temp_mean", "unit_ws_stream_length", "unit_ws_slope"],
+  "coreMd5": "8f7860f3bf8e5fc049a1e64412017477",
   "sideTables": {
     "taxa": {
       "rows": 1,
@@ -55,5 +58,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/smith_2019_greatbasin_csf_edna.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }
