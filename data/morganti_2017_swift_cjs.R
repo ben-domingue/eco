@@ -69,7 +69,7 @@ stage_dict_row(TABLE,
   reference = "Morganti, M. et al. (2018). Effect of light-level geolocators on apparent survival of two highly aerial swift species. Journal of Avian Biology.",
   doi_paper = "10.1111/jav.01521", doi_data = "10.5061/dryad.b1t42", original_license = "CC0 1.0", derived_license = "CC0 1.0",
   notes = "CJS with a device-effect treatment; years not deposited.", source_via = "Dryad")
-stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "Cormack-Jolly-Seber",
+stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "CJS",
   sampling_protocol = "nest_capture", design = "Multi-season (6 annual occasions)", realm = "Terrestrial",
   country = "ITA", coordinates = "None in source", notes = "Geolocator vs control.")
 }

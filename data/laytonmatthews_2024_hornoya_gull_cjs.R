@@ -62,6 +62,6 @@ stage_dict_row(TABLE, description = "CJS resighting histories of 158 great black
   url = "https://doi.org/10.5061/dryad.t4b8gtj9k", reference = "Layton-Matthews, K. et al. (2024). Path analysis reveals combined winter climate and pollution effects on the survival of a marine top predator. Journal of Animal Ecology.",
   doi_paper = "10.1111/1365-2656.14159", doi_data = "10.5061/dryad.t4b8gtj9k", original_license = "CC0 1.0", derived_license = "CC0 1.0",
   notes = "CJS with individual contaminant covariates.", source_via = "Dryad")
-stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "Cormack-Jolly-Seber",
+stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "CJS",
   sampling_protocol = "tag_resight", design = "Multi-season (17 years)", realm = "Marine",
   country = "NOR", coordinates = "None in source", notes = "Seabird survival and pollution.")
