@@ -12,10 +12,10 @@
     "spdx": "CC0-1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
-  "samplingProtocol": "Two grids of 36 Longworth live traps, four sessions; each session a five-night capture-mark-recapture phase (mice ear-tagged, sexed, weighed and released) followed by a removal phase (mice blood-sampled, euthanised and their kidneys tested for Leptospira), 10 nights in total (12 in the last session). History is mouse x trap x night.",
+  "samplingProtocol": "Two grids of 36 Longworth live traps, four sessions; each session a five-night capture-mark-recapture phase (mice ear-tagged, sexed, weighed and released) followed by a removal phase (mice blood-sampled, euthanised and their kidneys tested for Leptospira), 10 nights in total in sessions 1 and 2, 12 in sessions 3 and 4. History is mouse x trap x night.",
   "samplingProtocolCode": "live_trap",
   "surveyEvidence": "inferred",
-  "surveyEvidenceNote": "Trap usage is not deposited. Every trap of a grid is taken as set on every night of the session (10 nights; 12 in the last), as in the authors' secr script (noccasions 10,10,10,10,12,12,12,12 and no usage). Each mouse has rows at its own grid's 36 traps for every session it was at risk.",
+  "surveyEvidenceNote": "Trap usage is not deposited. Every trap of a grid is taken as set on every night of the session (10 nights in sessions 1 and 2, 12 in sessions 3 and 4), as in the authors' secr script (noccasions 10,10,10,10,12,12,12,12 in session-major order, and no usage). Each mouse has rows at its own grid's 36 traps for every session it was at risk.",
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "closed",
@@ -37,28 +37,28 @@
     "CultPCR_ballum": "recodes of the shipped culture, PCR and Ballum MAT columns"
   },
   "summary": {
-    "n_rows": 180288,
+    "n_rows": 186408,
     "n_units": 230,
     "n_taxa": 1,
     "n_periods": 4,
     "n_occasions": 12,
-    "n_surveys": 180288,
+    "n_surveys": 186408,
     "y_values": "0,1",
     "prop_zero": 0.998,
     "n_traps": 288,
-    "n_zero": 179944,
+    "n_zero": 186064,
     "n_positive": 344,
     "n_units_detected": 230,
     "max_y": 1
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "trap", "period", "occasion", "cluster_id", "unit_sex", "unit_age", "unit_newage", "unit_weight", "unit_mat_positive", "unit_ballum_positive", "unit_culture_positive", "unit_pcr_positive", "unit_tested", "unit_exposed", "unit_phase", "obs_removed"],
-  "coreMd5": "364ef75145f02293a32d20ad78c1a7ba",
+  "coreMd5": "b72e86f5b11ce7f9a8efb92a146dc85f",
   "sideTables": {
     "periods": {
       "rows": 4,
       "columns": ["period", "deposit_session", "season", "year", "nights", "label", "n_mice", "n_captures", "n_euthanised"],
-      "md5": "f221fce4cc904812a13ad97538442a40"
+      "md5": "2b0a5561830ae4cecad693bdd31b12a0"
     },
     "taxa": {
       "rows": 1,
@@ -74,5 +74,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/moinet_2024_nz_mouse_scr.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-19"
 }

@@ -25,9 +25,9 @@
   "closureNote": "occasion (bins of one walk)",
   "occasionKind": "cell",
   "taxonInclusion": "single",
-  "geographicCoverage": "One Mitchell's satyr site in lower Michigan, USA (site names JCC, Liberty, Weaver; no coordinates deposited)",
+  "geographicCoverage": "One Mitchell's satyr site in lower Michigan, USA (site names JCC, labelled Liberty in the 4 July file, and Weaver; no coordinates deposited)",
   "temporalCoverage": "2011-07-04/2011-07-12",
-  "notes": "Transect labels are date-specific (P, Q, Y, G, S series) and the deposit does not match them across days, so each walk is its own unit and there is no period. Temperature and humidity are per day, carried at unit level. First distance-sampling table.",
+  "notes": "Transect labels are date-specific (P, Q, Y, G, S series) and the deposit does not match them across days, so each walk is its own unit and there is no period. Temperature and humidity are per day, carried at unit level. cluster_id: the 4 July file labels management units A-C 'Liberty', the other four files 'JCC'; the paper and the author's script treat them as one site, JCC (8.321 ha), so cluster_id is JCC on every day (deposited label 'Liberty' on 4 July). Weaver is unit D. The author's script reads csv files (ds_Lib_4a/6a/7b/8b/12b_Jul.csv) that are not deposited, and on 7, 8 and 12 July the deposited counts differ from the paper's Fig. 3 distance histograms (a replication reproduces 4 July exactly); the table ships the deposited xlsx. First distance-sampling table.",
   "notShipped": {
     "none": "all deposited data files shipped; Hamm_JICD_201X.R is analysis code"
   },
@@ -48,6 +48,7 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "y_raw", "occasion", "date", "cluster_id", "unit_habitat", "unit_length_m", "unit_temp_c", "unit_rh_pct"],
+  "coreMd5": "47c5baf18a72bf8ca50dcba01e567b19",
   "sideTables": {
     "taxa": {
       "rows": 1,
@@ -58,5 +59,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/hamm_2013_satyr_ds.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }
