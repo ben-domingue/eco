@@ -209,11 +209,13 @@ the model is unidentified.
 ## The data
 
 The table is `kery_2008_willowtit_occ`: the Swiss breeding bird survey's
-willow tit data that ship with `unmarked` and that Kéry and Royle use for the
-MHB examples in chapters 10 and 11. There are 237 one-km² quadrats, each
+willow tit data that ship with `unmarked` and that Royle and Dorazio (2008,
+chapter 3) analyse. There are 237 one-km² quadrats, each
 surveyed up to three times in one breeding season, with elevation, forest
 cover and transect length at the quadrat and the survey date and intensity at
-each visit. All covariates are standardised in the source file. Reads are
+each visit. Elevation and forest are standardised in the source file; transect
+length is the log of the route length in km, and survey date is scaled across
+all three surveys together. Reads are
 pinned to eco version 10 so the numbers on this page do not move when the
 warehouse grows.
 
@@ -813,6 +815,9 @@ models. *JABES* 9, 300–318.
 
 Kéry, M. and Royle, J. A. (2016). *Applied Hierarchical Modeling in Ecology*,
 volume 1, chapters 10 and 11. Academic Press.
+
+Royle, J. A. and Dorazio, R. M. (2008). *Hierarchical Modeling and Inference in
+Ecology*, chapter 3. Academic Press.
 
 Fiske, I. and Chandler, R. (2011). unmarked: an R package for fitting
 hierarchical models of wildlife occurrence and abundance. *Journal of

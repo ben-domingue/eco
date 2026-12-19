@@ -10,7 +10,7 @@
     "spdx": "GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html"
   },
-  "abstract": "Textbook dataset: willow tit (Poecile montanus) detection/non-detection on three replicate surveys of 237 1-km2 MHB quadrats, with standardised elevation, forest cover, transect length, survey date and survey intensity. Used in the unmarked overview vignette and in AHM1 chapter 10.",
+  "abstract": "Textbook dataset: willow tit (Poecile montanus) detection/non-detection on three replicate surveys of 237 1-km2 MHB quadrats, with standardised elevation and forest cover, log route length (km), and scaled survey date and survey intensity. Used in the unmarked overview vignette and analysed in Royle & Dorazio (2008), Hierarchical Modeling and Inference in Ecology, chapter 3.",
   "samplingProtocol": "Simplified territory mapping along a fixed transect in each 1-km2 quadrat, up to three surveys per breeding season; collapsed to detection/non-detection per survey.",
   "samplingProtocolCode": "line_transect",
   "surveyEvidence": "deposited_matrix",
@@ -22,7 +22,7 @@
   "geographicCoverage": "Switzerland, MHB 1-km2 quadrats (no coordinates in the package file)",
   "temporalCoverage": "one breeding season, year not stated in the package file",
   "coordinatesCoarsened": null,
-  "covariateNote": "All covariates are standardised (mean 0, sd 1) in the package file; the raw scales are not recoverable.",
+  "covariateNote": "As in the package file. unit_elev and unit_forest are standardised (mean 0, sd 1). unit_length is log route length in km (mean 1.6, sd 0.28; exp(unit_length) runs 1.2-9.4 km), not standardised: Royle & Dorazio (2008, ch. 3) standardise exp(unit_length). obs_date_doy_std is centred and scaled across all three surveys together (sd 1.6 pooled; per-survey means -1.1, 0.2, 1.1). obs_ivel_std is standardised (sd about 1 per survey). Raw scales are not recoverable except route length.",
   "notShipped": {
     "unsurveyed_cells": "46 site-surveys not made have no rows"
   },
@@ -43,6 +43,7 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "occasion", "unit_elev", "unit_forest", "unit_length", "obs_date_doy_std", "obs_ivel_std"],
+  "coreMd5": "208dc957bcde09109bbc03b0d60d1f6d",
   "sideTables": {
     "taxa": {
       "rows": 1,
@@ -53,5 +54,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/kery_2008_willowtit_occ.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }
