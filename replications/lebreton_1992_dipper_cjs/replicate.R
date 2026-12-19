@@ -21,6 +21,19 @@ d  <- eco_fetch(TABLE)
 ch <- eco_to_ch(d, collapse_freq = FALSE)
 stopifnot(nrow(ch) == 294, all(nchar(ch$ch) == 7))
 
+# Data gate (data_gate.R): eco against the deposit (marked::dipper, the source of the eco table) and
+# against the paper (p. 85: "A total of 294 birds"; k = 7 annual occasions, 1981-1987).
+source("replications/data_gate.R")
+data("dipper", package = "marked", envir = environment()); dep <- dipper
+sx <- unique(d[, c("unit", "unit_sex")])
+gate <- data_gate(here, rbind(
+  gate_check("birds", "count", eco = nrow(ch), deposit = nrow(dep), paper = 294, source = "p. 85"),
+  gate_check("occasions", "design", eco = nchar(ch$ch[1]), deposit = nchar(dep$ch[1]), paper = 7, source = "p. 85 (k = 7)"),
+  gate_check("females", "count", eco = sum(sx$unit_sex == "Female"), deposit = sum(dep$sex == "Female"), source = "deposit"),
+  gate_check("capture histories identical to the deposit (0 = yes)", "design",
+             eco = sum(sort(ch$ch) != sort(as.character(dep$ch))), deposit = 0, source = "deposit")))
+if (gate$stop) quit(save = "no")
+
 # m-array from capture histories: releases R_i, first recaptures m_ij, never recaptured.
 marray <- function(h) {
   H <- do.call(rbind, lapply(strsplit(h, ""), as.integer)); k <- ncol(H)

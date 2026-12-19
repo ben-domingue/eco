@@ -1,0 +1,47 @@
+{
+  "main_analysis": {
+    "label": "Example 1: model selection and the flood effect (Table 12, p. 88; text, p. 88)",
+    "claims": [
+      "Of the four models, phi(f,n)p (survival lower in the two flood intervals, constant capture) is the best by AIC.",
+      "Survival was lower in the flood years: 0.469 against 0.607, a significant difference (likelihood-ratio test of phi(f,n)p against phi p: chi-square 6.74 on 1 df, p = 0.0094)."
+    ],
+    "named": "Proposed by the coordinating session and confirmed by Ben, 2026-12-19, before re-scoring."
+  },
+  "groups": [
+    {"group": "data", "source_prefix": ["Table 10"]},
+    {"group": "illustration", "source_prefix": ["Table 4", "Table 2b", "text, p. 74", "text, p. 75"]},
+    {"group": "supporting", "model": ["sex in phi(f,n)p"]},
+    {"group": "supporting", "source_prefix": ["Table 11", "text, p. 87", "p. 86", "Table 12 footnote"]},
+    {"group": "main", "source_prefix": ["Table 12, p. 88", "text, p. 88"]}
+  ],
+  "group_labels": {
+    "main": "Main analysis",
+    "supporting": "Supporting results",
+    "illustration": "Method illustrations",
+    "data": "Data description"
+  },
+  "group_notes": {
+    "main": "Table 12 (four models: parameters, deviance, AIC, likelihood-ratio and goodness-of-fit tests) and the flood model's estimates on p. 88.",
+    "supporting": "The full CJS estimates (Table 11), the constant model (p. 87), TEST 3.SR by sex (p. 86), the sex test on the flood model and the Table 12 footnote.",
+    "illustration": "Worked examples of the method on small subsets of the dipper data (Tables 2b and 4; three-occasion estimates, pp. 74-75).",
+    "data": "The m-arrays by sex (Table 10): a description of the data, used as the data check rather than scored."
+  },
+  "checks": [
+    {"type": "rank", "label": "The four models rank the same by AIC", "param": "aic",
+     "models": ["phi(t)p(t)", "phi(t)p", "phi(f,n)p", "phi p"]},
+    {"type": "top", "label": "Same best model (lowest AIC)", "param": "aic",
+     "models": ["phi(t)p(t)", "phi(t)p", "phi(f,n)p", "phi p"]},
+    {"type": "order", "label": "Survival lower in flood years than in other years",
+     "a": ["phi(f,n)p", "phi_flood"], "b": ["phi(f,n)p", "phi_nonflood"], "rel": "<"},
+    {"type": "threshold", "label": "Flood effect significant at 0.05 (likelihood-ratio test)",
+     "row": ["phi(f,n)p vs phi p", "lrt_p"], "lt": 0.05}
+  ],
+  "miss_causes": [
+    {"rows": [["phi(f,n)p", "phi_flood_ln_lcl"], ["phi(f,n)p", "phi_flood_ln_ucl"]],
+     "cause": "paper_error", "evidence": "demonstrated",
+     "note": "The printed log-normal interval for flood-year survival, [0.385, 0.553], is identical to the printed symmetric interval. The log-normal formula, applied to the paper's own estimate and SE (0.469, 0.043), gives [0.391, 0.561], which is what the refit gives."},
+    {"rows": [["phi(f,n)p", "phi_nonflood_sym_lcl"]],
+     "cause": "paper_error", "evidence": "demonstrated",
+     "note": "From the paper's own printed estimate and SE, the symmetric lower limit is 0.607 - 1.96 x 0.031 = 0.546; the paper prints 0.548. The refit gives 0.5464."}
+  ]
+}

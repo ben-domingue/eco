@@ -27,7 +27,7 @@ site/wheels/
 
 # replication papers (PDFs, not redistributable; a symlink in worktrees)
 replications/papers
-replications/*/index.html
+replications/*/index*.html
 replications/index.html
 replications/*/fits.rds
 replications/*/*.rds

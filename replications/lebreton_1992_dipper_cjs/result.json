@@ -2342,6 +2342,54 @@
       "reason": "Rounded restatements of Table 11 and the flood model, already scored there."
     }
   ],
-  "run_date": "2026-12-17",
+  "gate": {
+    "status": "pass",
+    "stop": false,
+    "count_tol": 0.01,
+    "checks": [
+      {
+        "quantity": "birds",
+        "kind": "count",
+        "eco": 294,
+        "deposit": 294,
+        "paper": 294,
+        "source": "p. 85",
+        "note": "",
+        "outcome": "pass"
+      },
+      {
+        "quantity": "occasions",
+        "kind": "design",
+        "eco": 7,
+        "deposit": 7,
+        "paper": 7,
+        "source": "p. 85 (k = 7)",
+        "note": "",
+        "outcome": "pass"
+      },
+      {
+        "quantity": "females",
+        "kind": "count",
+        "eco": 153,
+        "deposit": 153,
+        "paper": null,
+        "source": "deposit",
+        "note": "",
+        "outcome": "pass"
+      },
+      {
+        "quantity": "capture histories identical to the deposit (0 = yes)",
+        "kind": "design",
+        "eco": 0,
+        "deposit": 0,
+        "paper": null,
+        "source": "deposit",
+        "note": "",
+        "outcome": "pass"
+      }
+    ],
+    "run_date": "2026-12-19"
+  },
+  "run_date": "2026-12-19",
   "r_version": "R version 4.6.1 (2026-06-24)"
 }
