@@ -454,6 +454,10 @@ CSVs with `upload/red_up_eco.py`.
 | `faria_2026_azores_patella_count.R` | repeated counts, spatial replicates (15 quadrats per location x shore level), two Azorean limpets, 2006 | GBIF Portugal IPT | CC BY 4.0 |
 | `faria_2026_azores_mpa_patella_count.R` | repeated counts, spatial replicates (10 quadrats per site x campaign), Patella candei in partial and full MPAs, São Miguel 2006-2008 | GBIF Portugal IPT | CC BY 4.0 |
 | `faria_2026_azores_plates_count.R` | repeated counts, spatial replicates (up to 15 settlement plates per location x month), limpet and barnacle recruits, São Miguel 2019-2020 | GBIF Portugal IPT | CC BY 4.0 |
+| `fisher_2026_oilsands_comm.R` | community occupancy, camera effort (weekly), boreal mammals and birds, Oil Sands Monitoring 2021-2024, Alberta | Borealis Dataverse | CC0 1.0 |
+| `passos_2026_laguna_dolphin_rd.R` | robust design, acoustic individual ID (signature whistles), Lahille's bottlenose dolphin, Laguna 2020 | Zenodo | CC BY 4.0 |
+| `meyhoff_2026_ghost_grazers_count.R` | repeated counts of independent camera detections (camera-months), horse, cattle and elk, Ghost PLUZ 2022-2025 | Dryad | CC0 1.0 |
+| `jordan_2026_botswana_wilddog_grid_scr.R` | SCR, camera grid with daily usage, African wild dog, northern Botswana 2020 | Dryad | CC0 1.0 |
 | `szewczyk_2019_colorado_ants_binom.R` | pitfall binomial counts, multi-scale (site > trap pair), per-region lists, two tables (coarsened + `_exact`) | Dryad | CC0 |
 | `jimenezfranco_2019_murcia_birds_binom.R` | line-transect binomial counts, transects as spatial replicates of grid cells | Dryad | CC0 |
 | `jimenezfranco_2023_murcia_birds_binom.R` | line-transect binomial counts, modern resurvey (2012, 2017) of the same region, cells of 2 x 2 km | Dryad | CC0 |
