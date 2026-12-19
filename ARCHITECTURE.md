@@ -1,7 +1,7 @@
 # eco: project map
 
 What owns what, where each fact lives, and which document wins. Modelled on
-`ben-domingue/irw`'s `src/ARCHITECTURE.md`, scaled to a corpus of a few dozen tables.
+`ben-domingue/irw`'s `src/ARCHITECTURE.md`, scaled to eco's size (hundreds of tables, not IRW's thousands).
 
 ## 1. One repository
 
