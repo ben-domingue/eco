@@ -182,3 +182,19 @@ test_that("eco_to_ch() fills cells of individuals not at risk (E4.4)", {
   h0 <- eco_to_ch(long, collapse_freq = FALSE, fill = c(after = "0"))
   expect_true("1100" %in% h0$ch)
 })
+
+test_that("array_to_eco says which sites have no non-NA cell (#219)", {
+  y <- matrix(c(1, NA, 0, 0, NA, 1), 3, 2, dimnames = list(c("a", "b", "c"), NULL))
+  y[2, ] <- NA
+  expect_message(l <- array_to_eco(y, site_covs = data.frame(x = 1:3)), "1 site\\(s\\).*__units.*: b\n")
+  expect_false("b" %in% l$unit)
+  # no empty site: no message
+  expect_no_message(array_to_eco(y[-2, , drop = FALSE]))
+  # site_ids defaulted (no rownames): the id is the row number
+  y2 <- unname(y)
+  expect_message(array_to_eco(y2), "no rows: 2\n")
+  # 3-D: a site empty for every taxon is named; one empty for one taxon only is not
+  a <- array(1, c(3, 2, 2), dimnames = list(c("s1", "s2", "s3"), NULL, c("T1", "T2")))
+  a["s2", , ] <- NA; a["s3", , "T1"] <- NA
+  expect_message(array_to_eco(a), "1 site\\(s\\).*: s2\n")
+})
