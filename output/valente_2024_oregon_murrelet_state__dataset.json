@@ -24,6 +24,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "repeat dawn surveys of a station within one breeding season (May to August); a site was sampled in one year only",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": {

@@ -77,7 +77,7 @@ dataset <- list(
   surveyEvidenceNote = "A site-year is surveyed when at least one snake of that site was captured in it (193 site-years). The deposit has no census list; sites joined the programme in 2000-2004 and two were dropped in 2011-2012, which appears as leading and trailing years without captures. Gibraltar Island has no captures in 2002, between captures in 2001 and 2003, and that year is treated as not surveyed.",
   responseType = "detection", unitKind = "individual",
   closure = "none", closureNote = "one record per snake per year (the census captures pooled in the deposit)",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none recorded",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none recorded",
   geographicCoverage = "Kelleys, South Bass, Middle Bass, North Bass and Gibraltar islands, western Lake Erie, Ohio, USA; no coordinates deposited",
   temporalCoverage = "2000/2015",
   covariateNote = "cluster_id and unit_site: the snake's study site (its MARK group); unit_island; unit_sex. Groups are fixed per snake in the deposit, so movement between sites is not represented.",

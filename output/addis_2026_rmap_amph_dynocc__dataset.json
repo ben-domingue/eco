@@ -17,6 +17,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "surveyTaxaNote": "The species surveyed for differ by national forest (northern leopard frog and wood frog only in Medicine Bow-Routt; Columbia spotted frog only in Bridger-Teton): __survey_taxa lists them per site.",

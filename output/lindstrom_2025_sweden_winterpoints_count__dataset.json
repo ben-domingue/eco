@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "period = winter (October to March); occasion = the scheme's survey period (1-5), across which wintering populations change (migration, weather); at most one count per route per survey period",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "taxaWithheld": ["Anser erythropus", "Aquila chrysaetos", "Clanga clanga", "Haliaeetus albicilla", "Circus macrourus", "Falco peregrinus", "Falco rusticolus", "Tyto alba", "Bubo bubo", "Bubo scandiacus", "Dendrocopos leucotos"],

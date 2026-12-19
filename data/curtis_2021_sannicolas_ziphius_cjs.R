@@ -210,7 +210,7 @@ dataset <- list(
   stateCodes = list(`0` = "not photographed in the year", `1` = "left side only", `2` = "right side only",
                     `3` = "left and right sides on separate encounters (not linked within the year)",
                     `4` = "both sides on one encounter"),
-  closure = "none", closureNote = "period (annual occasions August-July; survival between years)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "period (annual occasions August-July; survival between years)", periodKind = "year_or_season", stateKind = "identity_code", occasionKind = "none", taxonInclusion = "single",
   lossesOnCapture = "none",
   geographicCoverage = "San Nicolas Basin, Southern California Offshore Range (SOAR), California Bight, USA (about 32.8 N, 118.9 W); coordinates of sightings not shipped",
   temporalCoverage = "2007-08-01/2018-07-31",

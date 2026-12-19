@@ -44,7 +44,7 @@ dataset <- list(
   samplingProtocol = "Repeated surveys of each hexagon from 1-4 ridge-top observation points giving complete coverage, searching for territorial pairs, nests and reproduction for up to 4 hours per survey, in four breeding-cycle windows per season.",
   samplingProtocolCode = "territory_survey", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occasion = breeding-cycle window within a season; occupancy by a territorial pair assumed constant within a season (the source fits colext)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = list(description = "Coastal southern California (Orange, Riverside and San Diego counties), USA", boundingBox = list(west = -117.85, east = -116.14, south = 32.53, north = 33.97)),
   temporalCoverage = "2016/2017",
   notShipped = list(xlsx_copy = "SoCal_GOEA_OccupancyData.xlsx duplicates the CSV"))

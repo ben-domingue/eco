@@ -91,7 +91,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table",
   responseType = "binomial_count", effortColumn = "obs_trials", unitKind = "site",
   closure = "none", closureNote = "one row per station x species x year; the six-day sessions of a deployment are collapsed by the source into obs_trials. Years are periods (2015, 2016); 9 stations (MLC, DIA) were surveyed in both years.",
-  occasionKind = "none", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
   geographicCoverage = "Manu Biosphere Reserve, Madre de Dios, southeast Peru: six sites (AGU, DIA, MLC, ROM, SHIN, SHIP; codes as deposited, no coordinates)",
   temporalCoverage = "2015/2016",
   covariateNote = "unit_site: study site code. cc_pct canopy cover (%), shrub_density, tree_connectivity (estimated connectivity of the focal tree), tree_density (surrounding), canopy_height_m (surrounding canopy layer), cam_bearing_deg, elev_m (m asl), dist_river_m (to the nearest navigable river), forest_loss (surrounding canopy loss), dist_community_m (to the nearest community), disturbance_pc1/pc2 (first two principal components of the disturbance features, as deposited). Each is unit_ when constant across a station's two years, otherwise period_.",

@@ -135,7 +135,7 @@ dataset <- list(
   surveyEvidenceNote = "Trap usage is not deposited. Every trap of a grid is taken as set on every night of the session (10 nights in sessions 1 and 2, 12 in sessions 3 and 4), as in the authors' secr script (noccasions 10,10,10,10,12,12,12,12 in session-major order, and no usage). Each mouse has rows at its own grid's 36 traps for every session it was at risk.",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "period (closed within a session, removals on capture; open between sessions)",
-  occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "obs_removed",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "obs_removed",
   temporalCoverage = "2016-10/2018-04",
   geographicCoverage = "Two trapping grids on farmland near Massey University, Palmerston North, New Zealand (trap coordinates anonymised by the source)",
   crs = "local anonymised metres (a different anonymisation per session)",

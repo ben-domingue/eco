@@ -76,7 +76,7 @@ dataset <- list(
   abstract = "Fifty PVC pipes hung on trees at each of four sites in Bayou Teche National Wildlife Refuge, Louisiana, were checked about monthly from October 2017 to May 2023 as part of a capture-mark-recapture study of native treefrogs. Every animal in each pipe was counted by species: four treefrog species and five lizard and snake taxa.",
   samplingProtocol = "Each month all four sites were visited in turn and each of 50 numbered PVC pipes (artificial refugia nailed to trees) was checked, recording water in the pipe and the number of each amphibian and reptile taxon inside; frogs were tagged and released.",
   samplingProtocolCode = "pvc_pipe", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
-  closure = "none", occasionKind = "none", taxonInclusion = "recorded",
+  closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Bayou Teche National Wildlife Refuge, St. Mary Parish, Louisiana, USA",
                             boundingBox = list(west = min(ins$Longitude), east = max(ins$Longitude), south = min(ins$Latitude), north = max(ins$Latitude))),
   temporalCoverage = "2017-10/2023-05",

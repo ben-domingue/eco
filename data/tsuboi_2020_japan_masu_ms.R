@@ -83,7 +83,7 @@ dataset <- list(
   samplingProtocolCode = "electrofishing", surveyEvidence = "deposited_matrix",
   responseType = "state", unitKind = "individual",
   closure = "none", closureNote = "one state per fish per annual survey; survival and state transitions between years",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "year_or_season", stateKind = c("biological_state", "location"), occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
   stateCodes = list(`0` = "not detected (source 7)",
                     `1` = "juvenile (young of the year) in a tributary", `2` = "juvenile in the connected mainstem",
                     `3` = "juvenile in the fragmented mainstem", `4` = "adult (age 1+) in a tributary",

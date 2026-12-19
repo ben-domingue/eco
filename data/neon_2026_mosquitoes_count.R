@@ -172,7 +172,7 @@ dataset <- list(
   samplingProtocolCode = "light_trap", surveyEvidence = "sample_table",
   surveyEvidenceNote = "mos_trapping lists every trap collection (with samplingImpractical where a plot was not trapped); a survey is a row with samplingImpractical OK or blank, targetTaxaPresent Y or N and trapHours > 0. N keeps no sample and is y = 0 for every taxon; a Y sample's counts are its taxonomist rows (a subsample with no mosquitoes is y = 0). Taxon pool national.",
   responseType = "count", unitKind = "site", effortColumn = "obs_trap_hours", subsampleColumn = "obs_proportion_identified",
-  closure = "open", closureNote = "occasion = trap collection within the plot-year (bouts every two to four weeks through the season, each one to three collections), ordered by set time; period = calendar year", occasionKind = "time",
+  closure = "open", closureNote = "occasion = trap collection within the plot-year (bouts every two to four weeks through the season, each one to three collections), ordered by set time; period = calendar year", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "recorded",
   geographicCoverage = sprintf("%d NEON terrestrial sites, continental USA, Alaska, Hawaii and Puerto Rico; plot-centre coordinates as published by NEON (WGS 84) in __units; latitude %.1f to %.1f, longitude %.1f to %.1f", uniqueN(sv$siteID), min(units$decimalLatitude), max(units$decimalLatitude), min(units$decimalLongitude), max(units$decimalLongitude)),
   temporalCoverage = sprintf("%s/%s", substr(min(sv$setDate), 1, 7), substr(max(sv$setDate), 1, 7)),

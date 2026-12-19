@@ -19,6 +19,7 @@
   "unitKind": "site",
   "effortColumn": "obs_transect_km",
   "closure": "closed",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "closureNote": "occasion within period: the runs of one focal zone within a calendar month; mobile megafauna move between zones, so closure is approximate; open between months",

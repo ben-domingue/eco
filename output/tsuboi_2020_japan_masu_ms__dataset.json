@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one state per fish per annual survey; survival and state transitions between years",
+  "periodKind": "year_or_season",
+  "stateKind": ["biological_state", "location"],
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (removal intervals within one 15-minute count); between the three surveys of the season the paper assumes a closed population (repeated-count N-mixture), gmultmix allows temporary emigration",
+  "periodKind": "visit",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "geographicCoverage": "Beaver meadows, western Massachusetts, USA (no coordinates in the package files)",

@@ -16,6 +16,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "one summer season (five 15-day periods), analysed as single-season occupancy",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Burned and salvage-logged boreal forest (see the paper); no coordinates deposited",

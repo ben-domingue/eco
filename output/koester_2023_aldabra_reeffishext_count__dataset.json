@@ -16,6 +16,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "closureNote": "occasion within period: the one to three replicate transects of a site x depth are surveyed in the same dive, 10 m apart (spatial replicates); open between annual seasons",

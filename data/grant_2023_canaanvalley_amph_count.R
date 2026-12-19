@@ -66,7 +66,7 @@ dataset <- list(
   samplingProtocol = "Repeated spring visits to vernal pools; at each visit two observers each searched the pool and counted egg masses and larvae of wood frogs and spotted salamanders.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "open", closureNote = "visits span late March to June, over which egg masses are laid and hatch and larvae develop; within a visit the two observers' counts are of the same pool at the same time (their independence is not stated)",
-  occasionKind = c("time", "observer"), taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = c("time", "observer"), taxonInclusion = "target",
   geographicCoverage = list(description = "Canaan Valley National Wildlife Refuge, Tucker County, West Virginia, USA",
                             boundingBox = list(west = -79.4428, east = -79.3254, south = 39.0272, north = 39.1546)),
   temporalCoverage = "2004-03/2016-06",

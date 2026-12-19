@@ -16,6 +16,7 @@
   "taxonInclusion": "single",
   "temporalCoverage": "2016-07/2023-10",
   "geographicCoverage": "South Point, Ocracoke Island, Outer Banks, North Carolina, USA (about 35.07 N, 76.0 W); no coordinates deposited",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "samplingProtocolCode": "visual_census",
   "responseType": "count",

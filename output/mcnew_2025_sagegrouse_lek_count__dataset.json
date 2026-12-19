@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "one lekking season per lek (19 March - 4 May), analysed as closed N-mixture",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Sage-grouse leks (see the paper); no coordinates deposited",

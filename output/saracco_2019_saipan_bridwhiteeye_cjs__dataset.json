@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one annual occasion per year",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Saipan, Northern Mariana Islands (six stations: BICA, KIFI, LATA, MTAP, OBYA, SATA; no coordinates deposited)",

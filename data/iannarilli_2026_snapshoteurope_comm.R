@@ -186,7 +186,7 @@ dataset <- list(
   surveyEvidence = "effort_table",
   surveyEvidenceNote = "A camera-day exists iff start_date <= day <= end_date (inclusive) in Snapshot_Europe_2021_2022_deployments.csv, for deployments whose camera_functioning is 'Camera Functioning'; camera-days are grouped into 7-day windows from the start date. Every sequence in the deposit falls inside its deployment's dates. The 93 deployments declaring a failure (Unknown Failure, Memory Card, Theft, Camera Hardware Failure, Vandalism, Wildlife Damage) are excluded with their sequences.",
   responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   closureNote = sprintf("period = survey year (2021, 2022; a deployment is in one year); occasion = camera-week within the deployment, 1-%d weeks", max(weeks$occasion)),
   geographicCoverage = sprintf("Europe (24 countries from Portugal to Turkey, Norway to Greece) and Israel; camera coordinates coarsened to 0.1-degree cells; latitude %.1f to %.1f, longitude %.1f to %.1f",
                                min(dep$latitude), max(dep$latitude), min(dep$longitude), max(dep$longitude)),

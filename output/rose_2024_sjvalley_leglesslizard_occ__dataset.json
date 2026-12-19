@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = cover-board check within a field season; obs_week gives the week (secondary occasion) for the authors' multi-scale model",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": {

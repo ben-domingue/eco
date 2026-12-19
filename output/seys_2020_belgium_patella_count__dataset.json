@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "Visits within a year are seasonal (mostly two to four per beach-year), so abundance changes across the occasions of a period.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Belgian North Sea coast: 13 beaches from Koksijde to Duinbergen (one point per beach)",

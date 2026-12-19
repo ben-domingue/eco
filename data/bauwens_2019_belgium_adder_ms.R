@@ -43,7 +43,7 @@ dataset <- list(
   samplingProtocol = "Yearly capture-recapture of adders by visual search in spring and late summer; adult females individually identified and scored as breeding (gravid) or non-breeding.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix", responseType = "state", unitKind = "individual",
   stateCodes = list(`0` = "not captured", `1` = "captured, non-breeding (N)", `2` = "captured, breeding (B)"),
-  closure = "none", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
   closureNote = "period = year; the MARK histories start in 2000 for every female.",
   geographicCoverage = "One adder population in Belgium",
   temporalCoverage = "2000/2017",

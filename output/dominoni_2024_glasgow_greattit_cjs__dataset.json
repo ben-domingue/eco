@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one annual occasion per year",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Glasgow city centre to Loch Lomond and the Trossachs National Park, Scotland, UK (site names only, no coordinates)",

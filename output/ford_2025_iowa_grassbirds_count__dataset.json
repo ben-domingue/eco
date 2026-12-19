@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = visit (three between mid-May and July); period = year; closure within the breeding season as in the study's occupancy and abundance design",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": {

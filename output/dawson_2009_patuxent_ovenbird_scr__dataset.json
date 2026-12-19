@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (closed within a breeding season, open between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "obs_removed",

@@ -17,6 +17,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "closureNote": "occasion within period (counts within one flight season); populations may change between years",

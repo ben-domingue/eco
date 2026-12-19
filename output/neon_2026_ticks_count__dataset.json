@@ -20,6 +20,7 @@
   "effortColumn": "obs_area_m2",
   "closure": "open",
   "closureNote": "occasion = bout (every three or six weeks through the growing season), indexed within the site-year by first collection date; tick life stages quest in different seasons, so the counts are not closed across occasions; period = calendar year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "46 NEON terrestrial sites, continental USA, Alaska, Hawaii and Puerto Rico; plot-centre coordinates as published by NEON (WGS 84) in __units; latitude 18.0 to 71.3, longitude -156.6 to -66.8",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion within period (two visits 5-8 days apart in one season); state may change between the two survey years six years apart",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "The Netherlands, mainly the western and northern peat areas (no coordinates deposited)",

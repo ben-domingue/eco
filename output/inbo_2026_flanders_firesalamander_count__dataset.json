@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = visit within an autumn season; period = calendar year; the population is treated as closed within the season by the protocol's design (repeat counts for N-mixture models)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Flanders, Belgium (INBO 5 km UTM centroids, coarsened to 0.1-degree cell centres)",

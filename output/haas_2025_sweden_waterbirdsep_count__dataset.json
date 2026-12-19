@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = the counts of a sector within one September by different methods (3 sector-years have two); period = census year; nearly all sector-years have one count",
+  "periodKind": "year_or_season",
   "occasionKind": "method",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Sweden, coast and inland waters (counting-sector centres)",

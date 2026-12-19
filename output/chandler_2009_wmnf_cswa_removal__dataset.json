@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = removal interval of one count; period = the visit (1-3) within the 2004 season",
+  "periodKind": "visit",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "geographicCoverage": "Wildlife openings in the White Mountain National Forest, New Hampshire and Maine, USA (no point coordinates in the package)",

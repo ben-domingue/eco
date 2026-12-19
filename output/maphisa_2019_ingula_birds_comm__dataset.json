@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "surveys within a calendar month are the replicates (the paper's primary period is the month and the repeat surveys were close together); months are periods",

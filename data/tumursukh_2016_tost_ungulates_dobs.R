@@ -98,7 +98,7 @@ build <- function(sp) {
     surveyEvidenceNote = "Each deposited row is a group seen by at least one observer; both observers surveyed it, so all three detection cells are defined. Groups missed by both observers are not in the deposit by design.",
     responseType = "multinomial_cell", multinomialType = "double_observer", unitKind = "individual",
     closure = "closed", closureNote = "occasion (the three detection cells of one group within the year's survey); groups are not matched across years",
-    occasionKind = "cell", taxonInclusion = "single",
+    periodKind = "year_or_season", occasionKind = "cell", taxonInclusion = "single",
     occasionCodes = list(`1` = "10: observer one only", `2` = "01: observer two only", `3` = "11: both observers"),
     geographicCoverage = "Tost Local Protected Area, South Gobi province, Mongolia (about 43.1 N, 100.6 E); no coordinates deposited",
     temporalCoverage = "2012/2013",

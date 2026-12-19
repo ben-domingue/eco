@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "a period is one year's summer field season; the paper treats years as the time series, surveys within a season as replicates",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2007/2016",

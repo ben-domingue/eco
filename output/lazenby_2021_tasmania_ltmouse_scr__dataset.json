@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (population closed within a 5-night session; open between sessions)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Four forest sites in southern Tasmania, Australia: Southwest (SW), Mt Field (MtF), Wellington Ranges (WR), Tasman Peninsula (TP); Elliott trap coordinates in __traps",

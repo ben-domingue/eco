@@ -99,7 +99,7 @@ dataset <- list(
   samplingProtocolCode = "resighting", surveyEvidence = "deposited_matrix",
   responseType = "state", unitKind = "individual",
   closure = "none", closureNote = "period (one state per breeding season; survival and state transitions between seasons)",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
   stateCodes = list(`0` = "not seen",
                     `1` = "pre-breeder (y_raw PB): never recorded breeding; also the ringing of the nestling (obs_ringing = 1)",
                     `2` = "breeder (y_raw B): identified as a parent at a monitored nest with at least one egg laid",

@@ -83,7 +83,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site", closure = "open",
   closureNote = "Weekly occasions over a season of up to 23 weeks; the authors model use (occupancy as habitat use). The two years are periods; 38 station names appear in both years and are taken as the same station.",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Big Wood River watershed, central Idaho, USA (43.485-43.905 N, 114.067-114.719 W; no station coordinates deposited)",
   temporalCoverage = "2018-07/2019-10",
   notShipped = list(

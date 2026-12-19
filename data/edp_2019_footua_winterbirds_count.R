@@ -113,7 +113,7 @@ emit <- function(name, exact) {
     samplingProtocol = "Point count of 5 minutes in the early morning or late afternoon, January-February; all birds seen or heard within two 50 m bands recorded (bands not deposited); once or twice per winter (EDP Foz Tua Ecological Monitoring Program).",
     samplingProtocolCode = "point_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
     closure = "closed", closureNote = "occasion = count within a winter (most point-winters have one); period = winter (calendar year); the replication is mainly across years",
-    occasionKind = "time", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     geographicCoverage = "Lower Tua valley, Vila Real and Bragança districts, northeast Portugal",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$eventDate), 1, 7), substr(max(ev$eventDate), 1, 7)),
     coordinatesCoarsened = if (!length(fl)) list(value = FALSE, method = "Point coordinates as published (5 m), rounded to 4 decimals to match points across years; no species is IUCN-threatened in its native range (GBIF IUCN records).") else if (exact)

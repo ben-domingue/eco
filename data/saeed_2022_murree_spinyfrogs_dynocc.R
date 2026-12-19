@@ -78,7 +78,7 @@ dataset <- list(
   abstract = "Visual encounter survey detections of the Hazara torrent frog (Allopaa hazarensis) and the Murree Hills frog (Nanorana vicina) on 21 dated visits (13 in 2017, 8 in 2018) to 34 permanent streams, seasonal streams and springs in Tehsil Murree and Ayubia National Park, Pakistan, with water temperature per visit and elevation, wetland and forest type per site.",
   samplingProtocol = "Visual encounter surveys of stream pools and springs stratified by elevation, forest type and wetland type; both species recorded on each visit; water temperature measured.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "visits within each year treated as replicates; the authors used February-June visits of each year and a year effect", occasionKind = "time",
+  closure = "closed", closureNote = "visits within each year treated as replicates; the authors used February-June visits of each year and a year effect", periodKind = "year_or_season", coordinatesCoarsened = list(value = FALSE, method = "as published; no E7 trigger"), occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "Tehsil Murree (Punjab) and Ayubia National Park (Khyber Pakhtunkhwa), Pakistan; site coordinates as published",
   temporalCoverage = "2017-02-25/2018-07-19",
   notShipped = list(eDNA = "the eDNA detection matrices: header dates (7 dates x 3 replicates in 2018) disagree with the authors' code (columns read as 2017 and 2018 visits), so the survey of each column is unresolved",

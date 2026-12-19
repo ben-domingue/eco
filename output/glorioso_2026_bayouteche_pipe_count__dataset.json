@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "none",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": {

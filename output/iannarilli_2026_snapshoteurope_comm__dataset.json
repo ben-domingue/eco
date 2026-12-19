@@ -21,6 +21,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "period = survey year (2021, 2022; a deployment is in one year); occasion = camera-week within the deployment, 1-13 weeks",

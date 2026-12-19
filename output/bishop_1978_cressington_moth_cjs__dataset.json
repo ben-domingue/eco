@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period = day (open population, Jolly-Seber)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Cressington Park, Liverpool, England (about 53.36 N, 2.91 W); trap locations not published",

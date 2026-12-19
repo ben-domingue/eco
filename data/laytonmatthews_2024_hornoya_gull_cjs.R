@@ -53,7 +53,7 @@ dataset <- list(
   abstract = "Annual resighting histories of 158 colour-ringed adult great black-backed gulls (Larus marinus) caught on nests at Hornøya, northern Norway, in 2001-2002 and resighted through 2017, with sex, body weight and blood organochlorine levels, and regional winter climate covariates per year.",
   samplingProtocol = "Breeding adults caught with nest traps during incubation (May-June 2001 and 2002), metal and colour ringed and blood-sampled; annual visual searches for ringed birds, mainly at the ringing colony (SEAPOP).",
   samplingProtocolCode = "tag_resight", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-  closure = "none", closureNote = "one record per bird per year; open between years (CJS)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "one record per bird per year; open between years (CJS)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Hornøya, Finnmark, northern Norway; no coordinates deposited", temporalCoverage = "2001/2017",
   notShipped = list(model_script = "the CMR-path model script"),
   notes = "The CSV is quoted line by line with doubled inner quotes and is unwrapped before reading. Weight and the contaminant variables are scaled as deposited. __periods carries the climate covariates of the interval starting in each year (none for 2017).")

@@ -119,7 +119,7 @@ dataset <- list(
   samplingProtocol = "Settlement plates of natural basalt (7 x 7 x 2 cm) screwed onto mid-intertidal rock, left to colonise for about a month (20-51 days), then retrieved, replaced, and examined under a stereomicroscope; recruits of both species counted per plate (Faria 2026, EML).",
   samplingProtocolCode = "settlement_plate", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "The plates of a location-month are spatial replicates exposed over the same interval and retrieved together; the recruit supply changes between months.",
-  occasionKind = "spatial", taxonInclusion = "target",
+  periodKind = "other", periodKindNote = "A monthly settlement-plate exposure window, not a survey round.", occasionKind = "spatial", taxonInclusion = "target",
   geographicCoverage = "São Miguel, Azores, Portugal: Caloura, Cruzeiro (Lagoa), Forno da Cal (Ponta Delgada), Ribeira das Taínhas; one point per location, 50 m uncertainty",
   temporalCoverage = "2019-03/2020-01",
   coordinatesCoarsened = list(value = FALSE, method = "One point per location as published (50 m); no flagged taxon."),

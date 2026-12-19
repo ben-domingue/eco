@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion = the three detection cells of one deer on one survey; deer are not matched between surveys",
+  "periodKind": "year_or_season",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "geographicCoverage": "Brosnan Forest, Dorchester County, South Carolina, USA (about 33.1 N, 80.4 W); no transect coordinates in the package",

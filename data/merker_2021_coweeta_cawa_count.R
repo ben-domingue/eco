@@ -99,7 +99,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "the four intervals are consecutive parts of one 10-minute count; the authors fit each as a binomial count of the point's abundance for the year (dynamic N-mixture across years)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Nantahala National Forest at and around the Coweeta Hydrologic Laboratory, Macon County, North Carolina, USA",
   temporalCoverage = "2014/2017",
   covariateNote = "obs_* are the authors' scaled and centred values (wind, noise and time of day recorded on a 0-5 scale; Julian date), constant across a point-year's four intervals; the centring constants are not deposited. unit_climate_pc1 is PC1 of PRISM 1981-2010 temperature and precipitation normals (negative = cooler and wetter).",

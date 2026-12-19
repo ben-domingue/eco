@@ -111,7 +111,7 @@ dataset <- list(
   samplingProtocolCode = "minnow_trap", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site", closure = "closed",
   closureNote = "The three days of a grid's trapping are assumed closed; the two years are periods.",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Costello Creek, Algonquin Provincial Park, Ontario, Canada (no trap coordinates deposited)",
   temporalCoverage = "2009/2015",
   covariateNote = "unit_grid: trap grid A or B. unit_habitat, unit_substrate: the trap's habitat and substrate description (2009 file). obs_water_temp_c: water temperature at the trap-day where recorded (2009 only).",

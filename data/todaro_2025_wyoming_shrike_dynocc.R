@@ -92,7 +92,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occasions within a breeding season (May-July) are assumed closed; colonisation and extinction between years",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   temporalCoverage = "2015-05/2024-07",
   geographicCoverage = "Grassland-sagebrush ecotone, northeastern Wyoming, USA (no coordinates deposited)",
   notes = "Visits re-ordered by date within each year (the deposit's _1/_2 labels are not in date order for some point-years). obs_adjacent_det is the authors' recorded flag that a shrike was detected at an adjacent point on the same survey (an autocovariate built from observations, not a model output). Clock time is local (obs_time_local). cluster_id = transect.",

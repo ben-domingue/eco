@@ -105,7 +105,7 @@ dataset <- c(common, list(
   stateCodes = list(`0` = "not encountered in year t (live 0, dead 0)", `1` = "ringed as a chick or resighted alive in year t (live 1, dead 0)", `2` = "recovered dead in calendar year t (live 0, dead 1)"),
   respRawCodes = list(`00` = "neither", `10` = "ringed or resighted alive", `01` = "recovered dead"),
   geographicCoverage = "Eastern Germany (study area of the Vogelwarte Hiddensee ringing scheme; no coordinates in the package)",
-  temporalCoverage = "1986/2001",
+  stateKind = "encounter_type", periodKind = "year_or_season", temporalCoverage = "1986/2001",
   designNote = "Live-dead (Burnham) capture-recapture with dead recoveries, as moe_2020_hunder_trout_ld. Each stork has rows from its ringing year (all ringed as chicks) to its recovery year or 2001; no rows after a recovery.",
   notes = "Selection: the package includes only storks resighted at least once when older than two years (help page), so every bird survived its first two years; survival estimates from these data are conditional on that. Recoveries are coded by calendar year; whether a recovery precedes or follows that year's breeding season is not given, so state 2 does not order the two within a year. No bird is both resighted and recovered in one year. unit_ring_year = the year of ringing. Unit ids are row numbers of the package's matrix.",
   notShipped = list(none = "nothing: the matrix is shipped whole")))
@@ -161,7 +161,7 @@ dataset <- c(common, list(
                     `3` = "ringed as a nestling at Stavns Fjord (S)", `4` = "seen breeding at Vorsø (V)",
                     `5` = "seen breeding at Mågeøerne (M)", `6` = "seen breeding at Stavns Fjord (S)"),
   geographicCoverage = "Three breeding colonies in the south-western Kattegat, Denmark: Vorsø, Mågeøerne, Stavns Fjord (no coordinates in the package)",
-  temporalCoverage = "1991/2004",
+  stateKind = c("biological_state", "location"), periodKind = "year_or_season", temporalCoverage = "1991/2004",
   designNote = "Multistate capture-recapture with states = age class x colony. Birds first recorded as nestlings have rows from their ringing year; birds first recorded as breeders were ringed as nestlings before 1991 and have rows from 1991 (E4.4).",
   notes = "unit_first_state is the bird's first recorded code (1-3: ringed in the study; 4-6: ringed before 1991, first seen breeding). Nestling codes occur only at ringing (asserted). Phalacrocorax carbo sinensis is the subspecies breeding in Denmark; the taxon is resolved at species rank. __periods gives per year the nestlings ringed and breeders seen at each colony. Unit ids are row numbers of the package's matrix.",
   notShipped = list(count = "annual counts of occupied nests per colony: aggregates without unit-level data (E9)")))

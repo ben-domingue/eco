@@ -19,6 +19,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "Robust design as in the paper: period = year, occasion = survey date (column) within the breeding season; occasion k is a column of the deposit, not one date at every site. Ids are valid across the study.",

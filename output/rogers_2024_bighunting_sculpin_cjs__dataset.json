@@ -19,6 +19,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "none",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": {

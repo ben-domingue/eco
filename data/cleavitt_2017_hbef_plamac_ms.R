@@ -132,7 +132,7 @@ dataset <- list(
   abstract = "Life stages of every flagged individual of two round-leaved orchids, Platanthera macrophylla and P. orbiculata, in the Hubbard Brook Experimental Forest, recorded each year 2011-2015 (underground, one linear leaf, one rounded leaf, two-leaved adult, adult with a flower spike, presumed dead), with leaf area per plant-year; used to estimate stage-based demographic rates and leaf damage.",
   samplingProtocol = "From summer 2011 every round-leaved orchid sighted in the HBEF was marked with a numbered PVC flag and mapped; flowering plants were visited three times a season (early spring, July for flowers, late August to early September for capsules) and nonflowering plants at least once, to record life stage and leaf measurements, through 2015.",
   samplingProtocolCode = "marked_plant_census", surveyEvidence = "deposited_matrix", responseType = "state", unitKind = "individual",
-  closure = "none", closureNote = "period (one stage per year; survival, dormancy and stage transitions between years)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "period (one stage per year; survival, dormancy and stage transitions between years)", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
   stateCodes = list(`0` = "not seen above ground (y_raw 0 = source-inferred underground / dormant; 10 = source-inferred presumed dead; -999 = before the plant was first recorded)",
                     `1` = "one linear leaf", `2` = "one rounded leaf", `3` = "two rounded leaves (adult)",
                     `4` = "adult with a flower spike (y_raw 3.5 = spike initiated but damaged)"),

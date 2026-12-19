@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period = year (open population, Jolly-Seber)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Auke Lake, Juneau, Southeast Alaska, USA (about 58.38 N, 134.64 W); no coordinates in the package",

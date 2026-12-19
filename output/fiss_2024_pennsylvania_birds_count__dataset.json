@@ -14,6 +14,7 @@
   "abstract": "Point counts and autonomous recording units at the same points in forests of Pennsylvania, spring 2020 and 2021, for Wood Thrush and Cerulean Warbler; the authors compared Royle-Nichols, time-to-detection, N-mixture and distance abundance models fitted to point counts and to classifier-derived ARU detection histories.",
   "unitKind": "site",
   "surveyEvidence": "deposited_matrix",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Forests of south-western Pennsylvania, USA (study blocks Laurel Ridge, Ohiopyle, State Game Lands 025, 060 and 089); no coordinates deposited",

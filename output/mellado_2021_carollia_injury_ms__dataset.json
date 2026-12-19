@@ -24,6 +24,8 @@
     "3": "captured, major injury"
   },
   "closure": "none",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "period = capture occasion (every other month); one colony was monitored for occasions 1-13 only ('.' in the deposit, no rows).",

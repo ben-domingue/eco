@@ -65,7 +65,7 @@ dataset <- list(
   abstract = "Oregon spotted frogs were captured and PIT-tagged at three wetland sites on the upper Deschutes River, Oregon, on three consecutive-day visits each spring, summer and fall from 2016 to 2019, to relate survival and abundance to wetland inundation driven by river flow.",
   samplingProtocol = "Capture-mark-recapture surveys: three consecutive-day visits per site each season; frogs captured, PIT-tagged, sexed, sized and released, with air temperature and wind recorded per visit.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "sample_table", responseType = "detection", unitKind = "individual",
-  closure = "closed", occasionKind = "time", taxonInclusion = "single",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "Robust design: period = season, occasion = one of three consecutive-day visits to the frog's site.",
   geographicCoverage = list(description = "Upper Deschutes River wetlands, Deschutes County, Oregon, USA",
                             boundingBox = list(west = -121.632223, east = -121.419413, south = 43.713060, north = 43.957463)),

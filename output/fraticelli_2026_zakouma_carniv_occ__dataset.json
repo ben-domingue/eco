@@ -19,6 +19,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occupancy assumed constant within each roughly 90-day season; the two seasons are separate periods",
+  "periodKind": "year_or_season",
+  "effortColumn": "obs_effort_days",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Zakouma National Park, southeastern Chad (no station coordinates in the deposit)",

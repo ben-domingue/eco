@@ -71,7 +71,7 @@ dataset <- list(
   abstract = "eDNA-based spatiotemporal distribution data in occupancy-model format for rainbow trout and bull trout in the Bruneau-Jarbidge Rivers Wilderness, southern Idaho and northern Nevada, collected monthly October 2015 - September 2016, with stream discharge and temperature at sampling.",
   samplingProtocol = "Monthly visits to streamgage, intermediate and supplemental sites; three replicate water samples filtered per visit (Laramie et al. 2015 protocol) and analysed by species-specific qPCR; a sample amplifying above the Cq threshold is a detection.",
   samplingProtocolCode = "eDNA", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "occasion = replicate water sample within one monthly visit; period = month", occasionKind = "spatial",
+  closure = "closed", closureNote = "occasion = replicate water sample within one monthly visit; period = month", periodKind = "session", occasionKind = "spatial",
   taxonInclusion = "target",
   geographicCoverage = list(description = "Bruneau and Jarbidge river basins, Idaho and Nevada, USA",
                             boundingBox = list(west = round(min(d$Longitude), 1) - 0.1, east = round(max(d$Longitude), 1) + 0.1, south = round(min(d$Latitude), 1) - 0.1, north = round(max(d$Latitude), 1) + 0.1)),

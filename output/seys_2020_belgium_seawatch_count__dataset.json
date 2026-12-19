@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "Visits within a year are seasonal (one to seven per beach-year, mostly two to four), so abundance changes across the occasions of a period.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "effortColumn": "obs_trawl_length_m",

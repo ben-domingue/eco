@@ -86,7 +86,7 @@ dataset <- list(
   samplingProtocol = "NAAMP roadside calling survey: at each of 10 stops per route, observers listen for a fixed period after dark and score each species' calling index 0-3; three runs per year (winter, spring, summer windows that differ by region).",
   samplingProtocolCode = "acoustic", surveyEvidence = "row_presence", responseType = "ordinal", unitKind = "site",
   closure = "open", closureNote = "occasion = survey night within a sampling year; the three runs (winter, spring, summer) target seasonal calling windows, so a species' calling availability changes between runs (obs_run)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   stateCodes = list(`0` = "not heard", `1` = "individuals can be counted; calls do not overlap", `2` = "calls of individuals distinguishable with some overlap", `3` = "full chorus; calls continuous and overlapping"),
   geographicCoverage = list(description = "Louisiana, USA (North, South and Florida-parishes regions)", boundingBox = list(west = -94.17, east = -88.75, south = 29.00, north = 33.10)),
   temporalCoverage = "1997/2017",

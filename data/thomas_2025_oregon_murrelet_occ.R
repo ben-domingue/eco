@@ -64,7 +64,7 @@ common <- list(
   citation = "Thomas, A., Duarte, A., Gostin, M., Peterson, J., & Lesmeister, D. (2025). Detection histories and covariates for marbled murrelet survey comparison [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.17497184",
   paperDOI = "10.1002/wsb.1640",
   intellectualRights = list(spdx = "CC-BY-4.0", url = "https://creativecommons.org/licenses/by/4.0/"),
-  surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site", occasionKind = "time",
+  surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "single", geographicCoverage = "Oregon, USA: study areas JCN, ODFN and ODFS (Oregon Department of Forestry state forests; no station coordinates deposited)",
   temporalCoverage = "2022/2023")
 tabs <- list(

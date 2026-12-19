@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one annual occasion; survival and recruitment between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Isla Isabel, Nayarit, Mexico (21.87 N, 105.9 W; one fixed study area, no per-bird coordinates)",

@@ -21,6 +21,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "not assumed within year by the source: the authors treat each survey as a primary period (within-year colonisation and extinction); period = year here, occasion = survey within year, so a user fitting colext with years as seasons assumes closure the source did not",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Rock pools on the bedrock of the James River fall line, Richmond, Virginia, USA (37.53 N, 77.45 W)",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "two visits on consecutive days within each year; the paper treats all four visits as one season",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "temporalCoverage": "2014-06/2015-07",

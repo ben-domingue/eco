@@ -116,7 +116,7 @@ dataset <- list(
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occupancy assumed constant within each breeding season (September-April); the paper treats the species pool as closed across both years with a year effect on detection",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   temporalCoverage = "2000-09/2002-04",
   geographicCoverage = "Kooragang Island, Hunter River estuary, Newcastle, New South Wales, Australia (no site coordinates deposited)",
   notes = "occasion is the survey's order within the site and season as deposited (surveys are packed left in the source matrices). obs_days_std (days since 1 September) and obs_temp_std are the authors' standardised values; the means and sds are not deposited. Some temperatures were filled by the authors from other sites that night or the nearest weather station (paper). Site covariates other than the 0/1 ones are standardised as deposited. taxon_iucnCategory from the IUCN record via GBIF; Litoria aurea is the green and golden bell frog.",

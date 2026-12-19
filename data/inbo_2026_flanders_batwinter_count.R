@@ -119,7 +119,7 @@ dataset <- list(
   samplingProtocol = "Winter count of all hibernating bats in a hibernation site without sublocations (or without registration per sublocation); bats identified as far as possible without disturbance, totals per taxon registered for the whole site; usually one count per winter.",
   samplingProtocolCode = "roost_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "open", closureNote = "period = winter (January year); occasion = count within a winter (most sites are counted once; up to 23 counts in a winter)",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 5 or 10 km UTM square centroids)",
   temporalCoverage = sprintf("%d/%d", min(ev$year), max(ev$year)),
   coordinatesCoarsened = list(value = FALSE, method = "Generalised by the publisher (INBO, a government agency) to the centroid of a 5 or 10 km UTM square (coordinateUncertaintyInMeters 3536 or 7071) before publication; kept as published."),

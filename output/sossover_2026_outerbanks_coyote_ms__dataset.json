@@ -29,6 +29,8 @@
   },
   "closure": "closed",
   "closureNote": "robust design: the population (and each coyote's island) is assumed closed within a primary period across its four secondary occasions; open between periods (survival, recruitment, inter-island movement)",
+  "periodKind": "year_or_season",
+  "stateKind": "location",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

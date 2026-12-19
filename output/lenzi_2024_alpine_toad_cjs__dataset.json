@@ -19,6 +19,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "none",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "period = breeding season (year); within-season sessions are collapsed as in the authors' model.",

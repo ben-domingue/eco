@@ -142,7 +142,7 @@ build <- function(sp) {
     surveyEvidenceNote = sprintf("tdf_<year>.csv gives each trap x day as active (1) or inactive (0); a trap-day is surveyed iff 1 (%d trap-days). One leopard photograph (id 42, trap B20, 2017 day 16) falls on a day the matrix marks inactive; the photograph is believed and that trap-day is added to the survey set of both tables.", n_surv0),
     responseType = "detection", unitKind = "individual", closure = "closed",
     closureNote = "each annual survey (period) treated as closed by the authors; open between years",
-    occasionKind = "time", taxonInclusion = "single",
+    periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
     geographicCoverage = sprintf("Kasungu National Park, Malawi; trap array centre %.1f, %.1f (0.1 degree); trap positions in __traps as local metres centred on the array", ctr_c$lat, ctr_c$lon),
     temporalCoverage = "2016/2018",
     crs = "local: metres, UTM 36S (EPSG:32736) easting/northing minus the mean trap position (processor-centred)",

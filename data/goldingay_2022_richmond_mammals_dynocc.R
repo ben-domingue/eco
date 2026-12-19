@@ -111,7 +111,7 @@ dataset <- list(
   samplingProtocol = "Spotlight survey: a single observer walked each 200 m transect at ~600 m/h over 20 min, illuminating both sides with a 350-lumen LED torch, recording arboreal mammals seen or heard; four call broadcasts of yellow-bellied glider and powerful owl mid-survey (for another species). Three surveys per transect per year on different nights, at least two weeks apart, usually dry, low-moonlight, low-wind nights 1-5 h after dark.",
   samplingProtocolCode = "spotlight_transect", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "A site-year-survey is surveyed iff the deposited cell is 0 or 1 (\"-\" = not surveyed). The koala and greater glider matrices share 34 sites and 24 columns but differ in 22 cells (one species 0, the other \"-\"); __survey_taxa lists, per survey, the species whose matrix scored it.",
-  responseType = "detection", unitKind = "site", closure = "closed", occasionKind = "time", taxonInclusion = "target",
+  responseType = "detection", unitKind = "site", closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Richmond Range National Park and adjoining State Forest, north-eastern New South Wales, Australia (mid-elevation, 300-610 m; no coordinates deposited)",
   temporalCoverage = "2014/2021",
   coordinatesCoarsened = NA,

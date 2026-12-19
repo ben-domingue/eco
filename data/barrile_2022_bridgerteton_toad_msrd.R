@@ -96,7 +96,7 @@ dataset <- list(
   responseType = "state", unitKind = "individual",
   stateCodes = list(`0` = "not captured", `1` = "captured at its primary site (A)", `2` = "captured at an alternative breeding site (B)"),
   closure = "closed", closureNote = "robust design: closure assumed within a breeding season, open between seasons; several field dates share one occasion at some site-years",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", stateKind = "location", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Bridger-Teton National Forest, western Wyoming, USA: Buck and Chall creeks (Wyoming Range, burned 2018) and Lower and Upper Gypsum creeks (Wind River Range, unburned); no coordinates deposited",
   temporalCoverage = "2015-05/2020-06",
   covariateNote = "unit_site, unit_mountain_range, unit_wildfire: the toad's primary site, its range, and whether the site burned in the 2018 Roosevelt fire. period_avg_mass_g: the toad's mean body mass (g) over its weighings that season (NA if not weighed).",

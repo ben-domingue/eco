@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "five consecutive weeks of one drumming season per point; the authors fit single-season occupancy",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "effortColumn": "obs_minutes_recorded",

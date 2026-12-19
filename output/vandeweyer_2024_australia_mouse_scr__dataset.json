@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "closed within a 3-5 night session, open between the four sessions of a grid (multi-session SCR)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "crs": "local: trap grid in metres rebuilt from detector numbers (origin at trap 11)",

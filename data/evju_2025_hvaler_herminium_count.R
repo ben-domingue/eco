@@ -91,7 +91,7 @@ dataset <- list(
   samplingProtocol = "Count of fertile and vegetative ramets with aboveground biomass in a permanently marked 0.5 x 0.5 m plot at peak growing season (late June-July), annually except 2018; in some dense plots the ramets were counted in a smaller marked square (obs_count_area_m2) (Kravdal et al. 2016; Evju et al. 2022).",
   samplingProtocolCode = "botanical_survey", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "none", closureNote = "one count per plot and year; period = year",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Hvaler, Østfold (Viken), southeast Norway: Filletassen, Skipstadsand, Skjellvik, Teneskjær (plot coordinates coarsened to 0.1-degree cell centres)",
   temporalCoverage = sprintf("%d/%d", min(years), max(years)),
   coordinatesCoarsened = list(value = TRUE, rule = "taxon", method = "coarsen_coords(): plot coordinates (1-5 m) snapped to their 0.1-degree cell centre, because the source monitors the species as threatened in Norway (NINA programme 'Monitoring of effects of conservation actions on threatened species and habitats'; E7, source-flagged); uncertainty = the source's plus the cell half-diagonal."),

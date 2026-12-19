@@ -22,6 +22,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = distance bin of one count; period = the count event (year x bout), 1-2 per point per year",
+  "periodKind": "session",
   "occasionKind": "cell",
   "taxonInclusion": "recorded",
   "geographicCoverage": "47 NEON terrestrial sites in 20 domains, continental USA, Alaska, Hawaii and Puerto Rico; point coordinates as published by NEON (WGS 84) in __units; latitude 18.0 to 71.3, longitude -156.6 to -66.8",

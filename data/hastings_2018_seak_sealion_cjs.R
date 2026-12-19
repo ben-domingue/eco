@@ -110,7 +110,7 @@ dataset <- list(
   samplingProtocolCode = "tag_resight", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The deposited 0/1 history covers the paper's 18 occasions (1994, 1995, 2000-2015) with no missing cells. Rows begin at each animal's branding (marked at birth, E4.4). The 1995 cell of the 1994 cohort is not a survey (the paper used no resightings before 2000) and has no row; every such cell is 0 in the deposit.",
   responseType = "detection", unitKind = "individual",
-  closure = "none", closureNote = "one pooled annual observation per period; survival is estimated between periods, and the 1995-2000 interval is five years", occasionKind = "none",
+  closure = "none", closureNote = "one pooled annual observation per period; survival is estimated between periods, and the 1995-2000 interval is five years", periodKind = "year_or_season", occasionKind = "none",
   taxonInclusion = "single",
   geographicCoverage = "South-east Alaska, USA (natal rookeries Forrester Island complex, Hazy Islands, White Sisters, Graves Rocks); resightings from Oregon to the Bering Sea and Russia; no coordinates deposited",
   temporalCoverage = "1994/2015",

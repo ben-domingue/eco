@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion within period (one removal episode per property-year treated as closed; 5 episodes run longer than 3 months)",
+  "periodKind": "year_or_season",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "occasionCodes": {

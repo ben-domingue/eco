@@ -170,7 +170,7 @@ emit <- function(TABLE, exact) {
     samplingProtocolCode = "point_count", surveyEvidence = "sample_table",
     responseType = "count", unitKind = "site",
     closure = "open", closureNote = "occasion = the point's counts within a breeding season (March to mid-July), across which arrivals and breeding change detectability and numbers; period = calendar year; squares are counted in some years only (at least once every three years)",
-    occasionKind = "time", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     geographicCoverage = if (exact) "Flanders, Belgium (coordinates are the centroids of 1 km UTM squares, as published by INBO)" else "Flanders, Belgium (1 km UTM square centroids coarsened to 0.1-degree cell centres)",
     temporalCoverage = "2017-03/2025-07",
     coordinatesCoarsened = if (exact) list(value = FALSE, method = sprintf("INBO publishes only the centroid of each 1 km UTM square (uncertainty 707 m; point locations withheld); kept as published. The IUCN VU species (%s) are not in this table (E7 scope, 3); inbo_2026_flanders_abv_count has them, coarsened.", paste(flag, collapse = ", "))) else
@@ -183,7 +183,7 @@ emit <- function(TABLE, exact) {
       `double entries` = sprintf("%d square-dates with 7 to 12 point counts from two or three visits entered for one square and date (the protocol allows six): %s", nrow(dbl), paste(sprintf("%s %s", dbl$unit, dbl$eventDate), collapse = "; ")),
       `taxa only in dropped surveys` = "Netta rufina (red-crested pochard), recorded only in a dropped double-entered square-date",
       `Humboldt effort fields` = "person-minutes per visit (5 minutes x points counted; obs_points_counted carries it)")))
-  ds <- write_table(lt, TABLE, dataset, taxa = tt, periods = periods, script = sprintf("data/%s.R", TABLE))
+  ds <- write_table(lt, TABLE, dataset, taxa = tt, periods = periods, script = "data/inbo_2026_flanders_abv_count.R")
 
   stage_dict_row(TABLE,
     description = sprintf("Counts of %d bird taxa in %d 1 km UTM squares of the Flemish common breeding bird monitoring scheme (ABV), summed over up to six five-minute point counts per visit, three visits a breeding season, 2017-2025, with explicit zeros from the complete-count protocol.", nt, uniqueN(sv$unit)),

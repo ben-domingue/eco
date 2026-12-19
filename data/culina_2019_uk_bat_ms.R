@@ -84,7 +84,7 @@ for (s in names(sp)) {
     samplingProtocolCode = "live_trap", surveyEvidence = "deposited_matrix",
     responseType = "state", unitKind = "individual", stateCodes = codes,
     closure = "none", closureNote = "One annual occasion per year (the year's captures summarised as one event by the authors).",
-    occasionKind = "none", taxonInclusion = "single",
+    periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
     designNote = "Multi-event capture-recapture: y is the event code, not the latent state; the readme's table maps each event to its possible states (in stateCodes).",
     geographicCoverage = "United Kingdom: social groups of two sympatric Myotis species (no locations deposited)",
     temporalCoverage = "2007/2015",

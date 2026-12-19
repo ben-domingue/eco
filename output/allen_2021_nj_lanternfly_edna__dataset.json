@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "session",
   "occasionKind": ["method", "spatial"],
   "taxonInclusion": "single",
   "closureNote": "plot state closed within one plot survey: occasions 1-3 are qPCR replicates of the plot's eDNA sample and occasion 4 the visual search of the same vines at the same visit; the state may change between rounds (period)",

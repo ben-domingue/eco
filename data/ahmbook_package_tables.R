@@ -125,7 +125,7 @@ dataset <- c(common, list(
   samplingProtocolCode = "sign_survey", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The data frame has one row per surveyed patch-year with three surveys each (no NA); a patch-year absent from it was not surveyed and has no rows.",
   responseType = "detection", unitKind = "site", closure = "closed", closureNote = "period (closed within a year, dynamic between years)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Scotland, UK: five groups of habitat patches (codes cla, cro, led, lei, sgi); the help page names no locality and gives no coordinates",
   temporalCoverage = "2009/2011",
   notes = "unit_area_code is the three-letter prefix of the patch code (not expanded in the source). Possible false positives are not flagged per record. Survey dates are not in the package.",
@@ -167,7 +167,7 @@ dataset <- c(common, list(
   samplingProtocolCode = "transect_count", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "One row per surveyed plot-year with 11 visits, none NA; a plot-year absent from the frame (each plot is surveyed one year in five) was not surveyed. 195 visits have no recorded date but a recorded result; they are kept with obs_day_from_apr1 NA.",
   responseType = "detection", unitKind = "site", closure = "closed", closureNote = "period (closed within a year)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Canton Aargau, Switzerland (no plot coordinates in the package)", temporalCoverage = "1998/2010",
   notes = "obs_day_from_apr1 is the package's Julian date (1 = 1 April), NA where not recorded (the AHM2 code imputes these; not done here). Plot ids are the package's site numbers. Each plot has rows in about every fifth year only.",
   notShipped = list(none = "nothing: the data frame is shipped whole")))
@@ -206,7 +206,7 @@ dataset <- c(common, list(
   samplingProtocolCode = "territory_survey", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The package's site x year matrix codes 1 (pair detected), 0 (surveyed, no pair) and NA (no survey that year); a row exists where the cell is 0 or 1 (10,468 site-years).",
   responseType = "detection", unitKind = "site", closure = "none", closureNote = "period: one aggregated record per site and year; the number of visits behind it is not available",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "French Jura mountains: departments Ain, Doubs and Jura, France (no coordinates in the package)", temporalCoverage = "1964/2016",
   notes = "Only cliffs where a pair was detected at least once in 1964-2016 are included (help page): the site set is conditioned on detection. unit_cliff_height (low, medium, tall) and unit_department as in the package. Site ids are the package's site numbers.",
   notShipped = list(none = "nothing: the data frame is shipped whole")))
@@ -295,7 +295,7 @@ dataset <- c(common, list(
   samplingProtocolCode = "visual_survey", surveyEvidence = "row_presence",
   surveyEvidenceNote = "Each observation row of the package is a survey, including the explicit non-detections (state 0). Where a site-year had more than 20 observations the source kept a random 20, so the survey set is a subsample there. occasion orders a site-year's observations by date (ties in deposited order).",
   responseType = "state", unitKind = "site", closure = "closed", closureNote = "period (closed within a year)",
-  occasionKind = "time", taxonInclusion = "single",
+  stateKind = "biological_state", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   stateCodes = list(`0` = "not detected", `1` = "single bird detected", `2` = "pair detected, no breeding evidence", `3` = "pair with confirmed breeding"),
   geographicCoverage = "Switzerland, six regions (unit_region); 1-km2 quadrats, no coordinates in the package", temporalCoverage = "2007/2016",
   notes = "Only quadrats where a territorial eagle-owl was ever detected in 2007-2016 are included, and surveys are partly opportunistic (help page). The book aggregates states 2 and 3 into 'pair'; the four states are shipped as deposited. Several observations can share a date. unit_ covariates from the package's sites table (elevation of the quadrat centre, forest proportion, slope, road length).",
@@ -338,7 +338,7 @@ dataset <- c(common, list(
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The package's site x year x age x month array has no NA: every location was surveyed in both months of every year. Each survey has a row for both stage taxa.",
   responseType = "count", unitKind = "site", closure = "closed", closureNote = "period (June and July of a year treated as closed, as in the source analysis)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "12 headwater streams in Maryland and the District of Columbia, USA (no coordinates in the package)", temporalCoverage = "2005/2011",
   notes = "taxon is species x stage (DESFUS_J juveniles, DESFUS_A adults; lifeStage and the size rule in __taxa), as in price_2018_mtr_salamanders_count. The array has 2005-2011; the help page text says 2005-2012. Most streams have two locations at least 100 m apart; which locations share a stream is not in the package.",
   notShipped = list(none = "nothing: the array is shipped whole")))
@@ -375,7 +375,8 @@ long <- order_eco(long[, .(unit, taxon = "SCIVUL", y, occasion, unit_x_unspecifi
                            unit_route_km, unit_forest_pct, obs_day_from_apr1, obs_duration_min)])
 n_surveys <- nrow(long)
 taxa <- make_taxa("SCIVUL", "Sciurus vulgaris", vernacularName = "Eurasian red squirrel", taxon_iucnCategory = "LC")
-dataset <- c(common, list(
+dataset <- c(common[setdiff(names(common), "coordinatesCoarsened")], list(
+  coordinatesCoarsened = list(value = FALSE, method = "as published; no E7 trigger"),
   title = "Red squirrel detection on up to 3 surveys of 265 Swiss breeding bird survey (MHB) quadrats, 2007",
   creator = "Swiss Ornithological Institute (data); Kéry, Marc; Royle, J. Andrew (distributed in the AHMbook R package)",
   pubDate = "2016", citation = sprintf(PKG_CITE, "SwissSquirrels"), paperDOI = "10.1016/B978-0-12-801378-6.00010-2",

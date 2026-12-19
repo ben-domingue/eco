@@ -67,7 +67,7 @@ for (sp in names(info)) {
     abstract = "Juveniles of three pond-breeding Ambystoma salamanders were PIT-tagged and released into semi-natural terrestrial enclosures, then recaptured over an 11-month mark-recapture study to estimate juvenile survival with Bayesian CJS models.",
     samplingProtocol = "PIT-tagged juvenile salamanders released into replicated semi-natural enclosures (pens within five blocks) and searched for on 22 recapture occasions over 11 months.",
     samplingProtocolCode = "enclosure_recapture", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-    closure = "none", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     closureNote = "period = recapture occasion; intervals between occasions in __periods as deposited. Histories start at release.",
     geographicCoverage = "Semi-natural terrestrial enclosures, USA (no location in the deposit)",
     temporalCoverage = "2016/2017",

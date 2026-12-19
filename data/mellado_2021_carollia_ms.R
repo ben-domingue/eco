@@ -53,7 +53,7 @@ emit <- function(x, codes, prefix, TABLE, what, n_expect) {
     abstract = "Two colonies of Carollia perspicillata at Uniao Biological Reserve, south-eastern Brazil, were captured every other month from 2013 to 2019; bats were marked with metal arm bands, ball-chain collars or both, and arm-band injuries were scored, to estimate tag loss, injury rates and their effect on survival.",
     samplingProtocol = "Bimonthly captures at two roost colonies; bats marked with arm bands, collars or both, sexed, measured (forearm) and weighed, and arm-band lesions scored at each recapture.",
     samplingProtocolCode = "roost_capture", surveyEvidence = "deposited_matrix", responseType = "state", unitKind = "individual",
-    stateCodes = sc, closure = "none", occasionKind = "none", taxonInclusion = "single",
+    stateCodes = sc, stateKind = if (prefix == "T") "mark_status" else "biological_state", periodKind = "session", closure = "none", occasionKind = "none", taxonInclusion = "single",
     closureNote = "period = capture occasion (every other month); one colony was monitored for occasions 1-13 only ('.' in the deposit, no rows).",
     geographicCoverage = "Uniao Biological Reserve, south-eastern Brazil (two colonies; per the paper abstract)",
     temporalCoverage = "2013/2019",

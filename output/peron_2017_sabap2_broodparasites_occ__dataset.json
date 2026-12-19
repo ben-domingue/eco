@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the authors model annual occupancy dynamics; cards within a cell-year are treated as replicates",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "South Africa, Lesotho and Swaziland (SABAP2 region); quarter-degree cell corners in decimal degrees",

@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Eastern France (streams; no coordinates in the package)",

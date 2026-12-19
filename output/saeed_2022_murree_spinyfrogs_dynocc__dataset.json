@@ -19,6 +19,11 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "visits within each year treated as replicates; the authors used February-June visits of each year and a year effect",
+  "periodKind": "year_or_season",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; no E7 trigger"
+  },
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Tehsil Murree (Punjab) and Ayubia National Park (Khyber Pakhtunkhwa), Pakistan; site coordinates as published",

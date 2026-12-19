@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "period = winter (January year); occasion = count within a winter (most sites are counted once; up to 23 counts in a winter)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Flanders, Belgium (coordinates generalised by INBO to 5 or 10 km UTM square centroids)",

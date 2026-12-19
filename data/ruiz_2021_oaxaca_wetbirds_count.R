@@ -80,7 +80,7 @@ dataset <- list(
   samplingProtocol = "One 10-minute, 25 m fixed-radius point count per site per month in the first two hours of daylight; birds identified by sight and sound; sites reached on foot or by paddle boat.",
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site", closure = "none", closureNote = "one count per site per month; the community changes between months (migrants)",
-  occasionKind = "none", taxonInclusion = "recorded",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "recorded",
   geographicCoverage = "Coastal lagoon in Oaxaca, southwest Mexico (about 15.82 N, 96.58 W; no site coordinates deposited)",
   temporalCoverage = "2010-06/2013-05",
   covariateNote = "unit_habitat: mangrove (sites a-c) or marsh (sites d-f). __periods: calendar year and month, study year (June-May), and whether the month is before or after Hurricane Carlotta (June 2012). __taxa: taxon_trophic_guild from Ruiz et al. (2017).",

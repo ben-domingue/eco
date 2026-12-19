@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "Each session (an array in one year, cluster_id) is a closed population, as in the authors' array-specific SECR, and a bear is a unit within its session (ruling 2026-11-14): unit = <session>_<bear id>, at risk only at that session's corrals. The deposit's bear ids are global and 161 bears are detected in more than one session, mostly the same area resampled in a later year and 7 at two arrays in the same year; unit_bear_id links them, but the table does not treat them as one history.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "temporalCoverage": "2017/2022 (spring and early summer; no sampling 2020-2021)",

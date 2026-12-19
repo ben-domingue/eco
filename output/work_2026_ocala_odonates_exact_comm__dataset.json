@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "period, loosely: two visits two to three months apart within a summer; adult flight seasons differ by species, so a species' availability changes between visits",

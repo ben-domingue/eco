@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the authors assume closure within each 15-16 day primary period (gestation and movement arguments, paper section 2.2); period 1 is 2013 for some sites and 2014 for others (period_year)",
+  "periodKind": "session",
   "occasionKind": "time",
   "temporalCoverage": "2013/2015",
   "crs": "EPSG:26917 (NAD83 / UTM zone 17N assumed: the deposit gives UTM northing and easting without zone or datum; the values fall in zone 17 over Big Pine Key)",

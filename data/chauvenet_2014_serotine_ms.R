@@ -74,7 +74,7 @@ for (s in names(sites)) {
     responseType = "state", unitKind = "individual",
     stateCodes = list(`0` = "not caught", `1` = "caught as a juvenile (J)", `2` = "caught as immature or unknown stage (U: adult-looking, breeding not recorded or not determinable)", `3` = "caught as a breeder (B)"),
     closure = "none", closureNote = "one annual occasion per capture year (visits within a year pooled by the authors); capture years are unevenly spaced (__periods)",
-    occasionKind = "none", taxonInclusion = "single",
+    periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = S$place, temporalCoverage = sprintf("%d/%d", min(S$years), max(S$years)),
     notShipped = list(popan_files = "the POPAN 0/1 histories: the MS histories with J/U/B recoded to 1 (asserted)",
                       mark_projects = "MARK .DBF / .FPT project files and model results",

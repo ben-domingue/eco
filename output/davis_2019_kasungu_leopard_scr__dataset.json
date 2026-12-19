@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "each annual survey (period) treated as closed by the authors; open between years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Kasungu National Park, Malawi; trap array centre -13.1, 33.1 (0.1 degree); trap positions in __traps as local metres centred on the array",

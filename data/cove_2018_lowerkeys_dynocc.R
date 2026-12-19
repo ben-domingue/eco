@@ -155,7 +155,7 @@ base <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "the authors assume closure within each 15-16 day primary period (gestation and movement arguments, paper section 2.2); period 1 is 2013 for some sites and 2014 for others (period_year)",
-  occasionKind = "time", temporalCoverage = "2013/2015",
+  periodKind = "session", occasionKind = "time", temporalCoverage = "2013/2015",
   crs = "EPSG:26917 (NAD83 / UTM zone 17N assumed: the deposit gives UTM northing and easting without zone or datum; the values fall in zone 17 over Big Pine Key)",
   covariateNote = "unit_*_z: standardised z-scores as deposited (distance between the paired cameras, to the nearest road, development, and cat removed in 2014 / 2015; habitat patch size; LiDAR mean elevation within 25 m). unit_rabbit_habitat(_buffer): patch (and its 100 m buffer) is marsh rabbit habitat. unit_cat_removed_500m_*: a cat was trapped and removed within 500 m. unit_freshwater / unit_coastal_salt_buttonwood / unit_upland: the paper's three habitat groups. period_cat_individuals / period_cat_detections: individual cats (by pelage) and cat detections at the site in 2015 (period 2 only; the 2013/14 values are not deposited). period_deploy_start / _end: 2015 camera dates (period 2 only).")
 

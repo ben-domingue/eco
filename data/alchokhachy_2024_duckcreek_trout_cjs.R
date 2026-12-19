@@ -80,7 +80,7 @@ for (sp in c("YCT", "BNT")) {
     samplingProtocol = "Backpack electrofishing of 100 m reaches about 450 m apart (systematic, random start) twice a year, single or multiple passes with block nets; fish measured, weighed and PIT-tagged (12 mm tags 80-119 mm, 23 mm tags from 120 mm).",
     samplingProtocolCode = "electrofishing", surveyEvidence = "inferred",
     surveyEvidenceNote = "No survey list is deposited. A season was sampled where any fish was caught in it (all 20 seasons have catches) and a reach in a season where any fish was caught there (__periods n_reaches); a reach-season with no catch would be missing.",
-    responseType = "detection", unitKind = "individual", closure = "none", occasionKind = "none", taxonInclusion = "single",
+    responseType = "detection", unitKind = "individual", closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     closureNote = "period = sampling season (July or October); passes and dates within a season are collapsed to captured or not (obs_n_captures). A history starts when the reach of the fish's first capture entered the study.",
     geographicCoverage = list(description = "Henrys Fork and East Fork Duck Creek, Yellowstone River tributaries, Montana, USA",
                               boundingBox = list(west = min(x$longitude), east = max(x$longitude), south = min(x$latitude), north = max(x$latitude))),

@@ -21,6 +21,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "not assumed: occasions are the successive collections of a whole year, so activity-density follows each species' phenology; period = sampling year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": {

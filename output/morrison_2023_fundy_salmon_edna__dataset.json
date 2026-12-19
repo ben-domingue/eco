@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = three qPCR replicates of one bottle's extract; a bottle belongs to one sampling day; days (3-14 days apart) are open periods; stations are revisited across days (cluster_id)",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "single",
   "surveyEvidence": "deposited_matrix",

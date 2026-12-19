@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "three nights at one site within the landscape's one-month sampling window",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Six working forest landscapes in the southeastern United States Coastal Plain (FL, GA, LA, MS, NC, SC); no coordinates deposited",

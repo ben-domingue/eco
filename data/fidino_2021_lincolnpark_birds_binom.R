@@ -66,7 +66,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "effort_table",
   surveyEvidenceNote = "effort.csv gives the days walked each year; Walter and Fidino rows carry explicit zeros for the era's species; Dreuth rows only years with sightings; a species-year without a row was seen on none of the days walked.",
   effortColumn = "obs_trials", responseType = "binomial_count", unitKind = "site",
-  closure = "none", closureNote = "one count per species-year (days seen of days walked, March-November walks)", occasionKind = "none",
+  closure = "none", closureNote = "one count per species-year (days seen of days walked, March-November walks)", periodKind = "year_or_season", occasionKind = "none",
   taxonInclusion = "recorded", geographicCoverage = "Lincoln Park, Chicago, Illinois, USA; no coordinates",
   temporalCoverage = "1898/2015",
   notShipped = list(raw_lists = "the raw Dreuth and Fidino daily lists (uncleaned names; cleaning in the authors' Zenodo code)",

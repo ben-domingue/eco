@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion = a 24-hour period counted from each station's deployment within a survey session (period), as the source aligned them (obs_deployment_date gives the station's deployment date); the authors' spatial mark-resight models treat each session as closed. Sessions in one grid (Otway north and south, 2017-2019) share cats, and an identifiable cat keeps its name across them.",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "effortColumn": "obs_trap_days",

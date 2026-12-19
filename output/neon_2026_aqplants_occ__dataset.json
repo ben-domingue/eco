@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = point along the transect at one bout (spatial replicates, visited on one day; a bout spread over two days at a few sites); period = bout (spring, summer, fall), indexed globally by date",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "geographicCoverage": "24 NEON wadeable-stream sites in the continental USA, Alaska and Puerto Rico; transect coordinates as published by NEON (WGS 84) in __units; latitude 18.1 to 68.7, longitude -149.2 to -66.8",

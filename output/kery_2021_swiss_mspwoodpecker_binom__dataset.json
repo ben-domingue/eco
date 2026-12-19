@@ -20,6 +20,8 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "period = calendar day (index over the 4,207 dates with a checklist anywhere; __periods gives year and day); a seasonal or annual model groups periods by __periods$year",
+  "periodKind": "other",
+  "periodKindNote": "A calendar day used to group opportunistic checklists (4,207 dates, 1990-2015), not a designed survey round.",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Switzerland, 1,545 1-km2 quadrats; coordinates in an unspecified reference system (unit_x_unspecified_crs, unit_y_unspecified_crs)",

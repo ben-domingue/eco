@@ -200,7 +200,7 @@ emit <- function(TABLE, lg, tx, u, exact) {
     surveyEvidence = "sample_table",
     surveyEvidenceNote = "Every walk is a parent event in event.txt (1,725), including 109 with no section event and no occurrence (walks with no butterfly); section events exist only where a butterfly was counted, and every occurrence belongs to a section of a listed walk.",
     responseType = "count", unitKind = "site",
-    closure = "open", occasionKind = "time", taxonInclusion = "recorded",
+    closure = "open", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     closureNote = "not assumed: walks every two weeks from March to October follow each species' flight period; period = calendar year",
     geographicCoverage = list(description = "Sierra Nevada National and Natural Park, Granada and Almería, Spain (22 transects, 700-3,100 m a.s.l.)",
                               boundingBox = list(west = bb$w, east = bb$e, south = bb$s, north = bb$n)),

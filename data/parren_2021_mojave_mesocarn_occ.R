@@ -74,7 +74,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "nine 3-day periods per site in one season; the authors fit single-season and two-species occupancy models",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Mojave Desert ecoregion, California, USA (no coordinates deposited)",
   temporalCoverage = sprintf("%s/%s", min(periods$first_survey_min), as.character(max(first) + 26L)),
   coordinatesCoarsened = NA,

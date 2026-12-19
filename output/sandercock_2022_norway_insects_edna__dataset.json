@@ -24,6 +24,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "plot occupancy within the season (cluster_id); unit = trap sample (round), occasion = DNA source sequenced from that sample",
+  "periodKind": "year_or_season",
   "occasionKind": "method",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2018-06/2020-08",

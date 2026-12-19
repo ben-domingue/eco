@@ -54,7 +54,7 @@ dataset <- list(
   abstract = "Detection/non-detection of the growling grass frog (Litoria raniformis, IUCN VU) on two or three surveys per breeding season at 33 wetlands of a wastewater treatment plant in southern Victoria, Australia, 2010/11-2013/14, with effective wetland area and aquatic vegetation cover per season and water conductivity and turbidity.",
   samplingProtocol = "Repeated surveys of wetlands for growling grass frogs (two or three per breeding season); detection recorded per survey.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "closed within a breeding season, open between the four seasons (dynamic occupancy)", occasionKind = "time",
+  closure = "closed", closureNote = "closed within a breeding season, open between the four seasons (dynamic occupancy)", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "single", geographicCoverage = "Western Treatment Plant, southern Victoria, Australia; no coordinates deposited", temporalCoverage = "2010/2014",
   notShipped = list(distance_matrix = "33 x 33 inter-site distances (m)", models = "WinBUGS model files"),
   notes = "Growling grass frog is IUCN VU; no coordinates are deposited. Survey methods (call / visual) per the paper.")

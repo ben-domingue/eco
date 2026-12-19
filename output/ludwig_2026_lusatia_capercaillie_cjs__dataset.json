@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one encounter record per bird per year (genetic and telemetry detections pooled in the deposit)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

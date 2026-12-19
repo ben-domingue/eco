@@ -122,7 +122,7 @@ dataset <- list(
   samplingProtocol = "Field blank of 2 L deionised water exposed for 10 s, then three (or ten) 2-L grab samples from the river's edge near the streamgage, each filtered on site through one 1.5 um mixed cellulose ester filter, desiccated and shipped to USGS UMESC; DNA extracted (Qiagen Investigator Lyse & Spin with IBI gMAX); kokanee and yellow perch TaqMan qPCR in four 25 ul reactions each, 45 cycles; a replicate at or above the four-replicate LOD (kokanee 1.2, perch 1.9 copies/reaction) is a detection.",
   samplingProtocolCode = "eDNA", responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occasion = four qPCR replicates of one extract; periods (sampling events about two to six weeks apart) are open",
-  occasionKind = "spatial", taxonInclusion = "target", surveyEvidence = "deposited_matrix",
+  periodKind = "session", occasionKind = "spatial", taxonInclusion = "target", surveyEvidence = "deposited_matrix",
   temporalCoverage = "2018-05/2018-09",
   geographicCoverage = "Nine USGS streamgages below reservoirs: American Falls, Island Park, Jackson Lake, Palisades and Ririe (upper Snake River, Idaho and Wyoming), Owyhee (Oregon), Hungry Horse (Montana), Lake Roosevelt / Grand Coulee (Washington) and Lees Ferry below Lake Powell (Arizona), USA",
   crs = "EPSG:4326 (datum not stated; streamgage locations as published by USGS)",

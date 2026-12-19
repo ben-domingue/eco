@@ -107,7 +107,7 @@ emit <- function(name, exact) {
     abstract = "Northern Prairie Wildlife Research Center crews counted focal grassland birds within 100 m of on-, near- and off-road stops nine times a breeding season (three rounds of three back-to-back days, late May to mid-July), North Dakota 2015 and Montana 2017-2018, to measure detection and roadside bias in Breeding Bird Survey style counts; perch habitat was recorded once per stop.",
     samplingProtocol = "Breeding Bird Survey style 3-minute stop counts of focal species within 100 m, at on-road, near-road and off-road stops along routes; three survey rounds per season, each of three replicate surveys on back-to-back days; observers assigned by a design that allows observer effects; perch habitat within 100 m recorded once.",
     samplingProtocolCode = "point_count", surveyEvidence = "row_presence", responseType = "count", unitKind = "site",
-    closure = "open", occasionKind = "time", taxonInclusion = "target",
+    closure = "open", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
     closureNote = "occasion = (round - 1) x 3 + day: replicate days within a round are closed by design; rounds span late May to mid-July.",
     geographicCoverage = list(description = "Grasslands of North Dakota (2015) and Montana (2017-2018), USA",
                               boundingBox = list(west = -108.22, east = -98.29, south = 46.63, north = 48.99)),

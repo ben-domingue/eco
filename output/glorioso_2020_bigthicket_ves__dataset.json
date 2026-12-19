@@ -28,6 +28,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = sampling round within a calendar year (one to six rounds); period = year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "geographicCoverage": {
     "description": "Big Thicket National Preserve (Lower Neches River corridor and nearby units), Jefferson, Hardin and Orange counties, Texas, USA",

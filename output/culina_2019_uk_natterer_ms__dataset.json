@@ -29,6 +29,8 @@
   },
   "closure": "none",
   "closureNote": "One annual occasion per year (the year's captures summarised as one event by the authors).",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "designNote": "Multi-event capture-recapture: y is the event code, not the latent state; the readme's table maps each event to its possible states (in stateCodes).",

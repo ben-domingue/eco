@@ -88,7 +88,7 @@ base <- list(
   citation = "Fiss, C., Lapp, S., Cohen, J., Parker, H., Larkin, J. T., Larkin, J. L., & Kitzes, J. (2024). Data from: Performance of unmarked abundance models with data from machine-learning classification of passive acoustic recordings [Dataset]. Dryad. https://doi.org/10.5061/dryad.4j0zpc8k0",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
   abstract = "Point counts and autonomous recording units at the same points in forests of Pennsylvania, spring 2020 and 2021, for Wood Thrush and Cerulean Warbler; the authors compared Royle-Nichols, time-to-detection, N-mixture and distance abundance models fitted to point counts and to classifier-derived ARU detection histories.",
-  unitKind = "site", surveyEvidence = "deposited_matrix", occasionKind = "time", taxonInclusion = "target",
+  unitKind = "site", surveyEvidence = "deposited_matrix", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Forests of south-western Pennsylvania, USA (study blocks Laurel Ridge, Ohiopyle, State Game Lands 025, 060 and 089); no coordinates deposited",
   temporalCoverage = "2020/2021")
 

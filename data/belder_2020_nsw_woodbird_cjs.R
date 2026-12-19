@@ -185,7 +185,7 @@ for (i in seq_len(nrow(codes))) {
     samplingProtocolCode = "mist_net", surveyEvidence = "deposited_matrix",
     surveyEvidenceNote = "Every site was netted in each of the three years with the same net sites (paper, Methods); every listed site has captures in every year (asserted). y = 0 is a banding year in which the bird was not caught.",
     responseType = "detection", unitKind = "individual",
-    closure = "none", closureNote = "one annual banding session per period (two netting days per site, not deposited separately)", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "one annual banding session per period (two netting days per site, not deposited separately)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = "21 woodland sites (12 restoration plantings, 6 remnants, 3 reference remnants) in the South-west Slopes bioregion, New South Wales, Australia (about 35.2-35.9 S, 147.1-147.7 E)",
     temporalCoverage = "2015/2017",
     coordinatesCoarsened = if (flagged) list(value = TRUE, method = "IUCN VU (Diamond Firetail): site coordinates generalised to the 0.1 degree cell centre with coarsen_coords(); unit_coordinateUncertaintyInMeters is the cell half-diagonal; the site names in cluster_id are replaced by sequential ids (site01.., ordered by coarsened position and area), E7.4")

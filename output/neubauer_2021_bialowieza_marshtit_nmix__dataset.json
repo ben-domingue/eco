@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "closureNote": "Closed within a breeding season (April-May); open between years.",
   "taxonInclusion": "single",

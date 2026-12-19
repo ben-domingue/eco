@@ -52,7 +52,7 @@ dataset <- list(
   abstract = "Counts of American tree sparrow and savannah sparrow on up to five repeat point counts at 150 survey sites in Alaska (466 surveys), with day of year, effort, noise, observer and time covariates per survey: the counts behind a spatial distance-sampling model with temporary emigration.",
   samplingProtocol = "Repeated point counts with distance to each detected bird (unlimited radius, mapped to pixels), up to five visits per site in one breeding season.",
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix", responseType = "count",
-  unitKind = "site", closure = "open", closureNote = "temporary emigration between visits is the paper's subject (TPP / TEDS models); one breeding season", occasionKind = "time",
+  unitKind = "site", closure = "open", closureNote = "temporary emigration between visits is the paper's subject (TPP / TEDS models); one breeding season", effortColumn = "obs_effort", occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "Alaska, USA (see the paper); no coordinates deposited",
   temporalCoverage = "survey year not stated in the deposit (paper 2018)",
   notShipped = list(distances = "per-bird distances and pixel ids (ATSP.csv, SAVS.csv) and the NDVI / elevation pixel grids: a spatial distance-sampling layout", site_ids = "original Site ids (newsite, the authors' 1-150 index, is the unit)"),

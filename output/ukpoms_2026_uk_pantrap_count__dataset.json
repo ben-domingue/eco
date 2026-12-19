@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "Visits of a year span May-September (at least two weeks apart), across which the insect community changes; the station's count per visit is the observation.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "United Kingdom: England, Scotland, Wales and Northern Ireland (1 km squares as OS grid references)",

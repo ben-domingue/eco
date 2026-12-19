@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (study year; dynamic occupancy between years, N-mixture within)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Headwater streams of south-eastern Kentucky, USA (Central Appalachia coalfield); no coordinates deposited",

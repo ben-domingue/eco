@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one annual banding session per period (two netting days per site, not deposited separately)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "21 woodland sites (12 restoration plantings, 6 remnants, 3 reference remnants) in the South-west Slopes bioregion, New South Wales, Australia (about 35.2-35.9 S, 147.1-147.7 E)",

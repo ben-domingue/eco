@@ -30,6 +30,7 @@
   "responseType": "detection",
   "closure": "closed",
   "closureNote": "occasion = 2-week period within a breeding season (year); the paper's model treats the season as closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "temporalCoverage": "1995/2014",
   "notes": "Companion of zipkin_2017_oregon_barredowl_count (same sites, 2015-2016 counts from dedicated surveys).",

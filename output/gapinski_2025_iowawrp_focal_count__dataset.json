@@ -26,6 +26,7 @@
   "surveyEvidence": "deposited_matrix",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "geographicCoverage": {
     "description": "Wetlands Reserve Program easements across Iowa, USA",

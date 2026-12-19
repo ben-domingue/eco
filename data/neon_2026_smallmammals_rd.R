@@ -215,7 +215,7 @@ build <- function(k) {
     surveyEvidence = "sample_table",
     surveyEvidenceNote = "mam_perplotnight: a grid-night is a survey iff samplingImpractical is NA or OK, gridCompletion is recorded, and at least one trap was set; an individual's rows are the surveyed nights of its home grid from the grid's first bout onward (E4.4: wild-caught, unknown age), 0 before first capture.",
     responseType = "detection", unitKind = "individual",
-    closure = "closed", closureNote = "period = trapping bout (eventID, 1-6 nights per grid, usually 1 or 3, within at most 12 days, closed); occasion = night within the bout at the home grid; population open between bouts (robust design)", occasionKind = "time", taxonInclusion = "single",
+    closure = "closed", closureNote = "period = trapping bout (eventID, 1-6 nights per grid, usually 1 or 3, within at most 12 days, closed); occasion = night within the bout at the home grid; population open between bouts (robust design)", periodKind = "session", occasionKind = "time", taxonInclusion = "single",
     geographicCoverage = sprintf("%d NEON terrestrial sites in the contiguous United States and Alaska; grid coordinates in neon_2026_smallmammals_count__units (as published by NEON)", uniqueN(sp_long$unit_site)),
     temporalCoverage = sprintf("%s/%s", min(sp_long$date), max(sp_long$date)),
     coordinatesCoarsened = NA,

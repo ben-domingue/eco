@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasions span May to October each year; bears move widely across that season, so occupancy within a year is site use. Years are periods.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "crs": "EPSG:26911",

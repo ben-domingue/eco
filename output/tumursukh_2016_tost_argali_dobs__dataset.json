@@ -21,6 +21,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion (the three detection cells of one group within the year's survey); groups are not matched across years",
+  "periodKind": "year_or_season",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "occasionCodes": {

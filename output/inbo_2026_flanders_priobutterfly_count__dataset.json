@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasion = visit within a flight season, across which the adult population emerges and declines; period = calendar year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "surveyTaxaNote": "Each transect is monitored for its own project's target species only; __survey_taxa gives the taxon per unit, unit_project the project.",

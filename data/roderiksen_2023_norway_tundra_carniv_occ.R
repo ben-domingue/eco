@@ -96,7 +96,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occasions are the active camera-days of one late-winter season (up to 54 alpine, 37 Arctic); the authors treat occupancy as constant within a station-year. occasion k is the k-th active day, so the same k is a different calendar day at different stations; date gives the day.",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Alpine tundra (four regions, station prefixes bfj, bsl, dfj, ksf) and Arctic tundra (Varanger, prefixes gsn, ifj, kom, nky, nyb, stj), Norway (no coordinates deposited)",
   temporalCoverage = "2011/2020",
   covariateNote = "obs_bait_present: 1 if the simulated carcass was present that day (source carc 'Present'), 0 if absent. period_rodent_index: small-rodent snap-trapping index (rodents per 100 trap nights) for the station's area and year, from a separate survey. unit_region: alpine / arctic (the authors model them separately). unit_area: station-code prefix (sub-region).",

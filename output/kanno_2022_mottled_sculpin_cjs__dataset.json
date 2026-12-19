@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "open between periods (bimonthly occasions; survival and emigration between occasions, CJS)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Indian Creek, Sumter National Forest, South Carolina, USA (a 740 m study reach); no coordinates deposited",

@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one count per square and year; period = year; the replication is across years (an annual index)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "taxaWithheld": ["Haliaeetus albicilla"],

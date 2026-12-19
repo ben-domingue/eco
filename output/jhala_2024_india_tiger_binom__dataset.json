@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "period: occupancy is closed within an estimation cycle and open between the four cycles; the replicates of a cycle are collapsed into obs_trials",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Tiger landscapes of India (7,183 grid cells of 100 km2; no coordinates deposited)",

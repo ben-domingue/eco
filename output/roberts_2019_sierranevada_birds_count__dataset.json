@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the one or two visits to a point within a breeding season are the occasions; years are periods.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2009/2016",

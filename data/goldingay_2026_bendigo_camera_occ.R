@@ -86,7 +86,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "weeks within a season block are the occasions; the deposit assigns each week to a season, and blocks are the periods. Closure within a season is the user's assumption.",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Diamond Hill (Bendigo Regional Park) and Sedgwick State Forest, near Bendigo, Victoria, Australia (no coordinates deposited)",
   temporalCoverage = "2023-01/2024-02",
   covariateNote = "unit_site_type: near_nestbox (camera within 10 m of a nest box used by maternal phascogales in 2022), far_nestbox (>= 300 m from a nest-box site), sedgwick_no_nestbox. obs_week: week 1..60 of the deposit, counted from January 2023 (start day not deposited).",

@@ -96,7 +96,7 @@ dataset <- list(
   samplingProtocol = "Fixed butterfly transect divided into sections, walked in good weather during the target species' flight period; all imagos of the target within the transect band counted per section (Maes et al. 2019); several visits per counting year.",
   samplingProtocolCode = "transect_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "open", closureNote = "occasion = visit within a flight season, across which the adult population emerges and declines; period = calendar year",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   surveyTaxaNote = "Each transect is monitored for its own project's target species only; __survey_taxa gives the taxon per unit, unit_project the project.",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 1, 5 or 10 km UTM square centroids)",
   temporalCoverage = sprintf("%d/%d", min(vis$year), max(vis$year)),

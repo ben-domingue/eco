@@ -73,7 +73,7 @@ dataset <- list(
   samplingProtocol = "Six whole-plot counts of singing males per plot each April-May; the true number of pairs per plot-year comes from intensive territory mapping and nest searching on the same plots.",
   samplingProtocolCode = "site_count",
   surveyEvidence = "deposited_matrix",
-  responseType = "count", unitKind = "site", closure = "closed", occasionKind = "time",
+  responseType = "count", unitKind = "site", closure = "closed", periodKind = "year_or_season", occasionKind = "time",
   closureNote = "Closed within a breeding season (April-May); open between years.",
   taxonInclusion = "single",
   geographicCoverage = "Bialowieza National Park, Poland (no coordinates deposited)", temporalCoverage = "1987/2019",

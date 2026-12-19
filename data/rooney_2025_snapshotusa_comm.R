@@ -211,7 +211,7 @@ emit <- function(TABLE, exact) {
     surveyEvidence = "effort_table",
     surveyEvidenceNote = "A camera-day exists iff Start_Date <= day <= End_Date in ssusa_alldeployments.csv (Survey_Nights = End - Start for every row); camera-days are grouped into 7-day windows from the start date. Every sequence in the file falls inside its deployment's window; 27 sequence rows naming a deployment absent from the deployments file are dropped.",
     responseType = "detection", unitKind = "site",
-    closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+    closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     closureNote = "period = survey year (one deployment per unit, so a unit has rows in one period only); occasion = camera-week within the deployment, 1-21 weeks",
     geographicCoverage = paste0("United States (all 50 states), camera coordinates ", if (exact) "as published" else "coarsened to 0.1-degree cells", "; latitude 21.4 to 59.5, longitude -157.7 to -68.6"),
     temporalCoverage = "2019-08-01/2023-12-29",

@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period = two-week window (13 per year, 2009 = 1-13, 2010 = 14-26; __periods has year and window start); open (Jolly-Seber). Band numbers are not in the package, so a dove's id is valid within its year only and it has rows in that year's windows only (E4.4)",
+  "periodKind": "other",
+  "periodKindNote": "A two-week calendar window into which captures from continuously operated traps are pooled (13 per breeding season).",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Alice, Jim Wells County, Texas, USA (27.25 N, 98.07 W, as given on the help page); trap locations not in the package",

@@ -84,7 +84,7 @@ dataset <- list(
   abstract = "Repeat surveys of 27 wetlands in Cerro Gordo, Hancock, Winnebago and Worth counties, Iowa, four times in 2015 and three times in 2016, recording the presence of adults, egg masses, tadpoles and metamorphs of American toad, gray treefrog, northern leopard frog and boreal chorus frog, for single-season occupancy models of anuran wetland use in an agricultural landscape.",
   samplingProtocol = "One or two observers walked the wetland perimeter, searching for adults and egg masses and listening for calling males, with a dipnet sample every 3 m for tadpoles and metamorphs; surveys lasted 1-2 hours.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "the authors fit single-season occupancy models within each year; surveys span May to August", occasionKind = "time",
+  closure = "closed", closureNote = "the authors fit single-season occupancy models within each year; surveys span May to August", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "target",
   geographicCoverage = list(description = "Cerro Gordo, Hancock, Winnebago and Worth counties, north-central Iowa, USA",
                             boundingBox = list(west = min(si$lon), east = max(si$lon), south = min(si$lat), north = max(si$lat))),

@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (closed within a February session, open between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Orongorongo Valley, Wellington, New Zealand (about 41.35 S, 174.97 E); capture locations not in the data",

@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "England, Wales and Scotland: 193 Constant Effort Sites, approximate British National Grid easting and northing as unit_ces_easting/northing",

@@ -24,6 +24,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion within plot (the two botanists searched the plot independently within one month); each plot is surveyed in one year only",
+  "periodKind": "year_or_season",
   "occasionKind": "observer",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2018-08/2020-09",

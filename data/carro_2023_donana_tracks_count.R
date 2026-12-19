@@ -116,7 +116,7 @@ dataset <- list(
   samplingProtocol = "Track count on a permanent 2 km x 1.5 m sand transect driven slowly by car in the morning after the first autumn rains; every group of footprints of each target taxon is counted (Carro 2014, Protocolo de muestreo 13, ICTS-RBD); usually three runs per transect in a hydrological year.",
   samplingProtocolCode = "track_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = run within a hydrological year (runs a few days apart in October-January); period = hydrological year (October-September)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Doñana National Park, Huelva, Andalusia, Spain (transect positions coarsened to 0.1 degree)",
   temporalCoverage = sprintf("%s/%s", substr(min(ev$date), 1, 7), substr(max(ev$date), 1, 7)),
   coordinatesCoarsened = list(value = TRUE, method = "Iberian lynx (Lynx pardinus) is IUCN-listed (E7): each transect's median GPS start point (six decimals in the source) is moved to the centre of its 0.1 degree cell with coarsen_coords(); the per-track GPS points are not shipped."),

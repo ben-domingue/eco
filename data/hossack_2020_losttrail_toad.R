@@ -63,7 +63,7 @@ common <- list(creator = "Hossack, Blake R.", pubDate = "2020", doi = "10.5066/P
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/", note = "USGS data release; US public domain (no use constraints)"),
   samplingProtocol = "Night captures by hand (rarely dipnet) at up to 11 breeding ponds during the mid-May to early June breeding season, 0-8 capture sessions per pond per year; every adult toad measured, sexed and PIT-tagged if new, then released.",
   samplingProtocolCode = "hand_capture", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-  closure = "closed", closureNote = "robust design: secondary occasions are capture nights within one breeding season; occasion k need not be the same night at different ponds", occasionKind = "time",
+  closure = "closed", closureNote = "robust design: secondary occasions are capture nights within one breeding season; occasion k need not be the same night at different ponds", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "single", geographicCoverage = geo, temporalCoverage = "2003-05/2018-06")
 ## ---- males ----
 TABLE <- "hossack_2020_losttrail_toadmale_rd"

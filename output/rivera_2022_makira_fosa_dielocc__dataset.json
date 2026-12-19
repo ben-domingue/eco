@@ -20,6 +20,7 @@
     "3": "detected both day and night (code 4)"
   },
   "unitKind": "site",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "title": "Diel detection states of fosa at 290 camera stations in 13 grid-surveys of Makira Natural Park, Madagascar",

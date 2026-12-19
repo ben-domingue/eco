@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the seven 3-day surveys of a 21-day deployment within one season are the occasions; seasons (spring, summer, fall, winter) are periods. The authors fit single-season models per season.",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Yale Myers Forest and adjacent public and private land, Eastford, northeastern Connecticut, USA (no coordinates deposited)",

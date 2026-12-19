@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (closed within a year, dynamic between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Scotland, UK: five groups of habitat patches (codes cla, cro, led, lei, sgi); the help page names no locality and gives no coordinates",

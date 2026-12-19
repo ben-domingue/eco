@@ -54,7 +54,7 @@ dataset <- list(
   abstract = "Autonomous recording units at 162 sites in 54 clusters, each with understory-protection harvest, conventional harvest and unharvested old forest, in the Alberta-Pacific Forest Management Agreement area, recorded in three of the years 2015-2025; up to eight dawn recordings per site-year were processed with the HawkEars classifier for six old-forest songbirds.",
   samplingProtocol = "Autonomous recording units; up to eight recordings per site-year from 04:45-07:45 between 25 May and 15 July processed with HawkEars v1.0, a species detected on a recording when its score exceeded a threshold set for a 0.90 probability of a true positive (validated by manual review).",
   samplingProtocolCode = "acoustic", surveyEvidence = "row_presence", responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "target",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   closureNote = "occasion = recording within a breeding season (25 May - 15 July); period = year.",
   geographicCoverage = "Alberta-Pacific Forest Industries Forest Management Agreement area, north-eastern Alberta, Canada",
   temporalCoverage = "2015/2025",

@@ -116,7 +116,7 @@ base <- list(
   samplingProtocol = "Repeated surveys of the South Point stopover site in July-October; observers counted all plovers once and recorded the band or flag combination of marked birds; plovers were also trapped, banded and measured.",
   surveyEvidence = "sample_table", taxonInclusion = "single", temporalCoverage = "2016-07/2023-10",
   geographicCoverage = "South Point, Ocracoke Island, Outer Banks, North Carolina, USA (about 35.07 N, 76.0 W); no coordinates deposited",
-  occasionKind = "time")
+  periodKind = "year_or_season", occasionKind = "time")
 
 ds_cjs <- c(list(title = "Resighting histories of 399 marked piping plovers on fall-migration surveys at South Point, Ocracoke Island, North Carolina, 2016-2023"),
   base, list(samplingProtocolCode = "tag_resight", responseType = "detection", unitKind = "individual",

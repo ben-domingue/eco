@@ -107,7 +107,7 @@ dataset <- list(
   samplingProtocolCode = "sonar_count", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "all passes at a pool on one day; the authors fit closed N-mixture models per year",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "upper Sacramento River, California, USA, river miles ~200 to 296; pools deliberately not geolocated by the authors (poaching risk)",
   temporalCoverage = "2020-06-01/2022-07-21",
   coordinatesCoarsened = NA,

@@ -96,7 +96,7 @@ periods_of <- function(ch, years, survey) {
              n_marked = tabulate(f, length(years)), n_recaptured = colSums(ch) - tabulate(f, length(years)))
 }
 common <- list(sourceURL = CRAN_PAGE, intellectualRights = GPL, responseType = "detection",
-               unitKind = "individual", closure = "none", closureNote = "period", occasionKind = "none",
+               unitKind = "individual", closure = "none", closureNote = "period", periodKind = "year_or_season", occasionKind = "none",
                taxonInclusion = "single", surveyEvidence = "inferred", coordinatesCoarsened = NA)
 dict_common <- list(url = CRAN_PAGE, original_license = "GPL (>= 3) (IPMbook R package; the data have no licence of their own)",
                     derived_license = "GPL-3.0-or-later", source_via = sprintf("CRAN source tarball IPMbook %s (data/*.rda)", VER))

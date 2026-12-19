@@ -123,7 +123,7 @@ for (sp in names(long_all)) {
     abstract = "Treefrogs sheltering in 200 PVC pipes hung on trees at four sites in Bayou Teche National Wildlife Refuge, Louisiana, were tagged with alphanumeric elastomer tags and recaptured on monthly pipe checks from October 2017 to May 2023.",
     samplingProtocol = "Each month all four sites were visited and each of 50 PVC pipes per site was checked; frogs inside were identified, sexed where possible, measured (SVL), given an alphanumeric tag on first capture and released.",
     samplingProtocolCode = "pvc_pipe", surveyEvidence = "sample_table", responseType = "detection", unitKind = "individual",
-    closure = "none", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     closureNote = "Open population; one survey per site per study month. A frog's rows are its site's surveys.",
     geographicCoverage = list(description = "Bayou Teche National Wildlife Refuge, St. Mary Parish, Louisiana, USA",
                               boundingBox = list(west = min(ins$Longitude), east = max(ins$Longitude), south = min(ins$Latitude), north = max(ins$Latitude))),

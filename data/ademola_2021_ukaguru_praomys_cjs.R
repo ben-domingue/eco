@@ -92,7 +92,7 @@ dataset <- list(
   surveyEvidenceNote = "Sessions are grid-months, inferred from detections: a grid-month is a session where the deposit's all-species file has a capture of any small mammal on that grid (80 grid-months). Sessions with no capture of anything are absent: the paper's protocol ('three consecutive nights every month', June 2018 to February 2020) also schedules D1 and D2 in June 2018 and L2 in March and April 2019, which have no capture of any species and are not shipped (ruling 2026-11-06). The deposit has no list of trapping sessions.",
   responseType = "detection", unitKind = "individual", closure = "none",
   closureNote = "One period per monthly session; the three nights of a session are pooled (the deposit's dates allow nights, but nights with no capture on a grid are not recorded).",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Ukaguru Mountains, Gairo District, Morogoro, Tanzania (about 6.4-7.0 S, 36.95-38.0 E; grids H2, L2, D1, D2, no coordinates deposited)",
   temporalCoverage = "2018-06/2020-02",
   covariateNote = "cluster_id: trapping grid. unit_habitat: intact or disturbed forest. unit_sex: F or M.",

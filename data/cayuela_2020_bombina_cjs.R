@@ -75,7 +75,7 @@ dataset <- list(
   samplingProtocolCode = "hand_capture", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual",
   closure = "none", closureNote = "one record per toad per year (captures within the year pooled in the deposit)",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none recorded",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none recorded",
   geographicCoverage = "Four populations of Bombina variegata in France (locations not deposited)",
   temporalCoverage = "2000/2014",
   covariateNote = "cluster_id and unit_population: SLOW1, SLOW2, FAST1, FAST2; unit_environment: fast (harvested woodland, unpredictable) or slow (riverine, predictable); unit_birth_year: year of birth where known (NA otherwise), one or two years before first capture.",

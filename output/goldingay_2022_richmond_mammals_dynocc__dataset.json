@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Richmond Range National Park and adjoining State Forest, north-eastern New South Wales, Australia (mid-elevation, 300-610 m; no coordinates deposited)",

@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (robust design: closed within the three days, open between)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Réserve Duchénier, Bas-Saint-Laurent, south-eastern Quebec, Canada; no coordinates in the package",

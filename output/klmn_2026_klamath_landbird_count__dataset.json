@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "Each station is counted once in a year it is surveyed (2010-2025); years are periods. Routes are surveyed in rotating panels, so a station's periods are not consecutive; replication is across years (and across a route's stations, cluster_id).",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Six NPS units of the Klamath Network: Crater Lake NP and Oregon Caves NM (Oregon), Lava Beds NM, Lassen Volcanic NP, Redwood National and State Parks, Whiskeytown NRA (California), USA",
