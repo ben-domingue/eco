@@ -37,12 +37,12 @@ value and one that doesn't. The negative is a near miss where possible.
 | `multi_species` | TRUE, FALSE | `summary.n_taxa > 1` | `addis_2026_rmap_amph_dynocc` | `ademola_2021_ukaguru_praomys_cjs` |
 | `taxon_inclusion` | `recorded`, `target`, `single` | `taxonInclusion` | `addis_2026_rmap_amph_dynocc` (`target`) | `barea_2021_sierran_butterfly_exact_count` (`recorded`) |
 | `effort_column` | a column name, or empty | `effortColumn`. Empty means **not declared**, not "no effort recorded": see the audit below | `bedwell_2020_sierranevada_edna_binom` (`obs_trials`) | `fraticelli_2026_zakouma_carniv_occ` (has `obs_effort_days`, declares none: empty) |
-| `coordinates` | `none`, `as_published`, `coarsened`, `not_declared` | No coordinate column in `columns` or the `__units` header → `none`. Otherwise `coordinatesCoarsened.value`: false → `as_published`, true → `coarsened`, null → `not_declared` | `azzurro_2022_med_climatefish_count` (`coarsened`) | `kery_2016_swiss_squirrel_occ` (coordinates present, `coordinatesCoarsened` null: `not_declared`) |
-| `has_obs_covariates` | TRUE, FALSE | Some `obs_` column in `columns` other than the `effortColumn`, `obs_trials` and the `subsampleColumn`. This is the covariate level as declared by the prefix, for every table (for individuals: values that vary between captures) | `bedson_2021_holmemoss_hare_cam_ds` | `bedwell_2020_sierranevada_edna_binom` (its only `obs_` column is `obs_trials`) |
+| `coordinates` | `none`, `as_published`, `coarsened`, `not_declared` | No coordinate column in `columns`, the `__units` header or the `__traps` header → `none`. Otherwise `coordinatesCoarsened.value`: false → `as_published`, true → `coarsened`, null → `not_declared` | `azzurro_2022_med_climatefish_count` (`coarsened`) | `kery_2016_swiss_squirrel_occ` (coordinates present, `coordinatesCoarsened` null: `not_declared`) |
+| `has_obs_covariates` | TRUE, FALSE | Some `obs_` column in `columns` other than the `effortColumn`, `obs_trials`, the `subsampleColumn` and `obs_date_doy` (the stand-in for `date`, E8). `obs_removed` counts: losses on capture are an observation-level fact. This is the covariate level as declared by the prefix, for every table (for individuals: values that vary between captures) | `bedson_2021_holmemoss_hare_cam_ds` | `bedwell_2020_sierranevada_edna_binom` (its only `obs_` column is `obs_trials`) |
 | `detection_certainty` | TRUE, FALSE | `detectionCertainty` present (a confirmation survey by a second method, E9) | `chambert_2018_plethodon_fpocc` | `ferguson_2015_macon_bawa_fpocc` (false-positive states coded in `y`, no declared confirmation method) |
 
-**A coordinate column** is a column of the core table or of `__units` whose name matches
-this pattern, case ignored:
+**A coordinate column** is a column of the core table, `__units` or `__traps` whose name
+matches this pattern, case ignored:
 
 ```
 ^(unit_|obs_|period_)?((cell_)?(decimal)?(lat|latitude|lon|long|longitude)
@@ -51,11 +51,15 @@ or  ^(unit_|obs_|period_)[xy](_m|_km|_unspecified_crs)?$
 ```
 
 A bare `x` or `y` needs its level prefix, because the core column `y` is the response.
-`__traps` is not read: see the open question in the PR.
+In `__traps` a bare `x`, `y`, `x_m` or `y_m` is the trap position (`^[xy](_m|_km)?$`), as
+in every SCR table in the corpus.
 
-Existing columns kept alongside: `has_effort` (true when `effortColumn` is declared **or** a
-column's name looks like effort), `has_coordinates` (an older, narrower name pattern) and
-`coordinates_coarsened`. They are not part of this contract.
+`has_coordinates` is kept as an alias, TRUE exactly when `coordinates` is not `none`
+(`not_declared` counts as having coordinates), because `eco_meta` readers know it by
+name; its older, narrower name pattern is retired. `status.json`'s `n_with_coordinates`
+counts the same tables. Kept alongside and outside this contract: `has_effort` (true when
+`effortColumn` is declared **or** a column's name looks like effort) and
+`coordinates_coarsened`.
 
 ## Invariants (asserted in CI)
 
@@ -82,6 +86,6 @@ These counts move with every batch, so they are a record here, not an assertion.
 | `multi_species` | 331 |
 | `taxon_inclusion` | single 347, recorded 226, target 105 |
 | `effort_column` | declared in 102 (`obs_trials` 24) |
-| `coordinates` | none 394, as_published 174, coarsened 104, not_declared 6 |
-| `has_obs_covariates` | 394 |
+| `coordinates` | none 348, as_published 198, coarsened 123, not_declared 9 |
+| `has_obs_covariates` | 392 |
 | `detection_certainty` | 4 |

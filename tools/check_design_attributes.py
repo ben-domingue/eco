@@ -24,32 +24,35 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Keep in step with COORD_RX and EDNA_CODES in metadata/01_metadata.R.
+# Keep in step with COORD_RX, TRAP_COORD_RX and EDNA_CODES in metadata/01_metadata.R.
 COORD_RX = re.compile(
     r"^(unit_|obs_|period_)?((cell_)?(decimal)?(lat|latitude|lon|long|longitude)|"
     r"(utm[0-9]*_|ces_|rt90_)(x|y)|(utm[0-9]*_|ces_|rt90_)?(easting|northing)(_m)?)$|"
     r"^(unit_|obs_|period_)[xy](_m|_km|_unspecified_crs)?$",
     re.IGNORECASE,
 )
+TRAP_COORD_RX = re.compile(r"^[xy](_m|_km)?$", re.IGNORECASE)   # bare x/y in __traps
 EDNA_CODES = {"eDNA"}
 
 ATTRS = [
     "unit_kind", "response_type", "occasion_kind", "temporal_structure", "multinomial_type",
     "has_distance_bins", "has_trap", "is_edna", "multi_species", "taxon_inclusion",
-    "effort_column", "coordinates", "has_obs_covariates", "detection_certainty",
+    "effort_column", "coordinates", "has_obs_covariates", "detection_certainty", "has_coordinates",
 ]
 BOOL = {"has_distance_bins", "has_trap", "is_edna", "multi_species", "has_obs_covariates",
-        "detection_certainty"}
+        "detection_certainty", "has_coordinates"}
 
 
 def attributes(ds: dict) -> dict:
     cols = list(ds.get("columns") or [])
     side = ds.get("sideTables") or {}
     unit_cols = list((side.get("units") or {}).get("columns") or [])
+    trap_cols = list((side.get("traps") or {}).get("columns") or [])
     has_p, has_o = "period" in cols, "occasion" in cols
     ok = ds.get("occasionKind")
     ok = "+".join(ok) if isinstance(ok, list) else (ok or "")
-    coord_cols = [c for c in cols + unit_cols if COORD_RX.search(c)]
+    coord_cols = ([c for c in cols + unit_cols + trap_cols if COORD_RX.search(c)] +
+                  [c for c in trap_cols if TRAP_COORD_RX.search(c)])
     cc = ds.get("coordinatesCoarsened")
     ccv = cc.get("value") if isinstance(cc, dict) else None
     if not coord_cols:
@@ -58,7 +61,7 @@ def attributes(ds: dict) -> dict:
         coordinates = "not_declared"
     else:
         coordinates = "coarsened" if ccv is True else "as_published"
-    exempt = {ds.get("effortColumn"), "obs_trials", ds.get("subsampleColumn")}
+    exempt = {ds.get("effortColumn"), "obs_trials", ds.get("subsampleColumn"), "obs_date_doy"}
     return {
         "unit_kind": ds.get("unitKind") or "",
         "response_type": ds.get("responseType") or "",
@@ -75,6 +78,7 @@ def attributes(ds: dict) -> dict:
         "coordinates": coordinates,
         "has_obs_covariates": any(c.startswith("obs_") for c in cols if c not in exempt),
         "detection_certainty": ds.get("detectionCertainty") is not None,
+        "has_coordinates": coordinates != "none",   # alias kept for eco_meta readers
     }
 
 

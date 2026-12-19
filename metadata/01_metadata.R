@@ -16,7 +16,7 @@
 # n_surveys, density (rows / (n_surveys x n_taxa); 1 means every survey carries
 # every taxon), prop_zero, naive_occupancy (share of units with any y > 0),
 # mean_detection (share of rows with y > 0), max_y, response_type, unit_kind,
-# survey_evidence, sample_floor, has_effort, has_coordinates, coordinates_coarsened,
+# survey_evidence, sample_floor, has_effort, has_coordinates (an alias: TRUE iff coordinates != "none"), coordinates_coarsened,
 # variables (pipe-joined column list), standard_version, build_date, script; from v1.1-draft also
 # closure, occasion_kind, taxon_inclusion, and components (the other core tables whose __dataset.json
 # names the same sourceURL, i.e. built from the same deposit; E10), pipe-joined; and partition_of and
@@ -40,14 +40,17 @@ source(file.path(root, "metadata", "tables.R"))
 COORD_RX <- paste0("^(unit_|obs_|period_)?((cell_)?(decimal)?(lat|latitude|lon|long|longitude)|",
                    "(utm[0-9]*_|ces_|rt90_)(x|y)|(utm[0-9]*_|ces_|rt90_)?(easting|northing)(_m)?)$|",
                    "^(unit_|obs_|period_)[xy](_m|_km|_unspecified_crs)?$")
+# In __traps a bare x or y is the trap position (secr convention): there is no response column to confuse.
+TRAP_COORD_RX <- "^[xy](_m|_km)?$"
 EDNA_CODES <- c("eDNA")
-design_attributes <- function(ds, vars, unit_cols, s) {
+design_attributes <- function(ds, vars, unit_cols, trap_cols, s) {
   has_p <- "period" %in% vars; has_o <- "occasion" %in% vars
-  coord_cols <- grep(COORD_RX, c(vars, unit_cols), ignore.case = TRUE, value = TRUE)
+  coord_cols <- c(grep(COORD_RX, c(vars, unit_cols, trap_cols), ignore.case = TRUE, value = TRUE),
+                  grep(TRAP_COORD_RX, trap_cols, ignore.case = TRUE, value = TRUE))
   cc <- ds$coordinatesCoarsened
   coordinates <- if (!length(coord_cols)) "none" else if (is.null(cc$value)) "not_declared" else
     if (isTRUE(cc$value)) "coarsened" else "as_published"
-  exempt <- c(ds$effortColumn, "obs_trials", ds$subsampleColumn)
+  exempt <- c(ds$effortColumn, "obs_trials", ds$subsampleColumn, "obs_date_doy")   # obs_date_doy stands in for `date` (E8)
   list(
     temporal_structure = if (has_p && has_o) "periods_and_occasions" else if (has_p) "periods" else
       if (has_o) "occasions" else "none",
@@ -73,7 +76,7 @@ rows <- lapply(tables, function(t) {
   vars <- unlist(ds$columns)
   if (is.null(ds$sideTables)) stop(t, ": __dataset.json has no sideTables; rebuild the table (Rscript data/<table>.R)", call. = FALSE)
   cols <- c(vars, unlist(ds$sideTables$units$columns))   # the __units header, as write_table() recorded it (#88)
-  da <- design_attributes(ds, vars, unlist(ds$sideTables$units$columns), s)
+  da <- design_attributes(ds, vars, unlist(ds$sideTables$units$columns), unlist(ds$sideTables$traps$columns), s)
   data.table(
     table = t, n_rows = s$n_rows, n_units = s$n_units, n_taxa = s$n_taxa,
     n_periods = s$n_periods, n_occasions = s$n_occasions, n_traps = s$n_traps,
@@ -86,7 +89,7 @@ rows <- lapply(tables, function(t) {
     response_type = ds$responseType %||% "", unit_kind = ds$unitKind %||% "",
     survey_evidence = ds$surveyEvidence %||% "", sample_floor = ds$sampleFloor %||% "",
     has_effort = !is.null(ds$effortColumn) || any(grepl("^obs_(effort|.*nights|.*days|duration|.*_min)$", vars)),
-    has_coordinates = any(grepl("^(unit_)?(decimalLatitude|decimalLongitude)$|^unit_[xy]$", cols)),
+    has_coordinates = da$coordinates != "none",   # kept as an alias of `coordinates` for eco_meta readers (#234)
     coordinates_coarsened = isTRUE(ds$coordinatesCoarsened$value),   # {value, method} object, or null
     variables = paste(vars, collapse = "|"),
     closure = ds$closure %||% "", occasion_kind = paste(unlist(ds$occasionKind), collapse = "+"),

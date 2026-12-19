@@ -203,8 +203,8 @@ a model, and model_family is the authors' model as free text.
 
 Useful columns of eco_metadata(): n_units, n_taxa, n_periods, n_occasions,
 n_rows, naive_occupancy, mean_detection, prop_zero, closure, occasion_kind,
-survey_evidence, sample_floor, has_effort, has_coordinates,
-coordinates_coarsened, and the design attributes above (temporal_structure is
+survey_evidence, sample_floor, has_effort, has_coordinates (TRUE when
+coordinates is not "none"), coordinates_coarsened, and the design attributes above (temporal_structure is
 whether `period` and `occasion` columns exist; it does not say what a period is). On a multi-species table these are computed over all
 taxa together (naive_occupancy is the share of units where any taxon was
 detected): compute a species' own figures from the table, not from here.

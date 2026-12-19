@@ -18,7 +18,7 @@ status <- list(
   n_taxa_rows = sum(meta$n_taxa), n_surveys = sum(meta$n_surveys),
   response_types = as.list(table(meta$response_type)), taxon_groups = as.list(table(tags$taxon_group)),
   survey_evidence = as.list(table(meta$survey_evidence)),
-  n_below_floor = sum(meta$sample_floor != "meets"), n_with_coordinates = sum(meta$has_coordinates),
+  n_below_floor = sum(meta$sample_floor != "meets"), n_with_coordinates = sum(meta$coordinates != "none"),
   n_do_not_publish = sum(grepl("do_not_publish", tags$status)), n_human_tagged = sum(tags$rater != "claude-auto"),
   n_valid = if (!is.null(val)) sum(val$eco_valid) else NA, n_irw_conforms = if (!is.null(val)) sum(grepl("conforms", val$irw_v1)) else NA,
   standard_versions = as.list(table(meta$standard_version)))
