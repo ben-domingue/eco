@@ -413,6 +413,21 @@ steepest slope in a quick fit of the same model to the `ever` table
 where `r taxa[taxon == fb$anchor, vernacularName]`s are".
 
 ```{r}
+#| label: anchor-counts
+#| echo: false
+anchor_rule <- function(f) if (is.null(f$anchor_rule)) "default" else f$anchor_rule
+n_override <- sum(vapply(cache$fits, function(f) anchor_rule(f) == "override", logical(1)))
+n_lf_bad <- sum(vapply(cache$fits,
+                       function(f) f$conv[model == "lfMsPGOcc", max_rhat] > 1.1, logical(1)))
+stopifnot(n_override >= 1, n_lf_bad >= 1, anchor_rule(fb) == "default")
+```
+
+That rule does not settle every table. On `r n_override` of the
+`r nrow(picked)` the fit it chose did not converge and the anchor is named by
+hand instead, and on `r n_lf_bad` the fit does not converge whichever species
+is put first. The last section comes back to both.
+
+```{r}
 #| label: fig-loadings
 #| fig-height: 8
 #| fig-cap: "Loading of each species on the site latent variable under lfMsPGOcc, with 95% credible intervals. The anchor species' loading is fixed at 1."
@@ -891,8 +906,8 @@ only the species side is.
 The two tables above were chosen as extremes. The rule picks
 `r nrow(picked)`, and the companion script fits the same models to all of
 them: the model without detection on `ever`, each species alone with
-`occu()`, `msPGOcc()`, and `lfMsPGOcc()` with one site factor, anchored the
-same way as on the boreal table.
+`occu()`, `msPGOcc()`, and `lfMsPGOcc()` with one site factor, anchored by the
+same rule as on the boreal table except where named by hand below.
 
 ```{r}
 #| label: across
@@ -906,6 +921,8 @@ across <- rbindlist(lapply(cache$fits, function(f) {
              seen_once = sum(s$n_sites_detected == 1),
              boundary = sum(plogis(s$np_beta) > 0.99 | is.na(s$np_beta_se) | s$np_beta_se > 10),
              site_vs_species = sqrt(f$rasch_var[["site"]] / f$rasch_var[["species"]]),
+             anchor = f$anchor, overridden = anchor_rule(f) == "override",
+             ms_rhat = f$conv[model == "msPGOcc", max_rhat],
              lf_rhat = f$conv[model == "lfMsPGOcc", max_rhat],
              # the quick fit's slopes have an arbitrary sign: flip them so the anchor's is positive
              lf_vs_ever = cor(s$lf_lambda, s$twopl_a * sign(s[taxon == f$anchor, twopl_a])))
@@ -928,6 +945,35 @@ lo <- across[which.min(shortfall)]; hi <- across[which.max(shortfall)]
 short <- function(x) sub("_(comm|occ)$", "", x)
 lf_bad <- across[lf_rhat > 1.1][order(-lf_rhat)]
 lf_good <- across[lf_rhat <= 1.1]
+
+# every anchor tried on the tables where the default rule did not converge
+tried <- as.data.table(cache$anchor_tried)
+ov       <- across[overridden == TRUE]                 # anchor named by hand, and it worked
+ov_def   <- tried[table == ov$table & rule == "default"]
+ov_kept  <- tried[table == ov$table & kept == TRUE]
+ov_sp    <- as.data.table(cache$fits[[ov$table]]$species)
+ov_def_lambda <- ov_sp[taxon == ov_def$taxon, lf_lambda]
+ov_def_rank   <- rank(-ov_sp$lf_lambda)[ov_sp$taxon == ov_def$taxon]
+hard     <- lf_bad[which.max(lf_rhat)]                 # worst remaining failure
+thin     <- lf_bad[which.min(lf_rhat)]                 # the other one, the camera table
+hard_alt <- tried[table == hard$table & kept == FALSE]
+hard_def <- tried[table == hard$table & kept == TRUE]
+stopifnot(
+  # exactly one table had its anchor named by hand, and that is the kept one
+  nrow(ov) == 1, nrow(ov_def) == 1, nrow(ov_kept) == 1, ov$anchor == ov_kept$taxon,
+  # naming it converged where the rule's own pick did not
+  ov$lf_rhat <= 1.1, ov_def$lf_rhat > 1.1,
+  isTRUE(all.equal(ov$lf_rhat, ov_kept$lf_rhat, tolerance = 1e-5)),
+  # in that converged fit the rule's pick is among the strongest loaders
+  ov_def_rank <= 3, ov_def_lambda > ov_sp[taxon == ov$anchor, lf_lambda],
+  # on the worst remaining table the default anchor was kept because every
+  # alternative tried came out worse
+  hard$overridden == FALSE, nrow(hard_alt) == 2, hard$anchor == hard_def$taxon,
+  all(hard_alt$lf_rhat > hard_def$lf_rhat),
+  # and its community model is the most marginal of the eleven
+  hard$ms_rhat == max(across$ms_rhat), hard$ms_rhat <= 1.1,
+  # the other failure is the sparse camera table the section above discussed
+  nrow(thin) == 1, thin$table != hard$table, thin$seen_once > 0)
 ```
 
 **Ignoring detection understates how common species are, everywhere.** On
@@ -972,12 +1018,37 @@ boreal table.
 
 **The site factor is the fragile part.** The latent-factor fit converged on
 `r nrow(lf_good)` of the `r nrow(across)` tables. On
-`r paste(short(lf_bad$table), collapse = ", ")` it did not, even with longer
-chains (largest $\hat R$ `r paste(fmt(lf_bad$lf_rhat), collapse = ", ")`).
-An $\hat R$ far above 1 means the chains settled in different places, which
-points at the anchor: a species whose pattern in `ever` is mostly about how
-easy it is to detect does not fix the direction of the gradient. Choosing the
-anchor differently on those tables is left for later.
+`r paste(short(lf_bad$table), collapse = " and ")` it did not, even with
+chains five times as long (largest $\hat R$
+`r paste(fmt(lf_bad$lf_rhat), collapse = " and ")`). An $\hat R$ that far
+above 1 means the chains settled in different places, and the anchor is the
+first thing to suspect, since the anchor is what fixes the direction and
+scale of $w_i$.
+
+On `r short(ov$table)` that was the whole of it. The rule chose
+`r ov_def$taxon` and the fit did not converge ($\hat R$
+`r fmt(ov_def$lf_rhat)`); putting `r ov_kept$taxon` first instead brings it to
+`r fmt(ov$lf_rhat)`. What the converged fit then says about the rule's own
+pick is the interesting part: `r ov_def$taxon` has the
+`r c("largest", "second largest", "third largest")[ov_def_rank]` loading of
+the `r ov$species` species, `r fmt(ov_def_lambda)` against the anchor's fixed
+1. So the rule did not pick a species that fails to track the gradient. It
+picked one of the species that tracks it most strongly, and pinning that one
+at 1 is what the sampler could not handle. On one table that is an
+observation, not a mechanism.
+
+On `r short(hard$table)` the anchor was not the problem. Two other species
+were tried in first place and both came out worse ($\hat R$
+`r paste(fmt(hard_alt$lf_rhat), collapse = " and ")` against
+`r fmt(hard_def$lf_rhat)` for the rule's own pick, which is the one kept), so
+the fit is reported as it stands. That table has the highest $\hat R$ of the
+`r nrow(across)` on the community model as well, `r fmt(hard$ms_rhat, 3)`,
+only just inside the threshold, so the site factor is being asked of a fit
+that is already at its limit. Together with `r short(thin$table)`, where
+`r fmt(100 * thin$seen_once / thin$species, 0)`% of the species were detected
+at a single site, the reading is the one the
+camera section reached: these are tables too thin to place a site on a
+gradient, not tables with the wrong species in first place.
 
 **Ignoring detection does not reliably get the gradient right.** Where the
 latent-factor fit converged, the correlation between its loadings and the

@@ -39,6 +39,10 @@
 # rule: among species detected at 10-90% of sites, the one with the largest
 # absolute naive_2pl slope goes first.
 #
+# That rule does not always produce a fit that converges. On three tables
+# lfMsPGOcc had Rhat above 1.1 even with long chains. ANCHOR_OVERRIDE names the
+# anchor by hand where doing so demonstrably fixed it.
+#
 # Run from site/vignettes/:   nice -n 15 Rscript species_items_compute.R
 # Takes about 11 minutes: 2 minutes per spOccupancy fit on the boreal table; the
 # Monongahela fits fail the Rhat check at the default length and are rerun long.
@@ -81,6 +85,40 @@ SENS_MAX_Z <- 3
 # estimates it produced. Traits are not in the model itself, which would need the
 # community mean to be a function of mass (spOccupancy cannot do it).
 TRAIT_TABLES <- "lebeuftaylor_2026_boreal_edges_aru_comm"
+# Anchor overrides (#14). What was observed, table by table, with the default
+# rule and with named anchors:
+#
+#   ukwood birds: default anchor PHYCOL, Rhat 13.18. Named anchor TURPHI
+#     (Turdus philomelos, detected at 54% of sites), Rhat 1.05. Kept. In that
+#     converged fit PHYCOL has the second largest loading of the 54 species,
+#     2.03 against TURPHI's pinned 1 and against 2.05 for the largest, so the
+#     default rule picked a near-strongest loader and the fit that converged
+#     pins a middling one. Whether that is the reason is not established: it
+#     is one table.
+#   WV private lands: default anchor PROLOT, Rhat 13.09. Tried MELGAL
+#     (Rhat 16.12) and SCICAR (Rhat 15.63); both worse. Reverted to the
+#     default anchor and left not converging. Note msPGOcc on this table has
+#     Rhat 1.0996, the highest of the eleven and only just inside the
+#     threshold, so the latent factor sits on an already marginal fit.
+#   Monongahela cameras: default anchor ODOVIR, Rhat 1.16. Not tried: no
+#     species there is both detected at 25-75% of cameras and has an `ever`
+#     row recovering 85% of its estimated occupancy, and ODOVIR is already the
+#     best-detected species on the table.
+#
+# So one of the three is an anchor problem that a named anchor fixes, and the
+# vignette reads the other two as tables too thin to place a site on a gradient.
+ANCHOR_OVERRIDE <- c(
+  bradferlawrence_2025_ukwood_bird_comm = "TURPHI")   # Turdus philomelos, 54% of sites
+# Every anchor tried on those two tables and the lfMsPGOcc Rhat it gave, saved so
+# the vignette can cite the comparison as a number rather than as prose. The two
+# kept fits are checked against this table on load; the three discarded ones are
+# recorded here because their fits were not kept.
+ANCHOR_TRIED <- data.table(
+  table = c(rep("bradferlawrence_2025_ukwood_bird_comm", 2), rep("clipp_2024_wvprivate_comm", 3)),
+  taxon   = c("PHYCOL", "TURPHI", "PROLOT", "MELGAL", "SCICAR"),
+  rule    = c("default", "override", "default", "override", "override"),
+  lf_rhat = c(13.180721, 1.047702, 13.085839, 16.120066, 15.626524),
+  kept    = c(FALSE, TRUE, TRUE, FALSE, FALSE))
 max_rhat <- function(m) max(unlist(m$rhat[c("beta.comm", "tau.sq.beta", "alpha.comm", "tau.sq.alpha",
                                           "beta", "alpha", "lambda.lower.tri")]), na.rm = TRUE)
 # Draw-by-species-by-site arrays are large (about 0.6 GB each on 518 sites x 46
@@ -202,7 +240,9 @@ fit_table <- function(tb, has_survey_taxa, with_det = FALSE, with_traits = FALSE
 
   # community occupancy with one site factor; anchor species first
   ok <- species$naive_share > 0.1 & species$naive_share < 0.9
-  anchor <- species[ok][which.max(abs(twopl_a)), taxon]
+  overridden <- tb %in% names(ANCHOR_OVERRIDE)
+  anchor <- if (overridden) ANCHOR_OVERRIDE[[tb]] else species[ok][which.max(abs(twopl_a)), taxon]
+  stopifnot(length(anchor) == 1, !is.na(anchor), anchor %in% sp)
   o <- c(anchor, setdiff(sp, anchor))
   t0 <- Sys.time()
   lf <- run_mcmc(lfMsPGOcc, list(occ.formula = ~1, det.formula = ~1, n.factors = 1, verbose = FALSE,
@@ -385,13 +425,15 @@ fit_table <- function(tb, has_survey_taxa, with_det = FALSE, with_traits = FALSE
     conv <- rbind(conv, data.table(
       model = "msPGOcc_sens", long_chains = attr(ms_s, "long"), max_rhat = max_rhat(ms_s),
       min_ess = min(unlist(ms_s$ESS[c("beta", "alpha")])), minutes = timing$ms_sens / 60))
-  cat(sprintf("%-42s %d sites x %d species: rasch %.0fs, 2pl %.0fs, nopool %.0fs; anchor %s\n",
-              tb, length(sites), length(sp), timing$naive_rasch, timing$naive_2pl, timing$nopool, anchor))
+  cat(sprintf("%-42s %d sites x %d species: rasch %.0fs, 2pl %.0fs, nopool %.0fs; anchor %s (%s)\n",
+              tb, length(sites), length(sp), timing$naive_rasch, timing$naive_2pl, timing$nopool,
+              anchor, if (overridden) "override" else "default"))
   print(conv)
   list(table = tb, species = species, site = site, comm_ms = comm_ms, comm_det = comm_det,
        det_covs = if (with_det) DET_COVS else NULL, sens = sens,
        traits = traits, trait_reg = trait_reg, conv = conv,
-       rasch_var = setNames(vc$vcov, vc$grp), anchor = anchor, timing = timing,
+       rasch_var = setNames(vc$vcov, vc$grp), anchor = anchor,
+       anchor_rule = if (overridden) "override" else "default", timing = timing,
        n_sites = length(sites), n_species = length(sp), max_visits = dim(y)[3])
 }
 
@@ -416,7 +458,15 @@ fits <- lapply(seq_len(nrow(picked)), function(i) {
 names(fits) <- picked$table
 
 dir.create("species_items_data", showWarnings = FALSE)
+# the kept fits must agree with what ANCHOR_TRIED records for them
+for (i in which(ANCHOR_TRIED$kept)) {
+  f <- fits[[ANCHOR_TRIED$table[i]]]
+  stopifnot(f$anchor == ANCHOR_TRIED$taxon[i],
+            isTRUE(all.equal(f$conv[model == "lfMsPGOcc", max_rhat], ANCHOR_TRIED$lf_rhat[i],
+                             tolerance = 1e-5)))
+}
 saveRDS(list(fits = fits, candidates = cand, mcmc = MCMC, date_run = Sys.Date(),
+             anchor_tried = ANCHOR_TRIED,
              eco_version = suppressMessages(eco_version()),
              versions = c(spOccupancy = as.character(packageVersion("spOccupancy")),
                           lme4 = as.character(packageVersion("lme4")),
