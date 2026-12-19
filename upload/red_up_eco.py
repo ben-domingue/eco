@@ -128,6 +128,8 @@ def describe(table: str) -> str | None:
             f"occasionKind={' x '.join(m['occasionKind']) if isinstance(m['occasionKind'], list) else m['occasionKind']}, "
             f"taxonInclusion={m['taxonInclusion']}. "
             f"Standard: {m['standardVersion']}.")
+    if isinstance(rights, dict) and rights.get("note"):
+        head += f"\n\nRights: {rights['note']}"
     suffix = side_suffix(table)
     if suffix == "__taxa":
         return f"Taxon side table for {core}: taxon code -> scientificName, GBIF taxonID, traits (taxon_*).\n\n{head}"
