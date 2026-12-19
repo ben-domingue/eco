@@ -72,7 +72,7 @@ for (fr in names(FR)) {
     url = "https://doi.org/10.5061/dryad.8n5d7", reference = "Husemann, M. et al. (2015). Post-fragmentation population structure in a cooperative breeding Afrotropical cloud forest bird: emergence of a source-sink population network. Molecular Ecology, 24(6).",
     doi_paper = "10.1111/mec.13105", doi_data = "10.5061/dryad.8n5d7", original_license = "CC0 1.0", derived_license = "CC0 1.0",
     notes = "CJS per forest fragment.", source_via = "Dryad")
-  stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "Cormack-Jolly-Seber",
+  stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "CJS",
     sampling_protocol = "mist_net", design = sprintf("Multi-season (%d sessions in two periods)", nrow(periods)), realm = "Terrestrial",
     country = "KEN", coordinates = "None in source", notes = "Fragmented cloud forest.")
 }
