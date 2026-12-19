@@ -31,7 +31,8 @@
 #   -3 to 10 days), so they ship as obs_ordinal_day as deposited and no date column. Survey
 #   evidence: deposited_matrix (NA = no survey). All three species are IUCN LC: coordinates kept as
 #   published.
-#   One bear site-year has no surveyed occasion and has no rows (673 units).
+#   One bear site-year has no surveyed occasion and has no rows (673 units); 30 winter site-years have no
+#   week surveyed for both species. __units in each table carries every deposited site-year (#219).
 #   Not shipped: PO_join_count_truncated (density of presence-only records, other data); the
 #   presence-only bear records (not surveys).
 #   Overlap: the Northern Zone 2016-2018 winter coyote detections are the same cameras as
@@ -71,6 +72,13 @@ long <- array_to_eco(Y, site_ids = uid, site_covs = as.data.frame(sc),
                      obs_covs = list(ordinal_day = as.matrix(jd[, .(julianset, juliancheck1, juliancheck2)])))
 long <- order_eco(long)
 stopifnot(nrow(long) == 2 * sum(!na), sum(long$y) == sum(MB, na.rm = TRUE) + sum(MC, na.rm = TRUE))
+# the sampling frame, all 3,879 site-years (#219): 30 have no week surveyed for both species and no rows,
+# but their camera coordinates and cell covariates are deposited
+units <- data.table(unit = uid, setNames(copy(sc), paste0("unit_", names(sc))))
+nosurv <- setdiff(units$unit, long$unit)
+stopifnot(nrow(units) == 3879, length(nosurv) == 30, all(rowSums(!na[match(nosurv, uid), , drop = FALSE]) == 0),
+          isTRUE(all.equal(unique(long[, names(units), with = FALSE])[order(unit)], units[unit %in% long$unit][order(unit)],
+                           check.attributes = FALSE)))
 TABLE <- "twining_2024_ny_bobcat_coyote_occ"
 taxa <- make_taxa(c("LYNRUF", "CANLAT"), c("Lynx rufus", "Canis latrans"), vernacularName = c("Bobcat", "Coyote"))
 ds <- write_table(long, TABLE, c(common, list(
@@ -81,8 +89,8 @@ ds <- write_table(long, TABLE, c(common, list(
   geographicCoverage = "New York State, USA (southern tier and Northern Zone); camera UTM coordinates as published",
   temporalCoverage = "2013/2021",
   notShipped = list(po_density = "PO_join_count_truncated (presence-only density)", presence_only = "presence-only records"),
-  notes = "unit = site-year: site names are reused across years at different coordinates. The Northern Zone 2016-2018 coyote detections overlap twining_2024_adirondack_carniv_occ. obs_ordinal_day is the deposited ordinal day of each occasion (relative to 1 January; negative in December); it is not monotone for some site-years, so no ISO date is derived.")),
-  taxa = taxa, script = "data/twining_2024_newyork_carniv_occ.R")
+  notes = "unit = site-year: site names are reused across years at different coordinates. __units holds the coordinates and covariates of all 3,879 deposited site-years, including 30 with no week surveyed for both species, which have no rows (#219). The Northern Zone 2016-2018 coyote detections overlap twining_2024_adirondack_carniv_occ. obs_ordinal_day is the deposited ordinal day of each occasion (relative to 1 January; negative in December); it is not monotone for some site-years, so no ISO date is derived.")),
+  taxa = taxa, units = units, script = "data/twining_2024_newyork_carniv_occ.R")
 stage_dict_row(TABLE, description = "Weekly baited camera detections of bobcat and coyote at 3,849 site-years across New York State, winters 2013-2021.",
   url = "https://doi.org/10.5061/dryad.ghx3ffbwf", reference = ref, doi_paper = "10.1111/1365-2664.14633", doi_data = "10.5061/dryad.ghx3ffbwf",
   original_license = "CC0 1.0", derived_license = "CC0 1.0", notes = "Statewide stacked winter occupancy.", source_via = "Dryad")
@@ -102,6 +110,11 @@ sc <- cbind(data.table(year = br$year, station = br$Station, utm_x = br$x, utm_y
 long <- array_to_eco(Y, site_ids = uid, site_covs = as.data.frame(sc), obs_covs = list(dt = dmat))
 setnames(long, "obs_dt", "date"); long <- order_eco(long)
 stopifnot(nrow(long) == sum(!is.na(as.matrix(br[, ..O5]))), sum(long$y) == sum(as.matrix(br[, ..O5]), na.rm = TRUE))
+# the sampling frame, all 674 site-years (#219): 2016_8D3 has no surveyed occasion and no rows
+units <- data.table(unit = uid, setNames(copy(sc), paste0("unit_", names(sc))))
+stopifnot(nrow(units) == 674, identical(setdiff(units$unit, long$unit), "2016_8D3"),
+          isTRUE(all.equal(unique(long[, names(units), with = FALSE])[order(unit)], units[unit %in% long$unit][order(unit)],
+                           check.attributes = FALSE)))
 TABLE <- "twining_2024_ny_blackbear_occ"
 taxa <- make_taxa("URSAME", "Ursus americanus", vernacularName = "American black bear")
 ds <- write_table(long, TABLE, modifyList(common, list(
@@ -111,8 +124,8 @@ ds <- write_table(long, TABLE, modifyList(common, list(
   closure = "closed", closureNote = "ten weeks of one summer deployment per site-year", taxonInclusion = "single",
   geographicCoverage = "Southern New York State, USA; camera UTM coordinates as published", temporalCoverage = sprintf("%s/%s", min(long$date), max(long$date)),
   notShipped = list(po_density = "PO_join_count_truncated (presence-only density)", presence_only = "presence-only bear records (iSeeMammals and online repositories)"),
-  notes = "unit = site-year. date is the deposited ordinal day of each occasion converted from 1 January of the year. The Dryad methods mention 2017 and 2018 surveys; the file also has 2016.")),
-  taxa = taxa, script = "data/twining_2024_newyork_carniv_occ.R")
+  notes = "unit = site-year. __units holds the coordinates and covariates of all 674 deposited site-years, including 2016_8D3, which has no surveyed occasion and no rows (#219). date is the deposited ordinal day of each occasion converted from 1 January of the year. The Dryad methods mention 2017 and 2018 surveys; the file also has 2016.")),
+  taxa = taxa, units = units, script = "data/twining_2024_newyork_carniv_occ.R")
 stage_dict_row(TABLE, description = "Two-week camera detections of American black bears at 673 site-years in southern New York, summers 2016-2018.",
   url = "https://doi.org/10.5061/dryad.ghx3ffbwf", reference = ref, doi_paper = "10.1111/1365-2664.14633", doi_data = "10.5061/dryad.ghx3ffbwf",
   original_license = "CC0 1.0", derived_license = "CC0 1.0", notes = "Stacked summer occupancy.", source_via = "Dryad")

@@ -31,7 +31,7 @@
     "po_density": "PO_join_count_truncated (presence-only density)",
     "presence_only": "presence-only bear records (iSeeMammals and online repositories)"
   },
-  "notes": "unit = site-year. date is the deposited ordinal day of each occasion converted from 1 January of the year. The Dryad methods mention 2017 and 2018 surveys; the file also has 2016.",
+  "notes": "unit = site-year. __units holds the coordinates and covariates of all 674 deposited site-years, including 2016_8D3, which has no surveyed occasion and no rows (#219). date is the deposited ordinal day of each occasion converted from 1 January of the year. The Dryad methods mention 2017 and 2018 surveys; the file also has 2016.",
   "summary": {
     "n_rows": 3234,
     "n_units": 673,
@@ -55,10 +55,15 @@
       "rows": 1,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
       "md5": "1733584c1b80ff66d7f2f04d48e90f94"
+    },
+    "units": {
+      "rows": 674,
+      "columns": ["unit", "unit_year", "unit_station", "unit_utm_x", "unit_utm_y", "unit_grid10km", "unit_deciduous", "unit_coniferous", "unit_mixed_forest", "unit_scrub", "unit_grassland", "unit_pasture", "unit_crops", "unit_road_density", "unit_elevation_m", "unit_forest_edge"],
+      "md5": "4137accac00e6632037c1560305ce061"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/twining_2024_newyork_carniv_occ.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-19"
 }
