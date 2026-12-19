@@ -424,8 +424,8 @@ stopifnot(n_override >= 1, n_lf_bad >= 1, anchor_rule(fb) == "default")
 
 That rule does not settle every table. On `r n_override` of the
 `r nrow(picked)` the fit it chose did not converge and the anchor is named by
-hand instead, and on `r n_lf_bad` the fit does not converge whichever species
-is put first. The last section comes back to both.
+hand instead, and on `r n_lf_bad` the fit does not converge with any anchor
+tried. The last section comes back to both.
 
 ```{r}
 #| label: fig-loadings
@@ -954,6 +954,10 @@ ov_kept  <- tried[table == ov$table & kept == TRUE]
 ov_sp    <- as.data.table(cache$fits[[ov$table]]$species)
 ov_def_lambda <- ov_sp[taxon == ov_def$taxon, lf_lambda]
 ov_def_rank   <- rank(-ov_sp$lf_lambda)[ov_sp$taxon == ov_def$taxon]
+# this table's __taxa carries no vernacular names, so the species are named by
+# their scientific names rather than by code alone
+ov_def_name   <- ov_sp[taxon == ov_def$taxon, scientificName]
+ov_kept_name  <- ov_sp[taxon == ov_kept$taxon, scientificName]
 hard     <- lf_bad[which.max(lf_rhat)]                 # worst remaining failure
 thin     <- lf_bad[which.min(lf_rhat)]                 # the other one, the camera table
 hard_alt <- tried[table == hard$table & kept == FALSE]
@@ -966,6 +970,8 @@ stopifnot(
   isTRUE(all.equal(ov$lf_rhat, ov_kept$lf_rhat, tolerance = 1e-5)),
   # in that converged fit the rule's pick is among the strongest loaders
   ov_def_rank <= 3, ov_def_lambda > ov_sp[taxon == ov$anchor, lf_lambda],
+  # both are named, so the prose does not fall back to bare codes
+  !is.na(ov_def_name), !is.na(ov_kept_name),
   # on the worst remaining table the default anchor was kept because every
   # alternative tried came out worse
   hard$overridden == FALSE, nrow(hard_alt) == 2, hard$anchor == hard_def$taxon,
@@ -1026,18 +1032,18 @@ first thing to suspect, since the anchor is what fixes the direction and
 scale of $w_i$.
 
 On `r short(ov$table)` that was the whole of it. The rule chose
-`r ov_def$taxon` and the fit did not converge ($\hat R$
-`r fmt(ov_def$lf_rhat)`); putting `r ov_kept$taxon` first instead brings it to
-`r fmt(ov$lf_rhat)`. What the converged fit then says about the rule's own
+*`r ov_def_name`* (`r ov_def$taxon`) and the fit did not converge ($\hat R$
+`r fmt(ov_def$lf_rhat)`); putting *`r ov_kept_name`* (`r ov_kept$taxon`)
+first instead brings it to `r fmt(ov$lf_rhat)`. What the converged fit then says about the rule's own
 pick is the interesting part: `r ov_def$taxon` has the
 `r c("largest", "second largest", "third largest")[ov_def_rank]` loading of
 the `r ov$species` species, `r fmt(ov_def_lambda)` against the anchor's fixed
 1. So the rule did not pick a species that fails to track the gradient. It
-picked one of the species that tracks it most strongly, and pinning that one
-at 1 is what the sampler could not handle. On one table that is an
-observation, not a mechanism.
+picked one of the species that tracks it most strongly, and with that one
+pinned at 1 the sampler did not settle. On one table that is an observation,
+not a mechanism.
 
-On `r short(hard$table)` the anchor was not the problem. Two other species
+On `r short(hard$table)` a different anchor did not help. Two other species
 were tried in first place and both came out worse ($\hat R$
 `r paste(fmt(hard_alt$lf_rhat), collapse = " and ")` against
 `r fmt(hard_def$lf_rhat)` for the rule's own pick, which is the one kept), so
@@ -1046,9 +1052,9 @@ the fit is reported as it stands. That table has the highest $\hat R$ of the
 only just inside the threshold, so the site factor is being asked of a fit
 that is already at its limit. Together with `r short(thin$table)`, where
 `r fmt(100 * thin$seen_once / thin$species, 0)`% of the species were detected
-at a single site, the reading is the one the
-camera section reached: these are tables too thin to place a site on a
-gradient, not tables with the wrong species in first place.
+at a single site, the likelier reading is the one the camera section reached:
+these are tables too thin to place a site on a gradient, not tables with the
+wrong species in first place.
 
 **Ignoring detection does not reliably get the gradient right.** Where the
 latent-factor fit converged, the correlation between its loadings and the
