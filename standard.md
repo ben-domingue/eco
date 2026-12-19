@@ -471,7 +471,7 @@ Anything further goes in `closureNote`. `occasionKind` MUST be one of:
 |---|---|
 | `visit` | a repeat visit within one season, across which the source treats the state as constant. Decided by that condition, never by the source's word ("round", "visit") |
 | `year_or_season` | a period that falls within a single year (a calendar year, or the one season surveyed in it), with no year holding more than one period, counted over the table |
-| `session` | a survey or trapping round the source designed, one per period (one occasion or several), where some unit has more than one period in a year, or the periods are irregular |
+| `session` | a survey or trapping round the source designed, one per period (one occasion or several), where some year holds more than one period (counted as for `year_or_season`), or the periods are irregular |
 | `other` | anything else; `periodKindNote` is then required and says which case applies |
 
 **Ruling (`periodKind` by count, 2026-12-19, #234 follow-up).** `periodKind` is decided by
