@@ -161,6 +161,17 @@ habitat, coordinates, an individual's sex), `period_` (habitat in year t),
 within one survey), `taxon_` (traits; prefer `__taxa`). Period-level facts (calendar
 year, season label) go in `__periods`, not the core.
 
+**Units with no rows keep their covariates in `__units`** (E6, #219). A unit of the
+source's site table with no survey, or whose only surveys you drop (all-NA in the
+matrix, a partial count, an effort below the authors' threshold), has no core rows,
+and its `unit_*` values and coordinates go with them. When the source gives such a
+unit covariates or coordinates, ship the whole frame as `__units` (`unit` plus the
+core's `unit_*` columns, coordinates coarsened exactly as the core's are) and assert
+the frame size, which units have no rows and why, and that `__units` equals the
+core's `unit_*` on the surveyed units (`data/kery_2005_mallard_count.R`). A unit
+known only by its id needs nothing. `array_to_eco()` names the all-NA sites it
+drops; units you drop after conversion it cannot see.
+
 **What is not a covariate.** Anything the authors estimated from the same
 detections: an occupancy or detection estimate, a predicted density, a model-based
 "dog activity" index, or a relative abundance index or trap success computed from the
