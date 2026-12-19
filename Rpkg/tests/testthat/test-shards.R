@@ -109,3 +109,22 @@ test_that("current read: an unreleased new shard is skipped, an old one failing 
   local_mocked_bindings(.eco_manifest = manifest)   # the manifest says eco_2 has been released
   expect_error(.eco_core_tags(), "401")
 })
+
+test_that("side tables come back sorted by their key (#229)", {
+  fresh()
+  local_mocked_bindings(.eco_table_listing = shard_listing,
+                        .eco_core_tags = function() c(eco = "v1.1", eco_2 = "v1.0", eco_3 = NA),
+                        .eco_table_file = function(dataset, table, tag) {
+                          f <- tempfile(fileext = ".csv")
+                          writeLines(switch(sub(".*__", "", table),
+                            periods = c("period,year", "3,2003", "1,2001", "10,2010", "2,2002"),
+                            taxa = c("taxon,scientificName", "ZZ,Z z", "AA,A a"),
+                            c("unit,taxon,y", "u,T,1")), f)
+                          f
+                        })
+  p <- eco_periods("c")
+  expect_equal(p$period, c(1L, 2L, 3L, 10L))
+  expect_equal(p$year, c(2001L, 2002L, 2003L, 2010L))
+  expect_equal(rownames(p), as.character(1:4))
+  expect_equal(eco_taxa("a")$taxon, c("AA", "ZZ"))
+})
