@@ -470,21 +470,25 @@ Anything further goes in `closureNote`. `occasionKind` MUST be one of:
 | `periodKind` | A period is |
 |---|---|
 | `visit` | a repeat visit within one season, across which the source treats the state as constant. Decided by that condition, never by the source's word ("round", "visit") |
-| `year_or_season` | a period that falls within a single year (a calendar year, or the one season surveyed in it), with no unit having more than one period in a year |
+| `year_or_season` | a period that falls within a single year (a calendar year, or the one season surveyed in it), with no year holding more than one period, counted over the table |
 | `session` | a survey or trapping round the source designed, one per period (one occasion or several), where some unit has more than one period in a year, or the periods are irregular |
 | `other` | anything else; `periodKindNote` is then required and says which case applies |
 
 **Ruling (`periodKind` by count, 2026-12-19, #234 follow-up).** `periodKind` is decided by
 count, applying the tests in the order of the table: the first that holds decides.
-`year_or_season` is counted per unit, so a period index kept per unit (years since each
-site's treatment, each site's first and second survey in different years) is judged by that
-unit's own periods. It is tested before the binning case, so annual periods binned from
+`year_or_season` is counted over the table: two periods whose surveys fall in the same year
+are two periods in that year, whether or not any unit is in both. Only where the period value
+is an index kept per unit and not a time shared across units (years since each site's
+treatment, each site's first and second survey) is the count taken within the unit. A period
+value is a shared time when its surveys at all units fall in the same year, or in the same
+season straddling a year boundary; if, for some period value, different units' surveys fall in
+different years, the index is per unit. `year_or_season` is tested before the binning case, so annual periods binned from
 continuous sampling (an annual CJS built from continuous resighting) are `year_or_season`.
 `other` covers a sub-annual bin imposed on continuous sampling (by the source or the
 processor), a period spanning more than one year, a table that mixes kinds, and undated
 periods whose frequency the source does not state. Whether units recur across periods
-(stacked and cohort tables), and whether a period is a time shared across units, are not part
-of `periodKind`. There is no `unknown`: a builder who cannot say what a period is has not
+(stacked and cohort tables) is not part of `periodKind`. Whether a period is a time shared
+across units does not change what a value means, but it decides where the count is taken. There is no `unknown`: a builder who cannot say what a period is has not
 finished reading the source.
 
 `occasion` is ordered in time when `occasionKind = time`; for the others its order is
@@ -831,8 +835,9 @@ shipped and why. Facts about the source are assertions, not comments.
 - **v1.1-draft, independent-sessions ruling (2026-11-14, #204).** E4.4: whether sessions are linked follows the authors. Sessions the source treats as independent replicate populations give units scoped to the session even with global ids, the global id kept as a `unit_` column; sessions treated as repeated surveys of one population keep the individual across sessions. First table: `howe_2022_ontario_bear_scr`.
 - **v1.1-draft, partitions ruling (2026-11-15, Ben, #72).** E4: an exception to ruling #31 for size. A table that would be over 1 GB as CSV ships split by a regional stratum the source codes for every unit, one complete table per region with its own recorded-taxon pool, each declaring `partitionOf` and `partitionBy` (E10, checked by the validator); the whole table is not also shipped; E7 applies per regional table; zeros outside a region's pool may be added on reassembly (`eco_stack()`) only where every regional table is `taxonInclusion = recorded` with no `__survey_taxa`. First case: the national Breeding Bird Survey table, replaced by 37 tables by Bird Conservation Region (`ziolkowski_2026_bbs_bcr<N>_count`) and withdrawn.
 - **v1.1-draft, `periodKind` decided by count (2026-12-19, Ben, #234 follow-up).** E8: the
-  `periodKind` tests apply in a fixed order (visit, then one period per unit per year, then a
-  designed round, then `other` with a note), replacing the judgement between a biological
+  `periodKind` tests apply in a fixed order (visit, then one period per year counted over the
+  table, or within the unit where the period is an index kept per unit, then a designed round,
+  then `other` with a note), replacing the judgement between a biological
   season and a bout named after a season, and the per-grid-index sentence.
 - **v1.1-draft, `periodKind` and `stateKind` (2026-12-19, Ben, #234).** E8: `periodKind`
   (`year_or_season`, `session`, `visit`, `other` with a required `periodKindNote`) says what one

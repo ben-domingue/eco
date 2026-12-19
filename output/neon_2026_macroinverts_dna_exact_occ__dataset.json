@@ -19,7 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = field sample x primer set within one bout (samples taken on one day at the site; each primer set is a separate amplification and sequencing of the sample's extract); period = the sequenced (midsummer) bout, one a year per site, indexed globally by date",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": ["spatial", "method"],
   "taxonInclusion": "recorded",
   "geographicCoverage": "34 NEON aquatic sites (wadeable streams, rivers, lakes) in the United States (contiguous states, Alaska, Puerto Rico); coordinates of the most recent sample's named location in __units (WGS 84); latitude 18.1 to 68.7, longitude -149.6 to -66.8",

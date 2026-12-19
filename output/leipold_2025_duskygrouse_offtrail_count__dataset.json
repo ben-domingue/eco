@@ -19,7 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "three visits within two weeks per season; spring and summer are separate periods",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": ["time", "method"],
   "taxonInclusion": "single",
   "geographicCoverage": "western Montana, USA, Montana FWP region 3 (no coordinates deposited)",

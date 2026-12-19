@@ -19,7 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = four qPCR replicates of one extract; periods (sampling events about two to six weeks apart) are open",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "target",
   "surveyEvidence": "deposited_matrix",

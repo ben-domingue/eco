@@ -81,7 +81,7 @@ dataset <- list(
   samplingProtocol = "Paired motion-triggered camera traps on trails, forest roads and riverbeds, one station per 2-km2 cell; detection histories in 5-night sessions (the last session 3 nights); trap nights per session is the effort.",
   samplingProtocolCode = "camera_trap", occasionLength = "5 nights", effortColumn = "obs_trap_nights",
   surveyEvidence = "effort_table",
-  responseType = "detection", unitKind = "site", closure = "closed", periodKind = "year_or_season", occasionKind = "time",
+  responseType = "detection", unitKind = "site", closure = "closed", periodKind = "session", occasionKind = "time",
   closureNote = "Closed within a season; a unit is a station in one season, because the deposit numbers stations separately per season.",
   taxonInclusion = "target",
   geographicCoverage = "Panna Tiger Reserve, Madhya Pradesh, India (no coordinates deposited)", temporalCoverage = "2019-01/2019-06",

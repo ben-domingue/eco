@@ -19,7 +19,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "time",
   "closureNote": "Closure is the user's assumption: surveys run 2-5 months; each station belongs to one survey.",
   "taxonInclusion": "target",

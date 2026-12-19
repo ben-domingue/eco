@@ -18,7 +18,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "closed",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "each station x session is a closed population over its two visits (the paper's model); identities are not linked across sessions, so a vole has rows only in its own session",
