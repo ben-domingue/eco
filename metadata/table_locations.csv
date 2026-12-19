@@ -126,8 +126,8 @@ davis_2019_kasungu_hyaena_scr,-13.1,33.1,locality,40,,place name,stated array ce
 davis_2019_kasungu_leopard_scr,-13.1,33.1,locality,40,,place name,stated array centre
 dawson_2009_patuxent_ovenbird_scr,39.0,-76.8,locality,5,,place name,"Patuxent Research Refuge, Laurel, MD"
 debusschere_2026_bpns_porpoise_occ,51.4,2.7,region,76,72,unit coordinates,unit_decimalLatitude
-deere_2017_safe_mamm_comm,4.7,117.6,locality,40,10,unit coordinates,unit_decimalLatitude
-deere_2017_safe_mamm_exact_comm,4.7,117.6,locality,39,115,unit coordinates,unit_decimalLatitude
+deere_2017_safe_mamm_comm,4.7,117.6,locality,40,10,unit coordinates,unit_decimalLatitude in __units
+deere_2017_safe_mamm_exact_comm,4.7,117.6,locality,39,120,unit coordinates,unit_decimalLatitude in __units
 deprengerlevin_2024_astragalus_ms,38.5,-106.9,locality,30,,place name,Gunnison Basin
 deprengerlevin_2024_astragalus_msrd,38.5,-106.9,locality,30,,place name,Gunnison Basin
 dettling_2021_marin_riparian_count,38.0,-122.7,region,50,,place name,Marin County protected areas
@@ -684,4 +684,4 @@ ziolkowski_2026_bbs_bcr9_exact_count,43.7,-117.9,country,1834,298,unit coordinat
 zipkin_2014_maryland_dusky_count,39.0,-77.1,region,50,,place name,headwater streams in Maryland and the District of Columbia (geographicCoverage)
 zipkin_2017_oregon_barredowl_count,44.2,-123.7,region,97,,bounding box,geographicCoverage.boundingBox
 zipkin_2017_oregon_barredowl_dynocc,44.2,-123.7,region,97,,bounding box,geographicCoverage.boundingBox
-zuberogoitia_2021_basque_owls_count,43.1,-2.6,region,171,525,unit coordinates,unit_decimalLatitude
+zuberogoitia_2021_basque_owls_count,43.1,-2.6,region,171,526,unit coordinates,unit_decimalLatitude in __units
