@@ -10,7 +10,7 @@
     "spdx": "GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html"
   },
-  "abstract": "Textbook N-mixture dataset: mallard counts on up to three surveys of 235 MHB quadrats (239 in unmarked::mallard; four were never surveyed and have no rows), with standardised elevation, transect length and forest cover, and standardised survey intensity and date.",
+  "abstract": "Textbook N-mixture dataset: mallard counts on up to three surveys of 235 MHB quadrats (239 in unmarked::mallard; four were never surveyed and have no rows, but their covariates are in __units), with standardised elevation, transect length and forest cover, and scaled survey intensity and date.",
   "samplingProtocol": "Simplified territory mapping along a fixed transect in each 1-km2 quadrat, up to three surveys per breeding season; count of individuals per survey.",
   "samplingProtocolCode": "line_transect",
   "surveyEvidence": "deposited_matrix",
@@ -22,9 +22,10 @@
   "geographicCoverage": "Switzerland, MHB 1-km2 quadrats (no coordinates in the package)",
   "temporalCoverage": "one breeding season (2002 per Kery, Royle & Schmid 2005)",
   "coordinatesCoarsened": null,
-  "covariateNote": "All covariates are standardised in the package; the raw scales are not recoverable.",
+  "covariateNote": "As in the package. unit_elev, unit_length, unit_forest and obs_ivel_std are standardised (mean 0, sd 1); obs_date_doy_std is centred and scaled across all three surveys together (pooled sd 1.6), not per survey. The raw scales are not recoverable.",
+  "notes": "__units holds the site covariates of all 239 quadrats, including the four never surveyed (units 12, 69, 118, 146), which have no rows in the core table (E4). Abundance totals over the 239 quadrats, as in Kery, Royle & Schmid (2005) Table 1, need __units (#219).",
   "notShipped": {
-    "unsurveyed_quadrats": "4 quadrats with no survey have no rows; their covariates are not in the core table"
+    "none": "the four never-surveyed quadrats have no rows (E4); their covariates are in __units"
   },
   "summary": {
     "n_rows": 659,
@@ -43,15 +44,21 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "occasion", "unit_elev", "unit_length", "unit_forest", "obs_ivel_std", "obs_date_doy_std"],
+  "coreMd5": "32dffdfb8dbd9bde66f0a72512540229",
   "sideTables": {
     "taxa": {
       "rows": 1,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
       "md5": "c740ceef10ea01bdb787f3dc33630afc"
+    },
+    "units": {
+      "rows": 239,
+      "columns": ["unit", "unit_elev", "unit_length", "unit_forest"],
+      "md5": "717688763bc015f69084dce0e9f2ae6b"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/kery_2005_mallard_count.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }
