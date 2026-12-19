@@ -15,6 +15,22 @@
 #'   single-taxon tables, `NULL` (default) both.
 #' @param sample_floor `TRUE` keeps only tables meeting the standard's sample
 #'   floor (30 units and 2 occasions or periods); `NULL` keeps all.
+#' @param temporal_structure,occasion_kind,multinomial_type,coordinates,taxon_inclusion
+#'   Design attributes (#234; see `metadata/design_attributes.md` in the
+#'   repository), one or more values, matched exactly, not by substring.
+#'   `temporal_structure` is `none`, `occasions`, `periods` or
+#'   `periods_and_occasions`. `occasion_kind` is one of `time`, `observer`,
+#'   `method`, `spatial`, `cell`, `none`, and also matches tables whose
+#'   occasions cross it with another kind (`"spatial"` matches
+#'   `method+spatial`). `multinomial_type` is `removal`, `double_observer` or
+#'   `dep_double_observer`. `coordinates` is `none`, `as_published`,
+#'   `coarsened` or `not_declared`. `taxon_inclusion` is `recorded`, `target`
+#'   or `single`.
+#' @param has_trap,has_distance_bins,is_edna,has_obs_covariates,detection_certainty,effort_declared
+#'   `TRUE` or `FALSE` to keep tables with or without the attribute, `NULL`
+#'   (default) for both. `effort_declared = TRUE` keeps tables that name an
+#'   effort column (`effort_column`); `FALSE` means none is declared, not that
+#'   effort was unrecorded.
 #' @param licence The licence a table is redistributed under (the `spdx`
 #'   column of [eco_biblio()]; each table keeps its source's licence). One or
 #'   more SPDX ids (`"CC0-1.0"`, `"CC-BY-4.0"`, ...), or a shortcut:
@@ -32,12 +48,18 @@
 #' eco_filter(response_type = "count", min_units = 100)
 #' eco_filter(taxon_group = "Amphibians", multi_species = TRUE)
 #' eco_filter(model_family = "occupancy", licence = "permissive")   # e.g. commercial use
+#' eco_filter(unit_kind = "individual", temporal_structure = "periods_and_occasions", has_trap = TRUE)
+#' eco_filter(occasion_kind = "spatial", is_edna = TRUE)
 #' }
 #' @export
 eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = NULL, protocol = NULL,
                        unit_kind = NULL, realm = NULL, country = NULL,
                        min_units = NULL, min_occasions = NULL, min_periods = NULL, min_taxa = NULL,
-                       multi_species = NULL, sample_floor = NULL, licence = NULL) {
+                       multi_species = NULL, sample_floor = NULL, licence = NULL,
+                       temporal_structure = NULL, occasion_kind = NULL, multinomial_type = NULL,
+                       coordinates = NULL, taxon_inclusion = NULL, has_trap = NULL,
+                       has_distance_bins = NULL, is_edna = NULL, has_obs_covariates = NULL,
+                       detection_certainty = NULL, effort_declared = NULL) {
   m <- eco_metadata(); t <- eco_tags()
   t <- t[, setdiff(names(t), intersect(names(t), setdiff(names(m), "table"))), drop = FALSE]
   d <- merge(m, t, by = "table", all.x = TRUE, sort = TRUE)
@@ -60,6 +82,33 @@ eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = 
   if (!is.null(multi_species)) keep <- keep & if (isTRUE(multi_species)) d$n_taxa > 1 else d$n_taxa == 1
   if (isTRUE(sample_floor)) keep <- keep & d$sample_floor == "meets"
   if (!is.null(licence)) keep <- keep & .eco_licence_ok(d$licence, licence)
+  # Design attributes (#234): exact matches, read from eco_metadata(), never recomputed here.
+  need <- function(col) {
+    if (!col %in% names(d)) stop("eco_filter(): this eco_meta has no `", col, "` column; the design ",
+                                 "attributes arrive with the eco_meta release after #234", call. = FALSE)
+    as.character(d[[col]])
+  }
+  exact <- function(col, vals) {
+    if (is.null(vals)) return(TRUE)
+    x <- need(col); !is.na(x) & x %in% vals
+  }
+  flag <- function(col, val) {
+    if (is.null(val)) return(TRUE)
+    x <- toupper(need(col)) %in% c("TRUE", "T", "1")
+    if (isTRUE(val)) x else !x
+  }
+  keep <- keep & exact("temporal_structure", temporal_structure) & exact("multinomial_type", multinomial_type) &
+    exact("coordinates", coordinates) & exact("taxon_inclusion", taxon_inclusion) &
+    flag("has_trap", has_trap) & flag("has_distance_bins", has_distance_bins) & flag("is_edna", is_edna) &
+    flag("has_obs_covariates", has_obs_covariates) & flag("detection_certainty", detection_certainty)
+  if (!is.null(occasion_kind)) {
+    parts <- strsplit(need("occasion_kind"), "+", fixed = TRUE)   # a crossing matches each of its kinds
+    keep <- keep & vapply(parts, function(p) any(p %in% occasion_kind), TRUE)
+  }
+  if (!is.null(effort_declared)) {
+    e <- need("effort_column"); e <- !is.na(e) & nzchar(e)
+    keep <- keep & if (isTRUE(effort_declared)) e else !e
+  }
   out <- d[keep %in% TRUE, , drop = FALSE]
   rownames(out) <- NULL
   out

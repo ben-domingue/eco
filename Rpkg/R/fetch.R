@@ -150,11 +150,10 @@ eco_info <- function(table = NULL) {
     v <- suppressMessages(eco_version())
     cores <- .eco_core_tags(); cores <- cores[!is.na(cores)]
     n_dep <- length(unique(.eco_deposit_id(eco_biblio())))
-    out <- c(list(n_tables = nrow(m), n_deposits = n_dep, n_rows = sum(m$n_rows), n_units = sum(m$n_units),
-                  families = length(unique(eco_tags()$model_family))),
+    out <- c(list(n_tables = nrow(m), n_deposits = n_dep, n_rows = sum(m$n_rows), n_units = sum(m$n_units)),
              as.list(cores), list(eco_meta = v$eco_meta))
-    message(sprintf("eco: %d tables from %d deposits, %s rows, %s units, %d model families\n",
-                    out$n_tables, out$n_deposits, format(out$n_rows, big.mark = ","), format(out$n_units, big.mark = ","), out$families),
+    message(sprintf("eco: %d tables from %d deposits, %s rows, %s units\n",
+                    out$n_tables, out$n_deposits, format(out$n_rows, big.mark = ","), format(out$n_units, big.mark = ",")),
             sprintf("Redivis %s, eco_meta %s%s\n", paste(names(cores), cores, collapse = ", "), out$eco_meta,
                     if (is.na(v$eco_version)) "" else sprintf(" (eco version %d)", v$eco_version)),
             "standard: ", .eco_site, "standard.html\ndata: ",
@@ -170,7 +169,7 @@ eco_info <- function(table = NULL) {
   message(table, "\n  ", g(b, "title"),
           sprintf("\n  %s units x %s taxa x %s periods x %s occasions; %s rows; y in 0..%s",
                   row$n_units, row$n_taxa, row$n_periods, row$n_occasions, format(row$n_rows, big.mark = ","), row$max_y),
-          "\n  family:   ", g(t, "model_family"), "\n  response: ", row$response_type, " (unit = ", row$unit_kind, ")",
+          "\n  model:    ", g(t, "model_family"), "\n  response: ", row$response_type, " (unit = ", row$unit_kind, ")",
           "\n  protocol: ", g(t, "sampling_protocol"), "; taxa: ", g(t, "taxon_group"), "; ", g(t, "country"),
           "\n  floor:    ", row$sample_floor, "; surveys rest on: ", row$survey_evidence,
           if (isTRUE(as.logical(row$coordinates_coarsened))) "\n  coordinates coarsened (sensitive taxon)" else "",
