@@ -22,6 +22,10 @@
 # names the same sourceURL, i.e. built from the same deposit; E10), pipe-joined; and partition_of and
 # partition_by (E4 partitions ruling, #72): the deposit-level name and the unit_ column of a regional
 # table of a deposit split for size, empty otherwise; the R package's eco_stack() reads them.
+# Design attributes (#234, contract and examples in metadata/design_attributes.md): temporal_structure,
+# multinomial_type, has_distance_bins, has_trap, is_edna, multi_species, effort_column, coordinates,
+# has_obs_covariates, detection_certainty. Each is a pure function of __dataset.json, named for the
+# data and never for a model; tools/check_design_attributes.py recomputes them in CI.
 suppressPackageStartupMessages({ library(data.table); library(jsonlite) })
 options(scipen = 999)
 root <- normalizePath(if (file.exists("standard.md")) "." else "..")
@@ -29,6 +33,34 @@ out_dir <- file.path(root, "output")
 `%||%` <- function(a, b) if (is.null(a)) b else a
 
 source(file.path(root, "metadata", "tables.R"))
+
+# Design attributes (#234). metadata/design_attributes.md is the contract; change both together,
+# and tools/check_design_attributes.py, which recomputes them. "Not declared" is never written as FALSE.
+# A bare x or y needs its level prefix: the core column `y` is the response.
+COORD_RX <- paste0("^(unit_|obs_|period_)?((cell_)?(decimal)?(lat|latitude|lon|long|longitude)|",
+                   "(utm[0-9]*_|ces_|rt90_)(x|y)|(utm[0-9]*_|ces_|rt90_)?(easting|northing)(_m)?)$|",
+                   "^(unit_|obs_|period_)[xy](_m|_km|_unspecified_crs)?$")
+EDNA_CODES <- c("eDNA")
+design_attributes <- function(ds, vars, unit_cols, s) {
+  has_p <- "period" %in% vars; has_o <- "occasion" %in% vars
+  coord_cols <- grep(COORD_RX, c(vars, unit_cols), ignore.case = TRUE, value = TRUE)
+  cc <- ds$coordinatesCoarsened
+  coordinates <- if (!length(coord_cols)) "none" else if (is.null(cc$value)) "not_declared" else
+    if (isTRUE(cc$value)) "coarsened" else "as_published"
+  exempt <- c(ds$effortColumn, "obs_trials", ds$subsampleColumn)
+  list(
+    temporal_structure = if (has_p && has_o) "periods_and_occasions" else if (has_p) "periods" else
+      if (has_o) "occasions" else "none",
+    multinomial_type = ds$multinomialType %||% "",
+    has_distance_bins = !is.null(ds$distanceBreaks),
+    has_trap = "trap" %in% vars,
+    is_edna = isTRUE(ds$samplingProtocolCode %in% EDNA_CODES),
+    multi_species = s$n_taxa > 1,
+    effort_column = ds$effortColumn %||% "",
+    coordinates = coordinates,
+    has_obs_covariates = any(startsWith(setdiff(vars, exempt), "obs_")),
+    detection_certainty = !is.null(ds$detectionCertainty))
+}
 tables <- eco_tables(out_dir)   # by __dataset.json, so a gitignored core does not drop its table (#66)
 rows <- lapply(tables, function(t) {
   ds <- fromJSON(file.path(out_dir, paste0(t, "__dataset.json")), simplifyVector = FALSE)
@@ -41,6 +73,7 @@ rows <- lapply(tables, function(t) {
   vars <- unlist(ds$columns)
   if (is.null(ds$sideTables)) stop(t, ": __dataset.json has no sideTables; rebuild the table (Rscript data/<table>.R)", call. = FALSE)
   cols <- c(vars, unlist(ds$sideTables$units$columns))   # the __units header, as write_table() recorded it (#88)
+  da <- design_attributes(ds, vars, unlist(ds$sideTables$units$columns), s)
   data.table(
     table = t, n_rows = s$n_rows, n_units = s$n_units, n_taxa = s$n_taxa,
     n_periods = s$n_periods, n_occasions = s$n_occasions, n_traps = s$n_traps,
@@ -56,8 +89,13 @@ rows <- lapply(tables, function(t) {
     has_coordinates = any(grepl("^(unit_)?(decimalLatitude|decimalLongitude)$|^unit_[xy]$", cols)),
     coordinates_coarsened = isTRUE(ds$coordinatesCoarsened$value),   # {value, method} object, or null
     variables = paste(vars, collapse = "|"),
-    closure = ds$closure %||% "", occasion_kind = paste(unlist(ds$occasionKind), collapse = " x "),
-    taxon_inclusion = ds$taxonInclusion %||% "", source_url = ds$sourceURL %||% "",
+    closure = ds$closure %||% "", occasion_kind = paste(unlist(ds$occasionKind), collapse = "+"),
+    taxon_inclusion = ds$taxonInclusion %||% "",
+    temporal_structure = da$temporal_structure, multinomial_type = da$multinomial_type,
+    has_distance_bins = da$has_distance_bins, has_trap = da$has_trap, is_edna = da$is_edna,
+    multi_species = da$multi_species, effort_column = da$effort_column, coordinates = da$coordinates,
+    has_obs_covariates = da$has_obs_covariates, detection_certainty = da$detection_certainty,
+    source_url = ds$sourceURL %||% "",
     partition_of = ds$partitionOf %||% "", partition_by = ds$partitionBy %||% "",
     standard_version = ds$standardVersion %||% "", build_date = ds$buildDate %||% "", script = ds$script %||% "")
 })

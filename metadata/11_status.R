@@ -13,11 +13,9 @@ meta <- fread(file.path(md, "metadata.csv")); tags <- fread(file.path(md, "tags.
 val_f <- file.path(root, "validate", "report.csv")
 val <- if (file.exists(val_f)) fread(val_f) else NULL
 bib <- fread(file.path(md, "biblio.csv"), colClasses = "character")
-fam <- sub(" \\(.*", "", tags$model_family)
 status <- list(
   date = format(Sys.Date()), n_tables = nrow(meta), n_deposits = uniqueN(bib$deposit), n_rows = sum(meta$n_rows), n_units = sum(meta$n_units),
   n_taxa_rows = sum(meta$n_taxa), n_surveys = sum(meta$n_surveys),
-  n_families = uniqueN(fam), families = as.list(table(fam)),
   response_types = as.list(table(meta$response_type)), taxon_groups = as.list(table(tags$taxon_group)),
   survey_evidence = as.list(table(meta$survey_evidence)),
   n_below_floor = sum(meta$sample_floor != "meets"), n_with_coordinates = sum(meta$has_coordinates),
@@ -27,8 +25,10 @@ status <- list(
 write_json(status, file.path(md, "status.json"), auto_unbox = TRUE, pretty = TRUE)
 hist_f <- file.path(md, "status_history.tsv")
 row <- data.table(date = status$date, n_tables = status$n_tables, n_rows = status$n_rows, n_units = status$n_units,
-                  n_families = status$n_families, n_below_floor = status$n_below_floor,
+                  n_below_floor = status$n_below_floor,
                   n_do_not_publish = status$n_do_not_publish, n_valid = status$n_valid, n_irw_conforms = status$n_irw_conforms)
 hist <- if (file.exists(hist_f)) rbind(fread(hist_f, colClasses = list(character = "date")), row, fill = TRUE) else row
+# model_family is the authors' model, free text, not a family (#234): its distinct count is not tracked.
+if ("n_families" %in% names(hist)) hist[, n_families := NULL]
 fwrite(hist, hist_f, sep = "\t")
 cat(sprintf("11_status.R: %d tables from %d deposits, %s rows -> metadata/status.json (+1 row in status_history.tsv)\n", status$n_tables, status$n_deposits, format(status$n_rows, big.mark = ",")))

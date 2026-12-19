@@ -86,7 +86,8 @@ Facts about a table live in exactly one place:
 | licence, citation, DOIs | `dictionary_auto.csv` (one line) and `__dataset.json` (`intellectualRights`, `citation`) |
 | the table's data | Redivis (a core shard: `datapages.eco`, `eco_2`, ...), never git; `data/<table>.R` rebuilds it |
 | counts, density, sample floor, columns, standard version | recorded in `__dataset.json` (`summary`, `columns`, `sideTables`) by `write_table()` at build time; `metadata/01_metadata.R` turns that into `metadata/metadata.csv` |
-| filterable attributes (taxon group, family, protocol, design, coordinates handling, status) | `tags/tags_auto.csv` (automated) and `tags/tags_human.csv` (human, wins per cell), merged into `metadata/tags.csv` |
+| design attributes (temporal structure, occasion kind, trap, distance bins, eDNA, effort column, coordinates, ...) | computed from `__dataset.json` by `metadata/01_metadata.R` into `metadata/metadata.csv`, under the contract `metadata/design_attributes.md`; `tools/check_design_attributes.py` checks it (#234) |
+| filterable attributes (taxon group, the authors' model `model_family`, protocol, design, coordinates handling, status) | `tags/tags_auto.csv` (automated) and `tags/tags_human.csv` (human, wins per cell), merged into `metadata/tags.csv` |
 | corpus counts over time | `metadata/status.json`, `metadata/status_history.tsv` |
 | whether the table conforms | `eco-validate`, summarised in `validate/report.csv` |
 | why a candidate was not built | `queue/human_review.csv` |

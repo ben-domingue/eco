@@ -193,13 +193,19 @@ None of these throws an error. Each gives numbers that look fine.
     eco_filter(response_type = "count", taxon_group = "Birds", sample_floor = TRUE)
     eco_filter(protocol = "camera_trap", multi_species = TRUE) |> eco_fetch()
 
-eco_filter() matches substrings, case-insensitive, and returns a data.frame that
-goes straight into eco_fetch() (several tables -> a named list).
+eco_filter() matches its tag arguments (model_family, taxon_group, protocol, ...)
+as substrings, case-insensitive, and returns a data.frame that goes straight into
+eco_fetch() (several tables -> a named list). Its design-attribute arguments
+(temporal_structure, occasion_kind, multinomial_type, coordinates,
+taxon_inclusion, has_trap, has_distance_bins, is_edna, has_obs_covariates,
+detection_certainty, effort_declared) match exactly; they describe the data, not
+a model, and model_family is the authors' model as free text.
 
 Useful columns of eco_metadata(): n_units, n_taxa, n_periods, n_occasions,
 n_rows, naive_occupancy, mean_detection, prop_zero, closure, occasion_kind,
 survey_evidence, sample_floor, has_effort, has_coordinates,
-coordinates_coarsened. On a multi-species table these are computed over all
+coordinates_coarsened, and the design attributes above (temporal_structure is
+whether `period` and `occasion` columns exist; it does not say what a period is). On a multi-species table these are computed over all
 taxa together (naive_occupancy is the share of units where any taxon was
 detected): compute a species' own figures from the table, not from here.
 eco_info(table) prints a summary and returns the list invisibly.
