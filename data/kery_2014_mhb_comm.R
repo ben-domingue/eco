@@ -94,7 +94,7 @@ emit <- function(TABLE, exact) {
   coordinatesCoarsened = if (exact) list(value = FALSE, method = "as published in AHMbook (quadrat centres, unspecified CRS); the flagged turtle dove (Streptopelia turtur, IUCN VU) is not in this table (E7.3); the coarsened table with every species is kery_2014_mhb_comm")
                          else list(value = TRUE, method = "E7.1 projected pair: unit_x / unit_y snapped to the centre of the 10 km cell of the source grid (floor(x / 10000) * 10000 + 5000), uncertainty 7,071 m (unit_coordinateUncertainty_m), because the table includes the turtle dove (Streptopelia turtur, IUCN VU); unit_elev rounded to 100 m (E7.4). The table without the turtle dove at source precision is kery_2014_mhb_exact_comm (E7.3)"),
   notes = "__units holds the coordinates and covariates of all 267 quadrats, including Q030, which was not surveyed in 2014 and has no rows in the core table (E4, #219).",
-  notShipped = c(list(none = "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units"),
+  notShipped = c(list(unsurveyed_quadrat = "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units"),
                  if (exact) list(STRTUR = "the turtle dove (IUCN VU) is withheld from this precise-coordinate table (E7.3); it is in kery_2014_mhb_comm with coordinates coarsened to 10 km")))
   ds <- write_table(lg, TABLE, dataset, taxa = tx, units = un, script = "data/kery_2014_mhb_comm.R")
   stage_dict_row(TABLE,

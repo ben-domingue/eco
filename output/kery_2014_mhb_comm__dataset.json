@@ -27,7 +27,7 @@
   },
   "notes": "__units holds the coordinates and covariates of all 267 quadrats, including Q030, which was not surveyed in 2014 and has no rows in the core table (E4, #219).",
   "notShipped": {
-    "none": "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units"
+    "unsurveyed_quadrat": "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units"
   },
   "summary": {
     "n_rows": 118658,
