@@ -60,6 +60,9 @@ write_result <- function(dir, meta, ours, gap_causes = list()) {
   }
   side <- function(f) { p <- file.path(dir, f); if (file.exists(p)) read.csv(p, stringsAsFactors = FALSE, colClasses = "character") else NULL }
   uns <- side("unscored.csv"); exc <- side("excluded.csv")
+  gp <- file.path(dir, "gate.json")   # from data_gate.R; a replication written before the gate has none
+  gate <- if (file.exists(gp)) jsonlite::read_json(gp, simplifyVector = TRUE) else NULL
+  if (!is.null(gate) && isTRUE(gate$stop)) stop("data gate says stop (", gate$status, "); no result.json is written")
   sc <- rows$verdict[rows$verdict != "coding"]
   overall <- if (all(sc == "match")) "match" else if (all(sc != "miss")) "partial" else "miss"
   res <- c(meta, list(rows = rows, overall = overall,
@@ -68,6 +71,7 @@ write_result <- function(dir, meta, ours, gap_causes = list()) {
                       gap_causes = gap_causes,
                       unscored = if (is.null(uns)) list() else uns,
                       excluded = if (is.null(exc)) list() else exc,
+                      gate = gate,
                       run_date = format(Sys.Date()), r_version = R.version.string))
   write_json(res, file.path(dir, "result.json"), auto_unbox = TRUE, digits = 8, pretty = TRUE, na = "null")
   print(rows[, c("param", "model", "published", "ours", "verdict")], digits = 6)

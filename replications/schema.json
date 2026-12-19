@@ -190,6 +190,13 @@
           }
         }
       }
+    },
+    "gate": {
+      "description": "data_gate.R output: status pass | proceed_with_notes (stop_eco and stop_source write no result.json), with each check",
+      "type": [
+        "object",
+        "null"
+      ]
     }
   }
 }
