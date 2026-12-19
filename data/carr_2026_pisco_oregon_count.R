@@ -320,7 +320,7 @@ emit <- function(P, label) {
       closureNote = sprintf("period = survey year; occasion = a transect%s of the site x depth-zone unit in that year, placed at random along the zone's isobath (not fixed between years); spatial replicates of one zone in one season.%s",
                             if (is_fish) " level (two divers' rows under one transect label are two transects)" else "",
                             if (is_fish) " Bottom and midwater levels of a transect are counted side by side (obs_level)." else ""),
-      occasionKind = "spatial", taxonInclusion = "target",
+      occasionKind = "spatial", periodKind = "year_or_season", taxonInclusion = "target",
       geographicCoverage = sprintf("Southern and central Oregon coast, USA (Redfish Rocks / Port Orford and Otter Rock / Depoe Bay areas); %d sites, %s", uniqueN(P$sv$site),
                                    if (exact) "coordinates as published" else "coordinates coarsened to 0.1 degree cells"),
       temporalCoverage = sprintf("%s/%s", format(min(P$sv$date), "%Y-%m"), format(max(P$sv$date), "%Y-%m")),

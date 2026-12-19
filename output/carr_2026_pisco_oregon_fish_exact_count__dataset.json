@@ -21,6 +21,7 @@
   "closure": "closed",
   "closureNote": "period = survey year; occasion = a transect level (two divers' rows under one transect label are two transects) of the site x depth-zone unit in that year, placed at random along the zone's isobath (not fixed between years); spatial replicates of one zone in one season. Bottom and midwater levels of a transect are counted side by side (obs_level).",
   "occasionKind": "spatial",
+  "periodKind": "year_or_season",
   "taxonInclusion": "target",
   "geographicCoverage": "Southern and central Oregon coast, USA (Redfish Rocks / Port Orford and Otter Rock / Depoe Bay areas); 28 sites, coordinates as published",
   "temporalCoverage": "2001-08/2011-08",

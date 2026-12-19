@@ -498,7 +498,7 @@ emit <- function(P, label) {
       closure = "closed",
       closureNote = sprintf("period = survey year; occasion = a transect%s of the site x depth-zone unit in that year, placed at random along the zone's isobath (transects are not fixed between years). The transects of a unit-year are spatial replicates of one zone, usually sampled on one or a few days of the summer-autumn season.%s",
                             if (is_fish) " level" else "", if (is_fish) " Bottom and midwater levels of one transect are counted side by side by two divers (obs_level); the authors sum them for analysis." else ""),
-      occasionKind = "spatial",
+      occasionKind = "spatial", periodKind = "year_or_season",
       taxonInclusion = "target",
       geographicCoverage = sprintf("California coast, USA, Oregon border to the Mexican border incl. the Channel Islands (MLPA North, Central and South Coast regions); %d sites, %s", uniqueN(P$sv$site),
                                    if (exact) "site waypoints as published" else "site waypoints coarsened to 0.1 degree cells"),

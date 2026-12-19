@@ -21,6 +21,7 @@
   "closure": "closed",
   "closureNote": "period = survey year; occasion = a transect level of the site x depth-zone unit in that year, placed at random along the zone's isobath (transects are not fixed between years). The transects of a unit-year are spatial replicates of one zone, usually sampled on one or a few days of the summer-autumn season. Bottom and midwater levels of one transect are counted side by side by two divers (obs_level); the authors sum them for analysis.",
   "occasionKind": "spatial",
+  "periodKind": "year_or_season",
   "taxonInclusion": "target",
   "geographicCoverage": "California coast, USA, Oregon border to the Mexican border incl. the Channel Islands (MLPA North, Central and South Coast regions); 394 sites, site waypoints as published",
   "temporalCoverage": "1999-09/2026-03",

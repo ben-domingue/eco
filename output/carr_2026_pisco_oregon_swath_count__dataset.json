@@ -21,6 +21,7 @@
   "closure": "closed",
   "closureNote": "period = survey year; occasion = a transect of the site x depth-zone unit in that year, placed at random along the zone's isobath (not fixed between years); spatial replicates of one zone in one season.",
   "occasionKind": "spatial",
+  "periodKind": "year_or_season",
   "taxonInclusion": "target",
   "geographicCoverage": "Southern and central Oregon coast, USA (Redfish Rocks / Port Orford and Otter Rock / Depoe Bay areas); 30 sites, coordinates coarsened to 0.1 degree cells",
   "temporalCoverage": "2001-08/2011-08",
