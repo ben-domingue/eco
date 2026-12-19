@@ -38,6 +38,7 @@ ATTRS = [
     "unit_kind", "response_type", "occasion_kind", "temporal_structure", "multinomial_type",
     "has_distance_bins", "has_trap", "is_edna", "multi_species", "taxon_inclusion",
     "effort_column", "coordinates", "has_obs_covariates", "detection_certainty", "has_coordinates",
+    "period_kind", "state_kind",
 ]
 BOOL = {"has_distance_bins", "has_trap", "is_edna", "multi_species", "has_obs_covariates",
         "detection_certainty", "has_coordinates"}
@@ -79,6 +80,8 @@ def attributes(ds: dict) -> dict:
         "has_obs_covariates": any(c.startswith("obs_") for c in cols if c not in exempt),
         "detection_certainty": ds.get("detectionCertainty") is not None,
         "has_coordinates": coordinates != "none",   # alias kept for eco_meta readers
+        "period_kind": ds.get("periodKind") or "",
+        "state_kind": "+".join(ds["stateKind"]) if isinstance(ds.get("stateKind"), list) else (ds.get("stateKind") or ""),
     }
 
 
@@ -91,6 +94,10 @@ def invariants(t: str, ds: dict, a: dict) -> list[str]:
         bad.append(f"has_trap={a['has_trap']} but __traps {'present' if 'traps' in side else 'absent'}")
     if (a["occasion_kind"] == "none") != (a["temporal_structure"] in ("none", "periods")):
         bad.append(f"occasion_kind={a['occasion_kind']} vs temporal_structure={a['temporal_structure']}")
+    if (a["period_kind"] != "") != ("period" in (ds.get("columns") or [])):
+        bad.append(f"period_kind={a['period_kind']!r} but period column {'present' if 'period' in (ds.get('columns') or []) else 'absent'}")
+    if (a["state_kind"] != "") != (a["response_type"] == "state"):
+        bad.append(f"state_kind={a['state_kind']!r} with response_type={a['response_type']}")
     if a["effort_column"] and a["effort_column"] not in (ds.get("columns") or []):
         bad.append(f"effortColumn {a['effort_column']} is not a column")
     return bad

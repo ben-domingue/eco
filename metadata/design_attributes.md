@@ -39,6 +39,8 @@ value and one that doesn't. The negative is a near miss where possible.
 | `effort_column` | a column name, or empty | `effortColumn`. Empty means **not declared**, not "no effort recorded": see the audit below | `bedwell_2020_sierranevada_edna_binom` (`obs_trials`) | `fraticelli_2026_zakouma_carniv_occ` (has `obs_effort_days`, declares none: empty) |
 | `coordinates` | `none`, `as_published`, `coarsened`, `not_declared` | No coordinate column in `columns`, the `__units` header or the `__traps` header → `none`. Otherwise `coordinatesCoarsened.value`: false → `as_published`, true → `coarsened`, null → `not_declared` | `azzurro_2022_med_climatefish_count` (`coarsened`) | `kery_2016_swiss_squirrel_occ` (coordinates present, `coordinatesCoarsened` null: `not_declared`) |
 | `has_obs_covariates` | TRUE, FALSE | Some `obs_` column in `columns` other than the `effortColumn`, `obs_trials`, the `subsampleColumn` and `obs_date_doy` (the stand-in for `date`, E8). `obs_removed` counts: losses on capture are an observation-level fact. This is the covariate level as declared by the prefix, for every table (for individuals: values that vary between captures) | `bedson_2021_holmemoss_hare_cam_ds` | `bedwell_2020_sierranevada_edna_binom` (its only `obs_` column is `obs_trials`) |
+| `period_kind` | `year_or_season`, `session`, `visit`, `other`, empty | `periodKind` (E8); empty exactly when there is no `period` column. Says what one step of `period` is | `kery_2010_crossbill_dynocc` (`year_or_season`) | `chandler_2009_wmnf_cswa_removal` (`visit`, not a season) |
+| `state_kind` | E2 `stateKind` vocabulary; a crossing is the two kinds joined by `+`; empty | `stateKind` (E2); empty exactly when `responseType` is not `state` | `mccrea_2010_kattegat_cormorant_ms` (`biological_state+location`) | `glorioso_2025_atchafalaya_calls` (`ordinal`: empty) |
 | `detection_certainty` | TRUE, FALSE | `detectionCertainty` present (a confirmation survey by a second method, E9) | `chambert_2018_plethodon_fpocc` | `ferguson_2015_macon_bawa_fpocc` (false-positive states coded in `y`, no declared confirmation method) |
 
 **A coordinate column** is a column of the core table, `__units` or `__traps` whose name
@@ -67,6 +69,8 @@ counts the same tables. Kept alongside and outside this contract: `has_effort` (
 - `has_trap` is TRUE exactly when `__traps` is in `sideTables`.
 - `occasion_kind = none` exactly when `temporal_structure` is `none` or `periods`.
 - A declared `effort_column` is a column of the table.
+- `period_kind` is non-empty exactly when the table has a `period` column.
+- `state_kind` is non-empty exactly when `response_type = state`.
 
 ## Baseline (2026-12-19, 678 tables, published plus the eco_2 draft, after the #235 repairs)
 

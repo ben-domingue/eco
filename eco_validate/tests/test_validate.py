@@ -74,6 +74,8 @@ def test_r_twin_vocabularies_match():
     assert r_vec("OCCASION_KINDS") == checks.OCCASION_KINDS
     assert r_vec("TAXON_INCLUSION") == checks.TAXON_INCLUSION
     assert r_vec("UNIT_IDENTITY") == checks.UNIT_IDENTITY
+    assert r_vec("PERIOD_KINDS") == checks.PERIOD_KINDS
+    assert r_vec("STATE_KINDS") == checks.STATE_KINDS
     m = re.search(r"req <- c\((.*?)\)\n", r, re.S)
     assert tuple(re.findall(r'"([^"]+)"', m.group(1))) == checks.META_REQUIRED
 
@@ -582,7 +584,7 @@ def write_parted(tmp_path, df=None, groups=((1, 2), (3, 4)), meta=None, manifest
         fn = f"part-{k:02d}.csv"
         sub.to_csv(d / fn, index=False)
         parts.append({"file": fn, "periods": list(g), "n_rows": len(sub)})
-    m = meta or good_meta(closure="open", responseType="detection")
+    m = meta or good_meta(closure="open", responseType="detection", periodKind="year_or_season")
     if manifest:
         m["parts"] = parts
     (tmp_path / f"{name}__dataset.json").write_text(json.dumps(m))
@@ -742,3 +744,39 @@ def test_all_zero_irw_resp_variation_is_a_warning(tmp_path):
     df1 = good_frame().assign(y=1)
     r = validate_file(write("smith_2020_ones_occ", df1, good_meta()), irw=True)
     assert any(f.check.startswith("irw:resp_variation") for f in r.errors)
+
+
+def test_period_kind_and_state_kind():
+    """E8/E2 (#234): periodKind exactly when there is a period column, from its vocabulary,
+    periodKindNote exactly with `other`; stateKind exactly when responseType = state, one
+    kind or two distinct kinds."""
+    per = good_frame().assign(period=1)
+    ok = run(df=per, meta=good_meta(periodKind="year_or_season"), periods=pd.DataFrame({"period": [1], "year": [2020]}))
+    assert not ({"meta_vocab", "meta_conditional"} & checks_of(ok, "error")), [f.message for f in ok.findings]
+    # missing with a period column; declared without one
+    assert "meta_conditional" in checks_of(run(df=per, periods=pd.DataFrame({"period": [1]})), "error")
+    assert "meta_conditional" in checks_of(run(meta=good_meta(periodKind="session")), "error")
+    # vocabulary: no crossings, no unknown
+    for bad in ("season", "unknown", ["session", "visit"]):
+        r = run(df=per, meta=good_meta(periodKind=bad), periods=pd.DataFrame({"period": [1]}))
+        assert "meta_vocab" in checks_of(r, "error"), bad
+    # other needs a note; a note needs other
+    r = run(df=per, meta=good_meta(periodKind="other"), periods=pd.DataFrame({"period": [1]}))
+    assert "meta_conditional" in checks_of(r, "error")
+    r = run(df=per, meta=good_meta(periodKind="other", periodKindNote="a calendar month"), periods=pd.DataFrame({"period": [1]}))
+    assert "meta_conditional" not in checks_of(r, "error"), [f.message for f in r.findings]
+    r = run(df=per, meta=good_meta(periodKind="session", periodKindNote="x"), periods=pd.DataFrame({"period": [1]}))
+    assert "meta_conditional" in checks_of(r, "error")
+    # stateKind: required for state, refused for others (ordinal included)
+    st = good_frame()
+    sm = dict(responseType="state", stateCodes={"1": "a"})
+    assert "meta_conditional" in checks_of(run(df=st, meta=good_meta(**sm)), "error")
+    r = run(df=st, meta=good_meta(stateKind="location", **sm))
+    assert "meta_conditional" not in checks_of(r, "error") and "meta_vocab" not in checks_of(r, "error")
+    r = run(df=st, meta=good_meta(stateKind=["biological_state", "location"], **sm))
+    assert "meta_vocab" not in checks_of(r, "error")
+    for bad in ("fate", "other", ["location", "location"], ["location", "mark_status", "encounter_type"]):
+        assert "meta_vocab" in checks_of(run(df=st, meta=good_meta(stateKind=bad, **sm)), "error"), bad
+    assert "meta_conditional" in checks_of(run(meta=good_meta(stateKind="location")), "error")
+    om = dict(responseType="ordinal", stateCodes={"1": "a"}, stateKind="biological_state")
+    assert "meta_conditional" in checks_of(run(df=st, meta=good_meta(**om)), "error")
