@@ -13,16 +13,6 @@ CORE_FIXED <- c("unit", "taxon", "y", "y_raw", "trap", "period", "occasion", "da
 PREFIX_RE <- "^(unit_|period_|obs_|taxon_)"
 ISO_DATE_RE <- "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?Z?)?$"
 
-# The unit frames array_to_eco() has seen since the last write_table() (#219):
-# the repository's write_table() reads and clears this to warn about units that
-# were in a frame and have no core rows. Not exported; harmless in the package.
-.eco_frames <- new.env(parent = emptyenv())
-.eco_frame_note <- function(site_ids, with_covs) {
-  .eco_frames$units <- union(.eco_frames$units, as.character(site_ids))
-  .eco_frames$with_covs <- isTRUE(.eco_frames$with_covs) || with_covs
-  invisible(NULL)
-}
-
 # ---------------------------------------------------------------------------
 # Generic: array -> long
 # ---------------------------------------------------------------------------
@@ -94,11 +84,13 @@ array_to_eco <- function(y, taxon = "SP1", site_ids = NULL, site_covs = NULL,
     .col     = rep(rep(seq_len(J), each = M), times = K)
   )
   if (!is.null(y_raw)) long[, y_raw := as.vector(y_raw)]
+  # An all-NA site has no rows (E4), and its site_covs go with it: say so (#219)
+  empty <- which(apply(is.na(y), 1, all))
+  if (length(empty))
+    message(sprintf("array_to_eco(): %d site(s) with no non-NA cell have no rows%s: %s%s", length(empty),
+                    if (!is.null(site_covs)) "; their site_covs are dropped unless shipped in __units (E6)" else "",
+                    paste(head(site_ids[empty], 10), collapse = ", "), if (length(empty) > 10) ", ..." else ""))
   long <- long[!is.na(y)]                      # the explicit-zero rule
-  # An all-NA site has no rows, and its site_covs go with it (#219). Note the
-  # frame so the build's write_table() can warn when a unit of it has no rows
-  # and no __units was passed; that also catches units dropped after conversion.
-  .eco_frame_note(site_ids, !is.null(site_covs))
 
   if (!is.null(site_covs)) {
     sc <- as.data.table(site_covs); setnames(sc, paste0("unit_", names(sc)))

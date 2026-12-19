@@ -527,23 +527,6 @@ side_tables_meta <- function(name) {
   out
 }
 
-# #219: units that a converter frame held and that have no core rows. Their
-# unit_* covariates and coordinates are lost unless __units carries them (E6).
-# array_to_eco() notes each frame it sees; this reads and clears the note, and
-# warns (no stop: a unit known only by its id gains nothing from __units).
-check_frame_units <- function(long_units, name, units) {
-  fu <- if (exists(".eco_frames")) .eco_frames$units else NULL
-  wc <- exists(".eco_frames") && isTRUE(.eco_frames$with_covs)
-  if (exists(".eco_frames")) rm(list = ls(.eco_frames), envir = .eco_frames)
-  miss <- setdiff(fu, as.character(long_units))
-  if (!is.null(units)) miss <- setdiff(miss, as.character(units$unit))
-  if (length(miss))
-    warning(sprintf("%s: %d unit(s) of the converter frame%s have no core rows and are not in __units (#219): %s",
-                    name, length(miss), if (wc) " (with site_covs)" else "",
-                    paste(head(miss, 20), collapse = ", ")), call. = FALSE, immediate. = TRUE)
-  invisible(miss)
-}
-
 write_table <- function(long, name, dataset, taxa = NULL, periods = NULL, units = NULL, traps = NULL,
                         survey_taxa = NULL, script = NULL) {
   stopifnot(nchar(name) <= 40, grepl("^[a-z0-9_]+$", name))
@@ -552,7 +535,6 @@ write_table <- function(long, name, dataset, taxa = NULL, periods = NULL, units 
     mp <- c(mp, sprintf("E10: a partition table's name begins with its partitionOf (%s_)", dataset$partitionOf))
   if (length(mp)) stop(sprintf("%s fails the metadata contract: %s", name, paste(mp, collapse = "; ")))
   long <- order_eco(long)
-  check_frame_units(unique(long$unit), name, units)
   v <- validate_eco(long, survey_taxa = survey_taxa, unit_kind = dataset$unitKind)
   if (!v$ok) stop(sprintf("%s fails validate_eco: %s", name, paste(v$problems, collapse = "; ")))
   if (!is.null(taxa) && "taxonID" %in% names(taxa)) {
@@ -668,7 +650,6 @@ write_table_parts <- function(parts, build, name, dataset, taxa = NULL, periods 
     if (!all(survey_taxa$taxon %in% taxa_set)) stop(sprintf("%s: __survey_taxa lists taxa with no core rows", name))
     fwrite(survey_taxa, file.path(OUT_DIR, paste0(name, "__survey_taxa.csv")))
   }
-  check_frame_units(units_seen, name, units)
   s <- list(n_rows = n_rows, n_units = length(units_seen), n_taxa = length(taxa_set),
             n_periods = length(unique(unlist(lapply(manifest, `[[`, "periods")))),
             n_occasions = if (length(occ_seen)) length(occ_seen) else 1L, n_surveys = n_surveys,
