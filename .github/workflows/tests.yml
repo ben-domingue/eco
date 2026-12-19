@@ -66,6 +66,12 @@ jobs:
       - name: Every table has its companions
         run: python tools/check_coverage.py --quiet
 
+      # The design attributes in metadata.csv equal a second implementation of
+      # metadata/design_attributes.md over output/*__dataset.json, and the
+      # contract's invariants hold (#234).
+      - name: Design attributes match their contract
+        run: python tools/check_design_attributes.py
+
       # A count in a title, description, abstract, designNote or design tag
       # that is within 20% of, but not equal to, the computed n_units, n_traps,
       # n_periods or n_taxa ("48 cameras" over 46 units) fails (#28). Judged

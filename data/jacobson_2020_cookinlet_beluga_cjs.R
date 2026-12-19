@@ -54,6 +54,6 @@ stage_dict_row(TABLE, description = "Right-side photo-ID capture histories of 38
   url = "https://doi.org/10.5061/dryad.9zw3r229w", reference = "Jacobson, E. K. et al. (2020). Assessing cetacean populations using integrated population models: an example with Cook Inlet beluga whales. Ecological Applications.",
   doi_paper = "10.1002/eap.2114", doi_data = "10.5061/dryad.9zw3r229w", original_license = "CC0 1.0", derived_license = "CC0 1.0",
   notes = "CJS photo-ID; endangered population, no coordinates.", source_via = "Dryad")
-stage_tag_row(TABLE, ds, taxon_group = "Mammals", model_family = "Cormack-Jolly-Seber",
+stage_tag_row(TABLE, ds, taxon_group = "Mammals", model_family = "CJS",
   sampling_protocol = "photo_id", design = "Multi-season (12 years)", realm = "Marine",
   country = "USA", coordinates = "None in source", notes = "ESA-endangered beluga population.")

@@ -58,7 +58,7 @@ for (S in SP) {
     reference = "Jones, W. et al. (2022). Exceptionally high apparent adult survival in three tropical species of plovers in Madagascar. Journal of Avian Biology.",
     doi_paper = "10.1111/jav.02911", doi_data = "10.5061/dryad.8931zcrrv", original_license = "CC0 1.0", derived_license = "CC0 1.0",
     notes = "CJS; one of three plover tables.", source_via = "Dryad")
-  stage_tag_row(S$table, ds, taxon_group = "Birds", model_family = "Cormack-Jolly-Seber",
+  stage_tag_row(S$table, ds, taxon_group = "Birds", model_family = "CJS",
     sampling_protocol = "tag_resight", design = "Multi-season (13 years)", realm = "Terrestrial",
     country = "MDG", coordinates = "None in source", notes = sprintf("IUCN %s.", S$iucn))
 }

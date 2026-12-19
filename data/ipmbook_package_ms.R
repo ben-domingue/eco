@@ -171,6 +171,6 @@ do.call(stage_dict_row, c(list(TABLE,
   reference = "McCrea, R. S., Morgan, B. J. T., Gimenez, O., Besbeas, P., Bregnballe, T., Hénaux, V., & Lebreton, J. D. (2010). Multi-site integrated population modelling. Journal of Agricultural, Biological and Environmental Statistics, 15, 539-561.",
   doi_paper = "10.1007/s13253-010-0027-5", doi_data = "",
   notes = "IPMbook package data (GPL). Multistate (age class x colony). Six colony-years with no breeder resighting kept as surveyed."), dict_common))
-stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "Multistate capture-recapture",
+stage_tag_row(TABLE, ds, taxon_group = "Birds", model_family = "Multi-state capture-recapture",
   sampling_protocol = "resighting", design = "Multi-season (14 annual occasions, 3 colonies)", realm = "Marine",
   country = "DNK", coordinates = "None in source", notes = "From the IPMbook R package (IPM 18).")

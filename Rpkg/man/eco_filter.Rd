@@ -18,7 +18,18 @@ eco_filter(
   min_taxa = NULL,
   multi_species = NULL,
   sample_floor = NULL,
-  licence = NULL
+  licence = NULL,
+  temporal_structure = NULL,
+  occasion_kind = NULL,
+  multinomial_type = NULL,
+  coordinates = NULL,
+  taxon_inclusion = NULL,
+  has_trap = NULL,
+  has_distance_bins = NULL,
+  is_edna = NULL,
+  has_obs_covariates = NULL,
+  detection_certainty = NULL,
+  effort_declared = NULL
 )
 }
 \arguments{
@@ -44,6 +55,22 @@ ODbL or GPL clause); \code{"public-domain"} keeps CC0 and public-domain
 dedications only. A table with no recorded licence is never kept by a
 licence filter. Attribution is still owed under CC BY, and citing the
 deposit is asked of every use (see \code{\link[=eco_cite]{eco_cite()}}).}
+
+\item{temporal_structure, occasion_kind, multinomial_type, coordinates, taxon_inclusion}{Design attributes (#234; see \code{metadata/design_attributes.md} in the
+repository), one or more values, matched exactly, not by substring.
+\code{temporal_structure} is \code{none}, \code{occasions}, \code{periods} or
+\code{periods_and_occasions}. \code{occasion_kind} is one of \code{time}, \code{observer},
+\code{method}, \code{spatial}, \code{cell}, \code{none}, and also matches tables whose
+occasions cross it with another kind (\code{"spatial"} matches
+\code{method+spatial}). \code{multinomial_type} is \code{removal}, \code{double_observer} or
+\code{dep_double_observer}. \code{coordinates} is \code{none}, \code{as_published},
+\code{coarsened} or \code{not_declared}. \code{taxon_inclusion} is \code{recorded}, \code{target}
+or \code{single}.}
+
+\item{has_trap, has_distance_bins, is_edna, has_obs_covariates, detection_certainty, effort_declared}{\code{TRUE} or \code{FALSE} to keep tables with or without the attribute, \code{NULL}
+(default) for both. \code{effort_declared = TRUE} keeps tables that name an
+effort column (\code{effort_column}); \code{FALSE} means none is declared, not that
+effort was unrecorded.}
 }
 \value{
 A data.frame of the matching tables with their metadata and tags
@@ -61,5 +88,7 @@ eco_filter(model_family = "Single-season occupancy")
 eco_filter(response_type = "count", min_units = 100)
 eco_filter(taxon_group = "Amphibians", multi_species = TRUE)
 eco_filter(model_family = "occupancy", licence = "permissive")   # e.g. commercial use
+eco_filter(unit_kind = "individual", temporal_structure = "periods_and_occasions", has_trap = TRUE)
+eco_filter(occasion_kind = "spatial", is_edna = TRUE)
 }
 }

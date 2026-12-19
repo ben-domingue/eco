@@ -18,7 +18,7 @@ prose <- rbindlist(lapply(list.files("../output", "__dataset.json$", full.names 
   data.table(table = j$table, protocol = j$samplingProtocol, coverage = j$temporalCoverage)
 }))
 d <- merge(tags, bib[, .(table, title, description, citation, licence = spdx, sourceURL = source_url, bibtex)], by = "table")
-d <- merge(d, num[, .(table, n_units, n_taxa, n_periods, n_occasions, n_rows, sample_floor,
+d <- merge(d, num[, .(table, n_units, n_taxa, n_periods, n_occasions, n_rows, sample_floor, temporal_structure,
                       columns = gsub("|", ", ", variables, fixed = TRUE), coarsened = coordinates_coarsened,
                       survey_evidence, script)], by = "table")
 d <- merge(d, prose, by = "table")
@@ -50,8 +50,9 @@ floor excludes them on `sample_floor` in the tags.
 
 ## Summary
 
-`r nrow(d)` tables. Start typing to search across names, model families, taxa,
-protocols and licences; each name links to the table's full entry below.
+`r nrow(d)` tables. Start typing to search across names, unit kind (`site`,
+`individual`), response type, whether the table has `periods`, `occasions` or
+`periods_and_occasions`, models fitted by the authors, taxa, protocols and licences; each name links to the table's full entry below.
 
 ```{=html}
 <input type="text" id="tableSearch" placeholder="Search tables..." oninput="filterRows('tableSearch', 'summary-table', 'table-count', 'table')" class="eco-search">
@@ -66,7 +67,8 @@ protocols and licences; each name links to the table's full entry below.
 d[, dims := sprintf("%s × %s × %s × %s", n_units, n_taxa, n_periods, n_occasions)]
 d[, floor := ifelse(sample_floor == "meets", "meets", "below")]
 d[, name := sprintf("[`%s`](#%s)", table, table)]   # the card; each card links its table page (#13)
-out <- d[, .(Table = name, Family = model_family, Taxa = taxon_group,
+out <- d[, .(Table = name, Unit = unit_kind, Response = response_type,
+             `Periods / occasions` = temporal_structure, Model = model_family, Taxa = taxon_group,
              Protocol = sampling_protocol, `Units × taxa × periods × occasions` = dims,
              Rows = format(n_rows, big.mark = ","), Licence = licence, Floor = floor)]
 cat(knitr::kable(out, format = "pipe"), sep = "\n")
@@ -93,7 +95,7 @@ for (i in seq_len(nrow(d))) {
   cat(sprintf("Cite: %s\n\n", gsub("\\. (Paper|Data): ", ".\n\n\\1: ", r$citation)))
   cat(sprintf("%s\n\n", r$description))
   cat("| | |\n|---|---|\n")
-  cat(sprintf("| Family | %s |\n", r$model_family))
+  cat(sprintf("| Model | %s |\n", r$model_family))
   cat(sprintf("| Design | %s |\n", r$design))
   cat(sprintf("| Protocol | %s |\n", r$protocol))
   cat(sprintf("| Response | `%s` |\n", r$response_type))
