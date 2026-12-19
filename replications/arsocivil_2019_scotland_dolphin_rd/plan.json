@@ -1,0 +1,241 @@
+{
+  "summary": "The survival estimates reproduce; the model selection does not. Program MARK stopped short of the maximum likelihood in the models with individual heterogeneity, and at the true optima the paper's survival-trend model is no longer preferred.",
+  "main_analysis": {
+    "label": "Survival and its trend: the 15-model QAICc selection (Table S1) and the estimates of the top models (Results 3.1, Table 1)",
+    "claims": [
+      "Survival changed over the study: the trend model S(trend) is the best supported, 9.6 QAICc units ahead of the same model with constant survival.",
+      "Under the trend, adult survival rose from 0.931 (95% CI 0.886-0.958) in 1990 to 0.960 (0.932-0.977) in 2015; constant survival is 0.948 (0.933-0.959).",
+      "Temporary emigration is Markovian: gamma'' = 0.017, gamma' = 0.712."
+    ],
+    "named": "Named by the coordinating session on 2026-12-19, after the first draft of this page had been scored (the choice was made knowing the earlier results, so it is not a pre-registration). For new replications, the main analysis and its checks are named before any model is fit."
+  },
+  "groups": [
+    {
+      "group": "supporting",
+      "source_prefix": [
+        "Methods 2.2",
+        "Discussion 4.1"
+      ]
+    },
+    {
+      "group": "data",
+      "model": [
+        "raw"
+      ]
+    },
+    {
+      "group": "main",
+      "source_prefix": [
+        "Table S1",
+        "Results 3.1"
+      ]
+    }
+  ],
+  "group_labels": {
+    "main": "Main analysis",
+    "supporting": "Supporting results",
+    "data": "Data description"
+  },
+  "group_notes": {
+    "main": "Table S1 (15 robust-design models: parameters, QAICc, delta-QAICc, weights, QDeviance) and the estimates of the trend and constant-survival models (Results 3.1, Table 1).",
+    "supporting": "The over-dispersion factor c-hat from U-CARE (Methods 2.2) and the constant-survival interval as repeated in the Discussion.",
+    "data": "Numbers of dolphins by sex (Results 3.1-3.2): a description of the data, used in the data check rather than scored."
+  },
+  "checks": [
+    {
+      "type": "top",
+      "label": "Same best model (lowest QAICc) among the 15",
+      "param": "qaicc",
+      "models": [
+        "1: S(trend) g''(.) g'(.) p(txs) pi",
+        "2: S(.) g''(.) g'(.) p(txs) pi",
+        "3: S(.) g''=g'=0 p(txs) pi",
+        "4: S(.) g''(.)=g'(.) p(txs) pi",
+        "5: S(.) g''(.) g'(t) p(txs) pi",
+        "6: S(.) g''(t)=g'(t) p(txs) pi",
+        "7: S(.) g''(t) g'(.) p(txs) pi",
+        "8: S(.) g''(t) g'(t) p(txs) pi",
+        "9: S(.) g''(t)=g'(t) p(txs)",
+        "10: S(.) g''(t) g'(t) p(txs)",
+        "11: S(.) g''(t) g'(.) p(txs)",
+        "12: S(.) g''(.) g'(.) p(txs)",
+        "13: S(.) g''(.) g'(t) p(txs)",
+        "14: S(.) g''(.)=g'(.) p(txs)",
+        "15: S(.) g''=g'=0 p(txs)"
+      ]
+    },
+    {
+      "type": "gap",
+      "label": "Trend in survival preferred to constant survival by more than 2 QAICc (model 2 minus model 1)",
+      "a": [
+        "1: S(trend) g''(.) g'(.) p(txs) pi",
+        "qaicc"
+      ],
+      "b": [
+        "2: S(.) g''(.) g'(.) p(txs) pi",
+        "qaicc"
+      ],
+      "gt": 2
+    },
+    {
+      "type": "order",
+      "label": "Survival higher in 2015 than in 1990 (direction of the trend)",
+      "a": [
+        "1: S(trend) g''(.) g'(.) p(txs) pi",
+        "S_1990"
+      ],
+      "b": [
+        "1: S(trend) g''(.) g'(.) p(txs) pi",
+        "S_2015"
+      ],
+      "rel": "<"
+    },
+    {
+      "type": "top",
+      "label": "Markovian emigration preferred to none or random (models 2-4)",
+      "param": "qaicc",
+      "models": [
+        "2: S(.) g''(.) g'(.) p(txs) pi",
+        "3: S(.) g''=g'=0 p(txs) pi",
+        "4: S(.) g''(.)=g'(.) p(txs) pi"
+      ]
+    },
+    {
+      "type": "rank",
+      "label": "The seven models without heterogeneity rank the same (models 9-15: one optimum each)",
+      "param": "qaicc",
+      "models": [
+        "9: S(.) g''(t)=g'(t) p(txs)",
+        "10: S(.) g''(t) g'(t) p(txs)",
+        "11: S(.) g''(t) g'(.) p(txs)",
+        "12: S(.) g''(.) g'(.) p(txs)",
+        "13: S(.) g''(.) g'(t) p(txs)",
+        "14: S(.) g''(.)=g'(.) p(txs)",
+        "15: S(.) g''=g'=0 p(txs)"
+      ]
+    }
+  ],
+  "optimum": {
+    "param": "qdev",
+    "models": [
+      "1: S(trend) g''(.) g'(.) p(txs) pi",
+      "2: S(.) g''(.) g'(.) p(txs) pi",
+      "3: S(.) g''=g'=0 p(txs) pi",
+      "4: S(.) g''(.)=g'(.) p(txs) pi",
+      "5: S(.) g''(.) g'(t) p(txs) pi",
+      "6: S(.) g''(t)=g'(t) p(txs) pi",
+      "7: S(.) g''(t) g'(.) p(txs) pi",
+      "8: S(.) g''(t) g'(t) p(txs) pi",
+      "9: S(.) g''(t)=g'(t) p(txs)",
+      "10: S(.) g''(t) g'(t) p(txs)",
+      "11: S(.) g''(t) g'(.) p(txs)",
+      "12: S(.) g''(.) g'(.) p(txs)",
+      "13: S(.) g''(.) g'(t) p(txs)",
+      "14: S(.) g''(.)=g'(.) p(txs)",
+      "15: S(.) g''=g'=0 p(txs)"
+    ],
+    "note": "QDeviance (-2 log-likelihood relative to the saturated model, divided by c-hat) of each model, as MARK printed it and at our optimum. Lower is a higher likelihood. Our likelihood is MARK's (for the seven models without heterogeneity, which have one optimum, ours equals MARK's to within 0.3 of -2lnL)."
+  },
+  "miss_causes": [
+    {
+      "select": {
+        "params": [
+          "np"
+        ]
+      },
+      "cause": "software_default",
+      "evidence": "demonstrated",
+      "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+    },
+    {
+      "select": {
+        "models": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "params": [
+          "qaicc"
+        ]
+      },
+      "cause": "software_default",
+      "evidence": "demonstrated",
+      "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+    },
+    {
+      "select": {
+        "models": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "params": [
+          "qaicc",
+          "qdev",
+          "delta_qaicc",
+          "weight"
+        ]
+      },
+      "cause": "software_default",
+      "evidence": "demonstrated",
+      "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+    },
+    {
+      "select": {
+        "models": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "params": [
+          "delta_qaicc"
+        ]
+      },
+      "cause": "software_default",
+      "evidence": "demonstrated",
+      "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+    },
+    {
+      "select": {
+        "models": [
+          1
+        ],
+        "params": [
+          "delta_qaicc_vs_model2",
+          "gamma_dprime",
+          "gamma_dprime_lcl",
+          "gamma_dprime_ucl",
+          "gamma_prime",
+          "gamma_prime_lcl",
+          "gamma_prime_ucl"
+        ]
+      },
+      "cause": "software_default",
+      "evidence": "demonstrated",
+      "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+    },
+    {
+      "select": {
+        "params": [
+          "S_ucl_discussion"
+        ]
+      },
+      "cause": "paper_error",
+      "evidence": "demonstrated",
+      "note": "The same interval of constant survival is printed as 0.933-0.959 in Results 3.1 and Table 1 and as 0.933-0.960 in Discussion 4.1; ours (0.9593) matches the first."
+    }
+  ]
+}

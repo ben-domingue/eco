@@ -32,3 +32,4 @@ replications/index.html
 replications/*/fits.rds
 replications/*/*.rds
 replications/**/*.rds
+replications/plan_v2.html

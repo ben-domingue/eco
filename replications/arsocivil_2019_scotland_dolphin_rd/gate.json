@@ -1,0 +1,85 @@
+{
+  "status": "proceed_with_notes",
+  "stop": false,
+  "count_tol": 0.01,
+  "checks": [
+    {
+      "quantity": "dolphins (histories)",
+      "kind": "count",
+      "eco": 205,
+      "deposit": 205,
+      "paper": 205,
+      "denom": null,
+      "source": "Results 3.1",
+      "note": "",
+      "outcome": "pass"
+    },
+    {
+      "quantity": "secondary occasions",
+      "kind": "design",
+      "eco": 131,
+      "deposit": 131,
+      "paper": null,
+      "denom": null,
+      "source": "deposit",
+      "note": "",
+      "outcome": "pass"
+    },
+    {
+      "quantity": "primary periods (seasons)",
+      "kind": "design",
+      "eco": 27,
+      "deposit": null,
+      "paper": null,
+      "denom": null,
+      "source": "eco (the paper does not print the count)",
+      "note": "",
+      "outcome": "pass"
+    },
+    {
+      "quantity": "histories differing from the deposit (0 = none)",
+      "kind": "design",
+      "eco": 0,
+      "deposit": 0,
+      "paper": null,
+      "denom": null,
+      "source": "deposit",
+      "note": "",
+      "outcome": "pass"
+    },
+    {
+      "quantity": "males",
+      "kind": "count",
+      "eco": 42,
+      "deposit": 42,
+      "paper": 43,
+      "denom": 205,
+      "source": "Results 3.2",
+      "note": "",
+      "outcome": "source_differs_minor"
+    },
+    {
+      "quantity": "females",
+      "kind": "count",
+      "eco": 65,
+      "deposit": 65,
+      "paper": 66,
+      "denom": 205,
+      "source": "Results 3.2",
+      "note": "",
+      "outcome": "source_differs_minor"
+    },
+    {
+      "quantity": "unknown sex",
+      "kind": "count",
+      "eco": 98,
+      "deposit": 98,
+      "paper": 96,
+      "denom": 205,
+      "source": "Results 3.2",
+      "note": "",
+      "outcome": "source_differs_minor"
+    }
+  ],
+  "run_date": "2026-12-19"
+}

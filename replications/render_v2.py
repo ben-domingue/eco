@@ -100,15 +100,31 @@ gate_rows = "".join(
 data_rows = [x for x in rows if x["group"] == "data"]
 gate_html = (f'<p><b>Data gate: {e(gate.get("status", "not run")).replace("_", " ")}.</b> eco is checked against the deposit it was built from, and both against what the paper says it analysed, before any model is scored.</p>'
              f'<div class="scroll"><table><thead><tr><th>Quantity</th><th>eco</th><th>Deposit</th><th>Paper</th><th>Outcome</th><th>Source</th></tr></thead><tbody>{gate_rows}</tbody></table></div>'
-             + (f'<p>{e(GN.get("data", ""))} <b>{C["data_rows_equal"]} of {C["data_rows"]}</b> printed counts equal the eco table.</p>' if data_rows else ""))
+             + (f'<p>{e(GN.get("data", ""))} <b>{C["data_rows_equal"]} of {C["data_rows"]}</b> printed counts equal the eco table.</p>' if data_rows else "")
+             + ("".join(f'<p class="mute" style="font-size:14px">{e(x["param"])}: paper {fmt(x["published"], x["digits"])}, eco {fmt(x["ours"], x["digits"])}</p>' for x in data_rows if x["v2"] != "exact") if 0 < len(data_rows) <= 12 else ""))
 
-misses = [x for x in rows if x["v2"] == "miss"]
+misses = [x for x in rows if x["v2"] == "miss" and x["group"] != "data"]
 _mg = {}
 for x in misses: _mg.setdefault(x["cause"]["note"] or id(x), []).append(x)
+def _which(xs):
+    # compact: quantity -> models; numbered models ("3: ...") collapse to their numbers
+    out = {}
+    for x in xs:
+        m = x["model"]; mm = re.match(r"^(\d+):", m)
+        out.setdefault(x["param"], []).append(int(mm.group(1)) if mm else m)
+    def span(v):
+        if all(isinstance(i, int) for i in v):
+            v = sorted(v); parts = []; a = b = v[0]
+            for i in v[1:] + [None]:
+                if i is not None and i == b + 1: b = i; continue
+                parts.append(f"{a}" if a == b else f"{a}-{b}"); a = b = i
+            return "model" + ("s " if len(v) > 1 else " ") + ", ".join(parts)
+        return ", ".join(map(str, v))
+    return "; ".join(f"<b>{e(p)}</b> ({e(span(v))})" for p, v in out.items())
 miss_html = "<ul>" + "".join(
-    "<li>" + "; ".join(f'<b>{e(x["param"])}</b>, {e(x["model"])}: published {fmt(x["published"], x["digits"])}, eco refit {fmt(x["ours"], x["digits"] + 2)}' for x in xs)
-    + f' ({e(G[xs[0]["group"]]).lower()}). <i>{e(xs[0]["cause"]["cause"]).replace("_", " ")}, {e(xs[0]["cause"]["evidence"])}</i>: {e(xs[0]["cause"]["note"])}</li>'
-    for xs in _mg.values()) + "</ul>" if misses else "<p>None.</p>"
+    f'<li><span class="mute">{len(xs)} number{"s" if len(xs) > 1 else ""}:</span> {_which(xs)}. '
+    f'<i>{e(xs[0]["cause"]["cause"]).replace("_", " ")}, {e(xs[0]["cause"]["evidence"])}</i>: {e(xs[0]["cause"]["note"])}</li>'
+    for xs in _mg.values()) + "</ul><p class=\"mute\" style=\"font-size:13px\">Values are in the tables below.</p>" if misses else "<p>None.</p>"
 
 def section(g, open_=False):
     xs = [x for x in rows if x["group"] == g]
@@ -117,6 +133,16 @@ def section(g, open_=False):
     body = f'<p class="mute">{e(GN.get(g, ""))}</p><div class="chart">{"".join(bar(x) for x in xs)}</div>{rowtable(xs)}'
     return (f'<details{" open" if open_ else ""}><summary>{e(G[g])}: {k} of {n} reproduced</summary>{body}</details>')
 
+opt = r.get("optimum") or []
+opt_html = ""
+if opt:
+    nb = sum(o["state"] == "higher likelihood" for o in opt)
+    trs_o = "".join(f'<tr><td>{e(o["model"])}</td><td>{o["published"]:g}</td><td>{o["ours"]:.1f}</td><td>{o["ours"] - o["published"]:+.1f}</td>'
+                    f'<td><b>{e(o["state"])}</b></td></tr>' for o in opt)
+    opt_html = (f'<section class="band" style="padding-top:0"><div class="wrap"><h2>The optimizer</h2>'
+                f'<p>For <b>{nb} of {len(opt)}</b> models the refit reaches a higher likelihood than the paper reports, under the same model. '
+                f'{e(plan["optimum"].get("note", ""))}</p><div class="scroll"><table><thead><tr><th>Model</th><th>Paper</th><th>Refit</th><th>Difference</th><th>Refit has</th></tr></thead>'
+                f'<tbody>{trs_o}</tbody></table></div></div></section>')
 exc = r.get("excluded") or []
 exc_html = "<ul>" + "".join(f'<li><b>{e(x.get("what"))}</b> ({e(x.get("source"))}): {e(x.get("reason"))}</li>' for x in exc) + "</ul>" if exc else "<p>None.</p>"
 iss_html = ""
@@ -124,6 +150,9 @@ if (d / "issues.csv").exists():
     import csv
     iss = list(csv.DictReader(open(d / "issues.csv")))
     iss_html = "<h3>Fixes filed against eco</h3><ul>" + "".join(f'<li><a href="https://github.com/ben-domingue/eco/issues/{e(i["number"])}">#{e(i["number"])}</a>: {e(i["title"])}</li>' for i in iss) + "</ul>"
+WHO = ("The coordinating Claude session (an AI) read the paper, wrote the targets, refit the models from the eco table and traced each difference itself, row by row."
+       if table in ("lebreton_1992_dipper_cjs", "kery_2005_mallard_count") else
+       "An AI agent (Claude) read the paper, wrote the targets, refit the models from the eco table and traced each difference; the coordinating Claude session re-derived the main claims (here: the nesting contradiction in the paper's own QAICc table, and the data check) and wrote this page's analysis plan, but did not re-derive every row.")
 blob = json.dumps(r, ensure_ascii=False).replace("</", "<\\/")
 
 page = f"""<!DOCTYPE html>
@@ -137,7 +166,7 @@ page = f"""<!DOCTYPE html>
 <p class="mute" style="margin:0 0 10px"><a href="{SUMMARY_URL}">← eco replication series: all papers</a> · {e(r["tier"])} tier · {e(r["family"])} · <a href="{FEEDBACK_URL}">Feedback: GitHub issue #218</a></p>
 <p class="draft"><b>Draft 2 of this page</b>, for discussion before the series adopts it. The fits are the same as in draft 1; what changed is how they are judged and shown: a paper-level verdict, a named main analysis with checks of its conclusions, a data check before scoring, and numerical rather than statistical tolerance (the 1-SE "near" verdict is gone). See "How numbers are judged" below.</p>
 <p class="verdict {vc}">{e(vt)}</p>
-<h1 style="font-size:clamp(24px,3.2vw,34px)">{e(vs)}</h1>
+<h1 style="font-size:clamp(22px,2.6vw,30px);max-width:46ch">{e(plan.get("summary") or vs)}</h1>
 <p class="cite">{e(r["paper"])} <a href="https://doi.org/{e(r["paper_doi"])}">doi:{e(r["paper_doi"])}</a></p>
 <ul class="facts"><li><b>eco table</b><code>{e(r["table"])}</code></li><li><b>eco version</b>{e(r["eco_version"])}</li><li><b>Engine</b>{e(r["engine"])}</li><li><b>Run</b>{e(r["run_date"])}</li></ul>
 <div class="two" style="margin-top:26px">
@@ -148,10 +177,11 @@ page = f"""<!DOCTYPE html>
 <p style="font-size:14px">Of {C["scored"]} scored numbers: <b>{C["exact"]}</b> exact, <b>{C["last_digit"]}</b> within the last printed digit, <b>{C["derived"]}</b> reproduced once the paper's own rounding is carried through, <b>{C["miss"]}</b> miss{"es" if C["miss"] != 1 else ""}.</p>
 <h3 style="margin:12px 0 4px">The misses</h3>{miss_html}</div>
 </div>
-<p class="ainote"><b>Who checked this.</b> The coordinating Claude session (an AI) read the paper, wrote the targets, refit the models from the eco table and traced each difference itself, row by row. No person has yet checked individual rows. Feedback: <a href="{FEEDBACK_URL}">GitHub issue #218</a>. Scripts: <a href="https://github.com/ben-domingue/eco/tree/replications/replications/{e(table)}">branch <code>replications</code></a>.</p>
+<p class="ainote"><b>Who checked this.</b> {e(WHO)} No person has yet checked individual rows. Feedback: <a href="{FEEDBACK_URL}">GitHub issue #218</a>. Scripts: <a href="https://github.com/ben-domingue/eco/tree/replications/replications/{e(table)}">branch <code>replications</code></a>.</p>
 </div></header>
 
 <section class="band"><div class="wrap"><h2>Data check</h2>{gate_html}</div></section>
+{opt_html}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Number by number</h2>

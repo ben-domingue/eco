@@ -1,0 +1,2542 @@
+{
+ "table": "arsocivil_2019_scotland_dolphin_rd",
+ "paper": "Arso Civil, M., Cheney, B., Quick, N. J., Islas-Villanueva, V., Graves, J. A., Janik, V. M., Thompson, P. M. & Hammond, P. S. (2019). Variations in age- and sex-specific survival rates help explain population trend in a discrete marine mammal population. Ecology and Evolution 9(1), 533-544.",
+ "paper_doi": "10.1002/ece3.4772",
+ "tier": "hard",
+ "family": "Robust design (Pollock / Kendall, temporary emigration, Pledger mixture)",
+ "eco_version": 27,
+ "engine": "own robust-design likelihood (MARK's full closed-captures robust design with Markovian / random temporary emigration and a per-season Pledger mixture) in TMB 1.9.25, maximised with nlminb and optim BFGS; R2ucare 1.0.3 for c-hat. Program MARK was not available, so RMark could not run.",
+ "models": [
+  "1: S(trend) g''(.) g'(.) p(txs) pi",
+  "2: S(.) g''(.) g'(.) p(txs) pi",
+  "3: S(.) g''=g'=0 p(txs) pi",
+  "4: S(.) g''(.)=g'(.) p(txs) pi",
+  "5: S(.) g''(.) g'(t) p(txs) pi",
+  "6: S(.) g''(t)=g'(t) p(txs) pi",
+  "7: S(.) g''(t) g'(.) p(txs) pi",
+  "8: S(.) g''(t) g'(t) p(txs) pi",
+  "9: S(.) g''(t)=g'(t) p(txs)",
+  "10: S(.) g''(t) g'(t) p(txs)",
+  "11: S(.) g''(t) g'(.) p(txs)",
+  "12: S(.) g''(.) g'(.) p(txs)",
+  "13: S(.) g''(.) g'(t) p(txs)",
+  "14: S(.) g''(.)=g'(.) p(txs)",
+  "15: S(.) g''=g'=0 p(txs)"
+ ],
+ "authors_fit": "RMark + Program MARK: robust design with full closed-captures likelihood, 27 field seasons (primary) x 3-5 months (secondary), p = c varying by season and month, temporary emigration none / random / Markovian, constant or time-varying, with and without Pledger two-class heterogeneity; c-hat = 1.629 from U-CARE; model selection by QAICc. Survival trend fitted on the best capture and emigration structure.",
+ "we_fit": "The same 15 models on the eco table alone (205 dolphins x 131 secondary occasions), written as MARK's likelihood in TMB: S constant or a logit-linear trend over the 26 intervals; gamma'' / gamma' constant or per interval (gamma'(t) with its uninformative first interval tied to the second); p per secondary occasion; pi per season with class 2 = class 1 + one logit shift; f0 per season. c-hat from U-CARE (R2ucare) on the annual histories; QAICc with n = number of sightings; SEs inflated by sqrt(c-hat) and logit-scale 95% intervals, as MARK does.",
+ "data_check": "The eco table equals the deposited RMark robust-design file history for history in the same order (205 x 131), with the deposited time intervals, and its unit_sex equals the final label of the deposited multistate file.",
+ "rows": [
+  {
+   "param": "n_dolphins",
+   "model": "raw",
+   "published": 205,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 205,
+   "ours_se": null,
+   "diff": 0,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "data",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "males",
+   "model": "raw",
+   "published": 43,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 42,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Results 3.2",
+   "group": "data",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": ""
+  },
+  {
+   "param": "females",
+   "model": "raw",
+   "published": 66,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 65,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Results 3.2",
+   "group": "data",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": ""
+  },
+  {
+   "param": "unknown_sex",
+   "model": "raw",
+   "published": 96,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 98,
+   "ours_se": null,
+   "diff": 2,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Results 3.2",
+   "group": "data",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": ""
+  },
+  {
+   "param": "c_hat",
+   "model": "raw",
+   "published": 1.629,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 1.62946667,
+   "ours_se": null,
+   "diff": 0.00046667,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Methods 2.2 (U-CARE)",
+   "group": "supporting",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 191,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 190,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 618.87,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 612.17739309,
+   "ours_se": null,
+   "diff": -6.69260691,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.81463343,
+   "ours_se": null,
+   "diff": 0.81463343,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.989,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.32656278,
+   "ours_se": null,
+   "diff": -0.66243722,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "qdev",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 5246,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5241.98147046,
+   "ours_se": null,
+   "diff": -4.01852954,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 190,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 189,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 628.43,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 611.36275966,
+   "ours_se": null,
+   "diff": -17.06724034,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 9.57,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0,
+   "ours_se": null,
+   "diff": -9.57,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 0.008,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.49075201,
+   "ours_se": null,
+   "diff": 0.48275201,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "qdev",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 5258,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5243.38867023,
+   "ours_se": null,
+   "diff": -14.61132977,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 188,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 187,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 630.7,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 616.76462414,
+   "ours_se": null,
+   "diff": -13.93537586,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 11.84,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5.40186448,
+   "ours_se": null,
+   "diff": -6.43813552,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 0.003,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.03295051,
+   "ours_se": null,
+   "diff": 0.02995051,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "qdev",
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 5265,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5253.23041498,
+   "ours_se": null,
+   "diff": -11.76958502,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 189,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 188,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 646.08,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 613.73691161,
+   "ours_se": null,
+   "diff": -32.34308839,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 27.21,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 2.37415195,
+   "ours_se": null,
+   "diff": -24.83584805,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.14973438,
+   "ours_se": null,
+   "diff": 0.14973438,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "qdev",
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 5278,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5247.98339298,
+   "ours_se": null,
+   "diff": -30.01660702,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 214,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 213,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 652.01,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 640.85334847,
+   "ours_se": null,
+   "diff": -11.15665153,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 33.14,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 29.49058881,
+   "ours_se": null,
+   "diff": -3.64941119,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 1.93669884e-07,
+   "ours_se": null,
+   "diff": 1.93669884e-07,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 5228,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5219.20434603,
+   "ours_se": null,
+   "diff": -8.79565397,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 213,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 213,
+   "ours_se": null,
+   "diff": 0,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qaicc",
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 652.85,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 647.22307117,
+   "ours_se": null,
+   "diff": -5.62692883,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 33.98,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 35.86031151,
+   "ours_se": null,
+   "diff": 1.88031151,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 8.01483125e-09,
+   "ours_se": null,
+   "diff": 8.01483125e-09,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 5231,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5225.57406873,
+   "ours_se": null,
+   "diff": -5.42593127,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 214,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 214,
+   "ours_se": null,
+   "diff": 0,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qaicc",
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 658.16,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 641.86865392,
+   "ours_se": null,
+   "diff": -16.29134608,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 39.29,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 30.50589426,
+   "ours_se": null,
+   "diff": -8.78410574,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 1.16571213e-07,
+   "ours_se": null,
+   "diff": 1.16571213e-07,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 5234,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5217.96719466,
+   "ours_se": null,
+   "diff": -16.03280534,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 238,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 238,
+   "ours_se": null,
+   "diff": 0,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qaicc",
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 673.86,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 663.27736736,
+   "ours_se": null,
+   "diff": -10.58263264,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 54.99,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 51.9146077,
+   "ours_se": null,
+   "diff": -3.0753923,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 2.61666581e-12,
+   "ours_se": null,
+   "diff": 2.61666581e-12,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 5195,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5184.92747068,
+   "ours_se": null,
+   "diff": -10.07252932,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   "better_optimum": true
+  },
+  {
+   "param": "np",
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 186,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 185,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 824.39,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 822.02891327,
+   "ours_se": null,
+   "diff": -2.36108673,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 205.52,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 210.66615361,
+   "ours_se": null,
+   "diff": 5.14615361,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 8.81633469e-47,
+   "ours_se": null,
+   "diff": 8.81633469e-47,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 5463,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5462.92954335,
+   "ours_se": null,
+   "diff": -0.07045665,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 211,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 210,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 837.76,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 835.3967424,
+   "ours_se": null,
+   "diff": -2.3632576,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 218.89,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 224.03398274,
+   "ours_se": null,
+   "diff": 5.14398274,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 1.1028104e-49,
+   "ours_se": null,
+   "diff": 1.1028104e-49,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 5420,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5420.49738329,
+   "ours_se": null,
+   "diff": 0.49738329,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 187,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 186,
+   "ours_se": null,
+   "diff": -1,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 838.36,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 835.97866093,
+   "ours_se": null,
+   "diff": -2.38133907,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 219.5,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 224.61590127,
+   "ours_se": null,
+   "diff": 5.11590127,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 8.24401648e-50,
+   "ours_se": null,
+   "diff": 8.24401648e-50,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 5475,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5474.66250098,
+   "ours_se": null,
+   "diff": -0.33749902,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 163,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 161,
+   "ours_se": null,
+   "diff": -2,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 900.63,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 896.2693496,
+   "ours_se": null,
+   "diff": -4.3606504,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 281.76,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 284.90658994,
+   "ours_se": null,
+   "diff": 3.14658994,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 6.67086502e-63,
+   "ours_se": null,
+   "diff": 6.67086502e-63,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 5590,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5589.99795478,
+   "ours_se": null,
+   "diff": -0.00204522,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 187,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 185,
+   "ours_se": null,
+   "diff": -2,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 902.46,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 898.0340365,
+   "ours_se": null,
+   "diff": -4.4259635,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 283.59,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 286.67127684,
+   "ours_se": null,
+   "diff": 3.08127684,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 2.76048416e-63,
+   "ours_se": null,
+   "diff": 2.76048416e-63,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 5539,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5538.93466658,
+   "ours_se": null,
+   "diff": -0.06533342,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 162,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 160,
+   "ours_se": null,
+   "diff": -2,
+   "digits": 0,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   }
+  },
+  {
+   "param": "qaicc",
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 909.4,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 905.03677587,
+   "ours_se": null,
+   "diff": -4.36322413,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   }
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 290.53,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 293.67401621,
+   "ours_se": null,
+   "diff": 3.14401621,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 8.32453007e-65,
+   "ours_se": null,
+   "diff": 8.32453007e-65,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 5601,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5600.95103678,
+   "ours_se": null,
+   "diff": -0.04896322,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "np",
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 159,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 159,
+   "ours_se": null,
+   "diff": 0,
+   "digits": 0,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qaicc",
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 970.41,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 970.42255637,
+   "ours_se": null,
+   "diff": 0.01255637,
+   "digits": 2,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "likelihood and AIC",
+   "v2": "last_digit",
+   "how": ""
+  },
+  {
+   "param": "delta_qaicc",
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 351.54,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 359.05979671,
+   "ours_se": null,
+   "diff": 7.51979671,
+   "digits": 2,
+   "verdict": "miss",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   }
+  },
+  {
+   "param": "weight",
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 0,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5.27251586e-79,
+   "ours_se": null,
+   "diff": 5.27251586e-79,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "qdev",
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 5668,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 5668.5212413,
+   "ours_se": null,
+   "diff": 0.5212413,
+   "digits": 0,
+   "verdict": "near",
+   "source": "Table S1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "last_digit",
+   "how": ""
+  },
+  {
+   "param": "delta_qaicc_vs_model2",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 9.6,
+   "published_se": null,
+   "diff_se": null,
+   "ours": -0.81463343,
+   "ours_se": null,
+   "diff": -10.41463343,
+   "digits": 1,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   }
+  },
+  {
+   "param": "gamma_dprime",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.017,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.01780366,
+   "ours_se": null,
+   "diff": 0.00080366,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "last_digit",
+   "how": ""
+  },
+  {
+   "param": "gamma_dprime_lcl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.006,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.00582745,
+   "ours_se": null,
+   "diff": -0.00017255,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "gamma_dprime_ucl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.047,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.05307853,
+   "ours_se": null,
+   "diff": 0.00607853,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   }
+  },
+  {
+   "param": "gamma_prime",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.712,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.66553132,
+   "ours_se": null,
+   "diff": -0.04646868,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   }
+  },
+  {
+   "param": "gamma_prime_lcl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.358,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.29778591,
+   "ours_se": null,
+   "diff": -0.06021409,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   }
+  },
+  {
+   "param": "gamma_prime_ucl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.915,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.90325694,
+   "ours_se": null,
+   "diff": -0.01174306,
+   "digits": 3,
+   "verdict": "miss",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "miss",
+   "how": "",
+   "cause": {
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   }
+  },
+  {
+   "param": "S_1990",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.931,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.93076809,
+   "ours_se": null,
+   "diff": -0.00023191,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_1990_lcl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.886,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.88681178,
+   "ours_se": null,
+   "diff": 0.00081178,
+   "digits": 3,
+   "verdict": "near",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "last_digit",
+   "how": ""
+  },
+  {
+   "param": "S_1990_ucl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.958,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.95845383,
+   "ours_se": null,
+   "diff": 0.00045383,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_2015",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.96,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.95984287,
+   "ours_se": null,
+   "diff": -0.00015713,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_2015_lcl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.932,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.93169414,
+   "ours_se": null,
+   "diff": -0.00030586,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_2015_ucl",
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 0.977,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.97668188,
+   "ours_se": null,
+   "diff": -0.00031812,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 0.948,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.94755491,
+   "ours_se": null,
+   "diff": -0.00044509,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1; Table 1; Discussion 4.1",
+   "group": "main",
+   "otype": "estimates",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_lcl",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 0.933,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.93258285,
+   "ours_se": null,
+   "diff": -0.00041715,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1; Table 1; Discussion 4.1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_ucl",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 0.959,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.9593469,
+   "ours_se": null,
+   "diff": 0.0003469,
+   "digits": 3,
+   "verdict": "match",
+   "source": "Results 3.1; Table 1",
+   "group": "main",
+   "otype": "SEs and intervals",
+   "v2": "exact",
+   "how": ""
+  },
+  {
+   "param": "S_ucl_discussion",
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 0.96,
+   "published_se": null,
+   "diff_se": null,
+   "ours": 0.9593469,
+   "ours_se": null,
+   "diff": -0.0006531,
+   "digits": 3,
+   "verdict": "near",
+   "source": "Discussion 4.1 (same estimate, upper limit printed as 0.960)",
+   "group": "supporting",
+   "otype": "estimates",
+   "v2": "last_digit",
+   "how": ""
+  }
+ ],
+ "overall": "miss",
+ "n_rows": 97,
+ "n_match": 32,
+ "n_coding": 0,
+ "coding": [],
+ "gap_causes": [
+  {
+   "rows": "np | all 15 models; qaicc | all 15 models (and through them delta_qaicc and weight)",
+   "cause": "software_default",
+   "note": "MARK counts parameters from the rank of its Hessian; we count the parameters of our design (every one identifiable by construction: gamma'(t) has its first interval tied to the second because every animal is released inside, so nothing informs it). Our K equals MARK's for models 6, 7, 8, 15 and is 1 or 2 below it for the others. With MARK's K, our -2lnL reproduces the published QAICc of the no-mixture models to within 0.16 (9: 824.25 vs 824.39; 10: 837.65 vs 837.76; 11: 838.20 vs 838.36; 12: 900.64 vs 900.63; 13: 902.47 vs 902.46; 14: 909.41 vs 909.40; 15: 970.42 vs 970.41). Otherwise the QAICc formula is MARK's, with c-hat = 1.6295 from our U-CARE Test 2 + Test 3 on the annual histories (1.629 printed) and n = 3709, the number of sightings: MARK's effective sample size is not printed, and n is our choice. The published QAICc and Q-deviance of the 15 models imply an n between 3546 and 3793 from the table alone, and 3711-3712 from our no-mixture likelihoods; the difference from 3709 moves QAICc by about 0.01."
+  },
+  {
+   "rows": "qaicc, delta_qaicc, weight, qdev | models 1-8 (with pi); delta_qaicc | models 9-15 (measured from a different top model); delta_qaicc_vs_model2; gamma rows and S_1990_lcl of model 1",
+   "cause": "software_default",
+   "note": "The Pledger models with a class proportion per season have many local optima (each season's pi can sit near 0, near 1 or inside), and MARK reports one of them. Evidence: MARK's model 4 (random emigration, -2lnL 403.57 implied by its QAICc) is worse than its model 3 (no emigration, 382.13), which model 4 nests, so MARK's model 4 is not at its maximum. Our search (16 random starts, then season by season restarts of pi until nothing improves, then starts at the optimum of every nested mixture model) finds higher likelihoods for every mixture model: 1 344.71 (MARK 351.99); 2 347.00 (MARK 371.19); 3 363.04 (MARK 382.13); 4 354.49 (MARK 403.57); 5 307.59 (MARK 322.10); 6 317.97 (MARK 327.14); 7 305.58 (MARK 332.12); 8 251.74 (MARK 268.98). The 16 random starts alone (before the sweeps and the nested starts) end at -2lnL from 355.01 to 370.65 for model 2 (MARK 371.19) and 354.88 to 411.05 for model 1 (MARK 351.99). Across those optima survival barely moves (model 2: 0.948-0.948; model 1: 0.929-0.931 in 1990, 0.960-0.961 in 2015), but gamma'' (0.014-0.028) and gamma' (0.571-0.743) in model 1 move with the optimum, and so do their intervals. The consequence for the paper's main model choice: at our optima the survival trend (model 1) gains only 2.29 in -2lnL over constant survival (model 2), so model 2 has the lowest QAICc and model 1 sits 0.81 above it, where the paper (from MARK's optima, model 2 being 24.19 worse than ours) has the trend model ahead by 9.6. A separate check outside this script (48 further random starts per model, seed 99, each of the best four swept) found no higher maximum for model 1 or model 2. The survival estimates themselves (0.948 constant; 0.931 in 1990 to 0.960 in 2015) and their intervals reproduce at our optima."
+  },
+  {
+   "rows": "context (no-mixture models 9-15 likelihoods)",
+   "cause": "software_default",
+   "note": "Without the mixture there is one optimum and our -2lnL equals MARK's (implied by QAICc, n = 3709, c-hat 1.6295) to within 0.3: 9 704.74 (MARK 704.97); 10 635.59 (MARK 635.78); 11 723.85 (MARK 724.12); 12 911.79 (MARK 911.77); 13 828.58 (MARK 828.57); 14 929.64 (MARK 929.62); 15 1039.74 (MARK 1039.72). Where ours is lower (models 9, 10, 11, time-varying gamma'') MARK stopped short at gamma'' estimates on the 0 boundary. The Q-deviance of model 15 (ours 5668.52, published 5668) differs by rounding of the same 0.02 in -2lnL and of n."
+  },
+  {
+   "rows": "males | raw; females | raw; unknown_sex | raw",
+   "cause": "other",
+   "note": "The paper reports 43 males, 66 females and 96 of unknown sex; the deposited multistate file (final label of each of the 205 histories) gives 42, 65 and 98, and eco's unit_sex equals it (asserted in the build script and in the data check above). The deposit, not the eco build, differs from the paper's count."
+  },
+  {
+   "rows": "S_ucl_discussion | model 2",
+   "cause": "paper_error",
+   "note": "The same interval of the constant survival estimate is printed as 0.933-0.959 in Results 3.1 and Table 1 and as 0.933-0.960 in Discussion 4.1; ours (0.9593) matches the first."
+  },
+  {
+   "rows": "context: labels of models 1 and 2 in Table S1",
+   "cause": "paper_error",
+   "note": "Table S1 prints models 1, 2 and 5 all with gamma''(.) gamma'(t), but models 1 and 2 have 191 and 190 parameters against 214 for model 5, and the Results give a constant gamma' (0.712) for model 1. Models 1 and 2 are fitted as gamma''(.) gamma'(.), model 5 as gamma''(.) gamma'(t)."
+  }
+ ],
+ "unscored": [],
+ "excluded": [
+  {
+   "what": "Multistate sex-specific models: number of parameters, AICc, delta AICc, AICc weight and residual deviance of the 11 models shown",
+   "source": "Supporting Information Table S2; Results 3.2",
+   "reason": "not fitted in this replication: the eco table supports them (unit_sex and unit_sexed_period rebuild the deposited multistate histories exactly), but Program MARK is unavailable and a hand-written multistate likelihood with MARK's transition constraints (psi(., t), psi(sex, t)) was out of scope for this pass; the paper does not state which transitions were fixed"
+  },
+  {
+   "what": "Sex-specific survival: female 0.962 (0.941-0.976), male 0.942 (0.904-0.966), unknown 0.939 (0.923-0.952); male and female mortality 5.8% and 3.8% per year",
+   "source": "Table 1; Results 3.2; Discussion 4.2",
+   "reason": "from the multistate models above, not fitted"
+  },
+  {
+   "what": "Sex-specific survival trends",
+   "source": "Figure 4",
+   "reason": "graphic from multistate model 5, not fitted"
+  },
+  {
+   "what": "Adults-only dataset: delta QAICc = 4.4 favouring constant survival",
+   "source": "Results 3.1",
+   "reason": "the adults-only restriction (148 dolphins, first 6 or 3 years of sightings dropped by age class at first sighting) is not in eco: age class at first sighting is not deposited per dolphin (notShipped)"
+  },
+  {
+   "what": "Calf survival: Table S3 (13 CJS models), Table 1 calf rows, 116 / 56 calves, recapture 0.954 (0.914-0.975), third-year survival 0.708, bias bound 0.832",
+   "source": "Table S3; Table 1; Results 3.3; Discussion 4.3",
+   "reason": "calves are the sibling eco table arsocivil_2019_scotland_dolphincalf_cjs, a separate replication"
+  },
+  {
+   "what": "Survival trend curve 1990-2015 with intervals",
+   "source": "Figure 3",
+   "reason": "graphic; its end points (1990, 2015) are scored from the Results text"
+  },
+  {
+   "what": "Earlier survival estimates for this population (0.942, SE 0.015; 0.93, SE 0.029) and other populations",
+   "source": "Introduction; Discussion 4.1",
+   "reason": "literature values, not this analysis"
+  },
+  {
+   "what": "Study area map",
+   "source": "Figure 2",
+   "reason": "graphic, no printed numbers"
+  }
+ ],
+ "gate": {
+  "status": "proceed_with_notes",
+  "stop": false,
+  "count_tol": 0.01,
+  "checks": [
+   {
+    "quantity": "dolphins (histories)",
+    "kind": "count",
+    "eco": 205,
+    "deposit": 205,
+    "paper": 205,
+    "denom": null,
+    "source": "Results 3.1",
+    "note": "",
+    "outcome": "pass"
+   },
+   {
+    "quantity": "secondary occasions",
+    "kind": "design",
+    "eco": 131,
+    "deposit": 131,
+    "paper": null,
+    "denom": null,
+    "source": "deposit",
+    "note": "",
+    "outcome": "pass"
+   },
+   {
+    "quantity": "primary periods (seasons)",
+    "kind": "design",
+    "eco": 27,
+    "deposit": null,
+    "paper": null,
+    "denom": null,
+    "source": "eco (the paper does not print the count)",
+    "note": "",
+    "outcome": "pass"
+   },
+   {
+    "quantity": "histories differing from the deposit (0 = none)",
+    "kind": "design",
+    "eco": 0,
+    "deposit": 0,
+    "paper": null,
+    "denom": null,
+    "source": "deposit",
+    "note": "",
+    "outcome": "pass"
+   },
+   {
+    "quantity": "males",
+    "kind": "count",
+    "eco": 42,
+    "deposit": 42,
+    "paper": 43,
+    "denom": 205,
+    "source": "Results 3.2",
+    "note": "",
+    "outcome": "source_differs_minor"
+   },
+   {
+    "quantity": "females",
+    "kind": "count",
+    "eco": 65,
+    "deposit": 65,
+    "paper": 66,
+    "denom": 205,
+    "source": "Results 3.2",
+    "note": "",
+    "outcome": "source_differs_minor"
+   },
+   {
+    "quantity": "unknown sex",
+    "kind": "count",
+    "eco": 98,
+    "deposit": 98,
+    "paper": 96,
+    "denom": 205,
+    "source": "Results 3.2",
+    "note": "",
+    "outcome": "source_differs_minor"
+   }
+  ],
+  "run_date": "2026-12-19"
+ },
+ "run_date": "2026-12-19",
+ "r_version": "R version 4.6.1 (2026-06-24)",
+ "plan": {
+  "summary": "The survival estimates reproduce; the model selection does not. Program MARK stopped short of the maximum likelihood in the models with individual heterogeneity, and at the true optima the paper's survival-trend model is no longer preferred.",
+  "main_analysis": {
+   "label": "Survival and its trend: the 15-model QAICc selection (Table S1) and the estimates of the top models (Results 3.1, Table 1)",
+   "claims": [
+    "Survival changed over the study: the trend model S(trend) is the best supported, 9.6 QAICc units ahead of the same model with constant survival.",
+    "Under the trend, adult survival rose from 0.931 (95% CI 0.886-0.958) in 1990 to 0.960 (0.932-0.977) in 2015; constant survival is 0.948 (0.933-0.959).",
+    "Temporary emigration is Markovian: gamma'' = 0.017, gamma' = 0.712."
+   ],
+   "named": "Named by the coordinating session on 2026-12-19, after the first draft of this page had been scored (the choice was made knowing the earlier results, so it is not a pre-registration). For new replications, the main analysis and its checks are named before any model is fit."
+  },
+  "groups": [
+   {
+    "group": "supporting",
+    "source_prefix": [
+     "Methods 2.2",
+     "Discussion 4.1"
+    ]
+   },
+   {
+    "group": "data",
+    "model": [
+     "raw"
+    ]
+   },
+   {
+    "group": "main",
+    "source_prefix": [
+     "Table S1",
+     "Results 3.1"
+    ]
+   }
+  ],
+  "group_labels": {
+   "main": "Main analysis",
+   "supporting": "Supporting results",
+   "data": "Data description"
+  },
+  "group_notes": {
+   "main": "Table S1 (15 robust-design models: parameters, QAICc, delta-QAICc, weights, QDeviance) and the estimates of the trend and constant-survival models (Results 3.1, Table 1).",
+   "supporting": "The over-dispersion factor c-hat from U-CARE (Methods 2.2) and the constant-survival interval as repeated in the Discussion.",
+   "data": "Numbers of dolphins by sex (Results 3.1-3.2): a description of the data, used in the data check rather than scored."
+  },
+  "checks": [
+   {
+    "type": "top",
+    "label": "Same best model (lowest QAICc) among the 15",
+    "param": "qaicc",
+    "models": [
+     "1: S(trend) g''(.) g'(.) p(txs) pi",
+     "2: S(.) g''(.) g'(.) p(txs) pi",
+     "3: S(.) g''=g'=0 p(txs) pi",
+     "4: S(.) g''(.)=g'(.) p(txs) pi",
+     "5: S(.) g''(.) g'(t) p(txs) pi",
+     "6: S(.) g''(t)=g'(t) p(txs) pi",
+     "7: S(.) g''(t) g'(.) p(txs) pi",
+     "8: S(.) g''(t) g'(t) p(txs) pi",
+     "9: S(.) g''(t)=g'(t) p(txs)",
+     "10: S(.) g''(t) g'(t) p(txs)",
+     "11: S(.) g''(t) g'(.) p(txs)",
+     "12: S(.) g''(.) g'(.) p(txs)",
+     "13: S(.) g''(.) g'(t) p(txs)",
+     "14: S(.) g''(.)=g'(.) p(txs)",
+     "15: S(.) g''=g'=0 p(txs)"
+    ]
+   },
+   {
+    "type": "gap",
+    "label": "Trend in survival preferred to constant survival by more than 2 QAICc (model 2 minus model 1)",
+    "a": [
+     "1: S(trend) g''(.) g'(.) p(txs) pi",
+     "qaicc"
+    ],
+    "b": [
+     "2: S(.) g''(.) g'(.) p(txs) pi",
+     "qaicc"
+    ],
+    "gt": 2
+   },
+   {
+    "type": "order",
+    "label": "Survival higher in 2015 than in 1990 (direction of the trend)",
+    "a": [
+     "1: S(trend) g''(.) g'(.) p(txs) pi",
+     "S_1990"
+    ],
+    "b": [
+     "1: S(trend) g''(.) g'(.) p(txs) pi",
+     "S_2015"
+    ],
+    "rel": "<"
+   },
+   {
+    "type": "top",
+    "label": "Markovian emigration preferred to none or random (models 2-4)",
+    "param": "qaicc",
+    "models": [
+     "2: S(.) g''(.) g'(.) p(txs) pi",
+     "3: S(.) g''=g'=0 p(txs) pi",
+     "4: S(.) g''(.)=g'(.) p(txs) pi"
+    ]
+   },
+   {
+    "type": "rank",
+    "label": "The seven models without heterogeneity rank the same (models 9-15: one optimum each)",
+    "param": "qaicc",
+    "models": [
+     "9: S(.) g''(t)=g'(t) p(txs)",
+     "10: S(.) g''(t) g'(t) p(txs)",
+     "11: S(.) g''(t) g'(.) p(txs)",
+     "12: S(.) g''(.) g'(.) p(txs)",
+     "13: S(.) g''(.) g'(t) p(txs)",
+     "14: S(.) g''(.)=g'(.) p(txs)",
+     "15: S(.) g''=g'=0 p(txs)"
+    ]
+   }
+  ],
+  "optimum": {
+   "param": "qdev",
+   "models": [
+    "1: S(trend) g''(.) g'(.) p(txs) pi",
+    "2: S(.) g''(.) g'(.) p(txs) pi",
+    "3: S(.) g''=g'=0 p(txs) pi",
+    "4: S(.) g''(.)=g'(.) p(txs) pi",
+    "5: S(.) g''(.) g'(t) p(txs) pi",
+    "6: S(.) g''(t)=g'(t) p(txs) pi",
+    "7: S(.) g''(t) g'(.) p(txs) pi",
+    "8: S(.) g''(t) g'(t) p(txs) pi",
+    "9: S(.) g''(t)=g'(t) p(txs)",
+    "10: S(.) g''(t) g'(t) p(txs)",
+    "11: S(.) g''(t) g'(.) p(txs)",
+    "12: S(.) g''(.) g'(.) p(txs)",
+    "13: S(.) g''(.) g'(t) p(txs)",
+    "14: S(.) g''(.)=g'(.) p(txs)",
+    "15: S(.) g''=g'=0 p(txs)"
+   ],
+   "note": "QDeviance (-2 log-likelihood relative to the saturated model, divided by c-hat) of each model, as MARK printed it and at our optimum. Lower is a higher likelihood. Our likelihood is MARK's (for the seven models without heterogeneity, which have one optimum, ours equals MARK's to within 0.3 of -2lnL)."
+  },
+  "miss_causes": [
+   {
+    "select": {
+     "params": [
+      "np"
+     ]
+    },
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK counts parameters from the numerical rank of its Hessian; we count the parameters of our design, all identifiable by construction. Our count equals MARK's for models 6, 7, 8 and 15 and is 1-2 below it for the others. With MARK's count, our -2lnL reproduces the published QAICc of models 9-15 to within 0.3."
+   },
+   {
+    "select": {
+     "models": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "params": [
+      "qaicc"
+     ]
+    },
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Parameter count: with MARK's count of parameters (see np) our QAICc equals the published one to within 0.3; the likelihoods agree."
+   },
+   {
+    "select": {
+     "models": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "params": [
+      "qaicc",
+      "qdev",
+      "delta_qaicc",
+      "weight"
+     ]
+    },
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "MARK stopped at a local optimum in the models with Pledger heterogeneity (a class proportion per season gives many optima). Two demonstrations: MARK's model 4 has a lower likelihood than its model 3, which model 4 contains as a special case, impossible at a true maximum; and our search (16 random starts, then season by season) finds a higher likelihood than MARK for all eight models, with the same likelihood function."
+   },
+   {
+    "select": {
+     "models": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "params": [
+      "delta_qaicc"
+     ]
+    },
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Measured from a different top model: delta-QAICc is relative to the best model, which differs because of the local optima in models 1-8."
+   },
+   {
+    "select": {
+     "models": [
+      1
+     ],
+     "params": [
+      "delta_qaicc_vs_model2",
+      "gamma_dprime",
+      "gamma_dprime_lcl",
+      "gamma_dprime_ucl",
+      "gamma_prime",
+      "gamma_prime_lcl",
+      "gamma_prime_ucl"
+     ]
+    },
+    "cause": "software_default",
+    "evidence": "demonstrated",
+    "note": "Estimates at a different optimum: at the maximum of model 1's likelihood the emigration parameters and the QAICc difference move (see the optimizer panel)."
+   },
+   {
+    "select": {
+     "params": [
+      "S_ucl_discussion"
+     ]
+    },
+    "cause": "paper_error",
+    "evidence": "demonstrated",
+    "note": "The same interval of constant survival is printed as 0.933-0.959 in Results 3.1 and Table 1 and as 0.933-0.960 in Discussion 4.1; ours (0.9593) matches the first."
+   }
+  ]
+ },
+ "checks": [
+  {
+   "label": "Same best model (lowest QAICc) among the 15",
+   "agree": false,
+   "detail": "paper: model 1; refit: model 2"
+  },
+  {
+   "label": "Trend in survival preferred to constant survival by more than 2 QAICc (model 2 minus model 1)",
+   "agree": false,
+   "detail": "paper: 9.56; refit: -0.81 (claim holds if above 2)"
+  },
+  {
+   "label": "Survival higher in 2015 than in 1990 (direction of the trend)",
+   "agree": true,
+   "detail": "paper: 0.931 < 0.96; refit: 0.931 < 0.960"
+  },
+  {
+   "label": "Markovian emigration preferred to none or random (models 2-4)",
+   "agree": true,
+   "detail": "paper: model 2; refit: model 2"
+  },
+  {
+   "label": "The seven models without heterogeneity rank the same (models 9-15: one optimum each)",
+   "agree": true,
+   "detail": "paper: model 9 < model 10 < model 11 < model 12 < model 13 < model 14 < model 15; refit: model 9 < model 10 < model 11 < model 12 < model 13 < model 14 < model 15"
+  }
+ ],
+ "optimum": [
+  {
+   "model": "1: S(trend) g''(.) g'(.) p(txs) pi",
+   "published": 5246,
+   "ours": 5241.98147046,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "2: S(.) g''(.) g'(.) p(txs) pi",
+   "published": 5258,
+   "ours": 5243.38867023,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "3: S(.) g''=g'=0 p(txs) pi",
+   "published": 5265,
+   "ours": 5253.23041498,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "4: S(.) g''(.)=g'(.) p(txs) pi",
+   "published": 5278,
+   "ours": 5247.98339298,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "5: S(.) g''(.) g'(t) p(txs) pi",
+   "published": 5228,
+   "ours": 5219.20434603,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "6: S(.) g''(t)=g'(t) p(txs) pi",
+   "published": 5231,
+   "ours": 5225.57406873,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "7: S(.) g''(t) g'(.) p(txs) pi",
+   "published": 5234,
+   "ours": 5217.96719466,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "8: S(.) g''(t) g'(t) p(txs) pi",
+   "published": 5195,
+   "ours": 5184.92747068,
+   "state": "higher likelihood"
+  },
+  {
+   "model": "9: S(.) g''(t)=g'(t) p(txs)",
+   "published": 5463,
+   "ours": 5462.92954335,
+   "state": "same"
+  },
+  {
+   "model": "10: S(.) g''(t) g'(t) p(txs)",
+   "published": 5420,
+   "ours": 5420.49738329,
+   "state": "same"
+  },
+  {
+   "model": "11: S(.) g''(t) g'(.) p(txs)",
+   "published": 5475,
+   "ours": 5474.66250098,
+   "state": "same"
+  },
+  {
+   "model": "12: S(.) g''(.) g'(.) p(txs)",
+   "published": 5590,
+   "ours": 5589.99795478,
+   "state": "same"
+  },
+  {
+   "model": "13: S(.) g''(.) g'(t) p(txs)",
+   "published": 5539,
+   "ours": 5538.93466658,
+   "state": "same"
+  },
+  {
+   "model": "14: S(.) g''(.)=g'(.) p(txs)",
+   "published": 5601,
+   "ours": 5600.95103678,
+   "state": "same"
+  },
+  {
+   "model": "15: S(.) g''=g'=0 p(txs)",
+   "published": 5668,
+   "ours": 5668.5212413,
+   "state": "same"
+  }
+ ],
+ "paper_verdict": "not reproduced",
+ "scoring": "v2",
+ "counts": {
+  "scored": 93,
+  "exact": 31,
+  "last_digit": 5,
+  "derived": 0,
+  "miss": 57,
+  "coding": 0,
+  "data_rows": 4,
+  "data_rows_equal": 1
+ },
+ "by_group_type": {
+  "main": {
+   "SEs and intervals": {
+    "n": 10,
+    "repro": 7
+   },
+   "estimates": {
+    "n": 51,
+    "repro": 22
+   },
+   "likelihood and AIC": {
+    "n": 30,
+    "repro": 5
+   }
+  },
+  "supporting": {
+   "SEs and intervals": {
+    "n": 0,
+    "repro": 0
+   },
+   "estimates": {
+    "n": 2,
+    "repro": 2
+   },
+   "likelihood and AIC": {
+    "n": 0,
+    "repro": 0
+   }
+  }
+ }
+}

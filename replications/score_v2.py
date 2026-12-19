@@ -58,6 +58,10 @@ def otype(x):
     if p.endswith("_se") or re.search(r"_(lcl|ucl)$", p): return "SEs and intervals"
     return "estimates"
 
+# counts (parameters, degrees of freedom, numbers of animals or cells) are integers: no rounding
+# tolerance applies to them, only exact agreement
+COUNT = lambda x: x["param"] in ("np", "K") or x["param"].endswith("_df") or otype(x) == "data summary" \
+    or (x["digits"] == 0 and float(x["published"]).is_integer() and x["param"].startswith(("n_", "males", "females", "unknown")))
 # pass 1: exact, last digit, coding
 for x in rows:
     x["group"], x["otype"] = group_of(x), otype(x)
@@ -65,7 +69,7 @@ for x in rows:
     tol = max(u, 0.1) if LIK.match(x["param"]) else u
     if x["verdict"] == "coding": v = "coding"
     elif x["ours"] is not None and same_at(x["ours"], x["published"], x["digits"]): v = "exact"
-    elif x["ours"] is not None and abs(x["ours"] - x["published"]) <= tol + 1e-12: v = "last_digit"
+    elif x["ours"] is not None and not COUNT(x) and abs(x["ours"] - x["published"]) <= tol + 1e-12: v = "last_digit"
     else: v = "miss"
     x["v2"], x["how"] = v, ""
 
@@ -101,15 +105,22 @@ while changed:
             changed = True
 
 # causes of the remaining misses
-causes = {}
-for c in plan.get("miss_causes", []):
-    for m, p in c["rows"]: causes[(m, p)] = c
+def mnum(m): return m.split(":")[0].strip()
+def selects(c, x):
+    if any(x["model"] == m and x["param"] == p for m, p in c.get("rows", [])): return True
+    sel = c.get("select")
+    if not sel: return False
+    if "models" in sel and mnum(x["model"]) not in [str(v) for v in sel["models"]]: return False
+    if "params" in sel and x["param"] not in sel["params"]: return False
+    return True
 for x in rows:
-    if x["v2"] == "miss":
-        c = causes.get(key(x))
+    if x["v2"] == "miss" and x["group"] != "data":
+        c = next((c for c in plan.get("miss_causes", []) if selects(c, x)), None)
         x["cause"] = {k: c[k] for k in ("cause", "evidence", "note")} if c else {"cause": "unexplained", "evidence": "none", "note": ""}
 
-# conclusion checks (ours against the paper's printed values)
+# conclusion checks (ours against the paper's printed values); numbered models ("1: S(trend) ...")
+# are shown by number in the details
+def short(m): return ("model " + m.split(":")[0]) if re.match(r"^\d+:", m) else m
 def val(m, p, which): return by[(m, p)][which]
 checks = []
 for c in plan.get("checks", []):
@@ -117,8 +128,8 @@ for c in plan.get("checks", []):
         pub = sorted(c["models"], key=lambda m: val(m, c["param"], "published"))
         our = sorted(c["models"], key=lambda m: val(m, c["param"], "ours"))
         agree = pub == our if c["type"] == "rank" else pub[0] == our[0]
-        det = (f"paper: {' < '.join(pub)}; refit: {' < '.join(our)}" if c["type"] == "rank"
-               else f"paper: {pub[0]}; refit: {our[0]}")
+        det = (f"paper: {' < '.join(map(short, pub))}; refit: {' < '.join(map(short, our))}" if c["type"] == "rank"
+               else f"paper: {short(pub[0])}; refit: {short(our[0])}")
     elif c["type"] == "order":
         f = (lambda a, b: a < b) if c["rel"] == "<" else (lambda a, b: a > b)
         pa, pb = val(*c["a"], "published"), val(*c["b"], "published")
@@ -129,7 +140,25 @@ for c in plan.get("checks", []):
         p0, o0 = val(*c["row"], "published"), val(*c["row"], "ours")
         agree = (p0 < c["lt"]) == (o0 < c["lt"])
         det = f"paper: {p0}; refit: {o0:.4f}"
+    elif c["type"] == "gap":
+        # (b - a) > t on the paper's values and on ours
+        pg = val(*c["b"], "published") - val(*c["a"], "published")
+        og = val(*c["b"], "ours") - val(*c["a"], "ours")
+        agree = (pg > c["gt"]) == (og > c["gt"])
+        det = f"paper: {pg:.2f}; refit: {og:.2f} (claim holds if above {c['gt']:g})"
     checks.append({"label": c["label"], "agree": bool(agree), "detail": det})
+
+# optimizer: is our likelihood higher than the paper's for the same model?
+optimum = []
+op = plan.get("optimum")
+if op:
+    for m in op["models"]:
+        x = by[(m, op["param"])]
+        u = 10 ** -(x["digits"] or 0)
+        diff = x["ours"] - x["published"]   # lower is better (deviance-type)
+        state = "higher likelihood" if diff < -u else ("same" if abs(diff) <= u else "lower likelihood")
+        optimum.append({"model": m, "published": x["published"], "ours": x["ours"], "state": state})
+        if state == "higher likelihood": x["better_optimum"] = True
 
 # paper verdict
 main = [x for x in rows if x["group"] == "main"]
@@ -148,7 +177,7 @@ table_gt = {g: {t: {"n": sum(1 for x in scored if x["group"] == g and x["otype"]
                     "repro": sum(1 for x in scored if x["group"] == g and x["otype"] == t and x["v2"] in REPRO)}
                 for t in types} for g in groups}
 out = dict(r)
-out.update(rows=rows, plan=plan, gate=gate, checks=checks, paper_verdict=verdict, scoring="v2",
+out.update(rows=rows, plan=plan, gate=gate, checks=checks, optimum=optimum, paper_verdict=verdict, scoring="v2",
            counts={"scored": len(scored), "exact": count(scored, "exact"), "last_digit": count(scored, "last_digit"),
                    "derived": count(scored, "derived"), "miss": count(scored, "miss"), "coding": count(scored, "coding"),
                    "data_rows": len(rows) - len(scored),
@@ -158,4 +187,4 @@ out.update(rows=rows, plan=plan, gate=gate, checks=checks, paper_verdict=verdict
 print(verdict, out["counts"])
 for c in checks: print(" ", "agree" if c["agree"] else "DISAGREE", c["label"], "|", c["detail"])
 for x in rows:
-    if x["v2"] == "miss": print("  miss", x["model"], x["param"], x["cause"]["cause"])
+    if x["v2"] == "miss" and x["group"] != "data": print("  miss", x["model"], x["param"], x["cause"]["cause"])

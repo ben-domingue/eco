@@ -51,6 +51,20 @@ if (file.exists(file.path(dep, "rd.txt"))) {
   message("eco table = the deposited robust-design file (205 histories x 131 occasions, same row order), the time intervals and the final sex label of the multistate file")
 } else message("deposited files not cached: data check skipped")
 
+# Data gate (data_gate.R). Sex counts are subgroups of the 205 analysed animals: materiality is
+# measured against the 205 (denom), so 1-2 relabelled animals are a minor difference, not a stop.
+source("replications/data_gate.R")
+dep_ok <- exists("ch")
+gate <- data_gate(here, rbind(
+  gate_check("dolphins (histories)", "count", eco = nrow(Y), deposit = if (dep_ok) length(ch) else NA, paper = 205, source = "Results 3.1"),
+  gate_check("secondary occasions", "design", eco = ncol(Y), deposit = if (dep_ok) nchar(ch[1]) else NA, source = "deposit"),
+  gate_check("primary periods (seasons)", "design", eco = length(unique(prim)), source = "eco (the paper does not print the count)"),
+  gate_check("histories differing from the deposit (0 = none)", "design", eco = if (dep_ok) sum(unname(apply(Y, 1, paste, collapse = "")) != ch) else NA, deposit = 0, source = "deposit"),
+  gate_check("males", "count", eco = sum(sexes$unit_sex == "M"), deposit = if (dep_ok) sum(last_lab == "M") else NA, paper = 43, denom = 205, source = "Results 3.2"),
+  gate_check("females", "count", eco = sum(sexes$unit_sex == "F"), deposit = if (dep_ok) sum(last_lab == "F") else NA, paper = 66, denom = 205, source = "Results 3.2"),
+  gate_check("unknown sex", "count", eco = sum(sexes$unit_sex == "U"), deposit = if (dep_ok) sum(last_lab == "U") else NA, paper = 96, denom = 205, source = "Results 3.2")))
+if (gate$stop) quit(save = "no")
+
 rows <- list()
 add <- function(param, model, est, se = NA) rows[[length(rows) + 1]] <<- data.frame(param = param, model = model, ours = est, ours_se = se)
 

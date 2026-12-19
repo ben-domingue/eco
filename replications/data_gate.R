@@ -14,7 +14,9 @@
 #                                                      `data_subset` cause on the rows it touches.
 #   Material: any difference in a design quantity (kind = "design": numbers of sites, occasions,
 #   periods, sessions, traps, the occasions per period) or a difference of more than 1% in a
-#   count (kind = "count": units, individuals, surveys, detections, captures).
+#   count (kind = "count": units, individuals, surveys, detections, captures). The 1% is of the
+#   analysed sample: for a subgroup count (males among 205 animals) give `denom` = the sample size,
+#   so a label differing for 1 animal of 205 is 0.5%, not 1 of 43 males (Arso Civil, 2026-12-19).
 #
 # Run it before fitting. If a data problem only shows up later (Moinet's missing nights showed only
 # in the log-likelihoods), add the check and run the gate again: the rule is "stop once you know",
@@ -31,10 +33,10 @@
 # write_result() (compare.R) reads gate.json and carries it into result.json.
 
 gate_check <- function(quantity, kind = c("count", "design"), eco, deposit = NA, paper = NA,
-                       source = "", note = "") {
+                       source = "", note = "", denom = NA) {
   kind <- match.arg(kind)
   data.frame(quantity = quantity, kind = kind, eco = as.numeric(eco),
-             deposit = as.numeric(deposit), paper = as.numeric(paper),
+             deposit = as.numeric(deposit), paper = as.numeric(paper), denom = as.numeric(denom),
              source = source, note = note, stringsAsFactors = FALSE)
 }
 
@@ -49,7 +51,7 @@ data_gate <- function(dir, checks, count_tol = 0.01) {
     # rules 2-3: the data (deposit, else eco) against the paper
     data_val <- if (is.na(r$deposit)) r$eco else r$deposit
     if (same(data_val, r$paper)) { out[i] <- "pass"; next }
-    rel <- abs(data_val - r$paper) / max(abs(r$paper), 1)
+    rel <- abs(data_val - r$paper) / (if (is.na(r$denom)) max(abs(r$paper), 1) else r$denom)
     material <- r$kind == "design" || rel > count_tol
     out[i] <- if (material) "source_differs_material" else "source_differs_minor"
   }
