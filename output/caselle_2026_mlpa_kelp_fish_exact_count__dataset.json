@@ -1,0 +1,124 @@
+{
+  "table": "caselle_2026_mlpa_kelp_fish_exact_count",
+  "title": "Kelp forest fish counts on transects at 394 sites of California's MPA network, 1999-2025: SCUBA fish transects (without IUCN-threatened taxa, site waypoints as published)",
+  "creator": "Caselle, Jennifer E.; Carr, Mark H.; Craig, Sean F.; Pondella, Daniel J.; Malone, Daniel P.; Parsons-Field, Avrey; Seeto, Katelin D.; Williams, Jonathan P.",
+  "pubDate": "2026",
+  "doi": "10.25494/P6/MLPA_kelpforest.16",
+  "sourceURL": "https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.16",
+  "citation": "Jennifer E. Caselle, Mark H. Carr, Sean F. Craig, Daniel J. Pondella, Daniel P. Malone, Avrey Parsons-Field, Katelin D. Seeto, and Jonathan P. Williams. 2026. Monitoring and Evaluation of Kelp Forest Ecosystems in the MLPA Marine Protected Area Network. doi:10.25494/P6/MLPA_kelpforest.13 (eco built from version .16, the newest on 2026-12-19)",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\""
+  },
+  "abstract": "Integrated long-term kelp forest monitoring of California's Marine Protected Area network by PISCO (UC Santa Cruz, UC Santa Barbara), the Vantuna Research Group (Occidental College) and Cal Poly Humboldt, 1999-2025: diver counts of all conspicuous fishes on bottom, midwater and canopy transects. Each year two to four depth zones per site are sampled with transects laid at random along the zone's isobath. 96,570 fish transect levels, 1479 site x zone units, 154 codes looked for. One row per transect x code looked for by the surveying campus that year, y = individuals counted. This table omits the 12 flagged taxa so that the site waypoints and names ship as published; caselle_2026_mlpa_kelp_fish_count has all of them with coarsened coordinates.",
+  "samplingProtocol": "Fish transects: in pairs, one diver counts all conspicuous fishes (adults > 10 cm) in a 2 m wide x 2 m tall x 30 m long volume along the reef surface (BOT) while a second counts the same volume one third to one half up the water column (MID); canopy transects (CAN; CNMD where an inner transect is too shallow for both) count the top 2 m under the kelp canopy at a subset of sites. Typically three 30 m transects end to end, 5-10 m apart, per level at each of the 5, 10, 15 and 20 m isobaths (VRG also 25 m); two zones with four transects each at narrow beds; only with >= 3 m horizontal visibility. Total length to 1 cm, transect depth, visibility, temperature, surge and kelp volume (PISCO) recorded. Annual, June to late October.",
+  "samplingProtocolCode": "visual_census",
+  "surveyEvidence": "row_presence",
+  "surveyEvidenceNote": "From version .13 the source carries a row for every transect x code on its programme lists, 0 where not seen; the taxon table's LOOKED<year> columns say which codes each campus looked for each year. A survey is a transect with rows; the taxa surveyed for at it are its campus-year's looked-for codes (asserted: each has a row on every transect, and rows of codes not looked for are all 0).",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "period = survey year; occasion = a transect level of the site x depth-zone unit in that year, placed at random along the zone's isobath (transects are not fixed between years). The transects of a unit-year are spatial replicates of one zone, usually sampled on one or a few days of the summer-autumn season. Bottom and midwater levels of one transect are counted side by side by two divers (obs_level); the authors sum them for analysis.",
+  "occasionKind": "spatial",
+  "taxonInclusion": "target",
+  "geographicCoverage": "California coast, USA, Oregon border to the Mexican border incl. the Channel Islands (MLPA North, Central and South Coast regions); 394 sites, site waypoints as published",
+  "temporalCoverage": "1999-09/2026-03",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Site waypoints as published (8 decimals); the 12 flagged taxa (AVUL, COBS, GGAL, LCON, MMOL, NCEP, SACA, SCAL, SGIG, SPAU, SPUL, ZEXA) are not in this table (E7.3); site and MPA names kept"
+  },
+  "covariateNote": "obs_level BOT / MID / CAN / CNMD; obs_transect the source's transect label within site x zone x level; obs_program the surveying programme (UCSB, UCSC: PISCO; UCSB_CRANE: the 2004 CRANE surveys; CPH; VRG), from the source's campus and method codes; obs_depth_m, obs_visibility_m (horizontal, m), obs_temperature_c, obs_surge (light / moderate / high), obs_kelp_class (percent of the transect volume occupied by kelp: 0 = 0, 1 = 1-33, 2 = 34-66, 3 = 67-100; PISCO only); obs_n_female, obs_n_male, obs_n_transitional, obs_n_juvenile: individuals of the row's code recorded in each sex / phase class (only for dimorphic species such as sheephead; the rest of y is unsexed). observer: pseudonymous diver id. __units: zone, MLPA long-term and baseline region, MPA status and designation, coordinates.",
+  "notShipped": {
+    "codes not looked for": "3,266,004 source rows (0, or NA in swath) of codes the campus did not look for that year (LOOKED<year> = no, or the code is not on the campus's list): not surveyed for, no rows",
+    "dropped codes": "NO_ORG (96,570 rows, 0 with a count > 0, 0 counted): the 'no organisms present' marker of an empty transect, not a taxon",
+    "two campuses at one unit-year": "SBI_ARCH_POINT_INNER, SBI_ARCH_POINT_OUTER (2008): surveyed by UCSB and VRG, whose fish lists differ; the unit-year keeps the codes both looked for, so 832 transect x code rows with 0 fish of codes on one list only are not shipped",
+    "fish_tl, min_tl, max_tl, row_biomass_kgt": "lengths, and biomass the authors derived from them with length-weight equations (a derived quantity); at the source",
+    "site_name_old, notes": "historical site names (place names) and free-text notes",
+    "UPC and size-frequency files": "uniform point contact cover (a percent-cover response the standard does not yet admit) and size measurements (partly at random locations): not built",
+    "observer": "diver names replaced by pseudonymous ids d001-d415 (one map across fish and swath)",
+    "flagged taxa": "AVUL, COBS, GGAL, LCON, MMOL, NCEP, SACA, SCAL, SGIG, SPAU, SPUL, ZEXA: in caselle_2026_mlpa_kelp_fish_count only, whose coordinates are coarsened"
+  },
+  "notes": "E7.3 sibling of caselle_2026_mlpa_kelp_fish_count without the flagged taxa. Author condition: Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\" Built from DataONE version .16 (pubDate 2026-12-01); the PIs cite version .13, the first with the 2025 season and explicit zero rows. Unit = site x depth zone; zone 'OUTER MIDDLE' (not in the EML code list) kept as the source gives it. Codes are the source's classcodes: species, genus / family codes, rockfish young-of-year complexes (lifeStage), and shark egg cases (lifeStage 'egg case'; looked for by UCSB from 2022 only). Four sites have a second waypoint from a second campus (LECHUZA 34.03505, -118.87100; POINT_ARENA_REFERENCE_2 38.90800, -123.71910; POINT_ARENA_REFERENCE_3 38.88297, -123.69520; SAUNDERS_REFERENCE_1 38.82227, -123.62230); the waypoint of most site-table rows is used.",
+  "summary": {
+    "n_rows": 10658730,
+    "n_units": 1479,
+    "n_taxa": 142,
+    "n_periods": 27,
+    "n_occasions": 24,
+    "n_surveys": 96570,
+    "y_values": "0-19000 (more than 12 distinct)",
+    "prop_zero": 0.975,
+    "n_traps": 1,
+    "n_zero": 10396325,
+    "n_positive": 262405,
+    "n_units_detected": 1478,
+    "max_y": 19000
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "cluster_id", "obs_level", "obs_transect", "obs_program", "obs_depth_m", "obs_visibility_m", "obs_temperature_c", "obs_surge", "obs_kelp_class", "obs_n_female", "obs_n_male", "obs_n_transitional", "obs_n_juvenile"],
+  "parts": [
+    {
+      "file": "part-01.csv",
+      "periods": [1, 2, 3, 4, 5, 6, 7, 8],
+      "n_rows": 1994534,
+      "md5": "f39ff2a07ac4ea693ea10a4641632e2b"
+    },
+    {
+      "file": "part-02.csv",
+      "periods": [9, 10, 11],
+      "n_rows": 1787795,
+      "md5": "de6af17820beb469834439a806c8b499"
+    },
+    {
+      "file": "part-03.csv",
+      "periods": [12, 13, 14, 15],
+      "n_rows": 1946798,
+      "md5": "78e763191bb92c7069a1417819ac1337"
+    },
+    {
+      "file": "part-04.csv",
+      "periods": [16, 17, 18, 19, 20],
+      "n_rows": 1734259,
+      "md5": "963d3c77a00615e24bc8831d00de292a"
+    },
+    {
+      "file": "part-05.csv",
+      "periods": [21, 22, 23, 24],
+      "n_rows": 1710613,
+      "md5": "95a5e20fa7f4451f2186633405f879c8"
+    },
+    {
+      "file": "part-06.csv",
+      "periods": [25, 26, 27],
+      "n_rows": 1484731,
+      "md5": "45fe2398cb92a5b0d9c5388172282329"
+    }
+  ],
+  "sideTables": {
+    "periods": {
+      "rows": 27,
+      "columns": ["period", "period_year", "period_n_units", "period_n_transects"],
+      "md5": "ac756cfa8d1964327504be359876bb70"
+    },
+    "survey_taxa": {
+      "rows": 1382234,
+      "columns": ["unit", "period", "taxon"],
+      "md5": "7a17bc012d6f27e377222bc5e7a3c2a6"
+    },
+    "taxa": {
+      "rows": 142,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "lifeStage", "taxon_worms_id", "taxon_kingdom", "taxon_phylum", "taxon_class", "taxon_order", "taxon_family", "taxon_iucnCategory"],
+      "md5": "a6a01710ab8750d469ba3ca64fc0927f"
+    },
+    "units": {
+      "rows": 1479,
+      "columns": ["unit", "unit_site", "unit_zone", "unit_region", "unit_baseline_region", "unit_mpa_status", "unit_mpa_designation", "unit_mpa_name", "unit_decimalLatitude", "unit_decimalLongitude"],
+      "md5": "77dc5d3114211d11f87f28e44d9cc55d"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/caselle_2026_mlpa_kelp_count.R",
+  "buildDate": "2026-12-19"
+}

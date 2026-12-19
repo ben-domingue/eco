@@ -1,0 +1,87 @@
+{
+  "table": "carr_2026_pisco_oregon_swath_exact_count",
+  "title": "Kelp forest macroinvertebrate and macroalga counts on transects at 30 sites on the southern and central Oregon coast, 2001-2011 (PISCO) (without IUCN-threatened taxa, coordinates as published)",
+  "creator": "Carr, Mark H.; Caselle, Jennifer E.; Malone, Daniel P.; Parsons-Field, Avrey; Seeto, Katelin D.",
+  "pubDate": "2026",
+  "doi": "10.6085/AA/PISCO_kelpforest.1.11",
+  "sourceURL": "https://data.piscoweb.org/metacatui/view/doi%3A10.6085%2FAA%2FPISCO_kelpforest.1.11",
+  "citation": "Carr, M. H., Caselle, J. E., Malone, D. P., Parsons-Field, A., & Seeto, K. D. (2026). PISCO Kelp Forest Community Surveys. Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO). doi:10.6085/AA/PISCO_kelpforest.1.11",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\""
+  },
+  "abstract": "The Oregon surveys of PISCO's kelp forest monitoring (UC Santa Cruz), 2001-2004 and 2010-2011, from the frozen PISCO deposit (its Californian surveys are superseded by the integrated MLPA dataset, built as caselle_2026_mlpa_kelp_*). SCUBA counts of conspicuous macroinvertebrates and kelps on benthic swaths. Depth zones per site are sampled with transects laid at random along the zone's isobath. 186 transects, 66 site x zone units, 78 codes on the Oregon lists. One row per transect x code on the Oregon list of that year, y = individuals counted. This table omits the 10 flagged taxa so that site coordinates and names ship as published.",
+  "samplingProtocol": "Benthic swaths: conspicuous macroinvertebrates and kelps (> 2.5 cm) counted by SCUBA divers in 2 m x 30 m bands along isobaths in two to three depth zones per site; urchins subsampled at high density; kelps counted above size cut-offs (PISCO methods document).",
+  "samplingProtocolCode": "visual_census",
+  "surveyEvidence": "row_presence",
+  "surveyEvidenceNote": "A record table: a transect exists where it has rows. Zeros are the codes on the Oregon list of that year (LOOKED<year> of campus OREGON in the PIs' integrated taxon table, doi:10.25494/P6/MLPA_kelpforest.16) not recorded on the transect; every Oregon record is of a listed code (asserted). The Oregon swath rows carry no empty-transect marker, so a transect on which nothing was counted would be missing (unlikely: the median transect has 11 records).",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "period = survey year; occasion = a transect of the site x depth-zone unit in that year, placed at random along the zone's isobath (not fixed between years); spatial replicates of one zone in one season.",
+  "occasionKind": "spatial",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Southern and central Oregon coast, USA (Redfish Rocks / Port Orford and Otter Rock / Depoe Bay areas); 30 sites, coordinates as published",
+  "temporalCoverage": "2001-08/2011-08",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Site coordinates as published (4-6 decimals); the 10 flagged taxa (APOCAL, APOPAR, HALCOR, HALCRA, HALFUL, HALKAM, HALRUF, HALSPP, HALWAL, PYCHEL) are not in this table (E7.3); site and MPA names kept"
+  },
+  "covariateNote": "obs_transect the source's label; obs_depth_min_m / obs_depth_max_m: depths recorded on the transect's rows; observer: pseudonymous ids of the transect's divers joined by '+'. __units: zone, MPA name (exact only), type and status, coordinates.",
+  "notShipped": {
+    "Californian surveys": "superseded by the integrated MLPA dataset (caselle_2026_mlpa_kelp_*), as the PIs said; only method SBTL_*_OREGON rows are used",
+    "NO_ORG": "2 rows: the empty-transect marker, not a taxon (the transects are kept)",
+    "ACAHIP, HEDSES": "codes on the Oregon swath lists with no name in the taxon table (no rows, no zeros); records: ACAHIP 1 rows, 1 counted; HEDSES 6 rows, 1331 counted",
+    "size, disease": "sizes, stipe counts and disease states; at the source",
+    "site_name_old, notes": "historical site names and free text",
+    "observer": "diver names replaced by pseudonymous ids",
+    "UPC, size-frequency, quadrat files": "not built (percent cover; size measurements; quadrats only in southern California)",
+    "flagged taxa": "APOCAL, APOPAR, HALCOR, HALCRA, HALFUL, HALKAM, HALRUF, HALSPP, HALWAL, PYCHEL: in carr_2026_pisco_oregon_swath_count only, whose coordinates are coarsened"
+  },
+  "notes": "E7.3 sibling of carr_2026_pisco_oregon_swath_count without the flagged taxa. Author condition: Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\" Unit = site x depth zone, transects as spatial replicates. The Oregon taxon lists come from the PIs' integrated MLPA taxon table (version .16), since the PISCO taxon table has none.",
+  "summary": {
+    "n_rows": 14414,
+    "n_units": 66,
+    "n_taxa": 78,
+    "n_periods": 6,
+    "n_occasions": 3,
+    "n_surveys": 186,
+    "y_values": "0-4800 (202 distinct)",
+    "prop_zero": 0.849,
+    "n_traps": 1,
+    "n_zero": 12242,
+    "n_positive": 2172,
+    "n_units_detected": 66,
+    "max_y": 4800
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "cluster_id", "obs_transect", "obs_depth_min_m", "obs_depth_max_m"],
+  "coreMd5": "f1fbf3630e9bf194ea347089d924d5a8",
+  "sideTables": {
+    "periods": {
+      "rows": 6,
+      "columns": ["period", "period_year", "period_n_units", "period_n_transects"],
+      "md5": "dd6e4d7035d55a469e9af00a83be71f4"
+    },
+    "survey_taxa": {
+      "rows": 464,
+      "columns": ["period", "taxon"],
+      "md5": "ce941d765302d2288d9703152b5d0ca0"
+    },
+    "taxa": {
+      "rows": 78,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "lifeStage", "taxon_worms_id", "taxon_kingdom", "taxon_phylum", "taxon_class", "taxon_order", "taxon_family", "taxon_iucnCategory"],
+      "md5": "db0f3fa2170dabf9417dd55a0813b6e9"
+    },
+    "units": {
+      "rows": 66,
+      "columns": ["unit", "unit_site", "unit_zone", "unit_mpa_name", "unit_mpa_type", "unit_mpa_status", "unit_decimalLatitude", "unit_decimalLongitude"],
+      "md5": "37e3673bc20c1c960536834c0ae2c5c4"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/carr_2026_pisco_oregon_count.R",
+  "buildDate": "2026-12-19"
+}

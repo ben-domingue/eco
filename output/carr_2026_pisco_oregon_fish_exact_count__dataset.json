@@ -1,0 +1,87 @@
+{
+  "table": "carr_2026_pisco_oregon_fish_exact_count",
+  "title": "Kelp forest fish counts on transects at 28 sites on the southern and central Oregon coast, 2001-2011 (PISCO) (without IUCN-threatened taxa, coordinates as published)",
+  "creator": "Carr, Mark H.; Caselle, Jennifer E.; Malone, Daniel P.; Parsons-Field, Avrey; Seeto, Katelin D.",
+  "pubDate": "2026",
+  "doi": "10.6085/AA/PISCO_kelpforest.1.11",
+  "sourceURL": "https://data.piscoweb.org/metacatui/view/doi%3A10.6085%2FAA%2FPISCO_kelpforest.1.11",
+  "citation": "Carr, M. H., Caselle, J. E., Malone, D. P., Parsons-Field, A., & Seeto, K. D. (2026). PISCO Kelp Forest Community Surveys. Partnership for Interdisciplinary Studies of Coastal Oceans (PISCO). doi:10.6085/AA/PISCO_kelpforest.1.11",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\""
+  },
+  "abstract": "The Oregon surveys of PISCO's kelp forest monitoring (UC Santa Cruz), 2001-2004 and 2010-2011, from the frozen PISCO deposit (its Californian surveys are superseded by the integrated MLPA dataset, built as caselle_2026_mlpa_kelp_*). SCUBA counts of conspicuous fishes on bottom, midwater and canopy transects. Depth zones per site are sampled with transects laid at random along the zone's isobath. 750 transects x levels, 82 site x zone units, 114 codes on the Oregon lists. One row per transect x code on the Oregon list of that year, y = individuals counted. This table omits the 9 flagged taxa so that site coordinates and names ship as published.",
+  "samplingProtocol": "Fish transects: 2 m wide x 2 m tall x 30 m long volumes counted by SCUBA divers along the reef surface (BOT), in midwater (MID) and under the canopy (CAN); transects end to end along isobaths in two to four depth zones per site; total length to 1 cm, depth, visibility, temperature and surge recorded (PISCO methods document).",
+  "samplingProtocolCode": "visual_census",
+  "surveyEvidence": "row_presence",
+  "surveyEvidenceNote": "A record table: a transect exists where it has rows (the source marks an empty transect with a NO_ORG row: 294 transects). Zeros are the codes on the Oregon list of that year (LOOKED<year> of campus OREGON in the PIs' integrated taxon table, doi:10.25494/P6/MLPA_kelpforest.16) not recorded on the transect; every Oregon record is of a listed code (asserted).",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "period = survey year; occasion = a transect level (two divers' rows under one transect label are two transects) of the site x depth-zone unit in that year, placed at random along the zone's isobath (not fixed between years); spatial replicates of one zone in one season. Bottom and midwater levels of a transect are counted side by side (obs_level).",
+  "occasionKind": "spatial",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Southern and central Oregon coast, USA (Redfish Rocks / Port Orford and Otter Rock / Depoe Bay areas); 28 sites, coordinates as published",
+  "temporalCoverage": "2001-08/2011-08",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Site coordinates as published (4-6 decimals); the 9 flagged taxa (AVUL, GGAL, LCON, MMOL, SACA, SCAL, SGIG, SPAU, SPUL) are not in this table (E7.3); site and MPA names kept"
+  },
+  "covariateNote": "obs_level BOT / MID / CAN; obs_transect the source's label; obs_depth_m, obs_visibility_m, obs_temperature_c, obs_surge, obs_kelp_class (0-3: 0, 1-33, 34-66, 67-100 percent of the volume occupied by kelp); obs_n_female / male / transitional / juvenile: individuals of the code in each recorded sex class; observer: pseudonymous diver id. __units: zone, MPA name (exact only), type and status, coordinates.",
+  "notShipped": {
+    "Californian surveys": "superseded by the integrated MLPA dataset (caselle_2026_mlpa_kelp_*), as the PIs said; only method SBTL_*_OREGON rows are used",
+    "NO_ORG": "310 rows: the empty-transect marker, not a taxon (the transects are kept)",
+    "rows with no zone": "5 canopy rows of 2002 (5 transects, 1080 fish) have no zone, so no unit",
+    "fish_tl, min_tl, max_tl, row_weight_g": "lengths and the biomass derived from them; at the source",
+    "site_name_old, notes": "historical site names and free text",
+    "observer": "diver names replaced by pseudonymous ids",
+    "UPC, size-frequency, quadrat files": "not built (percent cover; size measurements; quadrats only in southern California)",
+    "flagged taxa": "AVUL, GGAL, LCON, MMOL, SACA, SCAL, SGIG, SPAU, SPUL: in carr_2026_pisco_oregon_fish_count only, whose coordinates are coarsened"
+  },
+  "notes": "E7.3 sibling of carr_2026_pisco_oregon_fish_count without the flagged taxa. Author condition: Redistributed with the permission of the dataset's PIs (D. Malone for M. Carr and J. Caselle, email to B. Domingue, 2026-11-26), on condition that this statement ships with the data: \"We strongly encourage collaboration with the scientists who collect and manage these data and co-authorship when appropriate, and request that data users contact the dataset authors to minimize duplicative efforts. The Data users should realize that these data are likely being actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. Contact info and more details available here: https://opc.dataone.org/view/doi:10.25494/P6/MLPA_kelpforest.12\" Unit = site x depth zone, transects as spatial replicates. The Oregon taxon lists come from the PIs' integrated MLPA taxon table (version .16), since the PISCO taxon table has none.",
+  "summary": {
+    "n_rows": 85167,
+    "n_units": 82,
+    "n_taxa": 114,
+    "n_periods": 6,
+    "n_occasions": 14,
+    "n_surveys": 750,
+    "y_values": "0-1000 (55 distinct)",
+    "prop_zero": 0.988,
+    "n_traps": 1,
+    "n_zero": 84175,
+    "n_positive": 992,
+    "n_units_detected": 82,
+    "max_y": 1000
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "cluster_id", "obs_level", "obs_transect", "obs_depth_m", "obs_visibility_m", "obs_temperature_c", "obs_surge", "obs_kelp_class", "obs_n_female", "obs_n_male", "obs_n_transitional", "obs_n_juvenile"],
+  "coreMd5": "7a1917da34b628d21630c5613db6974e",
+  "sideTables": {
+    "periods": {
+      "rows": 6,
+      "columns": ["period", "period_year", "period_n_units", "period_n_transects"],
+      "md5": "f8ddf3de10f295d8e2a262171d5ce6f0"
+    },
+    "survey_taxa": {
+      "rows": 680,
+      "columns": ["period", "taxon"],
+      "md5": "a44cc20bacc913c43da854b78d1609e5"
+    },
+    "taxa": {
+      "rows": 114,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "lifeStage", "taxon_worms_id", "taxon_kingdom", "taxon_phylum", "taxon_class", "taxon_order", "taxon_family", "taxon_iucnCategory"],
+      "md5": "2e581c1e80e50c2752c7a095d01495ad"
+    },
+    "units": {
+      "rows": 82,
+      "columns": ["unit", "unit_site", "unit_zone", "unit_mpa_name", "unit_mpa_type", "unit_mpa_status", "unit_decimalLatitude", "unit_decimalLongitude"],
+      "md5": "6da343835162c46a99d7d553167d95bd"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/carr_2026_pisco_oregon_count.R",
+  "buildDate": "2026-12-19"
+}
