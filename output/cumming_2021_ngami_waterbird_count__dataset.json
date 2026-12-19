@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "counts within a field trip span about a week; the community changes between trips with the lake level",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2007-10/2009-06",

@@ -45,7 +45,7 @@ dataset <- list(
   abstract = "Annual right-side photo-identification capture histories of 386 Cook Inlet beluga whales (Delphinapterus leucas), Alaska, 2005-2016, collected by T. McGuire: the capture-recapture component of an integrated population model for this endangered population.",
   samplingProtocol = "Boat-based photo-identification of belugas in Cook Inlet; individuals identified from right-side photographs (marks and scars); one encounter record per whale per year.",
   samplingProtocolCode = "photo_id", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-  closure = "none", closureNote = "one record per whale per year; open between years (CJS)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "one record per whale per year; open between years (CJS)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Cook Inlet, Alaska, USA; no coordinates deposited", temporalCoverage = "2005/2016",
   notShipped = list(model_inputs = "aerial survey abundance posteriors and estimates, hunt records, JAGS model and scripts"),
   notes = "The file has no header; the authors' script reads it with a header and so drops the first whale (385 in their analysis); all 386 are shipped. The README asks users to contact T. McGuire about how the histories were processed. The Cook Inlet population is listed as endangered under the US ESA; no coordinates are deposited.")

@@ -97,7 +97,7 @@ dataset <- list(
   samplingProtocol = "Repeated counts of salamanders in headwater stream reaches, searching cover objects (number per reach and year deposited); four visits in year 1 and three in years 2-3. Reach length and search method are in the paper.",
   samplingProtocolCode = "cover_object_search", surveyEvidence = "row_presence", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "period (study year; dynamic occupancy between years, N-mixture within)",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Headwater streams of south-eastern Kentucky, USA (Central Appalachia coalfield); no coordinates deposited",
   temporalCoverage = "three consecutive years before December 2015 (calendar years not stated in the deposit)",
   coordinatesCoarsened = NA,

@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasion = survey night within a sampling year; the three runs (winter, spring, summer) target seasonal calling windows, so a species' calling availability changes between runs (obs_run)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "stateCodes": {

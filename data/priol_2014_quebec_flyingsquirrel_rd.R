@@ -68,7 +68,7 @@ dataset <- list(
   samplingProtocol = "Live trapping at 56 sites in deciduous stands, two capture occasions per trapping year (2008 and 2012); captured squirrels tagged; nest boxes added at 29 sites after the 2008 trapping (BACI).",
   samplingProtocolCode = "live_trap", surveyEvidence = "deposited_matrix", responseType = "detection",
   unitKind = "individual", closure = "closed", closureNote = "closed within a trapping year (two occasions), open between 2008 and 2012 (robust design; the authors fit CJS, closed CMR and dynamic N-mixture models)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Deciduous forest stands, Abitibi region of northwestern Quebec, Canada; no coordinates deposited",
   temporalCoverage = "2008/2012",
   designNote = "Robust design: period = trapping year, occasion = capture occasion within year, cluster_id = site.",

@@ -29,6 +29,8 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "closed within a year's five capture days, open between the nine years (robust design; the authors fit a robust-design Pradel model to adults)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "An islet population of Iguana delicatissima in the Lesser Antilles (see the paper); no coordinates deposited",

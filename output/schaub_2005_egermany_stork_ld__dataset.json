@@ -8,6 +8,8 @@
   "responseType": "state",
   "unitKind": "individual",
   "closure": "none",
+  "periodKind": "year_or_season",
+  "stateKind": "encounter_type",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "surveyEvidence": "inferred",

@@ -123,7 +123,7 @@ dataset <- list(
   samplingProtocol = "Each plot (12-24 grapevines) was sprayed with deionized water at about 2 m/min while the rinse was collected in buckets, filtered on site (10-micron filter), and one filter per plot extracted (HotSHOT) and tested with a species-specific TaqMan qPCR assay (ITS1) in three technical replicates; during spraying the same vines were inspected and lanternflies counted. Sampling at least 24 h after rain.",
   samplingProtocolCode = "eDNA", surveyEvidence = "sample_table",
   responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = c("method", "spatial"), taxonInclusion = "single",
+  closure = "closed", periodKind = "session", occasionKind = c("method", "spatial"), taxonInclusion = "single",
   closureNote = "plot state closed within one plot survey: occasions 1-3 are qPCR replicates of the plot's eDNA sample and occasion 4 the visual search of the same vines at the same visit; the state may change between rounds (period)",
   occasionCodes = list(`1` = "qPCR technical replicate 1", `2` = "qPCR technical replicate 2", `3` = "qPCR technical replicate 3",
                        `4` = "visual survey (y_raw = lanternflies counted)"),

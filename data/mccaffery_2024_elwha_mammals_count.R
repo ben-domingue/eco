@@ -67,7 +67,7 @@ dataset <- list(
   abstract = "Unbaited camera traps at ten stations in each of three reaches of the Elwha River (the drained Aldwell and Mills reservoirs and the undammed Geyser reach), July 2021 to July 2023, after the removal of two dams, recording mammal use as the riparian ecosystem recovers. The data are daily counts of independent photo detections (at least 30 minutes apart) for 15 mammal taxa at every station-day a camera operated.",
   samplingProtocol = "Unbaited cameras (Browning ProDCL, motion trigger plus two daily time-lapse frames to confirm operation) at a systematic sample of 200 m grid points, ten per reach; independent detections are photos of a species at a camera at least 30 minutes apart, counted per day.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "row_presence", responseType = "count", unitKind = "site",
-  closure = "open", closureNote = "occasions are days across a study year (July to July); use is not closed across seasons", occasionKind = "time",
+  closure = "open", closureNote = "occasions are days across a study year (July to July); use is not closed across seasons", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "recorded",
   geographicCoverage = list(description = "Elwha River valley (Aldwell, Mills and Geyser reaches), Olympic Peninsula, Washington, USA",
                             boundingBox = list(west = -123.6525, east = -123.4506, south = 47.8611, north = 48.1533)),

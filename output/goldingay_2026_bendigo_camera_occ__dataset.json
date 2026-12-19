@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "weeks within a season block are the occasions; the deposit assigns each week to a season, and blocks are the periods. Closure within a season is the user's assumption.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Diamond Hill (Bendigo Regional Park) and Sedgwick State Forest, near Bendigo, Victoria, Australia (no coordinates deposited)",

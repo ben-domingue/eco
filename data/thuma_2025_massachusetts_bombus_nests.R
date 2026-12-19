@@ -47,7 +47,7 @@ for (X in SP) {
     abstract = sprintf("Detection (0/1) of each %s nest found on five nest surveys per season in meadow, forest and hayfield habitat in coastal Massachusetts, 2018-2024, with habitat: the mark-recapture input for nest abundance and apparent survival under drought.", X$sci),
     samplingProtocol = "Five systematic nest searches per season in a fixed survey area (meadow, forest, hayfield); each nest found is marked and re-detected or not on later surveys.",
     samplingProtocolCode = "nest_search", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-    closure = "open", closureNote = "nests within a season can die between surveys (the authors estimate apparent survival); each nest exists in one year", occasionKind = "time",
+    closure = "open", closureNote = "nests within a season can die between surveys (the authors estimate apparent survival); each nest exists in one year", periodKind = "year_or_season", occasionKind = "time",
     taxonInclusion = "single", geographicCoverage = "Coastal Massachusetts, USA (see the paper); no coordinates deposited", temporalCoverage = "2018/2024",
     notShipped = list(rare_species = "9 nests of B. bimaculatus (2), B. perplexus (2), B. vagans (1), B. fervidus (1) and unidentified (1): too few per species for a table",
                       drought = "Palmer drought index series (regional climate)"),

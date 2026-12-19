@@ -17,6 +17,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one census per period; survival and recruitment between censuses)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Mexico (study populations not located in the deposit; no coordinates deposited)",

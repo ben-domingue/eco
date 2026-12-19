@@ -20,6 +20,8 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "period (one survey per year; territory status may change between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "target",
   "stateCodes": {

@@ -24,6 +24,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "six consecutive weeks of recording at each station, one season (2023)",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Northwest Forest Plan area: western Washington and Oregon and northwestern California, USA",

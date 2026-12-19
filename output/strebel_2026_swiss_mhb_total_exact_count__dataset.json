@@ -17,6 +17,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "none",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "closureNote": "one season total per square-year; territories may change between years",
   "taxonInclusion": "recorded",

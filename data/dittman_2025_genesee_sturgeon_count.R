@@ -73,7 +73,7 @@ dataset <- list(
   abstract = "Hatchery-reared young-of-year lake sturgeon were released into the Genesee River, New York, from 2003; their presence was assessed by systematic overnight gill netting at standard index sites from 2003 to 2023, with every sturgeon caught checked for scute marks and tags, measured and tagged.",
   samplingProtocol = "Monofilament gill nets of several meshes fished overnight at standard index sites selected as juvenile lake sturgeon habitat; set and pull times recorded; every lake sturgeon caught counted, measured and tagged.",
   samplingProtocolCode = "gill_net", surveyEvidence = "row_presence", responseType = "count", unitKind = "site",
-  closure = "open", occasionKind = "time",
+  closure = "open", periodKind = "year_or_season", occasionKind = "time",
   closureNote = "occasion = the site's netting dates within the year, which span spring to autumn in most years.",
   taxonInclusion = "single",
   geographicCoverage = list(description = "Lower Genesee River, Rochester, New York, USA",

@@ -146,7 +146,7 @@ emit <- function(name, exact) {
     samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
     responseType = "count", unitKind = "site", closure = "closed",
     closureNote = "occasion = visit (three in one season per point); period = year (each point is surveyed in one year only)",
-    occasionKind = "time", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     geographicCoverage = "Holla Bend, Cache River (Howell and Dark Corner tracts) and Bald Knob National Wildlife Refuges and Camp Robinson Special Use Area, north-central Arkansas, USA",
     temporalCoverage = sprintf("%s/%s", min(long$date), max(long$date)), crs = "EPSG:4326",
     coordinatesCoarsened = if (exact) list(value = FALSE, method = "Point coordinates as published (latitude/longitude in the vegetation file). Chimney swift (IUCN VU) is not in this table (E7 scope, 3); roberts_2025_arkansas_birds_count has it, with coordinates coarsened.") else

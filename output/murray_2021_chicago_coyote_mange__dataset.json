@@ -22,6 +22,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (coyote occupancy and mange state are modelled per site-season; days within the 28-day window are replicate observations)",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

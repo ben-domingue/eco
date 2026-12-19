@@ -160,7 +160,7 @@ dataset <- list(
   samplingProtocol = "Point count route: 20 points, 5 minutes per point, all birds seen or heard registered; one count per route in any of five three-week survey periods per winter; y is the route total of individuals per taxon (summed by the source).",
   samplingProtocolCode = "point_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "open", closureNote = "period = winter (October to March); occasion = the scheme's survey period (1-5), across which wintering populations change (migration, weather); at most one count per route per survey period",
-  occasionKind = "time", taxonInclusion = "recorded", taxaWithheld = withheld,
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded", taxaWithheld = withheld,
   geographicCoverage = "Sweden, all counties, concentrated in the south (route positions as 25 x 25 km grid-square centres)",
   temporalCoverage = sprintf("%s/%s", substr(min(ev$date), 1, 7), substr(max(ev$date), 1, 7)), crs = "EPSG:4326",
   coordinatesCoarsened = list(value = TRUE, method = sprintf("by the source: the centre of the 25 x 25 km survey grid square containing the route (coordinateUncertaintyInMeters 17,700), coarser than the 0.1 degree rule; IUCN-listed taxa in the table: %s", if (length(flag)) paste(flag, collapse = ", ") else "none")),

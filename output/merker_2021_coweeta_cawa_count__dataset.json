@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the four intervals are consecutive parts of one 10-minute count; the authors fit each as a binomial count of the point's abundance for the year (dynamic N-mixture across years)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Nantahala National Forest at and around the Coweeta Hydrologic Laboratory, Macon County, North Carolina, USA",

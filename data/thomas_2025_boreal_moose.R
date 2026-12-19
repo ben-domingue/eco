@@ -66,7 +66,7 @@ for (k in c("occ", "ms")) {
       "Multi-state detections of female moose (0 no female, 1 female without calf, 2 female with calf) per 15-day survey period at 89 camera sites in salvage-logged and unsalvaged burned boreal forest, with stand and landscape covariates and survey month; the any-moose table is thomas_2025_boreal_moose_occ.",
     responseType = ifelse(k == "occ", "detection", "state"),
     notes = ifelse(k == "occ", "Includes males and unsexed moose: 22 survey periods have a moose but no female.", "State 2 (female with calf) implies a detected female; males are not recorded in this table.")),
-    if (k == "ms") list(stateCodes = list(`0` = "no female moose detected", `1` = "female moose detected without a calf", `2` = "female moose with calf detected")) else list())
+    if (k == "ms") list(stateKind = "biological_state", stateCodes = list(`0` = "no female moose detected", `1` = "female moose detected without a calf", `2` = "female moose with calf detected")) else list())
   ds <- write_table(long, TABLE, dataset, taxa = taxa, script = SCRIPT)
   stage_dict_row(TABLE, description = dataset$abstract, url = "https://doi.org/10.5061/dryad.bk3j9kdpn",
     reference = "Thomas, J. P., Reid, M. L., Barclay, R. M. R., & Jung, T. S. (2025). Influence of reproductive status on occupancy of salvage-logged boreal forest by moose (Alces americanus). Ecology and Evolution, 15, e71302.",

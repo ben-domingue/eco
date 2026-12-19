@@ -113,7 +113,7 @@ dataset <- list(
   samplingProtocol = "Camera stations on trails in nine surveys of 24-61 stations each (one baited survey); daily camera function recorded per station; a day is an occasion, scored 1 if the species was photographed.",
   samplingProtocolCode = "camera_trap", occasionLength = "1 day",
   surveyEvidence = "effort_table",
-  responseType = "detection", unitKind = "site", closure = "closed", occasionKind = "time",
+  responseType = "detection", unitKind = "site", closure = "closed", periodKind = "session", occasionKind = "time",
   closureNote = "Closure is the user's assumption: surveys run 2-5 months; each station belongs to one survey.",
   taxonInclusion = "target",
   geographicCoverage = "Kibale National Park and Maramagambo Forest (Queen Elizabeth NP), western Uganda", temporalCoverage = "2010-10/2014-07",

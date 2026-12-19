@@ -20,6 +20,7 @@
   "effortColumn": "obs_trapping_days",
   "closure": "open",
   "closureNote": "occasion = biweekly bout within the growing season, indexed within the site-year by first collection date; period = calendar year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "47 NEON terrestrial sites in 20 domains, continental USA, Alaska, Hawaii and Puerto Rico; plot-centre coordinates as published by NEON (WGS 84) in __units; latitude 18.0 to 71.3, longitude -156.6 to -66.8",

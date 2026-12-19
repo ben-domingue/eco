@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = visit within a breeding season; period = calendar year; the protocol repeats counts within a season for N-mixture estimation",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Flanders, Belgium (INBO 1, 5 and 10 km UTM centroids, coarsened to 0.1-degree cell centres)",

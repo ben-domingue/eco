@@ -85,7 +85,7 @@ dataset <- list(
   samplingProtocolCode = "live_trap", surveyEvidence = "sample_table",
   responseType = "detection", unitKind = "individual",
   closure = "none", closureNote = "captures within a session are pooled to one record (obs_n_captures counts them); sessions are the primary periods",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "not recorded in the deposit",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "not recorded in the deposit",
   geographicCoverage = "Three sites on Grande Terre, Kerguelen Islands (French Southern and Antarctic Lands); site names and coordinates not deposited",
   temporalCoverage = "1994-10/2013-08",
   covariateNote = "cluster_id and unit_population: the deposit's population (site) 1, 2 or 3. unit_sex: NA for one cat recorded with both sexes. obs_body_condition: the deposited physical-condition index (PC, centred) at the cat's first capture in the session. __periods: session start and end dates, the population trapped, and that population's NDVI for the start year (NA after 2010, the last NDVI year deposited).",

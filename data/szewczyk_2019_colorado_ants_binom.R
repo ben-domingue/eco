@@ -212,7 +212,7 @@ emit <- function(TBL, lg, exact) {
     surveyTaxaNote = "The deposit gives one species list per region (San Juan 92; Front Range 74 as shipped; 64 on both); __survey_taxa lists each region's species at its trap pairs, and taxon_region in __taxa says which list a taxon is on.",
     effortColumn = "obs_trials", responseType = "binomial_count", unitKind = "site",
     closure = "none", closureNote = "no occasion column (binomial_count): one summer per site, collections collapsed by the authors, who treat site and trap-pair occupancy as closed over the 90-day season",
-    occasionKind = "none", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
     geographicCoverage = "Colorado, USA: San Juan Mountains (37.2-37.9 N, 107.9-109.1 W) and Front Range (40.0-40.5 N, 105.2-105.7 W)",
     temporalCoverage = "2010/2012",
     coordinatesCoarsened = if (exact) list(value = FALSE, method = sprintf("as published: site coordinates at 0.01 degree and elevations from Appendix 1 Table A1, repeated on each trap pair; %s omitted (in %s, coarsened)", fl, TABLE))

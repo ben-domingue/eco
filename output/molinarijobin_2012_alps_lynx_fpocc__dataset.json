@@ -19,6 +19,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (closed within a winter)",
+  "periodKind": "year_or_season",
+  "stateKind": "detection_class",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

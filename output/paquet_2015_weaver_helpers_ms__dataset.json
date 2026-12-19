@@ -28,6 +28,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one record per breeder per year; open between years (multi-event CMR)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Sociable weaver colonies in the Northern Cape, South Africa (see the paper); no coordinates deposited",

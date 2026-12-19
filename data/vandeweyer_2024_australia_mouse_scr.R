@@ -72,7 +72,7 @@ dataset <- list(
   surveyEvidenceNote = "No trap-night schedule or trap coordinates are deposited. A session's nights are taken as 1..the largest night with a capture (3-5), so a final night with no capture would be missing; every one of the grid's 64 traps is taken as set every night (the methods); trap positions are rebuilt from the two-digit detector numbers (1-8 x 1-8) as an 8 x 8 grid at 10 m spacing.",
   responseType = "detection", unitKind = "individual", closure = "closed",
   closureNote = "closed within a 3-5 night session, open between the four sessions of a grid (multi-session SCR)",
-  occasionKind = "time", taxonInclusion = "single", crs = "local: trap grid in metres rebuilt from detector numbers (origin at trap 11)",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single", crs = "local: trap grid in metres rebuilt from detector numbers (origin at trap 11)",
   geographicCoverage = "Grain paddocks near Mallala, South Australia (about 34.4 S, 138.5 E) and Parkes, New South Wales (about 33.1 S, 148.2 E), Australia",
   temporalCoverage = "2019-10/2021-02",
   coordinatesCoarsened = list(value = FALSE, method = "no geographic coordinates deposited; trap positions are local metres rebuilt from the grid layout"),

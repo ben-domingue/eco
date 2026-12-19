@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a breeding season, open between the four seasons (dynamic occupancy)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Western Treatment Plant, southern Victoria, Australia; no coordinates deposited",

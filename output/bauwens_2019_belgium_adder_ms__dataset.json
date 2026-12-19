@@ -23,6 +23,8 @@
     "2": "captured, breeding (B)"
   },
   "closure": "none",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "period = year; the MARK histories start in 2000 for every female.",

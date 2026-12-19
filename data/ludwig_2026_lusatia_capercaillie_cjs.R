@@ -74,7 +74,7 @@ dataset <- list(
   samplingProtocolCode = "feather_genotyping", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual",
   closure = "none", closureNote = "one encounter record per bird per year (genetic and telemetry detections pooled in the deposit)",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
   geographicCoverage = "Lower Lusatia (Niederlausitz), Brandenburg, Germany; no coordinates deposited",
   temporalCoverage = "2012/2024",
   covariateNote = "obs_release: 1 on the release-year row (y = 1 there is the release, not a monitoring detection). unit_origin: SE (wild-caught adult from Sweden) or btbf (reared by its translocated mother, 'born to be free'). unit_radio_track: 1 if the bird carried a GPS/radio transmitter (telemetry detections are near-certain while it worked). unit_death_date: confirmed death, NA otherwise.",

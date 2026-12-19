@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: three capture periods per seal year; breeder / nonbreeder state is fixed within a seal year and may change between years; nonbreeders are assumed unavailable in occasions 1-2)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "occasionCodes": {

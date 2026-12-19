@@ -166,7 +166,7 @@ dataset <- list(
   samplingProtocol = "Point count route: 20 points at least 200 m (forest) or 300 m (open) apart, 5 minutes per point, all birds seen or heard registered and identified to species (crossbills may be registered as Loxia), one count per route per year in April to July; y is the route total of individuals per species.",
   samplingProtocolCode = "point_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "none", closureNote = "period = calendar year (one count per route per year; no occasion); the 20 points per route are summed by the source, so there is no within-year replication",
-  occasionKind = "none", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
   taxaWithheld = c("Ciconia nigra", "Anser erythropus", "Aquila chrysaetos", "Clanga clanga", "Haliaeetus albicilla", "Circus macrourus",
                    "Circus pygargus", "Falco peregrinus", "Falco rusticolus", "Bubo bubo", "Dendrocopos leucotos"),
   geographicCoverage = "Sweden, all 21 counties, concentrated in the southern half (55.0-69.1 N, 11.0-24.2 E; route positions given as 25 x 25 km grid-square centres)",

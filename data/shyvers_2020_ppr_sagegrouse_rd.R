@@ -134,7 +134,7 @@ dataset <- list(
   responseType = "detection", unitKind = "individual",
   closure = "closed",
   closureNote = "occasion = sampling occasion within a winter season (robust design; the authors assume demographic and geographic closure within each winter). Occasions are rotating plot panels that may overlap in time; occasion 1 is the capture-feather sample of birds trapped before the winter and alive at its start. GMR-IDs are valid across both seasons.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Parachute-Piceance-Roan Greater Sage-Grouse population, Garfield and Rio Blanco counties, northwest Colorado, USA (no coordinates deposited)",
   temporalCoverage = "2012/2014",
   notShipped = list(group = "the MARK group column (1 for every bird)",

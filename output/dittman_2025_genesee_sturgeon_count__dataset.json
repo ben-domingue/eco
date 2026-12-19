@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "closureNote": "occasion = the site's netting dates within the year, which span spring to autumn in most years.",
   "taxonInclusion": "single",

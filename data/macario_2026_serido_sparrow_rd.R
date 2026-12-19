@@ -56,7 +56,7 @@ dataset <- list(
   samplingProtocolCode = "mist_net", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual", closure = "closed",
   closureNote = "Robust design: the population is assumed closed across the six occasions of a session and open between sessions.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Estacao Ecologica do Serido (ESEC Serido), Rio Grande do Norte, Brazil (12-ha plot; no coordinates deposited)",
   temporalCoverage = "2012-06/2015-07",
   notShipped = list(session_dates = "session dates are not in the deposit"),

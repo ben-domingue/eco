@@ -72,7 +72,7 @@ for (i in seq_len(nrow(sp))) {
     samplingProtocol = "Constant-effort mist netting at TMAPS stations; birds banded and recaptured; captures pooled to one annual occasion per year and station.",
     samplingProtocolCode = "mist_net", surveyEvidence = "deposited_matrix",
     responseType = "detection", unitKind = "individual", closure = "none", closureNote = "one annual occasion per year",
-    occasionKind = "none", taxonInclusion = "single",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = "Saipan, Northern Mariana Islands (six stations: BICA, KIFI, LATA, MTAP, OBYA, SATA; no coordinates deposited)",
     temporalCoverage = "2008/2018",
     notShipped = list(effort_interval = "ecov.csv (standardized effort) and int.csv (interval length): 7-row matrices with no station key for 6 stations",

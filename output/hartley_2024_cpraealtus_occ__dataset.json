@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (snow-free season; the paper fit single-season models per season)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Australian Alps bioregion, south-eastern Australia (New South Wales, Victoria, ACT); no coordinates deposited",

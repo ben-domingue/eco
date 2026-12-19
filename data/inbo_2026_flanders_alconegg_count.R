@@ -64,7 +64,7 @@ dataset <- list(
   samplingProtocol = "Egg counts of Phengaris alcon on its host plant Gentiana pneumonanthe in 10 x 10 m plots at the locations with the highest gentian density, once a year in August (Maes et al. 2019, Meetnetten.be butterfly protocol 2.0).",
   samplingProtocolCode = "egg_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = plot count within one August season; most location-years have one count",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_n_records",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_n_records",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 5 or 10 km UTM square centroids)",
   temporalCoverage = "2016/2025",
   coordinatesCoarsened = list(value = FALSE, method = "Generalised by the publisher (INBO, a government agency) to the centroid of a 5 or 10 km UTM square before publication; kept as published."),

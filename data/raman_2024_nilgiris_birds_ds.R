@@ -158,7 +158,7 @@ emit <- function(TABLE, lg, tx, un, exact) {
     samplingProtocol = "1,200 m line transects walked at a slow uniform pace in the first 3 h after sunrise (about 100-120 min); every bird seen or heard recorded with number and perpendicular distance in bands 0-5, 5-10, 10-15, 15-20, 20-30, 30-50, 50-100 m (wider with distance). Methods as in Raman (2001, PhD thesis, IISc) and Raman (2003).",
     samplingProtocolCode = "line_transect", surveyEvidence = "sample_table", effortColumn = "obs_duration_min",
     responseType = "multinomial_cell", distanceBreaks = BREAKS, distanceUnits = "m", transectType = "line",
-    unitKind = "site", closure = "closed", occasionKind = "cell", taxonInclusion = "recorded",
+    unitKind = "site", closure = "closed", periodKind = "session", occasionKind = "cell", taxonInclusion = "recorded",
     closureNote = "occasion (bands of one walk); period = repeat visit",
     geographicCoverage = paste0("Mudumalai Wildlife Sanctuary and Upper Nilgiris, Nilgiris district, Tamil Nadu, India (transect coordinates ", if (exact) "as published, 500 m uncertainty" else "coarsened to 0.1 degree", " in __units)"),
     temporalCoverage = "1995-11/1996-05",

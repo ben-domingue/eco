@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "three visits per point within one breeding season (May-July) are the occasions; years are periods",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Southern Maine, seacoast New Hampshire and Cape Cod, Massachusetts, USA (coordinates withheld by the source to protect private landowners and a state-endangered species)",

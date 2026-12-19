@@ -19,6 +19,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "Replicate transects are swum consecutively on one dive in most unit-months; a few unit-months combine transects from different days of the month (date shows which), and 457 transects are dated to the month only.",
+  "periodKind": "other",
+  "periodKindNote": "A calendar month used to index surveys revisited irregularly, mostly once a year; not a designed round shared across units.",
   "occasionKind": "spatial",
   "taxonInclusion": "target",
   "geographicCoverage": "Mediterranean Sea: Malta, Italy, Croatia, Spain, France, Greece, Tunisia, Cyprus (coordinates coarsened to 0.1 degree)",

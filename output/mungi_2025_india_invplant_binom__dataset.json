@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "occupancy is treated as closed within a cycle and open between the five cycles; the replicates of a cycle are collapsed into obs_trials",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "target",
   "geographicCoverage": "Forested tiger landscapes of India (25 km2 grid cells; no coordinates deposited)",

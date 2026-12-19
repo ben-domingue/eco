@@ -74,7 +74,7 @@ dataset <- list(
   samplingProtocolCode = "nest_box_check", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "none", closureNote = "one box check per census; censuses five to seven months apart",
-  occasionKind = "none", taxonInclusion = "target",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "target",
   geographicCoverage = "Diamond Hill, Bendigo Regional Park, Victoria, Australia (no coordinates deposited)",
   temporalCoverage = "2018-05/2023-10",
   coordinatesCoarsened = NA,

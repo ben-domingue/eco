@@ -66,7 +66,7 @@ dataset <- list(
   samplingProtocol = "Repeated on-the-ground bird surveys at fixed woodland sites, usually two repeats per site per survey year; each species recorded as detected or not on each repeat.",
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "closed within a survey year (repeats), open between years",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Temperate eucalypt woodland on farms (91 farm prefixes in the site codes), south-eastern Australia; no coordinates deposited",
   temporalCoverage = "2002/2020",
   notShipped = list(NoisyMinorDet = "noisy miner detected at the site that year: a summary of the same surveys' detections (the paper's predictor)",

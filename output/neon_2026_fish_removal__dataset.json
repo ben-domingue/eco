@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = removal pass within one reach-bout; passes are consecutive, almost all on one day (at most 3 days apart, asserted); period = bout (spring or fall, a few 'other'), indexed globally by first pass date",
+  "periodKind": "session",
   "occasionKind": "cell",
   "taxonInclusion": "recorded",
   "geographicCoverage": "23 NEON wadeable-stream sites in the continental USA, Alaska and Puerto Rico; reach-centre coordinates as published by NEON (WGS 84) in __units; latitude 18.1 to 68.7, longitude -149.2 to -66.8",

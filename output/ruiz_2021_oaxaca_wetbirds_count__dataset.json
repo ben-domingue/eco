@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one count per site per month; the community changes between months (migrants)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Coastal lagoon in Oaxaca, southwest Mexico (about 15.82 N, 96.58 W; no site coordinates deposited)",

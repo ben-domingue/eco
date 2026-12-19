@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: three capture methods per breeding season; a female alive and breeding is available to all three; nonbreeders are temporary emigrants from the colony)",
+  "periodKind": "year_or_season",
   "occasionKind": "method",
   "taxonInclusion": "single",
   "occasionCodes": {

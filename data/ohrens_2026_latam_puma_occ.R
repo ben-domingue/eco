@@ -62,7 +62,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table",
   responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "occasions are the active days of a station within a calendar year, which can span many months and more than one deployment; period = calendar year. The deposit does not give deployment boundaries.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Latin America and the southwestern USA: 19 countries from Sonora, Mexico and Big Bend, Texas to southern Patagonia, Chile",
   temporalCoverage = "2001-08/2023-07",
   coordinatesCoarsened = list(value = FALSE, method = "Puma concolor is IUCN LC; station coordinates kept as deposited"),

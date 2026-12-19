@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one encounter record per bird per year; open between years (CJS)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Saltmarsh breeding site in south-west Madagascar; no coordinates deposited",

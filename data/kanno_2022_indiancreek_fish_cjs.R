@@ -74,7 +74,7 @@ for (i in seq_len(nrow(spp))) {
     samplingProtocolCode = "electrofishing", surveyEvidence = "deposited_matrix",
     surveyEvidenceNote = "The deposited capture-history matrix has 15 occasion columns and every fish is surveyed at every occasion, including occasions before its first capture (y = 0).",
     responseType = "detection", unitKind = "individual",
-    closure = "none", closureNote = "open between periods (bimonthly occasions; survival and emigration between occasions, CJS)", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "open between periods (bimonthly occasions; survival and emigration between occasions, CJS)", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = "Indian Creek, Sumter National Forest, South Carolina, USA (a 740 m study reach); no coordinates deposited",
     temporalCoverage = "2015-11/2018-03",
     coordinatesCoarsened = NA,

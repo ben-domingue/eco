@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "open between years (Burnham live-dead model; one live occasion and one recovery interval per year)",
+  "periodKind": "year_or_season",
+  "stateKind": "encounter_type",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "stateCodes": {

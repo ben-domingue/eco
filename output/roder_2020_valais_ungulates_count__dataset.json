@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a winter (two visits), open between the four winters",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Western Swiss Alps (canton of Valais and surroundings), Switzerland; no coordinates deposited",

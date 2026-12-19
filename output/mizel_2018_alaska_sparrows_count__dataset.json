@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "temporary emigration between visits is the paper's subject (TPP / TEDS models); one breeding season",
+  "effortColumn": "obs_effort",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Alaska, USA (see the paper); no coordinates deposited",

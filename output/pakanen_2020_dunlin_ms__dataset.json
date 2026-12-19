@@ -24,6 +24,8 @@
   },
   "closure": "none",
   "closureNote": "one encounter per breeding season; open between years (CJS / multi-state)",
+  "periodKind": "year_or_season",
+  "stateKind": "mark_status",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "surveyEvidence": "deposited_matrix",

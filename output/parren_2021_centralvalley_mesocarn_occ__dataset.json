@@ -19,11 +19,15 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "up to 27 consecutive days per site; the authors fit single-season and two-species occupancy models",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Central Valley ecoregion, California, USA (latitude only deposited, 35.3 to 40.2 N)",
   "temporalCoverage": "2016-03-23/2017-06-28",
-  "coordinatesCoarsened": null,
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; no E7 trigger"
+  },
   "covariateNote": "unit_lat is the only coordinate deposited (no longitude). unit_hd: human disturbance 1-10 within 1 km; unit_trees: proportion tree cover (incl. orchards) within 1 km; unit_water_at_deploy: water at the site at deployment (1/0); unit_d_water_km: distance to water.",
   "notShipped": {
     "standardised": "standardised covariates and year interactions in the detection-history files (derivable)",

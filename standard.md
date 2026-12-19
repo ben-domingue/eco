@@ -86,6 +86,23 @@ series covers every survey the total does, only the per-visit table ships.
 | `detection_event` | 1 | — | One row per detection with `obs_*` (distance, classifier score) plus one `y = 0` row per survey with no detections. Experimental (E9). |
 | `binomial_count` | number of occasions with a detection, integer 0 to `obs_trials` | — | The source collapsed the occasions: only the count of occasions with a detection and the number surveyed (`obs_trials`, required on every row, integer ≥ 1) are deposited. No `occasion` column; a row is one `(unit, taxon [, trap] [, period])`. Supports constant-`p` models only; a time-varying detection model needs the history, which does not exist. `effortColumn = "obs_trials"`. *Added by ruling #34 (2026-11-01).* |
 
+**Ruling (`stateKind`, 2026-12-19, #234).** Every `state` table declares `stateKind` in
+`__dataset.json`: what the non-zero codes of `y` distinguish. It is one value, or a list of two
+distinct values for codes that cross two kinds (as `occasionKind` does for occasions). It is not
+used for `ordinal`: an ordinal index is already its own response type.
+
+| `stateKind` | The codes distinguish |
+|---|---|
+| `biological_state` | a condition or use of the animal or site that can change: stage, breeding status, disease, pair or breeding status of a territory, diel use of a site. A code for "detected, state not determined" is allowed |
+| `location` | where the individual was encountered |
+| `mark_status` | which marks the animal carried |
+| `encounter_type` | how it was encountered: alive or recovered dead |
+| `identity_code` | which partial identity was recorded |
+| `detection_class` | the certainty of the detection |
+
+There is no `other` and no `unknown`: a `state` table whose codes fit none of these is a ruling.
+`detection_class` is not `detectionCertainty` (E10, a second, certain method carried in the table).
+
 **Partial identity.** Where some individuals are identified from one side only (one
 flank in camera traps, one side of the dorsal fin in photo-ID), so that a left-only and
 a right-only record may be the same animal, every unit carries `unit_identity` with one
@@ -447,6 +464,24 @@ Anything further goes in `closureNote`. `occasionKind` MUST be one of:
 | `cell` | the cells of a multinomial design (removal intervals, distance bins, observer cells; E9) |
 | `none` | there is no `occasion` column |
 
+**Ruling (`periodKind`, 2026-12-19, #234).** Every table with a `period` column declares
+`periodKind` in `__dataset.json`: what one step of `period` is. One value, no crossings.
+
+| `periodKind` | A period is |
+|---|---|
+| `year_or_season` | a year, or a biological season (a breeding season, a winter), with at most one period per year or per such season. A sampling bout that is merely named after a calendar season is not one |
+| `session` | a dated survey or trapping round, several per year or irregular, whether it holds one occasion or several |
+| `visit` | a repeat visit within one season across which the source treats the state as constant. Decided by that condition, never by the source's word ("round", "visit") |
+| `other` | none of the above; `periodKindNote` is then required and says what it is |
+
+Sub-annual biological seasons are `year_or_season`; bouts named after a season are
+`session`, and neither takes precedence over the other by name. `session` is defined by
+dating, not closure, so a single search day of an open model with no `occasion` column is a
+`session`. A period index kept per grid rather than as a time shared across units is a
+`session`. A calendar day or month used to group records, not a designed round, is `other`.
+Whether units recur across periods is not part of `periodKind`. There is no `unknown`: a
+builder who cannot say what a period is has not finished reading the source.
+
 `occasion` is ordered in time when `occasionKind = time`; for the others its order is
 the source's. When each occasion is a crossing of two kinds (a method × a replicate,
 a visit × a method), `occasionKind` is the list of both, outer first
@@ -595,6 +630,8 @@ Every core table has a `__dataset.json`. Required fields: `title`, `creator`,
 `samplingProtocol`, `samplingProtocolCode`, `responseType` (E2), `unitKind` (`site` |
 `individual`), `closure`, `surveyEvidence` (E4), `temporalCoverage`,
 `geographicCoverage`, `occasionKind` (E8), `taxonInclusion`. Conditional: `stateCodes` (for `state` and `ordinal`),
+`stateKind` (for `state` only, E2), `periodKind` (exactly when there is a `period` column, E8),
+`periodKindNote` (exactly when `periodKind = other`),
 `multinomialType` or `distanceBreaks` (for `multinomial_cell`), `effortColumn =
 "obs_trials"` (for `binomial_count`),
 `coordinatesCoarsened` (when coordinates exist; `null`, or an object
@@ -614,7 +651,7 @@ pipeline adds `summary`, `sampleFloor`, `columns`, `standardVersion`, `script`,
 `buildDate`, and in the metadata table `components`: the other core tables built from
 the same deposit, and `partition_of` and `partition_by` from the two fields above.
 
-`closure` and `occasionKind` take the values in E8. `taxonInclusion` says which taxa are
+`closure`, `occasionKind` and `periodKind` take the values in E8, `stateKind` those in E2. `taxonInclusion` says which taxa are
 in the table:
 
 | `taxonInclusion` | The taxa are |
@@ -788,4 +825,14 @@ shipped and why. Facts about the source are assertions, not comments.
   `__survey_taxa`, markers and PCR replicates as occasions or `obs_` columns.
 - **v1.1-draft, independent-sessions ruling (2026-11-14, #204).** E4.4: whether sessions are linked follows the authors. Sessions the source treats as independent replicate populations give units scoped to the session even with global ids, the global id kept as a `unit_` column; sessions treated as repeated surveys of one population keep the individual across sessions. First table: `howe_2022_ontario_bear_scr`.
 - **v1.1-draft, partitions ruling (2026-11-15, Ben, #72).** E4: an exception to ruling #31 for size. A table that would be over 1 GB as CSV ships split by a regional stratum the source codes for every unit, one complete table per region with its own recorded-taxon pool, each declaring `partitionOf` and `partitionBy` (E10, checked by the validator); the whole table is not also shipped; E7 applies per regional table; zeros outside a region's pool may be added on reassembly (`eco_stack()`) only where every regional table is `taxonInclusion = recorded` with no `__survey_taxa`. First case: the national Breeding Bird Survey table, replaced by 37 tables by Bird Conservation Region (`ziolkowski_2026_bbs_bcr<N>_count`) and withdrawn.
+- **v1.1-draft, `periodKind` and `stateKind` (2026-12-19, Ben, #234).** E8: `periodKind`
+  (`year_or_season`, `session`, `visit`, `other` with a required `periodKindNote`) says what one
+  step of `period` is, required exactly when the table has a `period` column. E2: `stateKind`
+  (`biological_state`, `location`, `mark_status`, `encounter_type`, `identity_code`,
+  `detection_class`; a list of two for a crossing) says what a `state` table's codes
+  distinguish, required exactly when `responseType = state`. Both are conditional fields in E10
+  and checked by the validator. The published tables were backfilled in their scripts and
+  `__dataset.json` from a hand pass and stated rules (`notes/decisions/234_kinds_backfill.csv`),
+  without rebuilding the cores, so their `standardVersion` and `buildDate` keep the build's
+  values.
 - **v0.3.1 (2026-11-01)** and earlier: see `standard_draft.md`.

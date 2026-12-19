@@ -21,6 +21,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one count per species-year (days seen of days walked, March-November walks)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Lincoln Park, Chicago, Illinois, USA; no coordinates",

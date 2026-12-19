@@ -243,7 +243,7 @@ emit <- function(TABLE, total, exact) {
       else "This table carries the detection histories: the number of territories found occupied at each visit, for N-mixture and occupancy models. A species is counted at a visit only when the visit falls after its species-specific date limit, and per-visit values are missing where the maps were not digitised (mostly before 2013); __survey_taxa lists the species counted at each visit."),
     samplingProtocol = PROTO, samplingProtocolCode = "territory_survey",
     responseType = "count", unitKind = "site",
-    closure = if (total) "none" else "closed", occasionKind = if (total) "none" else "time",
+    closure = if (total) "none" else "closed", periodKind = "year_or_season", occasionKind = if (total) "none" else "time",
     closureNote = if (total) "one season total per square-year; territories may change between years"
                   else "visits within one breeding season (4-6 weeks at a square), assumed closed; territories may change between years (period)",
     taxonInclusion = "recorded",

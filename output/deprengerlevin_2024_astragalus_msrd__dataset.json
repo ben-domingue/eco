@@ -23,6 +23,8 @@
   "surveyEvidenceNote": "2013 records every tagged plant at every plot visit (deposited zeros, y_raw = 0); 2014 and 2015 record only plants found. A plot was visited at an encounter iff any of its plants has a row then, and every plant tagged in the plot in 2013-2015 is a row at every visit of its plot in all three years, 0 where the plant has no row (y_raw empty). This is the authors' own layout (tidyr::complete with fill 0 and their plotssurveyed table, Zenodo code). Rows before a plant's first detection are kept (E4.4, unknown age), except for the 268 plants first found with cotyledons in 2014 or 2015 (seedlings), which have no rows in earlier years.",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: closed within a growing season, open between years); the plant's flowering state changes within a season (the authors assign a season-level stratum, R if ever reproductive)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

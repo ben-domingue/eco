@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "five consecutive nights within a sampling; period = the grid's first or second sampling",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "crs": "EPSG:32655",

@@ -69,7 +69,7 @@ dataset <- list(
   samplingProtocolCode = "live_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site", closure = "closed",
   closureNote = "Occupancy is assumed closed over the trap nights of a site-year. The deposit has no site identifier, so each row (site-year) is its own unit: units are valid only within their year and a site trapped in two years appears as two unlinked units.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Western Virginia, USA (no site coordinates deposited)",
   temporalCoverage = "2009/2011",
   covariateNote = "unit_elevation_m: site elevation (m). unit_isolation_km: distance to the nearest occupied rock outcrop (km), computed by the authors from observed occupancy of other outcrops. unit_oak_hickory, unit_mixed_forest: forest type present at the site (0/1).",

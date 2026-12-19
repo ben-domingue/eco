@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one row per location x month (period); the spatial replicates within the visit (sampling sites) are collapsed by the source into obs_trials. Months are periods, across which occupancy may change.",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "target",
   "geographicCoverage": "Five lakes and five streams with historical yellow-legged frog presence, Sierra Nevada, California, USA (locations given only as letters; no coordinates deposited)",

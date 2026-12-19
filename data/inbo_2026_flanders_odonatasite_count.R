@@ -95,7 +95,7 @@ dataset <- list(
   samplingProtocol = "Population count of adults at a fen, bog or pool in good dragonfly weather during the flight period, counting all adults of the target species at the site (De Knijf et al. 2019); several counts in a counting year.",
   samplingProtocolCode = "area_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = count within one flight season; populations may change between years (period)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   surveyTaxaNote = "Each site is monitored for its own project's target species only; __survey_taxa gives the taxon per unit, unit_project the project.",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 5 km or 10 km UTM square centroids)",
   temporalCoverage = sprintf("%d/%d", min(e$year), max(e$year)),

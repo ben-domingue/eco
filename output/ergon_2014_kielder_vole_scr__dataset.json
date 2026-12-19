@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (robust design: closed within a primary session, open between)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "obs_removed",

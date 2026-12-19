@@ -60,7 +60,7 @@ dataset <- list(
   samplingProtocol = "Mobile PIT-tag surveys: a rod-mounted antenna swept along the creek with a GNSS receiver; each tag's earliest detection on a survey day is kept with its position snapped to the stream line.",
   samplingProtocolCode = "pit_resight", surveyEvidence = "inferred",
   surveyEvidenceNote = "The survey days are the 11 days with any detection (the flow file lists 10 of them); a survey on which no fish was detected would be absent.",
-  responseType = "detection", unitKind = "individual", closure = "none", occasionKind = "none", taxonInclusion = "single",
+  responseType = "detection", unitKind = "individual", closure = "none", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = list(description = "Big Hunting Creek, Catoctin Mountain Park, Frederick County, Maryland, USA",
                             boundingBox = list(west = -77.5, east = -77.41, south = 39.61, north = 39.68)),
   temporalCoverage = "2022-09/2023-09",

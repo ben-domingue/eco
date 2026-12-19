@@ -42,7 +42,7 @@ dataset <- list(
   samplingProtocol = "Annual hand-capture surveys of hellbenders (searching under rocks in the river), individuals marked and recaptured; one encounter occasion per year.",
   samplingProtocolCode = "hand_capture", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual", closure = "none", closureNote = "one annual occasion per year",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Hiwassee River, southeastern USA (no locations deposited)", temporalCoverage = "2004/2008",
   notShipped = list(locations = "no capture locations, sizes or sexes are deposited"),
   notes = "The deposit is a bare MARK history file; the search method is not described in it (hand capture under cover is the standard hellbender method, assumed for the protocol code).")

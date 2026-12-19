@@ -195,7 +195,7 @@ dataset <- list(
   samplingProtocol = "Boat-based strip transects along permanent focal zones in the Eastern Gulf of Shark Bay, run at low speed in good conditions by two to six observers; every unique animal of the target taxa seen inside a taxon-specific sighting band was counted (band widths: dugong 0.2 km, dolphin 0.4 km, cormorant and turtle 0.06 km, sea snake 0.01 km); zones were run one to twelve times per monthly field period.",
   samplingProtocolCode = "line_transect", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   effortColumn = "obs_transect_km",
-  closure = "closed", occasionKind = "time", taxonInclusion = "target",
+  closure = "closed", periodKind = "session", occasionKind = "time", taxonInclusion = "target",
   closureNote = "occasion within period: the runs of one focal zone within a calendar month; mobile megafauna move between zones, so closure is approximate; open between months",
   surveyTaxaNote = "The source's run flags say which taxa a run counted: dugong, sea snakes and cormorants on every usable run; green and loggerhead turtles only where use.for.turts = yes; dolphins only where use.for.dol = yes (not reliably counted 2002-2007). __survey_taxa lists the taxa per run.",
   temporalCoverage = sprintf("%s/%s", min(u$date), max(u$date)),

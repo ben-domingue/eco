@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a survey year (repeats), open between years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Temperate eucalypt woodland on farms (91 farm prefixes in the site codes), south-eastern Australia; no coordinates deposited",

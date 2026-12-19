@@ -71,7 +71,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "multinomial_cell", multinomialType = "removal", unitKind = "site", closure = "closed",
   closureNote = "occasion (removal intervals within one 15-minute count); between the three surveys of the season the paper assumes a closed population (repeated-count N-mixture), gmultmix allows temporary emigration",
-  occasionKind = "cell", taxonInclusion = "single",
+  periodKind = "visit", occasionKind = "cell", taxonInclusion = "single",
   geographicCoverage = "Beaver meadows, western Massachusetts, USA (no coordinates in the package files)",
   temporalCoverage = "2005",
   coordinatesCoarsened = NA,

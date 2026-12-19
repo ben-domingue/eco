@@ -96,7 +96,7 @@ dataset <- list(
   samplingProtocol = "Ten 25 x 25 cm quadrats placed haphazardly at mid shore on each of two 30 m sites per location; every Patella candei counted in situ (Faria & Martins 2026, EML).",
   samplingProtocolCode = "quadrat_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "The quadrats of a site-campaign are spatial replicates counted on one low-tide visit; quadrats are placed afresh at each campaign.",
-  occasionKind = "spatial", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "spatial", taxonInclusion = "single",
   geographicCoverage = "São Miguel, Azores, Portugal: Cruzeiro, Fenais (partial MPA), Maia, Caloura (full MPA); one point per location, 50 m uncertainty",
   temporalCoverage = "2006-05/2008-09",
   coordinatesCoarsened = list(value = FALSE, method = "One point per location as published (50 m); the two sites of a location share it; no flagged taxon."),

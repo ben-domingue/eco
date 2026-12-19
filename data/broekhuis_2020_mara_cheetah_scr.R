@@ -137,7 +137,7 @@ dataset <- list(
   samplingProtocolCode = "search_encounter", surveyEvidence = "effort_table", effortColumn = "obs_log_km",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "period (population assumed closed within a 90-day session; identities not linked across sessions)",
-  occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
   temporalCoverage = "2015-02/2018-10",
   geographicCoverage = sprintf("Maasai Mara National Reserve and adjacent conservancies, Kenya; search-pixel centroid %.2f, %.2f (0.1 degree cell centre)", ctr_c$lat, ctr_c$lon),
   crs = "local metres centred on the pixel centroid (source: WGS 84 / UTM zone 36S)",

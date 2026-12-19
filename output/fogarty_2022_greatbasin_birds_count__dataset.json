@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a breeding season (three visits), open between years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Central Great Basin (Shoshone, Toiyabe, Toquima and Monitor ranges), Nevada, USA; no coordinates deposited",

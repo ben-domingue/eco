@@ -137,7 +137,7 @@ dataset <- list(
   samplingProtocolCode = "acoustic", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "Every species x season file holds all 50 sites x 5 nights with no missing night, and the paper states 5 nightly occasions at each of the 50 sites in every season. The 10 species x seasons with no file are the cells of the paper's Table 1 with no detection (asserted); one monitor surveys all species, so they are y = 0 at every survey.",
   responseType = "detection", unitKind = "site", closure = "closed",
-  closureNote = "closed within a season (five consecutive nights), open between seasons", occasionKind = "time",
+  closureNote = "closed within a season (five consecutive nights), open between seasons", periodKind = "session", occasionKind = "time",
   taxonInclusion = "recorded",
   geographicCoverage = "Phoenix metropolitan area, Maricopa County, Arizona, USA, below 550 m (no site coordinates deposited)",
   temporalCoverage = "2019-01/2019-11",

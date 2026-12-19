@@ -99,7 +99,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table", effortColumn = "obs_effort_days",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "sessions within one season; each season is a separate set of stations",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Southern Carpathians (Fagaras mountains area), Romania; station coordinates as published",
   temporalCoverage = "2018-12/2020-01",
   coordinatesCoarsened = list(value = FALSE, method = "station coordinates as deposited (decimal degrees, 6 decimals); all three species IUCN Least Concern and none flagged by the source"),

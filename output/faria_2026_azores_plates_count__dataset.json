@@ -18,6 +18,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "The plates of a location-month are spatial replicates exposed over the same interval and retrieved together; the recruit supply changes between months.",
+  "periodKind": "other",
+  "periodKindNote": "A monthly settlement-plate exposure window, not a survey round.",
   "occasionKind": "spatial",
   "taxonInclusion": "target",
   "geographicCoverage": "São Miguel, Azores, Portugal: Caloura, Cruzeiro (Lagoa), Forno da Cal (Ponta Delgada), Ribeira das Taínhas; one point per location, 50 m uncertainty",

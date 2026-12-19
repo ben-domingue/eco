@@ -35,6 +35,8 @@ test_that("eco_filter() matches design attributes exactly (#234)", {
       has_trap = c(FALSE, FALSE, FALSE, TRUE), has_distance_bins = FALSE,
       is_edna = c(FALSE, TRUE, FALSE, FALSE), has_obs_covariates = c(TRUE, FALSE, TRUE, FALSE),
       detection_certainty = FALSE, effort_column = c("", "obs_trials", NA, ""),
+      period_kind = c("", "session", "year_or_season", "visit"),
+      state_kind = c("", "", "biological_state+location", ""),
       stringsAsFactors = FALSE),
     eco_tags = function() data.frame(table = c("a", "b", "c", "d"), model_family = "x", stringsAsFactors = FALSE),
     eco_biblio = function() data.frame(table = c("a", "b", "c", "d"), spdx = "CC0-1.0", stringsAsFactors = FALSE))
@@ -49,6 +51,9 @@ test_that("eco_filter() matches design attributes exactly (#234)", {
   expect_equal(eco_filter(effort_declared = TRUE)$table, "b")
   expect_equal(eco_filter(effort_declared = FALSE)$table, c("a", "c", "d"))  # NA is not declared
   expect_equal(eco_filter(has_obs_covariates = TRUE, unit_kind = "individual")$table, "c")
+  expect_equal(eco_filter(period_kind = "session")$table, "b")
+  expect_equal(eco_filter(period_kind = c("visit", "year_or_season"))$table, c("c", "d"))
+  expect_equal(eco_filter(state_kind = "location")$table, "c")               # a crossing matches its parts
 })
 
 test_that("eco_filter() says so when eco_meta predates the design attributes", {

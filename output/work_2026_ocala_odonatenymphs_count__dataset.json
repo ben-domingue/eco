@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "none assumed: two visits two to three months apart within a summer; nymph cohorts grow and emerge between visits, so counts are not replicate counts of a closed population",

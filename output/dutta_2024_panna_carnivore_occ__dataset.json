@@ -20,6 +20,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "closureNote": "Closed within a season; a unit is a station in one season, because the deposit numbers stations separately per season.",
   "taxonInclusion": "target",

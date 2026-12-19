@@ -75,7 +75,7 @@ dataset <- list(
   samplingProtocol = "Visual encounter surveys along the stream and through the meadow on 3-14 days each summer (June-September) in primary periods of 3-4 consecutive days; frogs > 40 mm SUL captured by hand or dip net, PIT-tagged, measured, sexed and released.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "sample_table", responseType = "detection", unitKind = "individual",
   closure = "open", closureNote = "occasion = survey day within a summer; days fall in several primary periods of 3-4 consecutive days, so the season is not closed (the source fits an open model)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = list(description = "Summit Meadow, Yosemite National Park, California, USA"),
   temporalCoverage = "2003/2022",
   notes = "Rows run from the study's first survey to its last for every frog (wild-caught; E4.4). Nine PIT codes in the individual file, mangled to E-notation, are matched back to the capture file's codes.",

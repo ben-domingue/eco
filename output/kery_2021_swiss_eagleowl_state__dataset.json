@@ -20,6 +20,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (closed within a year)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

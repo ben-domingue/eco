@@ -64,7 +64,7 @@ dataset <- list(
   abstract = "Point counts of riparian birds on three visits per year at points in 23 canyons of the Shoshone Mountains and Toiyabe, Toquima and Monitor ranges, central Great Basin, Nevada, in 15 years between 2001 and 2018, with canyon woody and meadow riparian area and woody-riparian fragmentation (standardized).",
   samplingProtocol = "Repeated point counts along canyon bottoms (up to 21 points per canyon), three visits per breeding season; all individuals of each species counted.",
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix", responseType = "count",
-  unitKind = "site", closure = "closed", closureNote = "closed within a breeding season (three visits), open between years", occasionKind = "time",
+  unitKind = "site", closure = "closed", closureNote = "closed within a breeding season (three visits), open between years", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "recorded", geographicCoverage = "Central Great Basin (Shoshone, Toiyabe, Toquima and Monitor ranges), Nevada, USA; no coordinates deposited",
   temporalCoverage = "2001/2018",
   notShipped = list(BTAH = "species code BTAH, not a Pyle & DeSante alpha code and not defined in the deposit", squares = "Cov4-Cov6, squares of Cov1-Cov3 (asserted)",

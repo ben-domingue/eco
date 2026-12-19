@@ -66,7 +66,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "sample_table", responseType = "state",
   stateCodes = list(`0` = "no murrelet recorded (N)", `1` = "presence only (P)", `2` = "occupied behaviour: landing (3), calling from a stationary position (4), below-canopy flight in habitat (5A) or circling above the stand (6A)"),
   unitKind = "site", closure = "closed", closureNote = "repeat dawn surveys of a station within one breeding season (May to August); a site was sampled in one year only",
-  occasionKind = "time", taxonInclusion = "single",
+  stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = list(description = "Oregon Coast Range near Newport, central Oregon coast, USA",
                             boundingBox = list(west = -125.3320, east = -123.0469, south = 42.3261, north = 45.6448)),
   temporalCoverage = "2018-05/2022-08",

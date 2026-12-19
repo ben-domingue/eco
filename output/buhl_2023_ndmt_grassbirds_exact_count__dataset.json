@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "closureNote": "occasion = (round - 1) x 3 + day: replicate days within a round are closed by design; rounds span late May to mid-July.",

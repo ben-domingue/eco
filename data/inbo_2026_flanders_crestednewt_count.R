@@ -80,7 +80,7 @@ dataset <- list(
   samplingProtocol = "Amphibian fykes (small funnel traps) set in a pond and emptied the next day, during the newts' aquatic phase (March to June), several visits per counting year; adults of the target counted by sex (Meetnetten.be amphibian protocol).",
   samplingProtocolCode = "funnel_trap", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = visit within one breeding season (March to June); populations may change between years (period)",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_n_fykes",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_n_fykes",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 5 km UTM square centroids)",
   temporalCoverage = sprintf("%d/%d", min(vis$year), max(vis$year)),
   coordinatesCoarsened = list(value = FALSE, method = "Generalised by the publisher (INBO, a government agency) to the centroid of a 5 km UTM square before publication; kept as published."),

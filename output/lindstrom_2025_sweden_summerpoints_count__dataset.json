@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "period = calendar year (one count per route per year; no occasion); the 20 points per route are summed by the source, so there is no within-year replication",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "taxaWithheld": ["Ciconia nigra", "Anser erythropus", "Aquila chrysaetos", "Clanga clanga", "Haliaeetus albicilla", "Circus macrourus", "Circus pygargus", "Falco peregrinus", "Falco rusticolus", "Bubo bubo", "Dendrocopos leucotos"],

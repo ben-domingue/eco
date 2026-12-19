@@ -128,7 +128,7 @@ dataset <- list(
   samplingProtocol = "Continuous recording by moored C-POD or F-POD click loggers; clicks classified as narrow-band high-frequency porpoise click trains by the KERNO classifier (cpod.exe), summarised per hour as detection-positive minutes and minutes recorded.",
   samplingProtocolCode = "acoustic", surveyEvidence = "sample_table", responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "period = calendar month, occasion = hour of the month (UTC); porpoise presence at a station changes within hours, so occupancy within a month is use, not a closed state. date and obs_hour_utc allow any regrouping (day, week, season).",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_recorded_min",
+  periodKind = "other", periodKindNote = "Calendar month used to group continuous hourly C-POD/F-POD recordings; not a designed survey round.", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_recorded_min",
   geographicCoverage = "Belgian part of the North Sea (51.2-51.8 N, 2.4-3.1 E)",
   temporalCoverage = sprintf("%d-%02d/%d-%02d", min(x$yr), x[yr == min(yr), min(mo)], max(x$yr), x[yr == max(yr), max(mo)]),
   coordinatesCoarsened = list(value = FALSE, method = "Phocoena phocoena is Least Concern (IUCN); offshore mooring positions kept as published (4 decimals)."),

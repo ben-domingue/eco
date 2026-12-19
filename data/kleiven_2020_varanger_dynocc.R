@@ -56,7 +56,7 @@ dataset <- list(
   samplingProtocol = "Camera traps inside small-mammal tunnels (Soininen et al. 2015 design), 6 cameras per block in 8 blocks; daily detection/non-detection of each functional group; seasons of 304 days.",
   samplingProtocolCode = "camera_trap", occasionLength = "1 day", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site", closure = "closed", closureNote = "occasion (within a 304-day season, as the source model assumes)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Varanger Peninsula, Troms og Finnmark, Norway (no coordinates deposited)",
   temporalCoverage = "2015-09/2020-06 (seven seasons; day-to-date mapping not in the deposit)",
   coordinatesCoarsened = NA,

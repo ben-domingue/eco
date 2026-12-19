@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one capture occasion per session; state may change between sessions)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "4 individuals; encoded as obs_removed = 1 on the last row, no later rows",

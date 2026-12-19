@@ -107,7 +107,7 @@ dataset <- list(
                     `2` = "physical recapture or distant resighting of a bird with a leg ring and a neck collar (also the marking of a collared bird)",
                     `3` = "recovery of a dead bird hunted in the interval before the occasion (ends the history; obs_removed = 1)"),
   closure = "none", closureNote = "one yearly occasion per period; recaptures, resightings and recoveries within a year pooled by the authors",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "year_or_season", stateKind = c("mark_status", "encounter_type"), occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Greater snow goose population of eastern North America (harvested in Canada and the USA); the marking location is not stated in the deposit; no coordinates",
   temporalCoverage = "1990/2019",
   covariateNote = "unit_mark_group: marker at marking (leg_ring or collar), from the first code; a collared bird can later lose the collar (code 2 then 1). obs_marking: 1 on the marking row. obs_removed: 1 on a dead-recovery row.",

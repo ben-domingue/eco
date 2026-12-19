@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one box check per census; censuses five to seven months apart",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "target",
   "geographicCoverage": "Diamond Hill, Bendigo Regional Park, Victoria, Australia (no coordinates deposited)",

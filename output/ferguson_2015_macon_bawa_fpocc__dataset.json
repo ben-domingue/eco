@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (three visits within one breeding season per site; sites sampled in 2010 or 2011, never both)",
+  "stateKind": "detection_class",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

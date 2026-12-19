@@ -25,6 +25,8 @@
   },
   "closure": "closed",
   "closureNote": "robust design: closure assumed within a breeding season, open between seasons; several field dates share one occasion at some site-years",
+  "periodKind": "year_or_season",
+  "stateKind": "location",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Bridger-Teton National Forest, western Wyoming, USA: Buck and Chall creeks (Wyoming Range, burned 2018) and Lower and Upper Gypsum creeks (Wind River Range, unburned); no coordinates deposited",

@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one state per breeding season; survival and state transitions between seasons)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

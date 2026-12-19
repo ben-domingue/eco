@@ -121,7 +121,7 @@ dataset <- list(
   samplingProtocolCode = "electrofishing", surveyEvidence = "sample_table",
   responseType = "count", unitKind = "site",
   closure = "none", closureNote = "one survey per site per year; period = year",
-  occasionKind = "none", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
   geographicCoverage = "Upper Gila River basin, Grant and Catron Counties, New Mexico, USA (no coordinates in the deposit)",
   temporalCoverage = "2008-10/2017-10",
   covariateNote = "obs_length_m, obs_width_m, obs_area_m2: reach length sampled, mean wetted width and area (area file; NA for four 2014 site-years absent from it). obs_n_passes: 1 or 2. obs_gear: gears recorded in the site-year's catch rows. date: the first day of the site-year's sampling; obs_n_days: days it spanned (1-2).",

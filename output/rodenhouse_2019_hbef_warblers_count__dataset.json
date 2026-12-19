@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (the three counts of a year)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Hubbard Brook Experimental Forest, New Hampshire, USA (43.9 N, 71.7 W); point coordinates as unit_decimalLatitude/Longitude (WGS84; 2 points without)",

@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "Each sampling day is a period (CJS over days). The other season is a separate table with unlinked individuals.",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "High mountains of the Colombian Central and Occidental Cordillera, Andes (no site or coordinates deposited)",

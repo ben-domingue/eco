@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (visits within a season); state may change between seasons (period)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "itemCovariates": "19 functional traits in the taxa side table (body mass; diet, foraging stratum and foraging behaviour as 0/1)",

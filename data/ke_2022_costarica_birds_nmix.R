@@ -172,7 +172,7 @@ emit <- function(name, lg, tx, un, exact) {
     samplingProtocolCode = "point_count", surveyEvidence = "sample_table",
     surveyEvidenceNote = "visit-data.csv lists every visit (1,122); a survey is a row of it. 21 visits have no detections and are all-zero surveys.",
     responseType = "count", unitKind = "site",
-    closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+    closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     closureNote = "occasion = repeat visit within a breeding season (May to July); period = year",
     geographicCoverage = paste0("Northwest Costa Rica (Guanacaste), latitude 9.9 to 10.5, longitude -85.6 to -85.1; 25 landscapes (cluster_id); point coordinates ",
                                 if (exact) "as deposited" else "coarsened to 0.1-degree cells"),

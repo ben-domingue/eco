@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasions are the active camera-days of one late-winter season (up to 54 alpine, 37 Arctic); the authors treat occupancy as constant within a station-year. occasion k is the k-th active day, so the same k is a different calendar day at different stations; date gives the day.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Alpine tundra (four regions, station prefixes bfj, bsl, dfj, ksf) and Arctic tundra (Varanger, prefixes gsn, ifj, kom, nky, nyb, stj), Norway (no coordinates deposited)",

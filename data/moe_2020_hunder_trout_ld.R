@@ -153,7 +153,7 @@ dataset <- list(
   samplingProtocolCode = "tag_recovery", surveyEvidence = "inferred",
   surveyEvidenceNote = "No effort table is deposited. The trap is operated in every spawning run (data paper) and the deposit has live trap captures in every year 1966-2016, so every period is a live occasion; tag recovery from the fishery is continuous, so every interval is a recovery interval. Fishing effort, and so recovery probability, is not recorded and varies over the 51 years.",
   responseType = "state", unitKind = "individual",
-  closure = "none", closureNote = "open between periods (Burnham live-dead model: one live-capture occasion per spawning run and one dead-recovery interval after it; no closure assumed within a period)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "open between periods (Burnham live-dead model: one live-capture occasion per spawning run and one dead-recovery interval after it; no closure assumed within a period)", periodKind = "year_or_season", stateKind = "encounter_type", occasionKind = "none", taxonInclusion = "single",
   stateCodes = list(`0` = "not encountered in period t (live 0, dead 0)", `1` = "captured alive in the river trap in calendar year t (live 1, dead 0)",
                     `2` = "recovered dead between 1 July of t and 30 June of t+1 (live 0, dead 1)", `3` = "captured alive in run t and recovered dead in the following interval (live 1, dead 1)"),
   respRawCodes = list(`00` = "neither", `10` = "live capture only", `01` = "dead recovery only", `11` = "live capture and dead recovery"),

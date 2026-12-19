@@ -163,7 +163,7 @@ ds <- write_table(long, TABLE, list(
   surveyEvidenceNote = "The trap files' usage columns (days per weekly occasion) give which corrals were operated each week; a file without them has every corral operated every occasion (README). Each bear has a row at every operated corral-week of its own session. Two detections at corral-weeks with 0 days of usage make those corral-weeks operated.",
   responseType = "detection", unitKind = "individual", closure = "closed",
   closureNote = sprintf("Each session (an array in one year, cluster_id) is a closed population, as in the authors' array-specific SECR, and a bear is a unit within its session (ruling 2026-11-14): unit = <session>_<bear id>, at risk only at that session's corrals. The deposit's bear ids are global and %d bears are detected in more than one session, mostly the same area resampled in a later year and 7 at two arrays in the same year; unit_bear_id links them, but the table does not treat them as one history.", n_cross),
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   temporalCoverage = "2017/2022 (spring and early summer; no sampling 2020-2021)",
   geographicCoverage = "Ontario, Canada, black bear range about 44 to 52 N and 72 to 96 W (UTM zones 15-18); corral coordinates in __traps",
   crs = "NAD83 / UTM zones 15N-18N (EPSG:26915-26918), as deposited: __traps gives utm_zone and epsg per trap; x and y are comparable only within a zone",

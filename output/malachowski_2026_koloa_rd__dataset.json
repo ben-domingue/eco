@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion = secondary trapping occasion within a primary (robust design); the paper finds random temporary emigration between primaries",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Hanalei National Wildlife Refuge, north Kaua'i, Hawai'i, USA (no coordinates deposited)",

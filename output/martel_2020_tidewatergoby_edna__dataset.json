@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "qPCR replicates of one water sample; samples nest in sites (cluster_id), seasons are periods",
+  "periodKind": "year_or_season",
   "occasionKind": "spatial",
   "taxonInclusion": "single",
   "designNote": "Experimental list of E9 (multi-scale / eDNA): cluster_id = site, unit = water sample, occasion = qPCR replicate, period = season (a sample belongs to one season; site dynamics are across cluster_id).",

@@ -67,7 +67,7 @@ dataset <- list(
   abstract = "Annual photo-identification sighting histories of 56 bottlenose dolphin calves with known mother and year of birth whose mothers were seen in the birth year and the three following years, east coast of Scotland, 1990-2015, used for age-specific CJS models of survival in the first three years of life and for comparing first-born with subsequently born calves.",
   samplingProtocol = "Boat-based photo-identification surveys May-September each year; calves (no permanent marks) identified by body size, skin colouration, fetal folds and repeated association with a known mother; sightings pooled within each year.",
   samplingProtocolCode = "photo_id", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-  closure = "none", closureNote = "period (annual sightings; survival between years)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "period (annual sightings; survival between years)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "East coast of Scotland, UK: Moray Firth SAC and St Andrews Bay / Tay estuary; no coordinates deposited",
   temporalCoverage = "1990/2015",
   coordinatesCoarsened = NA,

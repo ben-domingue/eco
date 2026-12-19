@@ -228,7 +228,7 @@ common <- list(
   citation = citation, paperDOI = "10.1002/eap.70135",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
   samplingProtocolCode = "acoustic", responseType = "detection", unitKind = "site", surveyEvidence = "deposited_matrix",
-  closure = "closed", occasionKind = "time", temporalCoverage = "2018/2023",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", temporalCoverage = "2018/2023",
   geographicCoverage = "Lassen and Plumas National Forests (and adjacent private land), northern Sierra Nevada, California, USA; > 6,000 km2; no coordinates deposited",
   closureNote = "occasion = one-week secondary period k (7 May + 7(k-1) days, k = 1..11, to 23 July); period = survey year (2018, 2021, 2022, 2023: 2019-2020 not used because barred owl removals overlapped the surveys). The authors assume closure within a year and fit stacked single-season models.")
 nsc <- list(

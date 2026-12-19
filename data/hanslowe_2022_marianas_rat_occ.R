@@ -61,7 +61,7 @@ dataset <- list(
   abstract = "Chew-track cards on 100- or 121-station grids in nine forest plots on Guam and Rota, Mariana Islands, checked each night for five nights, to test whether chew cards index invasive rat density measured by spatial capture-recapture on the same grids. Three grids were sampled a second time after a density manipulation (snake removal on Guam, rat removal on Rota).",
   samplingProtocol = "Chew-track cards at every station of an 11 x 11 (or 10 x 10) grid, checked each morning for five consecutive nights and scored as chewed by a rat or not.",
   samplingProtocolCode = "chew_card", surveyEvidence = "sample_table", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "five consecutive nights within a sampling; period = the grid's first or second sampling", occasionKind = "time",
+  closure = "closed", closureNote = "five consecutive nights within a sampling; period = the grid's first or second sampling", periodKind = "session", occasionKind = "time",
   taxonInclusion = "single", crs = "EPSG:32655",
   geographicCoverage = list(description = "Forest plots on Guam (4 grids) and Rota (5 grids), Mariana Islands",
                             boundingBox = list(west = 144.5361, east = 145.5084, south = 13.1651, north = 14.2697)),

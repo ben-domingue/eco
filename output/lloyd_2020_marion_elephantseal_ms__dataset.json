@@ -30,6 +30,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one event per seal year; open between years (multi-event model)",
+  "periodKind": "year_or_season",
+  "stateKind": ["biological_state", "mark_status"],
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Marion Island (Prince Edward Islands), Southern Ocean; no coordinates deposited",

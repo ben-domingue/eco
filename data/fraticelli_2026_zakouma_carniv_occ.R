@@ -116,7 +116,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occupancy assumed constant within each roughly 90-day season; the two seasons are separate periods",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", effortColumn = "obs_effort_days", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Zakouma National Park, southeastern Chad (no station coordinates in the deposit)",
   temporalCoverage = "2020-01-15/2020-09-28",
   covariateNote = "obs_effort_days: trap-days the camera was active in the 5-day occasion. obs_occasion_start: first day of the occasion. unit_camera_model and unit_flash (W white, CV covert, IR infra-red) as deposited. unit_on_road, unit_near_water: 1 if the camera was on a park road / near surface water. unit_road_density_log: log density of park roads in the 5 x 5 km cell. Continuous covariates are as deposited (the README says the authors standardised them for analysis). period_ndvi: mean Sentinel-2 NDVI of the cell over the season.",

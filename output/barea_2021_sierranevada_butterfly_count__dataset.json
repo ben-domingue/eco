@@ -19,6 +19,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "not assumed: walks every two weeks from March to October follow each species' flight period; period = calendar year",

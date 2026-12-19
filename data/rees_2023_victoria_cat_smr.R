@@ -195,7 +195,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table",
   responseType = "count", unitKind = "individual",
   closure = "closed", closureNote = "occasion = a 24-hour period counted from each station's deployment within a survey session (period), as the source aligned them (obs_deployment_date gives the station's deployment date); the authors' spatial mark-resight models treat each session as closed. Sessions in one grid (Otway north and south, 2017-2019) share cats, and an identifiable cat keeps its name across them.",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_trap_days",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_trap_days",
   geographicCoverage = "Glenelg region (Annya, Cobboboonee, Hotspur, Mt Clay) and Otway Ranges (north and south grids), south-west Victoria, Australia",
   temporalCoverage = sprintf("%s/%s", min(per$start), max(per$end)),
   crs = "__traps x, y: UTM metres, zone 54 south (as in the source's capthists; datum not stated); decimalLatitude/decimalLongitude: WGS84 station positions from records_matt_lgnp",

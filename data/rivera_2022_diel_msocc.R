@@ -56,7 +56,7 @@ base <- list(
   citation = "Rivera, K., Gerber, B., Fidino, M., Magle, S., Farris, Z., & Murphy, A. (2022). Multi-state diel occupancy model [Dataset]. Dryad. https://doi.org/10.5061/dryad.bvq83bk9w",
   paperDOI = "10.1086/720714",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
-  samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "state", stateCodes = SC,
+  samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "state", stateCodes = SC, stateKind = "biological_state",
   unitKind = "site", occasionKind = "time", taxonInclusion = "single")
 emit <- function(TABLE, long, taxa, extra, periods = NULL) {
   dataset <- c(base, extra)
@@ -88,7 +88,7 @@ stopifnot(!anyNA(lc$date), nrow(lc) == sum(!is.na(as.matrix(cd[, ..wk]))))
 pc <- data.table(period = 1:13, period_label = SEAS, period_month = c(JA = 1L, AP = 4L, JU = 7L, OC = 10L)[substr(SEAS, 1, 2)],
                  period_year = 2000L + as.integer(substr(SEAS, 3, 4)))
 emit("rivera_2022_chicago_coyote_dielocc", lc, make_taxa("CANLAT", "Canis latrans", vernacularName = "Coyote"),
-  list(title = "Weekly diel detection states of coyotes (not detected, day, night, both) at 105 Chicago camera sites over 13 seasons, 2016-2019",
+  list(periodKind = "session", title = "Weekly diel detection states of coyotes (not detected, day, night, both) at 105 Chicago camera sites over 13 seasons, 2016-2019",
        abstract = "Weekly multi-state detections of coyotes (not detected, day only, night only, day and night) at 105 Urban Wildlife Information Network camera sites in the Chicago region, sampled in January, April, July and October from July 2016 to July 2019 (13 seasons, up to 8 weeks each), with tree cover, impervious cover and housing density.",
        samplingProtocol = "Camera traps of the Chicago Urban Wildlife Information Network, sampled for up to eight weeks in each of four seasons a year; each week classified by whether coyotes were photographed in the day, at night, both or neither.",
        closure = "closed", closureNote = "closed within a season, open between the 13 seasons (dynamic multi-state diel occupancy)",

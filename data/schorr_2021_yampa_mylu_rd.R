@@ -99,7 +99,7 @@ dataset <- list(
   surveyEvidenceNote = "The deposit does not record in which weeks each roost's antenna or readers operated. A roost-week is a survey iff any bat of that roost was captured or detected there that week (ruling 2026-11-06); roost-weeks with no detection of any bat are absent, including any operated week in which nothing was detected.",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "the authors' closed sessions (early and late summer each year); weeks are the occasions within a session",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Rehder Ranch near Catamount Lake (about 17 km S of Steamboat Springs) and Carpenter Ranch (about 7 km E of Hayden), Yampa Valley, Routt County, Colorado, USA",
   temporalCoverage = "2014/2018",
   covariateNote = "cluster_id: the bat's roost (one roost per bat in the deposit's groups). unit_age_at_marking: adult or juvenile (young of the year) when first marked; unit_sex.",

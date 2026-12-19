@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasion = day of year within a calendar year (period); porpoises move and use of a station changes seasonally, so the days of a year are not closed; dynamic or time-series models fit the design",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "crs": "EPSG:4619 (SWEREF99 geographic, as published; within a metre of WGS 84)",

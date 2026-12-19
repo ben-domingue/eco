@@ -95,7 +95,7 @@ dataset <- list(
   samplingProtocolCode = "eDNA", surveyEvidence = "sample_table",
   responseType = "binomial_count", effortColumn = "obs_trials", unitKind = "site",
   closure = "none", closureNote = "one row per location x month (period); the spatial replicates within the visit (sampling sites) are collapsed by the source into obs_trials. Months are periods, across which occupancy may change.",
-  occasionKind = "none", taxonInclusion = "target",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "target",
   geographicCoverage = "Five lakes and five streams with historical yellow-legged frog presence, Sierra Nevada, California, USA (locations given only as letters; no coordinates deposited)",
   temporalCoverage = "2016-05/2016-08",
   covariateNote = "unit_system: lake (sampling site = composite of five shore grabs 50 m apart) or stream (sampling site = one point, seven points 100 m apart). obs_trials: sites sampled that month (streams: fewer than 7 when the bed was dry).",

@@ -163,7 +163,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "counts within a field trip span about a week; the community changes between trips with the lake level",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "recorded",
   temporalCoverage = "2007-10/2009-06",
   geographicCoverage = "Lake Ngami, North-West District, Botswana (about 20.46 S, 22.80 E); site coordinates coarsened to 0.1 degree",
   coordinatesCoarsened = list(value = TRUE, method = paste0("site coordinates (WGS 84, deposited to 1e-8 degree) coarsened to the 0.1 degree cell centre with coarsen_coords(): the community includes IUCN threatened species in their native range (", paste(sort(threat), collapse = ", "), ")")),

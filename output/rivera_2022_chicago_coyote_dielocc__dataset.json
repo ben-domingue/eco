@@ -20,6 +20,8 @@
     "3": "detected both day and night (code 4)"
   },
   "unitKind": "site",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "title": "Weekly diel detection states of coyotes (not detected, day, night, both) at 105 Chicago camera sites over 13 seasons, 2016-2019",

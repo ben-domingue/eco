@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "none",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "Open population; one survey per site per study month. A frog's rows are its site's surveys.",

@@ -129,7 +129,7 @@ dataset <- list(
   abstract = sprintf("Repeated transect counts of adult %s at %d monitored populations in Flanders, from the Meetnetten.be priority-species monitoring network run by INBO and Natuurpunt Studie with specialised volunteers. Each transect belongs to one species' project and is counted for that species only; each population is counted in some years (10 of 30 per species per year), at least twice in a counting year while adults fly.", paste(PROJ$target, collapse = ", "), uniqueN(long$unit)),
   samplingProtocol = "Transect count of adults along a 100-500 m shore transect in good dragonfly weather, 11:00-16:30, within 2 m of the bank and 3-5 m above the water (De Knijf et al. 2019); at least two counts in a counting year.",
   samplingProtocolCode = "transect_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "target",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   closureNote = "occasion within period (counts within one flight season); populations may change between years",
   surveyTaxaNote = "Each transect is monitored for its own project's target species only (Bosbeekjuffer = Calopteryx virgo, Variabele waterjuffer = Coenagrion pulchellum, Vroege glazenmaker = Aeshna isoceles); __survey_taxa gives the taxon per unit, unit_project the project.",
   geographicCoverage = "Flanders, Belgium (coordinates generalised by INBO to 1 km or 10 km UTM square centroids)",

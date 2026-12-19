@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a season (five consecutive nights), open between seasons",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Phoenix metropolitan area, Maricopa County, Arizona, USA, below 550 m (no site coordinates deposited)",

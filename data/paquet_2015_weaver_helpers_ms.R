@@ -49,7 +49,7 @@ dataset <- list(
   samplingProtocolCode = "net_capture", surveyEvidence = "deposited_matrix", responseType = "state",
   stateCodes = list(`0` = "not captured", `1` = "captured, no helpers", `2` = "captured, 1 helper", `3` = "captured, 2 helpers",
                     `4` = "captured, 3 helpers", `5` = "captured, 4 helpers", `6` = "captured, number of helpers not known"),
-  unitKind = "individual", closure = "none", closureNote = "one record per breeder per year; open between years (multi-event CMR)", occasionKind = "none",
+  unitKind = "individual", closure = "none", closureNote = "one record per breeder per year; open between years (multi-event CMR)", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none",
   taxonInclusion = "single", geographicCoverage = "Sociable weaver colonies in the Northern Cape, South Africa (see the paper); no coordinates deposited",
   temporalCoverage = "13 annual occasions; calendar years not stated in the deposit (paper 2015)",
   notShipped = list(none = "the whole sheet is shipped"),

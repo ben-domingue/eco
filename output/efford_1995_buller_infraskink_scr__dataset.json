@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (closed within a 3-day session, open between the two)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Lake Station, Upper Buller Valley, South Island, New Zealand; the trap array centroid is at about 41.8 S, 172.7 E (0.1 degree); trap coordinates in __traps are centred on it",

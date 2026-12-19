@@ -113,7 +113,7 @@ dataset <- list(
   surveyEvidenceNote = "Every one of the 52 history columns is a survey (each has a capture). The split into primaries (10, 10, 11, 10, 11) is the only 10-or-11 split (paper s. 2.2) that reproduces the deposited collapsed per-primary histories.",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "occasion = survey within a 12-day primary period (robust design; closed within primaries, open between). Ids are valid across the study.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "The species' only wild site, a coastal strip about 1 km long on the West Coast of South Island, New Zealand (no coordinates deposited; IUCN CR, so none are given here)",
   temporalCoverage = "2019-01/2021-02",
   notShipped = list(human_only = "HumanOnlyEncounterHistory.inp: the same photographs identified by human observers alone (390 histories in the deposit, 402 individuals in the paper's Table 1, 792 captures). Not a recode of the AI-supplemented set (32 ids absent from it, 31 shared ids with different histories); the paper's verification found the AI-supplemented identities correct (360 individuals, no false rejections) and the human-only set to split 42 recaptured animals into new individuals.",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = visit (three in one season per point); period = year (each point is surveyed in one year only)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Holla Bend, Cache River (Howell and Dark Corner tracts) and Bald Knob National Wildlife Refuges and Camp Robinson Special Use Area, north-central Arkansas, USA",

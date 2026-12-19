@@ -22,6 +22,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "no occasion column; closed within an autumn, open between the eight years (the authors' multi-session SCR)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "crs": "UTM as deposited, zone not named (values consistent with UTM zone 10N)",

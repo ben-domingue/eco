@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one annual occasion; survival and emigration between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Northern Gulf of St. Lawrence, Quebec, Canada: Mingan Islands and Jacques Cartier Passage (one study zone; no coordinates deposited)",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "Occupancy is assumed closed over the trap nights of a site-year. The deposit has no site identifier, so each row (site-year) is its own unit: units are valid only within their year and a site trapped in two years appears as two unlinked units.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Western Virginia, USA (no site coordinates deposited)",

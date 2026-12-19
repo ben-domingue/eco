@@ -61,7 +61,7 @@ dataset <- list(
   abstract = "Survey effort and results of USGS cover-board surveys for the Temblor legless lizard in 2022 and 2023, with detection covariates (substrate temperature and humidity, time of day, day of season) and occupancy covariates (distance to the nearest ephemeral stream, soil clay content), gathered to inform a US Fish and Wildlife Service Species Status Assessment.",
   samplingProtocol = "Cover-board arrays at GRTS-random and manually chosen sites; boards checked repeatedly, several times within each week (secondary occasion) of the February-May field season, recording whether a Temblor legless lizard was under any board.",
   samplingProtocolCode = "cover_board", surveyEvidence = "sample_table", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "occasion = cover-board check within a field season; obs_week gives the week (secondary occasion) for the authors' multi-scale model", occasionKind = "time",
+  closure = "closed", closureNote = "occasion = cover-board check within a field season; obs_week gives the week (secondary occasion) for the authors' multi-scale model", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "single",
   geographicCoverage = list(description = "Western San Joaquin Valley and Temblor Range foothills, California, USA",
                             boundingBox = list(west = min(s$Longitude), east = max(s$Longitude), south = min(s$Latitude), north = max(s$Latitude))),

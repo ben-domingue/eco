@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period = year (open population)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Logan, Cache County, Utah, USA (about 41.74 N, 111.83 W); no coordinates in the package",

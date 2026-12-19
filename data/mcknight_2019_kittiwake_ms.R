@@ -110,7 +110,7 @@ common <- list(
   samplingProtocol = "Chicks colour-banded at 12-32 days old at the Shoup Bay colony; each May 1992-2010, four to eight observers read colour bands with binoculars and spotting scopes during morning and evening watches, about 10 times per breeding patch (10 patches) per season, recording the nest site each bird occupied; birds seen three or more times on one site were breeders. Encounters summarised into one state per bird per year.",
   samplingProtocolCode = "resighting", surveyEvidence = "deposited_matrix",
   responseType = "state", unitKind = "individual",
-  closure = "none", closureNote = "period (one state per May resighting season; survival and state transitions between years)", occasionKind = "none", taxonInclusion = "single",
+  closure = "none", closureNote = "period (one state per May resighting season; survival and state transitions between years)", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
   lossesOnCapture = "none",
   geographicCoverage = "Shoup Bay colony, Prince William Sound, Alaska, USA (61.17 N, 146.58 W, from the paper)",
   coordinatesCoarsened = NA,

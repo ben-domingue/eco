@@ -21,6 +21,7 @@
   "subsampleColumn": "obs_subsample_fraction",
   "closure": "closed",
   "closureNote": "occasion = sample within one bout, taken on one day in different patches of the two dominant habitat types (asserted: one bout spread over three days; a bout whose samples are 36 days apart is dropped); period = bout (spring, summer, fall), indexed globally by date",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "geographicCoverage": "24 NEON wadeable-stream sites in the continental USA, Alaska and Puerto Rico; reach-centre coordinates as published by NEON (WGS 84) in __units; latitude 18.1 to 68.7, longitude -149.1 to -66.8",

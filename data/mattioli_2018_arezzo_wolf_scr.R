@@ -80,7 +80,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table",
   responseType = "detection", unitKind = "individual", closure = "closed",
   closureNote = "Each session is assumed closed across its days. Individual ids are numbered from 1 within each session and are not linked between sessions, so a unit is '<year>_<id>' with rows only in its session; trap ids are also per session.",
-  occasionKind = "time", taxonInclusion = "single", crs = "EPSG:32632 (UTM zone 32N; the deposit gives metres without naming the datum, WGS 84 assumed)",
+  periodKind = "year_or_season", coordinatesCoarsened = list(value = FALSE, method = "as published; no E7 trigger"), occasionKind = "time", taxonInclusion = "single", crs = "EPSG:32632 (UTM zone 32N; the deposit gives metres without naming the datum, WGS 84 assumed)",
   geographicCoverage = "Arezzo province, Tuscany, Italy (trap coordinates in __traps)",
   temporalCoverage = "2014/2015",
   notShipped = list(state_space = "state_space.csv: the 666 m habitat mask used as the model's state space (a model input)",

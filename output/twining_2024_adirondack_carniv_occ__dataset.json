@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "three consecutive weeks within a winter; the authors fit single-season and co-occurrence occupancy models per year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Adirondack and Tug Hill regions, northern New York, USA (no coordinates deposited)",

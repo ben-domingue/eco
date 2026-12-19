@@ -159,7 +159,7 @@ emit <- function(TABLE, lg, tx, exact) {
     abstract = paste0(sprintf("Presence of %d odonate species as adults collected with aerial nets at 16 ponds in four spatial groups in Ocala National Forest, Florida, on four visits (May and August 2022, June and August 2023), with pond size, depth, isolation, vegetation and fish / crayfish presence. Collected to test whether assemblages are more similar in nearby ponds and which ecological variables predict assemblage structure; nymphs collected with dipnets on the same visits are a sibling table.", nrow(tx)), if (exact) " This table omits Libellula jesseana (IUCN VU) so that pond names and coordinates ship as deposited." else ""),
     samplingProtocol = "Adults collected with aerial nets at each pond on each visit; nymphs with dipnets (sibling table). Sampling time or area per visit is not given in the deposit.",
     samplingProtocolCode = "aerial_net", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-    closure = "open", occasionKind = "time", taxonInclusion = "recorded",
+    closure = "open", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
     closureNote = "period, loosely: two visits two to three months apart within a summer; adult flight seasons differ by species, so a species' availability changes between visits",
     geographicCoverage = "Ocala National Forest, Marion County, Florida, USA (29.12-29.33 N, 81.61-81.74 W)",
     temporalCoverage = "2022-05/2023-08",

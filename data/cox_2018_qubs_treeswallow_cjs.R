@@ -55,7 +55,7 @@ dataset <- list(
   samplingProtocol = "Nest-box monitoring: breeding females captured at their boxes each year and nestlings banded; one annual capture occasion.",
   samplingProtocolCode = "nest_box", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual", closure = "none", closureNote = "one annual occasion per year",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Queen's University Biological Station, Ontario, Canada (no coordinates deposited)",
   temporalCoverage = "1975/2017",
   covariateNote = "unit_age_first: age at first capture (HY nestling, SY one-year-old, ASY older female, AHY after hatch year). unit_sex: F known female, U not known (as deposited).",

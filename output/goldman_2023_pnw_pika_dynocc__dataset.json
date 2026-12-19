@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "surveys within a plot-year are treated as closed (the paper: resurveys within two weeks to ensure no occupancy turnover); years are periods. Seven plot-years have three surveys.",

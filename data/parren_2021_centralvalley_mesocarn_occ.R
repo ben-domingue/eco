@@ -79,10 +79,10 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "up to 27 consecutive days per site; the authors fit single-season and two-species occupancy models",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Central Valley ecoregion, California, USA (latitude only deposited, 35.3 to 40.2 N)",
   temporalCoverage = sprintf("%s/%s", min(periods$period_start), max(periods$period_end)),
-  coordinatesCoarsened = NA,
+  coordinatesCoarsened = list(value = FALSE, method = "as published; no E7 trigger"),
   covariateNote = "unit_lat is the only coordinate deposited (no longitude). unit_hd: human disturbance 1-10 within 1 km; unit_trees: proportion tree cover (incl. orchards) within 1 km; unit_water_at_deploy: water at the site at deployment (1/0); unit_d_water_km: distance to water.",
   notShipped = list(
     standardised = "standardised covariates and year interactions in the detection-history files (derivable)",

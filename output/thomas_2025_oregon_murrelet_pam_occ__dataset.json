@@ -13,6 +13,7 @@
   "surveyEvidence": "deposited_matrix",
   "responseType": "detection",
   "unitKind": "site",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Oregon, USA: study areas JCN, ODFN and ODFS (Oregon Department of Forestry state forests; no station coordinates deposited)",

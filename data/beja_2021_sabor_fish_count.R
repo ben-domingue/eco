@@ -109,7 +109,7 @@ emit <- function(name, exact) {
     samplingProtocol = "Single-pass electrofishing of a 50 m stream reach for 15-25 minutes (longer in wider streams; INAG 2008 protocol), single anode at 350-750 V DC, one operator and one netter; all fish identified on site; once per summer (June-September).",
     samplingProtocolCode = "electrofishing", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
     closure = "none", closureNote = "one survey per reach and year; period = year; the replication is across years",
-    occasionKind = "none", taxonInclusion = "target",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "target",
     geographicCoverage = "Sabor river basin (Douro), Bragança district, northeast Portugal",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$eventDate), 1, 7), substr(max(ev$eventDate), 1, 7)),
     coordinatesCoarsened = if (!length(fl)) list(value = FALSE, method = "Reach coordinates as published (5 m).") else if (exact)

@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasion = the point's counts within a breeding season (March to mid-July), across which arrivals and breeding change detectability and numbers; period = calendar year; squares are counted in some years only (at least once every three years)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Flanders, Belgium (coordinates are the centroids of 1 km UTM squares, as published by INBO)",
@@ -67,6 +68,6 @@
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
-  "script": "data/inbo_2026_flanders_abv_exact_count.R",
+  "script": "data/inbo_2026_flanders_abv_count.R",
   "buildDate": "2026-11-06"
 }

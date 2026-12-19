@@ -121,7 +121,7 @@ emit <- function(name, exact) {
     samplingProtocol = "Electrofishing with restitution at lotic stations (about 15 minutes, 3-4 people; duration per event in obs_duration_min) once a year in June-July; at four lentic reservoir stations also surface and deep netting (330 and 360 m2 of net, 3 people, about 14 hours) on the same visit (EDP Baixo Sabor PME and PMC).",
     samplingProtocolCode = "electrofishing", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
     closure = "closed", closureNote = "occasion = method within a year's visit (electrofishing; surface and deep netting at the four reservoir stations); period = year",
-    occasionKind = "method", taxonInclusion = "target",
+    periodKind = "year_or_season", occasionKind = "method", taxonInclusion = "target",
     geographicCoverage = "Lower Sabor river basin and reservoirs (Douro), Bragança district, northeast Portugal",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$eventDate), 1, 7), substr(max(ev$eventDate), 1, 7)),
     coordinatesCoarsened = if (!length(fl)) list(value = FALSE, method = "Station coordinates as published (5 m); no species is IUCN-threatened in its native range (GBIF IUCN records).") else if (exact)

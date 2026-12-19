@@ -74,7 +74,7 @@ dataset <- list(
   samplingProtocolCode = "acoustic", surveyEvidence = "effort_table", responseType = "detection",
   unitKind = "site", closure = "closed",
   closureNote = "five consecutive weeks of one drumming season per point; the authors fit single-season occupancy",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_minutes_recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_minutes_recorded",
   geographicCoverage = "Managed forest stands, Commonwealth of Pennsylvania, USA; no coordinates deposited",
   temporalCoverage = "2021-04/2023-08",
   notShipped = list(pres_abs = "detection in any week, the maximum of the weekly columns (asserted)",

@@ -193,7 +193,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "three visits per point within one breeding season (May-July) are the occasions; years are periods",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Southern Maine, seacoast New Hampshire and Cape Cod, Massachusetts, USA (coordinates withheld by the source to protect private landowners and a state-endangered species)",
   temporalCoverage = "2015-05/2016-07",
   covariateNote = "y: birds within 50 m, flyovers excluded. obs_int1..obs_int10: the same birds by minute 0..9 of the count (as deposited; sum equals y except two records, see notes). obs_n_51_100m, obs_n_over100m: non-flyover birds at 51-100 m and >100 m. obs_n_flyover: flyovers at any distance. obs_sky_code: 0 clear or few clouds, 1 partly cloudy, 2 cloudy or overcast, 4 fog or smoke, 5 drizzle, 7 snow, 8 showers. obs_wind_code: 0 <1 mph, 1 1-3, 2 4-7, 3 8-12, 4 13-18, 5 19-24, 6 >=25 mph (NA = no data). obs_wind_dir as deposited (n/a = calm, NR = not recorded, VBL = variable). obs_noise_code: 0 none (<40 dB), 1 faint, 2 moderate, 3 loud, 4 intense (NA = no data). obs_temp_f: degrees F at start. obs_recorder: assistant's initials (NA = none). unit_* vegetation: 2017 means over 20 plots within 50 m of the point (snags and woody debris by size class, brush piles, stems per 1x2 m plot, overstory proportion, representative understory height, proportion woody invasive, pole hits by height band, woody plant richness); unit_patch_area_ha: area of the management unit (cluster_id).",

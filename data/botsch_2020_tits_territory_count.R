@@ -96,7 +96,7 @@ dataset <- list(
   samplingProtocolCode = "territory_survey", surveyEvidence = "sample_table",
   responseType = "count", unitKind = "site",
   closure = "dependent", closureNote = "occasion = visit x editor; the editors' counts of one visit are interpretations of the same field record, not independent surveys. Across visits, the authors assumed closure within a breeding season.",
-  occasionKind = list("time", "observer"), taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = list("time", "observer"), taxonInclusion = "target",
   geographicCoverage = "Forest plots in Switzerland (study area of Bötsch et al., with a dense nest-box scheme); no coordinates deposited",
   temporalCoverage = "2014/2015",
   covariateNote = "observer: the territory editor. obs_visit: visit 1..4 within the year (occasion = (obs_visit - 1) x 3 + editor index, editors CR, DH, YB). obs_date_doy: day of year of the visit (the deposit's juliandate). obs_start_min: start time in minutes after midnight; obs_duration_min: minutes. obs_field_observer: the surveyor (HL or YB). unit_area_ha: subsite area.",

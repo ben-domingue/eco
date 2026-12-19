@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "visits span a flight season of several weeks; the authors fitted colext with closure within a year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "A restored lowland raised bog in north-west England (UTM zone 30N, 10 km cell centred near 53.4 N, 2.5 W); compartment coordinates coarsened",

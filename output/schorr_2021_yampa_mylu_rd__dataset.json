@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "the authors' closed sessions (early and late summer each year); weeks are the occasions within a session",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Rehder Ranch near Catamount Lake (about 17 km S of Steamboat Springs) and Carpenter Ranch (about 7 km E of Hayden), Yampa Valley, Routt County, Colorado, USA",

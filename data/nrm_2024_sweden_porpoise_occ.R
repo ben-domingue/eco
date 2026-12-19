@@ -105,7 +105,7 @@ dataset <- list(
   samplingProtocol = "Static passive acoustic monitoring with C-POD click detectors moored at fixed stations, logging continuously; click trains classified by the KERNO classifier (narrow-band high-frequency) and summarised as detection-positive minutes per day (national monitoring manual 'Stationär akustisk övervakning av tumlare').",
   samplingProtocolCode = "acoustic", surveyEvidence = "sample_table", responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "occasion = day of year within a calendar year (period); porpoises move and use of a station changes seasonally, so the days of a year are not closed; dynamic or time-series models fit the design",
-  occasionKind = "time", taxonInclusion = "single", crs = "EPSG:4619 (SWEREF99 geographic, as published; within a metre of WGS 84)",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", crs = "EPSG:4619 (SWEREF99 geographic, as published; within a metre of WGS 84)",
   geographicCoverage = "Swedish waters of the Baltic Sea, Kattegat and Skagerrak",
   temporalCoverage = "2015-10/2023-10",
   coordinatesCoarsened = list(value = FALSE, method = "Station positions as published. Not flagged (E7): the species is IUCN LC (GBIF IUCN record); the Baltic Proper subpopulation's CR assessment is for a subpopulation, not a taxon, so criterion (b) does not apply; the source states no sensitivity and cites no red list."),

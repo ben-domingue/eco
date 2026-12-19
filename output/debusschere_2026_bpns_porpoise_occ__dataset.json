@@ -18,6 +18,8 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "period = calendar month, occasion = hour of the month (UTC); porpoise presence at a station changes within hours, so occupancy within a month is use, not a closed state. date and obs_hour_utc allow any regrouping (day, week, season).",
+  "periodKind": "other",
+  "periodKindNote": "Calendar month used to group continuous hourly C-POD/F-POD recordings; not a designed survey round.",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "effortColumn": "obs_recorded_min",

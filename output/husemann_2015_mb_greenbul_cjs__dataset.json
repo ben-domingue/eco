@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "sessions months apart; open population (CJS)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Mbololo fragment, Taita Hills, Taita-Taveta County, Kenya; no coordinates deposited",

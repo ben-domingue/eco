@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "one ~30-day deployment per site; cameras are simultaneous spatial replicates (the authors' single-season occupancy)",
+  "periodKind": "year_or_season",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Shrub-steppe of eastern Washington, USA; no coordinates in the analysis files",

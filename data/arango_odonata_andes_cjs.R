@@ -95,7 +95,7 @@ for (dn in names(deps)) {
       samplingProtocolCode = "hand_capture", surveyEvidence = "deposited_matrix",
       responseType = "detection", unitKind = "individual", closure = "none",
       closureNote = "Each sampling day is a period (CJS over days). The other season is a separate table with unlinked individuals.",
-      occasionKind = "none", taxonInclusion = "single",
+      periodKind = "session", occasionKind = "none", taxonInclusion = "single",
       geographicCoverage = sprintf("High mountains of the %s (no site or coordinates deposited)", D$range),
       temporalCoverage = "2024-04/2024-07",
       covariateNote = paste("unit_sex: male or female. unit_wing_mm: wing length (mm).",

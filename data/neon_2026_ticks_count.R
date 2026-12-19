@@ -160,7 +160,7 @@ dataset <- list(
   samplingProtocolCode = "drag_sampling", surveyEvidence = "sample_table",
   surveyEvidenceNote = "tck_fielddata lists every plot-bout (with samplingImpractical where a plot was not sampled); a survey is a row with samplingImpractical OK or blank and a sampled area. targetTaxaPresent = N is y = 0 for every taxon; a Y sample's counts are its tck_taxonomyProcessed rows. Taxon pool national.",
   responseType = "count", unitKind = "site", effortColumn = "obs_area_m2",
-  closure = "open", closureNote = "occasion = bout (every three or six weeks through the growing season), indexed within the site-year by first collection date; tick life stages quest in different seasons, so the counts are not closed across occasions; period = calendar year", occasionKind = "time",
+  closure = "open", closureNote = "occasion = bout (every three or six weeks through the growing season), indexed within the site-year by first collection date; tick life stages quest in different seasons, so the counts are not closed across occasions; period = calendar year", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "recorded",
   geographicCoverage = sprintf("%d NEON terrestrial sites, continental USA, Alaska, Hawaii and Puerto Rico; plot-centre coordinates as published by NEON (WGS 84) in __units; latitude %.1f to %.1f, longitude %.1f to %.1f", uniqueN(sv$siteID), min(units$decimalLatitude), max(units$decimalLatitude), min(units$decimalLongitude), max(units$decimalLongitude)),
   temporalCoverage = sprintf("%s/%s", substr(min(sv$day), 1, 7), substr(max(sv$day), 1, 7)),

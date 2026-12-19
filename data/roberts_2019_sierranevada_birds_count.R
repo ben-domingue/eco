@@ -151,7 +151,7 @@ base <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "the one or two visits to a point within a breeding season are the occasions; years are periods.",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   temporalCoverage = "2009/2016",
   covariateNote = "obs_tod_h: time of day (decimal hours); obs_temp_c: temperature (deg C); obs_wind_bft: wind (Beaufort). unit_site: pair of transects. Site covariates (from the site-covariate file, 184 points, NA elsewhere): forest condition, conifer die-off from GIS and from field crews (% of standing trees within 100 m dead), CWHR forest type, elevation (and, in the exact table, its residual on latitude), aspect, slope, solar radiation index, southness, shrub and tree cover (%), basal area (ft2/acre), snags > 30 cm and > 10 cm, max DBH (inches, within 50 m), pine proportion, NDWI and its change from 2009, climatic water deficit (mm) and June min / max temperature with their changes from 2009. Each is unit_ when constant across a point's years, otherwise period_.",
   notes = "Visits are taken from the record file, which carries an explicit row for a visit with no detection; 30 point-years of the site-covariate file have no records and are not in the table, and its MaxOfVisit differs from the record file's visit count at 119 point-years. Taxa resolved through the IBP-AOS alpha-code list; WESJ and GRAJ are superseded codes, WEFL and SAGS slash pairs. Coordinates exist for the 184 points of the site-covariate file only.")

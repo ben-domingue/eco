@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "nine 3-day periods per site in one season; the authors fit single-season and two-species occupancy models",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Mojave Desert ecoregion, California, USA (no coordinates deposited)",

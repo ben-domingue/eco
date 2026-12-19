@@ -31,6 +31,7 @@
   "effortColumn": "obs_prop_surveyed",
   "closure": "closed",
   "closureNote": "occasion = 2-month period within a breeding season (year)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "temporalCoverage": "2015/2016",
   "notes": "Companion of zipkin_2017_oregon_barredowl_dynocc (incidental detections 1995-2014). 27 site-periods with a surveyed proportion but no count are treated as not surveyed for the count.",

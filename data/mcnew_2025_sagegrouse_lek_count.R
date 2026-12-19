@@ -55,7 +55,7 @@ dataset <- list(
   abstract = "Repeated ground-based counts of greater sage-grouse (Centrocercus urophasianus) at 23 known leks, 1-7 visits per lek between 19 March and 4 May in 2021 or 2022, with survey time, wind, humidity and sky condition: the N-mixture input of a comparison of ground, drone and AI-based lek counts.",
   samplingProtocol = "Standard ground-based visual lek counts with binoculars from a distance, 30 minutes before to 30 minutes after sunrise; the maximum count of birds on the lek per survey.",
   samplingProtocolCode = "lek_count", surveyEvidence = "deposited_matrix", responseType = "count",
-  unitKind = "site", closure = "closed", closureNote = "one lekking season per lek (19 March - 4 May), analysed as closed N-mixture", occasionKind = "time",
+  unitKind = "site", closure = "closed", closureNote = "one lekking season per lek (19 March - 4 May), analysed as closed N-mixture", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "single", geographicCoverage = "Sage-grouse leks (see the paper); no coordinates deposited", temporalCoverage = "2021-03/2022-05",
   notShipped = list(drone_counts = "manual and AI-based (INDECS) counts from drone thermal video in SG_drone_data_longB.csv: 358 of 864 rows have no count and every date is typed 2023, so the drone surveys cannot be matched to dates; the ground counts there repeat NmixDF",
                     flush_trials = "SG.drone.response.csv, drone-flushing trials (behaviour, not counts)"),

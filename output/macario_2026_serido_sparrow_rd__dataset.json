@@ -18,6 +18,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "Robust design: the population is assumed closed across the six occasions of a session and open between sessions.",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Estacao Ecologica do Serido (ESEC Serido), Rio Grande do Norte, Brazil (12-ha plot; no coordinates deposited)",

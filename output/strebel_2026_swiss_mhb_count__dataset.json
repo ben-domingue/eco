@@ -17,6 +17,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "closureNote": "visits within one breeding season (4-6 weeks at a square), assumed closed; territories may change between years (period)",
   "taxonInclusion": "recorded",

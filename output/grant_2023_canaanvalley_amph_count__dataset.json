@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "visits span late March to June, over which egg masses are laid and hatch and larvae develop; within a visit the two observers' counts are of the same pool at the same time (their independence is not stated)",
+  "periodKind": "year_or_season",
   "occasionKind": ["time", "observer"],
   "taxonInclusion": "target",
   "geographicCoverage": {

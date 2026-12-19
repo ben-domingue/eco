@@ -104,7 +104,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "two visits on consecutive days within each year; the paper treats all four visits as one season",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   temporalCoverage = "2014-06/2015-07",
   geographicCoverage = "Buffer zones of the Punchiná and San Lorenzo hydroelectric impoundments, San Carlos, San Rafael, Alejandría and San Roque, Antioquia, Colombia (580-1420 m)",
   coordinatesCoarsened = list(value = TRUE, method = "point coordinates (WGS 84, deposited to 1e-8 degree) coarsened to the 0.1 degree cell centre with coarsen_coords(): the source describes both species as endangered endemics"),

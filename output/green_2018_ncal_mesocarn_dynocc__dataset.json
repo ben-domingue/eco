@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within an autumn season, open between years (dynamic occupancy)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "temporalCoverage": "2007-09/2013-12",

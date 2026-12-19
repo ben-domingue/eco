@@ -119,7 +119,7 @@ dataset <- list(
   samplingProtocolCode = "eDNA", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site", closure = "closed",
   closureNote = "Occupancy is assumed closed within a breeding season across the two visits; the call survey and the eDNA sample of one visit are simultaneous (group by unit, period and obs_visit for a paired-method model). The 20 ponds sampled in both years carry both periods.",
-  occasionKind = c("time", "method"), taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = c("time", "method"), taxonInclusion = "single",
   designNote = "Experimental list of E9 (paired methods at one visit): occasion = 2 * (visit - 1) + method, method 1 = eDNA, 2 = call survey; obs_visit and obs_method give both components.",
   geographicCoverage = "Monteregie, southeastern Quebec, Canada (no pond coordinates deposited)",
   temporalCoverage = "2017-05/2018-06",

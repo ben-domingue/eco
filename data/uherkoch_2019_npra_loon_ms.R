@@ -64,7 +64,7 @@ for (sp in c("PALO", "YBLO")) {
     samplingProtocol = "Loons were caught on their territories (suspended dive-net), colour-banded and measured; each summer territories were searched from shore with spotting scopes, binoculars or telephoto cameras and banded birds identified, and nesting outcome recorded.",
     samplingProtocolCode = "resighting", surveyEvidence = "deposited_matrix", responseType = "state",
     stateCodes = list(`0` = "not resighted on territory", `1` = "non-breeder resighted on territory", `2` = "unsuccessful breeder resighted on territory", `3` = "successful breeder (chicks survived at least 3 weeks)"),
-    unitKind = "individual", closure = "none", occasionKind = "none", taxonInclusion = "single",
+    unitKind = "individual", closure = "none", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = list(description = "Chipp River area, Arctic Coastal Plain, National Petroleum Reserve-Alaska, USA",
                               boundingBox = list(west = -155.52063, east = -155.17060, south = 70.36372, north = 70.71263)),
     temporalCoverage = "2011/2014",

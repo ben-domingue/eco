@@ -97,7 +97,7 @@ dataset <- list(
   samplingProtocolCode = "live_trap", surveyEvidence = "deposited_matrix", effortColumn = "obs_effort_trapdays",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "occasion = secondary trapping occasion within a primary (robust design); the paper finds random temporary emigration between primaries",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Hanalei National Wildlife Refuge, north Kaua'i, Hawai'i, USA (no coordinates deposited)", temporalCoverage = "2010-12/2015-11",
   notShipped = list(log_covariates = "effort_log, rainPO_log, rain30_log, rainSO_log (derivable)",
                     R_script = "processing of MARK model outputs (not data)"),

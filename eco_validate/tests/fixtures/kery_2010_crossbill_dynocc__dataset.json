@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "occasionKind": "time",
+  "periodKind": "year_or_season",
   "taxonInclusion": "single",
   "geographicCoverage": "Switzerland, MHB 1-km2 quadrats (no coordinates in the package)",
   "temporalCoverage": "1999/2007",

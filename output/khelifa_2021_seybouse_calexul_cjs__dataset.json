@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one capture occasion per sampling day; open between days)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "effortColumn": null,

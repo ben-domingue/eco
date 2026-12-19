@@ -14,6 +14,10 @@
   "surveyEvidence": "deposited_matrix",
   "responseType": "detection",
   "unitKind": "site",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; no E7 trigger"
+  },
   "occasionKind": "time",
   "taxonInclusion": "single",
   "title": "Two-week camera and hair-snare detections of black bears at 673 site-years in southern New York, summers 2016-2018",

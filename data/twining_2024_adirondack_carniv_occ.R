@@ -107,7 +107,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "three consecutive weeks within a winter; the authors fit single-season and co-occurrence occupancy models per year",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Adirondack and Tug Hill regions, northern New York, USA (no coordinates deposited)",
   temporalCoverage = sprintf("%s/%s", min(periods$period_start), max(periods$period_end)),
   coordinatesCoarsened = NA,

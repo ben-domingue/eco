@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (June and July of a year treated as closed, as in the source analysis)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "12 headwater streams in Maryland and the District of Columbia, USA (no coordinates in the package)",

@@ -50,7 +50,7 @@ dataset <- list(
   abstract = "Weekly detection/non-detection of coyote and red fox at 74 urban camera locations over five weeks in each of spring, summer, fall and winter, with days active per camera-week and distance to road and water, building density and median household income around each camera.",
   samplingProtocol = "Camera traps at urban locations (a camera moved during the study counts as a new location), five weekly occasions per season in four seasons; days active recorded per week.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "closed within a season's five weeks, open between the four seasons", occasionKind = "time",
+  closure = "closed", closureNote = "closed within a season's five weeks, open between the four seasons", periodKind = "session", occasionKind = "time",
   taxonInclusion = "target", effortColumn = "obs_effort_days",
   geographicCoverage = "An urban area in Kansas, USA (the project worked with the Kansas Department of Wildlife and Parks; see the paper); no coordinates deposited",
   temporalCoverage = "2023/2024",

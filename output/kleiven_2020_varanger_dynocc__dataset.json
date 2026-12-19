@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (within a 304-day season, as the source model assumes)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Varanger Peninsula, Troms og Finnmark, Norway (no coordinates deposited)",

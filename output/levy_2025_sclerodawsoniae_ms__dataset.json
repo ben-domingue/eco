@@ -23,6 +23,8 @@
     "3": "found, reproductive condition not recorded"
   },
   "closure": "none",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "period = year (one census a year, occasionally spread over two or three dates: obs_n_events); a plant is a row in every census year of its location from the location's first census.",
