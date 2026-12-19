@@ -1,5 +1,8 @@
 # eco 0.1.0
 
+`eco_taxa()`, `eco_periods()`, `eco_units()` and `eco_traps()` return rows
+sorted by their key; Redivis serves them in no fixed order (ben-domingue/eco#229).
+
 `eco_stack(partition, taxa = NULL, fill_zeros = FALSE, exact = FALSE)`
 reassembles a deposit shipped split by its regional strata (`partition_of` and
 `partition_by` in `eco_metadata()`; ben-domingue/eco#72): one table per region,

@@ -1,6 +1,6 @@
 {
   "table": "chandler_2009_alfl_removal",
-  "title": "Alder flycatcher removal counts, 50 points x 3 five-minute intervals, Massachusetts 2005, survey 1 (unmarked alfl.csv)",
+  "title": "Alder flycatcher removal counts, 50 points x 3 surveys x 3 five-minute intervals, Massachusetts 2005 (unmarked alfl.csv)",
   "creator": "Chandler, Richard B.; King, David I.; DeStefano, Stephen",
   "pubDate": "2009",
   "sourceURL": "https://cran.r-project.org/package=unmarked",
@@ -10,7 +10,7 @@
     "spdx": "GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html"
   },
-  "abstract": "Textbook multinomial N-mixture (removal) dataset: alder flycatchers first detected in each of three consecutive 5-minute intervals of a 15-minute point count at 50 points in beaver meadows, Massachusetts, 2005; survey 1 of 3, as analysed in the unmarked capture-recapture vignette.",
+  "abstract": "Textbook multinomial N-mixture (removal) dataset: alder flycatchers first detected in each of three consecutive 5-minute intervals of a 15-minute point count at 50 points in beaver meadows, Massachusetts, 2005, on each of three surveys, with the time and date of each survey. The unmarked capture-recapture vignette analyses survey 1; Chandler, King & DeStefano (2009) model detection on time and date across the surveys.",
   "samplingProtocol": "15-minute point counts split into three 5-minute removal intervals; individuals assigned to the interval of first detection. Per-individual time and distance records in the source are collapsed to interval counts.",
   "samplingProtocolCode": "point_count",
   "surveyEvidence": "deposited_matrix",
@@ -18,33 +18,41 @@
   "multinomialType": "removal",
   "unitKind": "site",
   "closure": "closed",
+  "closureNote": "occasion (removal intervals within one 15-minute count); between the three surveys of the season the paper assumes a closed population (repeated-count N-mixture), gmultmix allows temporary emigration",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "geographicCoverage": "Beaver meadows, western Massachusetts, USA (no coordinates in the package files)",
   "temporalCoverage": "2005",
   "coordinatesCoarsened": null,
+  "notes": "Until December 2026 the table held survey 1 only (unit_time_survey1, unit_date_survey1); it now holds all three surveys, with survey time (decimal hours) and date (day of the season, origin not stated in the package) as period_time_h and period_date_day (#220). The paper analyses 89 plots over 2005-2006; the package, and so this table, holds the 50 plots of 2005.",
   "notShipped": {
-    "surveys_2_and_3": "the package file holds three surveys per point; survey 1 only is shipped, as in the vignette; a gmultmix-style table with period = survey is a follow-up",
+    "plots_2006": "the paper's 2006 plots (89 plots over 2005-2006) are not in the package files",
     "per_individual_rows": "individual capture histories across intervals are collapsed to first-detection interval counts"
   },
   "summary": {
-    "n_rows": 150,
+    "n_rows": 450,
     "n_units": 50,
     "n_taxa": 1,
-    "n_periods": 1,
+    "n_periods": 3,
     "n_occasions": 3,
-    "n_surveys": 150,
+    "n_surveys": 450,
     "y_values": "0,1,2,3",
-    "prop_zero": 0.767,
+    "prop_zero": 0.829,
     "n_traps": 1,
-    "n_zero": 115,
-    "n_positive": 35,
-    "n_units_detected": 31,
+    "n_zero": 373,
+    "n_positive": 77,
+    "n_units_detected": 35,
     "max_y": 3
   },
   "sampleFloor": "meets",
-  "columns": ["unit", "taxon", "y", "y_raw", "occasion", "unit_woody", "unit_struct", "unit_time_survey1", "unit_date_survey1"],
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "unit_woody", "unit_struct", "period_time_h", "period_date_day"],
+  "coreMd5": "78ce476ccec3759447e3e73400062b40",
   "sideTables": {
+    "periods": {
+      "rows": 3,
+      "columns": ["period", "survey", "year", "date_day_min", "date_day_max", "n_detected"],
+      "md5": "f6d7b426b32983782851848186e9d3ff"
+    },
     "taxa": {
       "rows": 1,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
@@ -54,5 +62,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/chandler_2009_alfl_removal.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }

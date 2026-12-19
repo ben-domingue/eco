@@ -22,7 +22,11 @@
 #         per session, so trap ids carry the session: S1L01..S1L36 grid 1, S1L37..S1L72 grid 2).
 #         Each session: a 5-night capture-mark-recapture phase (mice ear-tagged, sexed, weighed,
 #         released) then a removal phase (mice blood-sampled and euthanised), 10 nights in
-#         sessions 1, 3, 4 and 12 in session 5 (secr noccasions). Session labels from the
+#         sessions 1 and 3 and 12 in sessions 4 and 5. The script's noccasions
+#         c(10,10,10,10,12,12,12,12) follows its session-major order (1Ls1, 1Ls2, 3Ls1, ...:
+#         session2 <- rep(c("s1","s2","s3","s4"), times = rep(2,4))), so the 12-night sessions
+#         are 4 and 5 (#230; the paper's Table 1 has 432 trap nights per grid in spring 2017).
+#         Session labels from the
 #         authors' script: 1 = spring 2016, 3 = autumn 2017, 4 = spring 2017, 5 = autumn 2018.
 #
 # Mapping (standard E9 experimental, spatial capture-recapture; responseType detection,
@@ -52,10 +56,12 @@ dir <- download_dryad("doi:10.5061/dryad.x69p8czsq", TABLE)
 stopifnot(identical(attr(dir, "license"), "https://spdx.org/licenses/CC0-1.0.html"),
           identical(attr(dir, "version"), "297564"))
 SESS <- data.table(code = c("1L", "3L", "4L", "5L"), period = 1:4, src_session = c(1L, 3L, 4L, 5L),
-                   nocc = c(10L, 10L, 10L, 12L), season = c("spring", "autumn", "spring", "autumn"),
+                   nocc = c(10L, 10L, 12L, 12L), season = c("spring", "autumn", "spring", "autumn"),
                    year = c(2016L, 2017L, 2017L, 2018L))
 scr <- readLines(file.path(dir, "SECR_script.R"), warn = FALSE)
-stopifnot(any(grepl("noccasions=c(10,10,10,10,12,12,12,12)", scr, fixed = TRUE)))
+stopifnot(any(grepl("noccasions=c(10,10,10,10,12,12,12,12)", scr, fixed = TRUE)),
+          # session-major order: the eight noccasions are 1Ls1, 1Ls2, 3Ls1, 3Ls2, 4Ls1, ... (#230)
+          any(grepl('session2<-rep(c("s1","s2","s3","s4"),times=rep(2,4))', gsub("[[:space:]]", "", scr), fixed = TRUE)))
 
 ca <- fread(file.path(dir, "CA1.txt"), colClasses = list(character = c("MAT_Positives")))
 stopifnot(nrow(ca) == 344L, uniqueN(ca$FKAnimalID) == 230L,
@@ -106,7 +112,9 @@ long <- long[, c(list(unit = unit, taxon = "MUSMUS", y = y, trap = trap, period 
 long <- order_eco(long)
 # the at-risk rows: per mouse, (sessions at risk) x 36 traps x nights, truncated at removal
 exp_rows <- ind[, sum(sapply(p0:p1, function(p) 36L * (if (!is.na(rem_night) && p == cap_period) rem_night else SESS$nocc[p]))), by = unit]$V1
-stopifnot(nrow(long) == sum(exp_rows))
+stopifnot(nrow(long) == sum(exp_rows),
+          # the paper's Table 1: 432 trap nights per grid in spring 2017 (36 traps x 12 nights) (#230)
+          all(long[period == 3L, uniqueN(paste(trap, occasion)), by = cluster_id]$V1 == 432L))
 
 taxa <- make_taxa("MUSMUS", "Mus musculus", vernacularName = "House mouse")
 periods <- SESS[, .(period, deposit_session = src_session, season, year, nights = nocc,
@@ -122,9 +130,9 @@ dataset <- list(
   paperDOI = "10.1111/1365-2664.14714",
   abstract = "Introduced house mice live-trapped on two grids in spring and autumn sessions between 2016 and 2018 near Massey University, New Zealand: a five-night capture-mark-recapture phase followed by a removal phase in which mice were sampled and euthanised and tested for Leptospira (MAT, culture, PCR). The paper estimates density and activity areas with SECR and relates them to infection status.",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
-  samplingProtocol = "Two grids of 36 Longworth live traps, four sessions; each session a five-night capture-mark-recapture phase (mice ear-tagged, sexed, weighed and released) followed by a removal phase (mice blood-sampled, euthanised and their kidneys tested for Leptospira), 10 nights in total (12 in the last session). History is mouse x trap x night.",
+  samplingProtocol = "Two grids of 36 Longworth live traps, four sessions; each session a five-night capture-mark-recapture phase (mice ear-tagged, sexed, weighed and released) followed by a removal phase (mice blood-sampled, euthanised and their kidneys tested for Leptospira), 10 nights in total in sessions 1 and 2, 12 in sessions 3 and 4. History is mouse x trap x night.",
   samplingProtocolCode = "live_trap", surveyEvidence = "inferred",
-  surveyEvidenceNote = "Trap usage is not deposited. Every trap of a grid is taken as set on every night of the session (10 nights; 12 in the last), as in the authors' secr script (noccasions 10,10,10,10,12,12,12,12 and no usage). Each mouse has rows at its own grid's 36 traps for every session it was at risk.",
+  surveyEvidenceNote = "Trap usage is not deposited. Every trap of a grid is taken as set on every night of the session (10 nights in sessions 1 and 2, 12 in sessions 3 and 4), as in the authors' secr script (noccasions 10,10,10,10,12,12,12,12 in session-major order, and no usage). Each mouse has rows at its own grid's 36 traps for every session it was at risk.",
   responseType = "detection", unitKind = "individual",
   closure = "closed", closureNote = "period (closed within a session, removals on capture; open between sessions)",
   occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "obs_removed",

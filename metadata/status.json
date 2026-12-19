@@ -2,10 +2,10 @@
   "date": "2026-12-19",
   "n_tables": 678,
   "n_deposits": 398,
-  "n_rows": 288904384,
+  "n_rows": 288910804,
   "n_units": 574027,
   "n_taxa_rows": 57083,
-  "n_surveys": 31008873,
+  "n_surveys": 31015293,
   "response_types": {
     "binomial_count": 24,
     "count": 222,

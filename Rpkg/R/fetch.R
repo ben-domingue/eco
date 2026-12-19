@@ -76,7 +76,17 @@ eco_fetch <- function(x) {
     .eco_locate(table)          # errors when the core table is not there either
     return(NULL)
   }
-  .eco_read_csv(.eco_table_file(shard, name, .eco_resolved_tag(shard)))
+  .eco_sort_side(.eco_read_csv(.eco_table_file(shard, name, .eco_resolved_tag(shard))), suffix)
+}
+
+# Redivis returns rows in no fixed order: sort each side table by its key
+# (.eco_side_keys, config.R), stably (#229).
+.eco_sort_side <- function(d, suffix) {
+  key <- unname(.eco_side_keys[suffix])
+  if (is.na(key) || !key %in% names(d) || nrow(d) < 2) return(d)
+  d <- d[order(d[[key]], method = "radix"), , drop = FALSE]
+  rownames(d) <- NULL
+  d
 }
 
 #' Side tables
@@ -89,7 +99,8 @@ eco_fetch <- function(x) {
 #'
 #' @param table A table name (or the core table's data.frame from [eco_fetch()],
 #'   whose `eco_table` attribute names it).
-#' @return A data.frame, or `NULL` when the table has no such side table.
+#' @return A data.frame sorted by its key (`taxon`, `period`, `unit` or
+#'   `trap`), or `NULL` when the table has no such side table.
 #' @examples
 #' \donttest{
 #' eco_taxa("schank_2015_tapir_occ")

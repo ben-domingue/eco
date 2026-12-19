@@ -9,8 +9,10 @@
 #         2014-15), "each with 4 secondary periods (i.e. data pooled in 4, 2-week sessions per
 #         site, per year)" (README); dynamic occupancy (unmarked colext).
 # Data:   one xlsx: Covariates (64 cells: Site.ID, Easting, Northing (UTM, zone not named;
-#         values fit UTM 16N), standardized road, hydrology, distance to hydrology, DEA, and
-#         land-cover proportions); Marten / Fisher detection data (64 cells x 12 periods
+#         values fit UTM 16N), standardized road, hydrology and distance to hydrology, DEA
+#         (not defined in the deposit; values 0.007-0.86, mean 0.30: a proportion of the cell
+#         like the land-cover columns, not standardized, asserted; shipped as unit_dea_std, a
+#         name kept because a rename breaks users' code, #223), and land-cover proportions); Marten / Fisher detection data (64 cells x 12 periods
 #         1.1-3.4 = year.session, 0/1, NA where not surveyed: 18 cells, identical in both,
 #         asserted); Effort (camera-days per cell-period, 0-16; 0 exactly where detections are
 #         NA, asserted); Temporal data (photo date-times per detection, seasons 12-13 to 14-15:
@@ -32,6 +34,9 @@ stopifnot(length(a$id) == 64, identical(a$id, b$id), identical(a$id, e$id), iden
           sum(is.na(a$m)) == 18, all(a$m %in% c(0, 1, NA)), all(b$m %in% c(0, 1, NA)))
 e$m[e$m == 0] <- NA
 cv <- as.data.table(read_excel(f, "Covariates")); stopifnot(identical(as.character(cv$`Cell number`), a$id))
+# DEA is a proportion, not a z-score, despite the shipped name unit_dea_std (#223)
+stopifnot(all(cv$DEA > 0 & cv$DEA < 1), abs(mean(cv$DEA) - 0.30) < 0.01,
+          all(abs(sapply(cv[, .(road.cell, hydro.cell, dist.from.hydro)], sd) - 1) < 0.01))
 Y <- array(c(a$m, b$m), dim = c(64, 12, 2), dimnames = list(a$id, NULL, c("MARAME", "PEKPEN")))
 sc <- as.data.frame(cv[, .(easting = Easting, northing = Northing, road_std = road.cell, hydro_std = hydro.cell, dist_hydro_std = dist.from.hydro,
                            dea_std = DEA, evergreen = Evergreen, mixed = Mixed, shrub = Shrub, grass = Grass, ww = WW, ehw = EHW, unsuitable = Unsuitable, aspen = Aspen)])
@@ -55,7 +60,9 @@ dataset <- list(
   geographicCoverage = "Upper Peninsula of Michigan, USA", temporalCoverage = "2013-01/2015-03",
   coordinatesCoarsened = list(value = FALSE, method = "as published: American marten and fisher are IUCN LC"),
   notShipped = list(temporal_data = "photo date-times behind the histories (activity overlap analysis)"),
-  notes = "Covariates other than land-cover proportions are standardized as deposited.")
+  notes = paste("unit_road_std, unit_hydro_std and unit_dist_hydro_std are standardized as deposited.",
+                "unit_dea_std is not: DEA (not defined in the deposit) is a proportion of the cell (0.007-0.86, mean 0.30), like the land-cover columns; the name is kept to avoid breaking code (#223).",
+                "The 18 unsurveyed cell-sessions matter to colext: unmarked 1.5.1 changed how missing sessions enter the likelihood, and the paper's Table 3 AICs reproduce with unmarked < 1.5.1 (1.4.3) but are about 6.7 higher with 1.5.2 on the same data."))
 ds <- write_table(long, TABLE, dataset, taxa = taxa, periods = periods, script = "data/croose_2019_michigan_mustelid_dynocc.R")
 stage_dict_row(TABLE, description = "Camera-trap detections of American marten and fisher in 64 cells of Michigan's Upper Peninsula, three winters x four 2-week sessions, with effort.",
   url = "https://doi.org/10.5061/dryad.452n6d3", reference = "Croose, E. et al. (2019). American marten and fisher do not segregate in space and time during winter in a mixed-forest system. Ecology and Evolution, 9(8).",
