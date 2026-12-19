@@ -52,7 +52,7 @@ dataset <- list(
                     `4` = "captured as a subadult of undetermined sex", `5` = "captured as an adult female", `6` = "captured as an adult male",
                     `7` = "captured as an adult of undetermined sex"),
   unitKind = "individual", closure = "closed", closureNote = "closed within a year's five capture days, open between the nine years (robust design; the authors fit a robust-design Pradel model to adults)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "An islet population of Iguana delicatissima in the Lesser Antilles (see the paper); no coordinates deposited",
   temporalCoverage = "2012/2020",
   designNote = "Multi-state robust design: period = year, occasion = capture day within the year, y = age-sex class at capture.",

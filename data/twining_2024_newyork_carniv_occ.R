@@ -53,7 +53,7 @@ ref <- "Twining, J. P. et al. (2024). Integrating presence-only and detection/no
 common <- list(creator = "Twining, Joshua P.; Fuller, Angela K.; Sun, Catherine C.; Calderón-Acevedo, Camilo A.; Schlesinger, Matthew D.; Berger, Melanie; Kramer, David; Frair, Jacqueline L.",
   pubDate = "2024", doi = "10.5061/dryad.ghx3ffbwf", sourceURL = "https://doi.org/10.5061/dryad.ghx3ffbwf", citation = citation, paperDOI = "10.1111/1365-2664.14633",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
-  samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site", occasionKind = "time", taxonInclusion = "target")
+  samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site", coordinatesCoarsened = list(value = FALSE, method = "as published; no E7 trigger"), occasionKind = "time", taxonInclusion = "target")
 
 ## winter: bobcat and coyote
 b <- rf("allNY_2013-2021_bobcatPArecords_pixelID_10kmgrid\\.csv"); cy <- rf("allNY_2013-2021_coyotePArecords_pixelID_10kmgrid\\.csv"); jd <- rf("juliandays_allNY_2013-2021\\.csv")

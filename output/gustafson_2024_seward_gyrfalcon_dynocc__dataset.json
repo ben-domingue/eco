@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "closed within a breeding season (two surveys), open between years (multi-season occupancy)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Seward Peninsula, Alaska, USA; no coordinates deposited",

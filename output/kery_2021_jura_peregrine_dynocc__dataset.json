@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "period: one aggregated record per site and year; the number of visits behind it is not available",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "French Jura mountains: departments Ain, Doubs and Jura, France (no coordinates in the package)",

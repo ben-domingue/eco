@@ -108,7 +108,7 @@ dataset <- list(
   samplingProtocol = "Chorus count: the number of calling males of the target species is counted at the breeding pond, at least twice a year (Meetnetten.be protocols for tree frog, common spadefoot and natterjack toad; obs_protocol gives the source's protocol label).",
   samplingProtocolCode = "call_survey", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = visit within a breeding season; period = calendar year; the protocol repeats counts within a season for N-mixture estimation",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Flanders, Belgium (INBO 1, 5 and 10 km UTM centroids, coarsened to 0.1-degree cell centres)",
   temporalCoverage = sprintf("%d/%d", min(years), max(years)),
   coordinatesCoarsened = list(value = TRUE, rule = "taxon",

@@ -23,6 +23,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: four consecutive capture days per quarterly primary period; open between primaries)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "occasionCodes": {

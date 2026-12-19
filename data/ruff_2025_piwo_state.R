@@ -90,7 +90,7 @@ dataset <- list(
   responseType = "state",
   stateCodes = list(`0` = "no Pileated Woodpecker detection in the week", `1` = "detections on 3 or fewer days of the week", `2` = "detections on 4 or more days of the week"),
   unitKind = "site", closure = "closed", closureNote = "six consecutive weeks of recording at each station, one season (2023)",
-  occasionKind = "time", taxonInclusion = "single",
+  stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Northwest Forest Plan area: western Washington and Oregon and northwestern California, USA", temporalCoverage = "2023-02/2023-09",
   coordinatesCoarsened = list(value = FALSE, method = "as published; Dryocopus pileatus is IUCN Least Concern, not flagged"),
   notShipped = list(Hex_Centroid_Covariate_Values_Raw.csv = "covariates at the centres of the prediction hexagons, not surveys",

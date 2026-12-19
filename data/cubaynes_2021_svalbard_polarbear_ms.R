@@ -99,7 +99,7 @@ dataset <- list(
   samplingProtocolCode = "live_capture", surveyEvidence = "deposited_matrix",
   responseType = "state", unitKind = "individual",
   closure = "none", closureNote = "period (one capture event per female per spring; survival and reproductive transitions between years)",
-  occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single", lossesOnCapture = "none",
   stateCodes = list(`0` = "not captured",
                     `1` = "2-year-old independent juvenile female", `2` = "3-year-old independent juvenile female",
                     `3` = "4-year-old independent subadult female", `4` = "5-year-old independent subadult female",

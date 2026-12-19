@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = breeding-cycle window within a season; occupancy by a territorial pair assumed constant within a season (the source fits colext)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": {

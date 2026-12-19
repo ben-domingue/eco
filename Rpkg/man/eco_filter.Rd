@@ -29,7 +29,9 @@ eco_filter(
   is_edna = NULL,
   has_obs_covariates = NULL,
   detection_certainty = NULL,
-  effort_declared = NULL
+  effort_declared = NULL,
+  period_kind = NULL,
+  state_kind = NULL
 )
 }
 \arguments{
@@ -56,7 +58,7 @@ dedications only. A table with no recorded licence is never kept by a
 licence filter. Attribution is still owed under CC BY, and citing the
 deposit is asked of every use (see \code{\link[=eco_cite]{eco_cite()}}).}
 
-\item{temporal_structure, occasion_kind, multinomial_type, coordinates, taxon_inclusion}{Design attributes (#234; see \code{metadata/design_attributes.md} in the
+\item{temporal_structure, occasion_kind, multinomial_type, coordinates, taxon_inclusion, period_kind, state_kind}{Design attributes (#234; see \code{metadata/design_attributes.md} in the
 repository), one or more values, matched exactly, not by substring.
 \code{temporal_structure} is \code{none}, \code{occasions}, \code{periods} or
 \code{periods_and_occasions}. \code{occasion_kind} is one of \code{time}, \code{observer},
@@ -65,7 +67,11 @@ occasions cross it with another kind (\code{"spatial"} matches
 \code{method+spatial}). \code{multinomial_type} is \code{removal}, \code{double_observer} or
 \code{dep_double_observer}. \code{coordinates} is \code{none}, \code{as_published},
 \code{coarsened} or \code{not_declared}. \code{taxon_inclusion} is \code{recorded}, \code{target}
-or \code{single}.}
+or \code{single}. \code{period_kind} (what one step of \code{period} is) is
+\code{year_or_season}, \code{session}, \code{visit} or \code{other}. \code{state_kind} (what a
+\code{state} table's codes distinguish) is \code{biological_state}, \code{location},
+\code{mark_status}, \code{encounter_type}, \code{identity_code} or \code{detection_class}, and
+also matches tables whose codes cross it with another kind.}
 
 \item{has_trap, has_distance_bins, is_edna, has_obs_covariates, detection_certainty, effort_declared}{\code{TRUE} or \code{FALSE} to keep tables with or without the attribute, \code{NULL}
 (default) for both. \code{effort_declared = TRUE} keeps tables that name an

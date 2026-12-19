@@ -54,7 +54,7 @@ long1[, occasion := NULL]
 stopifnot(nrow(long1) == 415 * 5, sum(long1$y) == 617)
 ds1 <- write_table(long1, T1, c(list(title = "Annual capture histories of 415 male Espadarana prosoblepon glass frogs before the chytrid outbreak, El Cope, Panama, 2000-2004"), common, list(
   samplingProtocol = "Night visual encounter surveys of stream transects about weekly May-August each wet season; males captured and individually marked; each season collapsed to detected / not detected by the authors.",
-  responseType = "detection", temporalCoverage = "2000/2004",
+  responseType = "detection", periodKind = "year_or_season", temporalCoverage = "2000/2004",
   notes = "The release gives no frog ids for 2000-2004; units are numbered by row. Companion: direnzo_2025_elcope_espadarana_ms (post-outbreak).",
   notShipped = list(within_season_occasions = "the weekly surveys are not deposited; the authors collapsed each season to one occasion"))),
   taxa = taxa, periods = data.table(period = 1:5, year = 2000:2004), script = "data/direnzo_2025_elcope_espadarana.R")
@@ -74,7 +74,7 @@ stopifnot(nrow(long2) == 259 * 9, sum(long2$y > 0) == 481)
 months <- c("2010-07", "2011-07", "2012-06", "2012-07", "2013-02", "2013-03", "2013-06", "2013-07", "2014-03")
 ds2 <- write_table(long2, T2, c(list(title = "Capture histories with chytrid infection state of 259 male Espadarana prosoblepon glass frogs after the outbreak, El Cope, Panama, 2010-2014"), common, list(
   samplingProtocol = "Night visual encounter surveys of stream transects in nine survey bouts (July 2010 to March 2014, wet and dry seasons); males captured, marked and swabbed for Batrachochytrium dendrobatidis (qPCR); each bout collapsed to one occasion by the authors.",
-  responseType = "state", temporalCoverage = "2010-07/2014-03",
+  responseType = "state", stateKind = "biological_state", periodKind = "session", temporalCoverage = "2010-07/2014-03",
   stateCodes = list(`0` = "not detected", `1` = "detected, Bd negative", `2` = "detected, Bd positive", `3` = "detected, not tested for Bd"),
   notes = "Multi-state capture-recapture (infection state). obs_bd_load is the deposited Bd infection intensity (0 where not detected or uninfected). Companion: direnzo_2025_elcope_espadarana_cjs (pre-outbreak).",
   notShipped = list(never_detected = "8 frogs in CH_month2 never detected in any survey (not units, E4.4)"))),

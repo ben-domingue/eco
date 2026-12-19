@@ -71,7 +71,7 @@ common <- list(creator = "Glorioso, Brad M.; Waddle, J. Hardin", pubDate = "2020
   citation = "Glorioso, B.M., and Waddle, J.H., 2020, Data from visual encounter and acoustic monitoring surveys targeting amphibians and reptiles in Big Thicket National Preserve in southeast Texas from August 2010 to September 2018: U.S. Geological Survey data release, https://doi.org/10.5066/P99Z3UZU.",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/", note = "USGS data release; US public domain (no access or use constraints beyond the product-names disclaimer)"),
   surveyEvidence = "sample_table", unitKind = "site", closure = "closed",
-  closureNote = "occasion = sampling round within a calendar year (one to six rounds); period = year", occasionKind = "time",
+  closureNote = "occasion = sampling round within a calendar year (one to six rounds); period = year", periodKind = "year_or_season", occasionKind = "time",
   geographicCoverage = geo, temporalCoverage = "2010-08/2018-09",
   coordinatesCoarsened = list(value = FALSE, method = "kept as published by USGS (sites in Big Thicket National Preserve; no species is IUCN CR, EN or VU)"))
 ref <- "Glorioso, B.M., and Waddle, J.H. (2020). Data from visual encounter and acoustic monitoring surveys targeting amphibians and reptiles in Big Thicket National Preserve in southeast Texas from August 2010 to September 2018. U.S. Geological Survey data release."

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "The three days of a grid's trapping are assumed closed; the two years are periods.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Costello Creek, Algonquin Provincial Park, Ontario, Canada (no trap coordinates deposited)",

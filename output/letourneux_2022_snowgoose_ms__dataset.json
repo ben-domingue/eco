@@ -25,6 +25,8 @@
   },
   "closure": "none",
   "closureNote": "one yearly occasion per period; recaptures, resightings and recoveries within a year pooled by the authors",
+  "periodKind": "year_or_season",
+  "stateKind": ["mark_status", "encounter_type"],
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Greater snow goose population of eastern North America (harvested in Canada and the USA); the marking location is not stated in the deposit; no coordinates",

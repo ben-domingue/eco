@@ -150,7 +150,7 @@ emit <- function(TABLE, exact) {
     samplingProtocolCode = "area_count", surveyEvidence = "sample_table",
     responseType = "count", unitKind = "site",
     closure = "closed", closureNote = "occasion = the counts of a sector within one September by different methods (3 sector-years have two); period = census year; nearly all sector-years have one count",
-    occasionKind = "method", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "method", taxonInclusion = "recorded",
     geographicCoverage = "Sweden, coast and inland waters (counting-sector centres)",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$date), 1, 7), substr(max(ev$date), 1, 7)), crs = "EPSG:4326",
     coordinatesCoarsened = if (exact) list(value = FALSE, method = sprintf("Sector centre points as published by the scheme (uncertainty 8 km). The taxa IUCN VU in this range are not in this table (E7 scope, 3): %s; haas_2025_sweden_waterbirdsep_count has them, with coordinates coarsened.", paste(flag, collapse = ", "))) else
@@ -162,7 +162,7 @@ emit <- function(TABLE, exact) {
       euTaxonID = "EU Article 12 species codes per occurrence (eMoF)",
       locationProtected = "constant 'no'",
       seasons = "the 52 season parent events (one per year)")))
-  ds <- write_table(lt, TABLE, dataset, taxa = tt, periods = periods, script = sprintf("data/%s.R", TABLE))
+  ds <- write_table(lt, TABLE, dataset, taxa = tt, periods = periods, script = "data/haas_2025_sweden_waterbirdsep_count.R")
 
   stage_dict_row(TABLE,
     description = sprintf("September counts of %d waterbird species on %s counting sectors of the Swedish waterbird census (September), 1973-2024, %s counts from land, boat or aeroplane, with explicit zeros (empty counts published by the source).", nt, format(uniqueN(ev$unit), big.mark = ","), format(nrow(ev), big.mark = ",")),

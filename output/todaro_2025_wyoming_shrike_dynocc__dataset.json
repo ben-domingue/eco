@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasions within a breeding season (May-July) are assumed closed; colonisation and extinction between years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "temporalCoverage": "2015-05/2024-07",

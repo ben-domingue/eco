@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = run within a hydrological year (runs a few days apart in October-January); period = hydrological year (October-September)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Doñana National Park, Huelva, Andalusia, Spain (transect positions coarsened to 0.1 degree)",

@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "occasion = the primary observer's visits to the station within the January-February survey of a year.",

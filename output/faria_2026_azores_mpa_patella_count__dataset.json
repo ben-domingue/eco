@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "The quadrats of a site-campaign are spatial replicates counted on one low-tide visit; quadrats are placed afresh at each campaign.",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "single",
   "geographicCoverage": "São Miguel, Azores, Portugal: Cruzeiro, Fenais (partial MPA), Maia, Caloura (full MPA); one point per location, 50 m uncertainty",

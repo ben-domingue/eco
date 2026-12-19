@@ -180,7 +180,7 @@ dataset <- list(
   surveyEvidenceNote = "Every walk is in BGL_monitoring.csv: specimen rows, or for the six walks with no bee an explicit blank sampling event (species null, abundance 0). Each of the 66 site-years has 5 or 6 walks, the methods' five above 1200 m and six below (the rule holds in 58 site-years; the other 8 lie near 1200 m). The source's replicate number is a campaign round; 8 site-years skip a round number but keep the protocol's walk count, so the gap is a round not walked, not a lost walk. A species absent from a walk's rows is a zero.",
   responseType = "count", unitKind = "site",
   closure = "open", closureNote = "not assumed within a period: walks run from May to September and follow each species' flight season; period = year (2009, 2019)",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Berchtesgadener Land, Bavaria, Germany: Berchtesgaden National Park and vicinity (Hintersee, Hochalm, Watzmann, Wimbachtal and lowland sites)",
                             boundingBox = list(west = min(units$unit_decimalLongitude), east = max(units$unit_decimalLongitude),
                                                south = min(units$unit_decimalLatitude), north = max(units$unit_decimalLatitude))),

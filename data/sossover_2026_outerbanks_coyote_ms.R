@@ -82,7 +82,7 @@ dataset <- list(
   responseType = "state", unitKind = "individual",
   stateCodes = setNames(as.list(c("not detected", sprintf("detected on %s Island", ISL))), as.character(0:7)),
   closure = "closed", closureNote = "robust design: the population (and each coyote's island) is assumed closed within a primary period across its four secondary occasions; open between periods (survival, recruitment, inter-island movement)",
-  occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "year_or_season", stateKind = "location", occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
   geographicCoverage = "Outer Banks barrier islands, North Carolina, USA: Bodie, Pea, Hatteras, Ocracoke, North Core, South Core and Shackleford (no coordinates deposited)",
   temporalCoverage = "2024/2025",
   covariateNote = sprintf("State-level covariates from obx_coyote_island_covariates.csv (not row columns): lethal removal of coyotes by island managers during survival interval 1 (Winter 2024 to Summer 2024) on %s; during interval 2 (Summer 2024 to Winter 2025) on %s; road-based scat surveys (a detection covariate) on %s.",

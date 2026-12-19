@@ -97,7 +97,7 @@ dataset <- list(
   samplingProtocol = "Simplified underwater visual census: at each location and depth layer a diver swims four consecutive replicate transects of five minutes at about 10 m/min (about 50 x 5 m), counting all individuals of 15 target species (Azzurro et al. 2022, after Garrabou et al. 2019).",
   samplingProtocolCode = "visual_census", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "Replicate transects are swum consecutively on one dive in most unit-months; a few unit-months combine transects from different days of the month (date shows which), and 457 transects are dated to the month only.",
-  occasionKind = "spatial", taxonInclusion = "target",
+  periodKind = "other", periodKindNote = "A calendar month used to index surveys revisited irregularly, mostly once a year; not a designed round shared across units.", occasionKind = "spatial", taxonInclusion = "target",
   geographicCoverage = "Mediterranean Sea: Malta, Italy, Croatia, Spain, France, Greece, Tunisia, Cyprus (coordinates coarsened to 0.1 degree)",
   temporalCoverage = sprintf("%d-%02d/%d-%02d", min(ev$yr), ev[yr == min(yr), min(mo)], max(ev$yr), ev[yr == max(yr), max(mo)]),
   coordinatesCoarsened = list(value = TRUE, rule = "taxon", method = "Location coordinates (5 decimals) coarsened to the 0.1 degree cell centre with coarsen_coords(): Epinephelus marginatus (dusky grouper) is IUCN VU and native to the Mediterranean."),

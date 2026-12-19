@@ -134,7 +134,7 @@ dataset <- list(
   surveyEvidenceNote = "A point-visit exists where the release has at least one bird row; the protocol is three visits per point-year and 29 point-years have fewer than three in the release, so a visit at which no bird was recorded (if any happened) is missing.",
   responseType = "count", unitKind = "site", closure = "closed",
   closureNote = "occasion = visit (three between mid-May and July); period = year; closure within the breeding season as in the study's occupancy and abundance design",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Grassland sites in southern Iowa, USA (no point coordinates deposited)",
                             boundingBox = list(west = -94.4659, east = -92.4994, south = 40.5722, north = 41.3149)),
   temporalCoverage = sprintf("%s/%s", min(long$date), max(long$date)),

@@ -119,7 +119,7 @@ emit <- function(name, exact) {
     samplingProtocol = "Dip-netting of the plot's water body (tank, pond, stream or river) for adult and larval amphibians, about 30 minutes per visit (the source's sampleSizeValue; samplingEffort is given as '2 observer-minutes'), all individuals of the 12 target species recorded; once or twice per season (EDP Foz Tua Ecological Monitoring Program).",
     samplingProtocolCode = "dip_net", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
     closure = "closed", closureNote = "occasion = visit within a season (spring April-June, autumn October-November); period = season in time order; 1-3 visits per plot-season",
-    occasionKind = "time", taxonInclusion = "target",
+    periodKind = "session", occasionKind = "time", taxonInclusion = "target",
     geographicCoverage = "Lower Tua valley and Ferradosa stream, Vila Real and Bragança districts, northeast Portugal",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$eventDate), 1, 7), substr(max(ev$eventDate), 1, 7)),
     coordinatesCoarsened = if (!length(fl)) list(value = FALSE, method = "Plot coordinates as published (5 m); no target species is IUCN-threatened in its native range (GBIF IUCN records).") else if (exact)

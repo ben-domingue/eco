@@ -29,6 +29,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one pooled annual record per year",
+  "periodKind": "year_or_season",
+  "stateKind": "location",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Forrester Island Complex rookery, southeastern Alaska: Lowrie Island (north, south), Cape Horn Rocks, Sea Lion Rocks, North Rocks, East Rocks (no coordinates deposited)",

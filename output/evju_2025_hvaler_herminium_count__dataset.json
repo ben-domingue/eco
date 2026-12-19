@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one count per plot and year; period = year",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Hvaler, Østfold (Viken), southeast Norway: Filletassen, Skipstadsand, Skjellvik, Teneskjær (plot coordinates coarsened to 0.1-degree cell centres)",

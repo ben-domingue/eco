@@ -105,7 +105,7 @@ for (s in names(sp)) {
     samplingProtocol = "Nest boxes monitored 1 April-20 June each year; breeding adults caught on the nest 2-10 days after hatching and nestlings ringed at 13 days with BTO metal rings; opportunistic mist netting outside the breeding season; captures pooled to one annual occasion.",
     samplingProtocolCode = "nest_box", surveyEvidence = "row_presence",
     responseType = "detection", unitKind = "individual", closure = "none", closureNote = "one annual occasion per year",
-    occasionKind = "none", taxonInclusion = "single",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = "Glasgow city centre to Loch Lomond and the Trossachs National Park, Scotland, UK (site names only, no coordinates)",
     temporalCoverage = "2019/2023",
     covariateNote = "cluster_id: site of first capture. unit_first_age: BTO age code at first capture (1 nestling, X nestling that died in the nest, 3/3J juvenile, 4-6 adult). unit_sex: most frequent M/F recorded, else U. obs_found_dead: 1 if the bird was found dead that year. obs_removed: 1 on the last row of a bird that died in the nest or was found dead.",

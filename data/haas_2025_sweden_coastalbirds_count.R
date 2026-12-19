@@ -160,7 +160,7 @@ emit <- function(name, exact) {
     samplingProtocol = "Breeding-season count of a fixed 2 x 2 km archipelago square, once a year (May-June): all islands scanned from a boat at most 50 m away, predetermined islands walked; all birds counted, eider ducklings counted where the surveyor chose to (Swedish Bird Survey, https://www.fageltaxering.lu.se/inventera#kust).",
     samplingProtocolCode = "area_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
     closure = "none", closureNote = "one count per square and year; period = year; the replication is across years (an annual index)",
-    occasionKind = "none", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
     taxaWithheld = "Haliaeetus albicilla",
     geographicCoverage = "Swedish coast, 14 coastal counties (centres of the 5 x 5 km grid squares holding the survey squares)",
     temporalCoverage = sprintf("%s/%s", substr(min(ev$date), 1, 7), substr(max(ev$date), 1, 7)), crs = "EPSG:4326",

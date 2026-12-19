@@ -89,7 +89,7 @@ dataset <- list(
   samplingProtocolCode = "live_trap", surveyEvidence = "inferred",
   surveyEvidenceNote = "Trap operation is not deposited. Every trap is taken as set at every check of every primary session (3, 5, 4, 5 checks, from the deposited time-of-day matrix), as the authors' RD-SCR model assumes. Each vole has rows at all 192 traps for every check from the first primary session to the end, or to the check at which it died.",
   responseType = "detection", unitKind = "individual", closure = "closed", closureNote = "period (robust design: closed within a primary session, open between)",
-  occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "obs_removed",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "obs_removed",
   geographicCoverage = "A clearcut in Kielder Forest, Northumberland, England (about 55.2 N, 2.6 W); trap coordinates in __traps are local grid metres",
   temporalCoverage = "2000-06-10/2000-08-15", crs = "local grid metres (as deposited)",
   coordinatesCoarsened = list(value = FALSE, method = "local grid coordinates as deposited; Microtus agrestis is IUCN Least Concern"),

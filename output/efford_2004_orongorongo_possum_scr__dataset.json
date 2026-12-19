@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "period (closed within a 5-night session, open between)",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "obs_removed",

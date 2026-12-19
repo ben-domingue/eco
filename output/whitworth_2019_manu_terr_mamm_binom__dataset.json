@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one row per station x species x year; the six-day sessions of a deployment are collapsed by the source into obs_trials. Years are periods (2015, 2016); 9 stations (MLC, DIA) were surveyed in both years.",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Manu Biosphere Reserve, Madre de Dios, southeast Peru: six sites (AGU, DIA, MLC, ROM, SHIN, SHIP; codes as deposited, no coordinates)",

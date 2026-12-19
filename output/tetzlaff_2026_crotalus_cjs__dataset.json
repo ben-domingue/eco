@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one occasion per sampling year; survival and recruitment between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none coded (no negative frequencies in the deposit)",

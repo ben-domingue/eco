@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "open population across the 16 days (CJS); one watch per patch per survey day",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Cambridge, Somerville and Medford, Massachusetts, USA (no coordinates deposited)",

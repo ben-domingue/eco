@@ -35,6 +35,9 @@ UNIT_KINDS = ("site", "individual")
 CLOSURE = ("closed", "open", "dependent", "none")
 OCCASION_KINDS = ("time", "observer", "method", "spatial", "cell", "none")
 TAXON_INCLUSION = ("recorded", "target", "single")
+PERIOD_KINDS = ("year_or_season", "session", "visit", "other")            # E8, #234
+STATE_KINDS = ("biological_state", "location", "mark_status", "encounter_type",
+               "identity_code", "detection_class")                     # E2, #234
 UNIT_IDENTITY = ("both", "left", "right")
 META_REQUIRED = ("title", "creator", "pubDate", "citation", "sourceURL",
                  "intellectualRights", "samplingProtocol", "samplingProtocolCode",
@@ -724,6 +727,16 @@ def check_meta_vocab(t: Table):
                       f"occasionKind = `{json.dumps(ok_)}` must be one of {{{', '.join(OCCASION_KINDS)}}}, "
                       f"or a list of two distinct kinds other than `none`, outer first, for crossed "
                       f"occasions (E8)", t))
+    pk = d.get("periodKind")
+    if pk is not None and pk not in PERIOD_KINDS:
+        out.append(_f("meta_vocab", "error",
+                      f"periodKind = `{json.dumps(pk)}` must be one of {{{', '.join(PERIOD_KINDS)}}} "
+                      f"(E8; one value, no crossings)", t))
+    sk = d.get("stateKind")
+    if sk is not None and not _state_kind_ok(sk):
+        out.append(_f("meta_vocab", "error",
+                      f"stateKind = `{json.dumps(sk)}` must be one of {{{', '.join(STATE_KINDS)}}}, "
+                      f"or a list of two distinct kinds for codes that cross two kinds (E2)", t))
     for k, allowed, clause in vocab:
         v = d.get(k)
         if v is not None and v not in allowed:
@@ -762,6 +775,14 @@ def _occasion_kind_ok(v) -> bool:
             and all(isinstance(x, str) and x in OCCASION_KINDS and x != "none" for x in v))
 
 
+def _state_kind_ok(v) -> bool:
+    """E2: one kind, or a list of two distinct kinds for crossed codes."""
+    if isinstance(v, str):
+        return v in STATE_KINDS
+    return (isinstance(v, list) and len(v) == 2 and len(set(v)) == 2
+            and all(isinstance(x, str) and x in STATE_KINDS for x in v))
+
+
 def check_meta_conditional(t: Table):
     if not t.dataset:
         return []
@@ -774,6 +795,23 @@ def check_meta_conditional(t: Table):
     if rt in ("state", "ordinal") and not d.get("stateCodes"):
         out.append(_f("meta_conditional", "error",
                       f"responseType = {rt} needs stateCodes (E2)", t))
+    has_sk = d.get("stateKind") is not None
+    if (rt == "state") != has_sk:
+        out.append(_f("meta_conditional", "error",
+                      f"responseType = {rt} {'without' if rt == 'state' else 'with'} stateKind "
+                      f"(E2: stateKind exactly when responseType = state, not for ordinal)", t))
+    has_period = "period" in t.df.columns
+    pk = d.get("periodKind")
+    if has_period != (pk is not None):
+        out.append(_f("meta_conditional", "error",
+                      f"periodKind {'missing' if has_period else 'declared'} but the table "
+                      f"{'has' if has_period else 'has no'} a `period` column "
+                      f"(E8: periodKind exactly when there is one)", t))
+    pkn = d.get("periodKindNote")
+    if (pk == "other") != (isinstance(pkn, str) and bool(pkn.strip())):
+        out.append(_f("meta_conditional", "error",
+                      "periodKindNote goes with periodKind = other, and only with it "
+                      "(E8: say what the period is)", t))
     if rt == "multinomial_cell" and not (d.get("multinomialType") or d.get("distanceBreaks")):
         out.append(_f("meta_conditional", "error",
                       "responseType = multinomial_cell needs multinomialType or distanceBreaks (E2/E9)", t))

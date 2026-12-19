@@ -14,6 +14,10 @@
   "surveyEvidence": "deposited_matrix",
   "responseType": "detection",
   "unitKind": "site",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; no E7 trigger"
+  },
   "occasionKind": "time",
   "taxonInclusion": "target",
   "title": "Weekly baited camera detections of bobcat and coyote at 3,849 site-years across New York State, winters 2013-2021",

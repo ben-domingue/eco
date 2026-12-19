@@ -48,7 +48,7 @@ for (S in SP) {
     abstract = sprintf("Annual recapture or resighting (0/1) of %d colour-ringed adult %ss (%s, IUCN %s) breeding at an intensely monitored saltmarsh in south-west Madagascar, 13 years 2008-2020, with sex; one of three species tables from this deposit.", nrow(x), S$vern, S$sci, S$iucn),
     samplingProtocol = "Breeding adults captured at nests and fitted with unique colour-ring combinations; annual resighting and recapture during the breeding season.",
     samplingProtocolCode = "tag_resight", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-    closure = "none", closureNote = "one encounter record per bird per year; open between years (CJS)", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "one encounter record per bird per year; open between years (CJS)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = "Saltmarsh breeding site in south-west Madagascar; no coordinates deposited", temporalCoverage = "2008/2020",
     notShipped = list(none = "the survival matrix is shipped whole"),
     notes = "Rows run from 2008 for every bird (adults caught in the wild); condition on first capture by dropping years before a bird's first 1.")

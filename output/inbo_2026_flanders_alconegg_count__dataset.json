@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = plot count within one August season; most location-years have one count",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "effortColumn": "obs_n_records",

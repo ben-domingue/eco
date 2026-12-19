@@ -82,7 +82,7 @@ dataset <- list(
   samplingProtocol = "Breeding adults captured and colour-ringed, some fitted with leg-mounted geolocators that were later removed on recapture; each breeding season the population is searched and birds are recaptured or resighted by their colour rings (field methods in Pakanen et al. 2011-2020).",
   samplingProtocolCode = "live_trap", responseType = "state", unitKind = "individual",
   stateCodes = list(`0` = "not encountered", `1` = "encountered, no geolocator (A)", `2` = "encountered, carrying a geolocator (B)", `3` = "encountered, geolocator removed (C)"),
-  closure = "none", closureNote = "one encounter per breeding season; open between years (CJS / multi-state)", occasionKind = "none",
+  closure = "none", closureNote = "one encounter per breeding season; open between years (CJS / multi-state)", periodKind = "year_or_season", stateKind = "mark_status", occasionKind = "none",
   taxonInclusion = "single", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The deposited MARK history has one column per breeding season 2002-2018; every bird is surveyed in every season from 2002 (wild-caught adults, E4.4), including seasons before its first encounter (y = 0), until 2018 or its removal.",
   temporalCoverage = "2002/2018",

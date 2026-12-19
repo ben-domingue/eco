@@ -27,6 +27,8 @@
   },
   "closure": "none",
   "closureNote": "period (annual occasions August-July; survival between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "identity_code",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

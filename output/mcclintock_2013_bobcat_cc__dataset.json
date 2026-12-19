@@ -24,6 +24,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "single closed session of 8 occasions",
+  "stateKind": "identity_code",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Not stated in the package (McClintock et al. 2013); no coordinates",

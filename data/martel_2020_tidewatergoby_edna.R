@@ -93,7 +93,7 @@ dataset <- list(
   samplingProtocolCode = "eDNA", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "qPCR replicates of one water sample; samples nest in sites (cluster_id), seasons are periods",
-  occasionKind = "spatial", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "spatial", taxonInclusion = "single",
   designNote = "Experimental list of E9 (multi-scale / eDNA): cluster_id = site, unit = water sample, occasion = qPCR replicate, period = season (a sample belongs to one season; site dynamics are across cluster_id).",
   geographicCoverage = "coastal California, USA, Del Norte to San Diego counties; coordinates coarsened to 0.1 degree",
   temporalCoverage = "2016-05/2017-11",

@@ -72,7 +72,7 @@ dataset <- list(
   samplingProtocol = "Motion-triggered camera stations along transects radiating from downtown Chicago, each run for 28 days per season in spring, summer, fall and winter; detections per species per day.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "closed within a 28-day season, open between the 13 seasons (dynamic co-occurrence model)",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Chicago metropolitan region, Illinois, USA; no coordinates deposited",
   temporalCoverage = "2010-05/2013-05",
   notShipped = list(none = "every observation column is shipped; Week, SeasonWeek and SurveyID are recodes of Date, Season and StationID"),

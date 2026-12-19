@@ -57,7 +57,7 @@ dataset <- list(
   abstract = sprintf("Six-occasion annual capture-recapture histories of %d breeding %s (%s) at %s, Italy, each bird either fitted with a light-level geolocator or an unequipped control: part of the MARK input of Morganti et al.'s survival comparison (the other species and colony is %s).", n, S$plural, S$sci, S$colony, S$other),
   samplingProtocol = "Annual capture of breeding adults at colony nest sites; birds ringed and a subset fitted with light-level geolocators; recapture recorded at later annual occasions.",
   samplingProtocolCode = "nest_capture", surveyEvidence = "deposited_matrix", responseType = "detection",
-  unitKind = "individual", closure = "none", closureNote = "one capture occasion per year; open between years (CJS)", occasionKind = "none", taxonInclusion = "single",
+  unitKind = "individual", closure = "none", closureNote = "one capture occasion per year; open between years (CJS)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = sprintf("Breeding colony at %s, Italy; no coordinates deposited", S$colony),
   temporalCoverage = "six annual occasions; calendar years not stated in the deposit (paper 2018)",
   notShipped = list(glmm_workbooks = "all geolocator birds, biometries and return-rate workbooks (return-rate GLMM data for 14 colonies, not capture histories)"),

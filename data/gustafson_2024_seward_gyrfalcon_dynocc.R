@@ -54,7 +54,7 @@ dataset <- list(
   samplingProtocol = "Helicopter surveys of known Gyrfalcon breeding territories, an early survey in May and a late survey in June each year; each survey records whether the territory was occupied.",
   samplingProtocolCode = "aerial_survey", surveyEvidence = "deposited_matrix", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "closed within a breeding season (two surveys), open between years (multi-season occupancy)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Seward Peninsula, Alaska, USA; no coordinates deposited", temporalCoverage = "2016-05/2022-06",
   notShipped = list(code_2 = "one early and one late survey with occupancy status 2, a code the README does not define",
                     prey_point_counts = "ropt.csv, wipt.csv, squir.csv: single-visit point counts at 988 sites (replication ruling 2026-11-06)"),

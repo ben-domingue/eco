@@ -95,7 +95,7 @@ emit <- function(sp, code, TABLE, vern) {
     samplingProtocolCode = "marked_plant_census", surveyEvidence = "sample_table", responseType = "state", unitKind = "individual",
     stateCodes = list(`0` = "not found (y_raw absent: the source's absent record; empty: no record)", `1` = "found, no reproductive structures",
                       `2` = "found, reproductive structures present", `3` = "found, reproductive condition not recorded"),
-    closure = "none", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
     closureNote = "period = year (one census a year, occasionally spread over two or three dates: obs_n_events); a plant is a row in every census year of its location from the location's first census.",
     geographicCoverage = "Mesa, Delta and Montrose counties, western Colorado, USA (coordinates published at 0.1 degree)",
     temporalCoverage = "2008/2025",

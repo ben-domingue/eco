@@ -9,6 +9,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "surveyEvidence": "inferred",

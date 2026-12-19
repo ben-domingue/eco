@@ -21,6 +21,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one search day; survival, emigration and movement between days)",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none recorded",

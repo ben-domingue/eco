@@ -152,7 +152,7 @@ dataset <- list(
   samplingProtocol = "Three stations per 24-km2 hexagon, each a motion-sensing camera paired with a hair-snaring box, baited with chicken and lure, checked at three 14-day intervals; a fisher detection in an interval is a fisher photographed or genotyped from hair at any of the hexagon's stations.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "six weeks within a year at a hexagon; period = calendar year, each hexagon sampled in 1-3 of the 4 years",
-  occasionKind = "time", taxonInclusion = "single", crs = "EPSG:26910",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", crs = "EPSG:26910",
   geographicCoverage = list(description = "Primary study area of the Olympic Peninsula, Washington, USA (Olympic National Park, Olympic National Forest and surrounding state, tribal and private land)",
                             boundingBox = list(west = -124.7607, east = -122.5854, south = 47.0701, north = 48.4292)),
   temporalCoverage = "2013-05/2016-11",

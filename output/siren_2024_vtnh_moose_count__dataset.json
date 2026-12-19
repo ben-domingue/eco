@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the authors assumed closure across the four monthly occasions of a May-August season; the population is open between years (Dail-Madsen)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "surveyEvidence": "deposited_matrix",

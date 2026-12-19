@@ -53,7 +53,7 @@ dataset <- list(
   abstract = "Minimum numbers of roe deer, red deer, chamois, wild boar and Alpine ibex estimated from snow tracks on two visits per winter to 218 1-km transects in 34 10 x 10 km squares of the Western Swiss Alps, four winters 2012-13 to 2015-16, with snow height, quality and cover, fresh snow and days since snowfall per visit.",
   samplingProtocol = "Snow-tracking along fixed 1-km transects, each walked twice per winter (December-March) by the same trained observer; minimum number of individuals per species from imprint size and track distribution (conservative).",
   samplingProtocolCode = "track_survey", surveyEvidence = "deposited_matrix", responseType = "count",
-  unitKind = "site", closure = "closed", closureNote = "closed within a winter (two visits), open between the four winters", occasionKind = "time",
+  unitKind = "site", closure = "closed", closureNote = "closed within a winter (two visits), open between the four winters", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "Western Swiss Alps (canton of Valais and surroundings), Switzerland; no coordinates deposited",
   temporalCoverage = "2013-01/2016-03",
   notShipped = list(buffer_data = "habitat covariates per transect buffer: several columns are mis-parsed in the deposit (values such as 'Apr 35')", mouflon = "named in the methods but no column in the deposit"),

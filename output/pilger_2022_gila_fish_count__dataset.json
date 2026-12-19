@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "none",
   "closureNote": "one survey per site per year; period = year",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Upper Gila River basin, Grant and Catron Counties, New Mexico, USA (no coordinates in the deposit)",

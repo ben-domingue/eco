@@ -66,7 +66,7 @@ ds1 <- write_table(long1, T1, c(list(
   title = "Barred Owl incidental detection / non-detection in 106 Northern Spotted Owl territories, Oregon Coast Ranges, 1995-2014"), common, list(
   samplingProtocol = "Incidental detections of Barred Owls recorded during annual Northern Spotted Owl territory surveys (calling and searching), partitioned into twelve 2-week periods from 1 March to 31 August each year.",
   samplingProtocolCode = "call_playback", responseType = "detection",
-  closure = "closed", closureNote = "occasion = 2-week period within a breeding season (year); the paper's model treats the season as closed", occasionKind = "time",
+  closure = "closed", closureNote = "occasion = 2-week period within a breeding season (year); the paper's model treats the season as closed", periodKind = "year_or_season", occasionKind = "time",
   temporalCoverage = "1995/2014",
   notes = "Companion of zipkin_2017_oregon_barredowl_count (same sites, 2015-2016 counts from dedicated surveys).",
   notShipped = list(counts_2015_2016 = "shipped as zipkin_2017_oregon_barredowl_count"))),
@@ -90,7 +90,7 @@ ds2 <- write_table(long2, T2, c(list(
   title = "Counts of territorial Barred Owl pairs in 106 Northern Spotted Owl territories, Oregon Coast Ranges, 2015-2016"), common, list(
   samplingProtocol = "Dedicated Barred Owl surveys (calling) counting territorial pairs (one or more territorial owls at one location) per site in three 2-month periods (March-August) of 2015 and 2016, with the proportion of the site covered.",
   samplingProtocolCode = "call_playback", responseType = "count", effortColumn = "obs_prop_surveyed",
-  closure = "closed", closureNote = "occasion = 2-month period within a breeding season (year)", occasionKind = "time",
+  closure = "closed", closureNote = "occasion = 2-month period within a breeding season (year)", periodKind = "year_or_season", occasionKind = "time",
   temporalCoverage = "2015/2016",
   notes = "Companion of zipkin_2017_oregon_barredowl_dynocc (incidental detections 1995-2014). 27 site-periods with a surveyed proportion but no count are treated as not surveyed for the count.",
   notShipped = list(prop_surveyed_without_count = "27 site-periods have OV > 0 but a count of NA; no row, so their OV is not shipped",

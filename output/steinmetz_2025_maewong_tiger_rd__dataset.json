@@ -18,6 +18,7 @@
   "responseType": "detection",
   "unitKind": "individual",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "closureNote": "Robust design: period = biennial session, occasion = week of the session; ids are valid across sessions.",

@@ -20,6 +20,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "dependent",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "occasion within period (the two to four counts of one reef in one quarter, made within minutes or a few days by side-by-side divers; the authors warn that within-survey sample units are not independent); open between quarters",

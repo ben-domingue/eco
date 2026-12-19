@@ -24,7 +24,7 @@
 # table of a deposit split for size, empty otherwise; the R package's eco_stack() reads them.
 # Design attributes (#234, contract and examples in metadata/design_attributes.md): temporal_structure,
 # multinomial_type, has_distance_bins, has_trap, is_edna, multi_species, effort_column, coordinates,
-# has_obs_covariates, detection_certainty. Each is a pure function of __dataset.json, named for the
+# has_obs_covariates, detection_certainty, period_kind, state_kind (#234 PR B; a stateKind crossing joined by +). Each is a pure function of __dataset.json, named for the
 # data and never for a model; tools/check_design_attributes.py recomputes them in CI.
 suppressPackageStartupMessages({ library(data.table); library(jsonlite) })
 options(scipen = 999)
@@ -62,7 +62,9 @@ design_attributes <- function(ds, vars, unit_cols, trap_cols, s) {
     effort_column = ds$effortColumn %||% "",
     coordinates = coordinates,
     has_obs_covariates = any(startsWith(setdiff(vars, exempt), "obs_")),
-    detection_certainty = !is.null(ds$detectionCertainty))
+    detection_certainty = !is.null(ds$detectionCertainty),
+    period_kind = ds$periodKind %||% "",                         # empty exactly when there is no period column (E8)
+    state_kind = paste(unlist(ds$stateKind), collapse = "+"))     # empty exactly when responseType is not state (E2)
 }
 tables <- eco_tables(out_dir)   # by __dataset.json, so a gitignored core does not drop its table (#66)
 rows <- lapply(tables, function(t) {
@@ -98,6 +100,7 @@ rows <- lapply(tables, function(t) {
     has_distance_bins = da$has_distance_bins, has_trap = da$has_trap, is_edna = da$is_edna,
     multi_species = da$multi_species, effort_column = da$effort_column, coordinates = da$coordinates,
     has_obs_covariates = da$has_obs_covariates, detection_certainty = da$detection_certainty,
+    period_kind = da$period_kind, state_kind = da$state_kind,
     source_url = ds$sourceURL %||% "",
     partition_of = ds$partitionOf %||% "", partition_by = ds$partitionBy %||% "",
     standard_version = ds$standardVersion %||% "", build_date = ds$buildDate %||% "", script = ds$script %||% "")

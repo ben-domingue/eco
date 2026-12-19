@@ -59,7 +59,7 @@ dataset <- list(
   samplingProtocol = "Spatially and temporally replicated snow-track surveys along roads and trails in grid cells after fresh snow, up to 18 surveys per cell per winter; survey effort and snow conditions recorded.",
   samplingProtocolCode = "track_survey", surveyEvidence = "effort_table", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "closed within a winter, open between the five winters (dynamic occupancy)",
-  occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_log_effort",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single", effortColumn = "obs_log_effort",
   geographicCoverage = "Northeastern Minnesota lynx geographic unit and Superior National Forest, Minnesota, USA; grid-cell indices only, no coordinates deposited",
   temporalCoverage = "2014-11/2019-04",
   notShipped = list(zik = "the model's initial / known occupancy states per cell and winter (not observations)",

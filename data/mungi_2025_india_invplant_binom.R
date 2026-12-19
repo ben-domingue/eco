@@ -86,7 +86,7 @@ dataset <- list(
   effortColumn = "obs_trials",
   responseType = "binomial_count", unitKind = "site",
   closure = "none", closureNote = "occupancy is treated as closed within a cycle and open between the five cycles; the replicates of a cycle are collapsed into obs_trials",
-  occasionKind = "none", taxonInclusion = "target",
+  periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "target",
   geographicCoverage = "Forested tiger landscapes of India (25 km2 grid cells; no coordinates deposited)",
   temporalCoverage = "2006/2022",
   coordinatesCoarsened = list(value = FALSE, method = "no coordinates in the deposit (grid cell ids only)"),

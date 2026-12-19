@@ -16,6 +16,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "open",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "closureNote": "not assumed: the three visits of a summer are timed to late spring, mid-summer and late summer to cover different species' flight periods; period = calendar year",

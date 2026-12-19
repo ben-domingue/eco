@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period = monthly session, collapsed by the source",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "obs_removed",

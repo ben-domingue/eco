@@ -193,7 +193,7 @@ dataset <- list(
   samplingProtocolCode = "plankton_net", surveyEvidence = "sample_table",
   surveyEvidenceNote = "zoo_fieldData lists every sample (with samplingImpractical where one was not taken); a survey is a sample with samplingImpractical blank and laboratory rows in zoo_taxonomyProcessed. The zeros rest on a per-lake species pool derived from detections (ruling 19): the taxa surveyed for at a lake are every taxon this table records at that lake in any sample (__survey_taxa), not a list NEON deposited.",
   responseType = "count", unitKind = "site", effortColumn = "obs_volume_l", subsampleColumn = "obs_subsample_fraction",
-  closure = "closed", closureNote = "occasion = sample within one bout, taken on one day at the buoy and the littoral sensor sets (two per location in two 2014 bouts); period = bout (spring, summer, fall), indexed globally by date", occasionKind = "spatial",
+  closure = "closed", closureNote = "occasion = sample within one bout, taken on one day at the buoy and the littoral sensor sets (two per location in two 2014 bouts); period = bout (spring, summer, fall), indexed globally by date", periodKind = "session", occasionKind = "spatial",
   taxonInclusion = "recorded",
   geographicCoverage = sprintf("%d NEON lake sites in Florida, Wisconsin, North Dakota and Alaska; lake-centre coordinates as published by NEON (WGS 84) in __units; latitude %.1f to %.1f, longitude %.1f to %.1f", nrow(units), min(units$decimalLatitude), max(units$decimalLatitude), min(units$decimalLongitude), max(units$decimalLongitude)),
   temporalCoverage = sprintf("%s/%s", substr(min(ev$day), 1, 7), substr(max(ev$day), 1, 7)),

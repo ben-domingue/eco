@@ -113,7 +113,7 @@ dataset <- list(
   samplingProtocolCode = "transect_count", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "visits span a flight season of several weeks; the authors fitted colext with closure within a year",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "A restored lowland raised bog in north-west England (UTM zone 30N, 10 km cell centred near 53.4 N, 2.5 W); compartment coordinates coarsened",
   temporalCoverage = "2021/2025",
   crs = "EPSG:32630 (UTM zone 30N assumed: the deposit gives UTM northing and easting without the zone; the values fall in zone 30 over north-west England)",

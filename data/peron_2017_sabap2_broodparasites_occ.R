@@ -55,7 +55,7 @@ dataset <- list(
   abstract = "Detection/non-detection of four brood parasites (village, dusky and purple indigobirds; lesser honeyguide) and their hosts (red-billed, African and Jameson's firefinches; black-collared barbet) on 82,189 Second Southern African Bird Atlas Project checklists (atlas cards) in 2007-2013, grouped by quarter-degree grid cell and year, with detection in the initial intensive period and later on the card kept separately.",
   samplingProtocol = "SABAP2 atlas cards: an observer records every species found in a pentad, with an initial intensive period of at least two hours and further species added during up to five days; each card a complete checklist.",
   samplingProtocolCode = "checklist", surveyEvidence = "row_presence", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "the authors model annual occupancy dynamics; cards within a cell-year are treated as replicates", occasionKind = "time",
+  closure = "closed", closureNote = "the authors model annual occupancy dynamics; cards within a cell-year are treated as replicates", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "South Africa, Lesotho and Swaziland (SABAP2 region); quarter-degree cell corners in decimal degrees",
   temporalCoverage = "2007/2013", crs = "EPSG:4326",
   coordinatesCoarsened = list(value = FALSE, method = "as published: quarter-degree cell corners; all eight species IUCN LC"),

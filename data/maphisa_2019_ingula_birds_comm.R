@@ -225,7 +225,7 @@ dataset <- list(
   samplingProtocol = "One observer walked a fixed route 150 m inside the edge of a 500 m x 500 m plot at constant pace for 30 minutes, recording all birds seen inside the plot and birds heard calling from within it; up to three surveys per plot per month, the third also measuring grass height and cover.",
   samplingProtocolCode = "transect_count", surveyEvidence = "row_presence",
   responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+  closure = "closed", periodKind = "session", occasionKind = "time", taxonInclusion = "recorded",
   closureNote = "surveys within a calendar month are the replicates (the paper's primary period is the month and the repeat surveys were close together); months are periods",
   geographicCoverage = "Ingula Pumped Storage Scheme and neighbouring farms, near Van Reenen, on the KwaZulu-Natal / Free State escarpment, South Africa (about 28.2 S, 29.6 E); no plot coordinates deposited",
   temporalCoverage = "2010-03/2012-02",

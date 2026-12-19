@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one capture event per female per spring; survival and reproductive transitions between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

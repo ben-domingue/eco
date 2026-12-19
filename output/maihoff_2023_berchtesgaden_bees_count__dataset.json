@@ -21,6 +21,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "not assumed within a period: walks run from May to September and follow each species' flight season; period = year (2009, 2019)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": {

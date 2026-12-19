@@ -211,7 +211,7 @@ emit <- function(TABLE, exact) {
     samplingProtocolCode = "electrofishing", surveyEvidence = "sample_table",
     surveyEvidenceNote = "fsh_fieldData lists every reach-bout (with samplingImpractical where it was not fished) and fsh_perPass every pass; a survey is a pass of a reach-bout with samplingImpractical blank. A pass with targetTaxaPresent = N is y = 0 for every taxon.",
     responseType = "multinomial_cell", multinomialType = "removal", unitKind = "site",
-    closure = "closed", closureNote = "occasion = removal pass within one reach-bout; passes are consecutive, almost all on one day (at most 3 days apart, asserted); period = bout (spring or fall, a few 'other'), indexed globally by first pass date", occasionKind = "cell",
+    closure = "closed", closureNote = "occasion = removal pass within one reach-bout; passes are consecutive, almost all on one day (at most 3 days apart, asserted); period = bout (spring or fall, a few 'other'), indexed globally by first pass date", periodKind = "session", occasionKind = "cell",
     taxonInclusion = "recorded",
     geographicCoverage = sprintf("23 NEON wadeable-stream sites in the continental USA, Alaska and Puerto Rico; reach-centre coordinates as published by NEON (WGS 84) in __units; latitude %.1f to %.1f, longitude %.1f to %.1f", min(units$decimalLatitude), max(units$decimalLatitude), min(units$decimalLongitude), max(units$decimalLongitude)),
     temporalCoverage = sprintf("%s/%s", substr(min(ev$first), 1, 7), substr(max(ev$last), 1, 7)),

@@ -122,7 +122,7 @@ base <- list(
   samplingProtocol = "Three infrared cameras per pond in a triangle at the pond edge with a scent lure, run 24 h for two sessions of seven consecutive days each summer; records of a species from any of the three cameras on a day are one daily detection.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "the authors treat each pond-year as a closed site over its 14 daily visits, although its two 7-day sessions are about seven weeks apart (obs_session; days since snowmelt jumps about 50 days between them); open between years",
-  occasionKind = "time", taxonInclusion = "recorded", temporalCoverage = "2018-05/2019-08",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded", temporalCoverage = "2018-05/2019-08",
   covariateNote = "obs_session: 7-day session 1 or 2 within the year. obs_rain_cumulative: cumulative rainfall on the day (units not given). obs_days_since_snowmelt. obs_cameras_active: cameras of the three that were working that day. unit_pond_type: beaver or peatland pond. unit_dist_road_m: distance to the nearest road. unit_forest_cover_pct: forest cover within 1 km (NA for 3 ponds). unit_decimalLatitude: latitude only (no longitude deposited).",
   notes = "Pond-year CASA_TO_8 2019 has no second session (no rows). Taxa are those recorded (11 mammals, 45 birds); vernacular names are the deposit's French names.")
 ds_full <- c(list(title = "Daily lured-camera detections of 56 mammal and bird species at 50 boreal ponds, northern Quebec, 2018-2019 (latitude coarsened)"),

@@ -20,6 +20,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "open between periods (Burnham live-dead model: one live-capture occasion per spawning run and one dead-recovery interval after it; no closure assumed within a period)",
+  "periodKind": "year_or_season",
+  "stateKind": "encounter_type",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "stateCodes": {

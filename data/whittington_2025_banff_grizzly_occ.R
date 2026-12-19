@@ -120,7 +120,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table", effortColumn = "obs_days_active",
   responseType = "detection", unitKind = "site",
   closure = "open", closureNote = "occasions span May to October each year; bears move widely across that season, so occupancy within a year is site use. Years are periods.",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   crs = "EPSG:26911",
   coordinatesCoarsened = list(value = FALSE, method = "camera positions as published (UTM zone 11N NAD83, also embedded in every site name). Not flagged (E7): grizzly bear is IUCN LC (GBIF IUCN record), the deposit states no sensitivity or threatened status and cites no red list."),
   geographicCoverage = "Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda ecosystem, Rocky Mountains, Alberta and British Columbia, Canada (UTM 11N 482334-629027 E, 5607028-5787216 N)",

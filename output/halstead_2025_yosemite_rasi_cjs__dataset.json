@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "open",
   "closureNote": "occasion = survey day within a summer; days fall in several primary periods of 3-4 consecutive days, so the season is not closed (the source fits an open model)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": {

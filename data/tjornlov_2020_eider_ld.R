@@ -75,7 +75,7 @@ for (S in SET) {
                        S$place, S$years[1], S$years[TY], paste(sprintf("%d %ss", as.integer(ng), names(ng)), collapse = ", ")),
     samplingProtocol = "Ringing of breeding adults and ducklings at the colony with annual recapture or resighting at the colony and dead recoveries reported through the ringing scheme (mostly hunting); one live occasion and one recovery interval per year.",
     samplingProtocolCode = "tag_recovery", surveyEvidence = "deposited_matrix", responseType = "state", unitKind = "individual",
-    closure = "none", closureNote = "open between years (Burnham live-dead model; one live occasion and one recovery interval per year)", occasionKind = "none",
+    closure = "none", closureNote = "open between years (Burnham live-dead model; one live occasion and one recovery interval per year)", periodKind = "year_or_season", stateKind = "encounter_type", occasionKind = "none",
     taxonInclusion = "single",
     stateCodes = list(`0` = "not encountered in year t (live 0, dead 0)", `1` = "encountered alive at the colony in year t (live 1, dead 0)",
                       `2` = "recovered dead in the interval after year t (live 0, dead 1)", `3` = "encountered alive in year t and recovered dead in the following interval (live 1, dead 1)"),

@@ -85,7 +85,7 @@ dataset <- list(
   samplingProtocol = "Paired camera traps per hexagon surveyed concurrently for 2-5 weeks between early August and early December each year; all mammal detections identified to species; detection per species per 24-hour survey day, up to 30 days.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "closed within a site's annual survey (up to 30 days), open between years; 111 sites were surveyed in more than one year",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Northern California forests, USA (about 38.2-42.0 N, 120-124 W)",
   temporalCoverage = "2009-08/2018-12", crs = "EPSG:4326",
   coordinatesCoarsened = list(value = TRUE, method = "site coordinates (deposited to about 8 decimal places) coarsened to the 0.1 degree cell centre with coarsen_coords(): fisher (southern Sierra Nevada DPS) and Sierra Nevada red fox (DPS) are listed as endangered under the US Endangered Species Act; a precaution, as no species is IUCN CR/EN/VU"),

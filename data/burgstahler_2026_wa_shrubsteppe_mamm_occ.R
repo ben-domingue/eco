@@ -77,7 +77,7 @@ dataset <- list(
   samplingProtocol = "Four unbaited camera traps per site (A-D, spatial replicates) deployed for about 30 days; a camera's value is 1 if the species was recorded during its deployment.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection",
   unitKind = "site", closure = "closed", closureNote = "one ~30-day deployment per site; cameras are simultaneous spatial replicates (the authors' single-season occupancy)",
-  occasionKind = "spatial", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "spatial", taxonInclusion = "recorded",
   geographicCoverage = "Shrub-steppe of eastern Washington, USA; no coordinates in the analysis files",
   temporalCoverage = "2021/2024",
   notShipped = list(other_mammals = "species in the raw camera record tables other than the five the authors modelled (no detection histories deposited for them)",

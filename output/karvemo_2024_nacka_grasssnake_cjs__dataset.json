@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (captures within a year pooled; survival between years)",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none recorded",

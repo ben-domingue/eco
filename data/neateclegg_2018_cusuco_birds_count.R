@@ -89,7 +89,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "a period is one year's summer field season; the paper treats years as the time series, surveys within a season as replicates",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   temporalCoverage = "2007/2016",
   geographicCoverage = "Cusuco National Park, Cortes, Honduras (Merendon mountains); no coordinates deposited",
   notes = "y is the count for the species on the transect survey as deposited. Survey dates are not deposited; occasion is the deposited survey number within the year. Transects were surveyed in 5 to 10 of the 10 years. Names are as deposited, in the older taxonomy of the source (Dendroica, for instance); Accipiter striatus chionogaster is matched at the species. AMAUSP and POLISP are genus-level records (Amaurospiza sp., Polioptila sp.).",

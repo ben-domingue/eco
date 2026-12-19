@@ -113,7 +113,7 @@ dataset <- list(
   samplingProtocolCode = "transect_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "open", closureNote = "visits span the whole flight season (April to October), across which species emerge and decline",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Flanders, Belgium (route coordinates generalised by INBO to 5 km or 10 km UTM square centroids)",
   temporalCoverage = "1991/2020",
   coordinatesCoarsened = list(value = FALSE, method = "Generalised by the publisher (INBO, a government agency) to the centroid of a 5 km (uncertainty in coordinateUncertaintyInMeters) or 10 km UTM square before publication; kept as published."),

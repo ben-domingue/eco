@@ -57,7 +57,7 @@ dataset <- list(
   samplingProtocol = "Capture of toads at the breeding site during each breeding season (several sessions); individuals PIT-tagged from 1993, sexed, measured (snout-vent length) and weighed; season averages of size per toad.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The deposit has one row per toad per breeding season with a capture; every season 1993-2022 was surveyed (captures in each, Yearly_totals.csv), so a season with no row for a toad is a zero.",
-  responseType = "detection", unitKind = "individual", closure = "none", occasionKind = "none", taxonInclusion = "single",
+  responseType = "detection", unitKind = "individual", closure = "none", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   closureNote = "period = breeding season (year); within-season sessions are collapsed as in the authors' model.",
   geographicCoverage = "A high-elevation breeding site in the Swiss Alps, Switzerland (no coordinates in the deposit)",
   temporalCoverage = "1993/2022",

@@ -26,6 +26,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one state per May resighting season; survival and state transitions between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

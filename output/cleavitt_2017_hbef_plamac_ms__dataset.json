@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "period (one stage per year; survival, dormancy and stage transitions between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "stateCodes": {

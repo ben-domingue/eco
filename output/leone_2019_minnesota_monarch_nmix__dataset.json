@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (three visits within a summer, May-August); period = year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "20 remnant tallgrass prairies in the Prairie Parkland Province of western Minnesota, USA (state, federal, TNC and private land); site coordinates not deposited",

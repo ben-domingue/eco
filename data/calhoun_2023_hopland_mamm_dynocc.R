@@ -130,7 +130,7 @@ dataset <- list(
   abstract = "Weekly detection histories of nine mammal species (black bear, bobcat, coyote, black-tailed deer, gray fox, western gray squirrel, black-tailed jackrabbit, raccoon, striped skunk) at a grid of 36 camera traps 750 m apart on the 5,300-acre UC Hopland Research and Extension Center, Mendocino County, California, over the October-November window of five years (2016-2020). The 2018 River Fire, part of the Mendocino Complex megafire, burned 25 of the 36 stations in July 2018, so the table spans two pre-fire and two post-fire years. Used to estimate the short-term effects of megafire on mammal occupancy and detection with single-species occupancy models.",
   samplingProtocol = "Motion-triggered trail cameras (Reconyx Hyperfire HC600) at the centroid of hexagonal grid cells (750 m spacing), placed at the most suitable location within 50 m of the centroid; photographs classified to species and aggregated into weekly detection / non-detection over October-November of each year (Calhoun et al. 2023).",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   closureNote = "closure assumed within each year's eight-week October-November window; occupancy changes between years (dynamic)",
   geographicCoverage = "UC Hopland Research and Extension Center, Mendocino County, California, USA (about 39.00 N, 123.07 W); no station coordinates deposited",
   temporalCoverage = "2016-10-01/2020-11-27",

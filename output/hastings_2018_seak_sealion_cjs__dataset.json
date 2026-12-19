@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "one pooled annual observation per period; survival is estimated between periods, and the 1995-2000 interval is five years",
+  "periodKind": "year_or_season",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "South-east Alaska, USA (natal rookeries Forrester Island complex, Hazy Islands, White Sisters, Graves Rocks); resightings from Oregon to the Bering Sea and Russia; no coordinates deposited",

@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "captures within a session are pooled to one record (obs_n_captures counts them); sessions are the primary periods",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "lossesOnCapture": "not recorded in the deposit",

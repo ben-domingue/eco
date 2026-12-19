@@ -135,7 +135,7 @@ for (P in pops) {
     surveyEvidence = "effort_table",
     surveyEvidenceNote = sprintf("The deposited effort file lists, for each of the %d search days, which of the %d areas were searched; %d days had a search and are the periods. Every capture lies on a searched area-day. Rows exist for every marked butterfly on every searched day; __periods lists the areas searched that day, so area-level non-detections can be rebuilt with obs_capture_area.", P$days, P$areas, P$sdays),
     responseType = "detection", unitKind = "individual",
-    closure = "none", closureNote = "period (one search day; survival, emigration and movement between days)", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "period (one search day; survival, emigration and movement between days)", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     lossesOnCapture = "none recorded",
     geographicCoverage = sprintf("%s, %s, Finland (0.1-degree cell centre %.2f N, %.2f E); search-area shapefiles in the deposit are shifted for landowner privacy", P$place, P$region, cc$lat, cc$lon),
     temporalCoverage = as.character(P$year),

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "dependent",
   "closureNote": "occasion = visit x editor; the editors' counts of one visit are interpretations of the same field record, not independent surveys. Across visits, the authors assumed closure within a breeding season.",
+  "periodKind": "year_or_season",
   "occasionKind": ["time", "observer"],
   "taxonInclusion": "target",
   "geographicCoverage": "Forest plots in Switzerland (study area of Bötsch et al., with a dense nest-box scheme); no coordinates deposited",

@@ -171,7 +171,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", occasionLength = "calendar month (7-31 operating days)", effortColumn = "obs_camera_days",
   surveyEvidence = "effort_table",
   surveyEvidenceNote = "A survey is a camera-month listed in analysis_ready_multiscale.csv with its operating camera-days (all >= 7). The deployment-level table (one first-last image span per location) is not used: 44 analysed camera-months fall outside it, so it does not list every deployment. Camera-months outside May-October or with under seven operating days have no deposited effort and are not in the table.",
-  responseType = "count", unitKind = "site", closure = "open", occasionKind = "time", taxonInclusion = "target",
+  responseType = "count", unitKind = "site", closure = "open", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   closureNote = "period = calendar year (2022-2025); occasion = month of the growing season, 1 = May to 6 = October. The occasions span six months over which the paper models change in the grazers' habitat associations, so the state is not assumed closed across the months of a year. Cameras ran across years, so most locations appear in two years.",
   geographicCoverage = "Ghost Public Land Use Zone and adjacent Rocky Mountain Forest Reserve, eastern slopes of the Rocky Mountains west of Calgary, Alberta, Canada (about 51.1-51.6 N, 114.8-115.4 W; 2,460 km2)",
   temporalCoverage = "2022-07/2025-08",

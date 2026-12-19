@@ -197,7 +197,7 @@ dataset <- list(
   samplingProtocolCode = "point_intercept", surveyEvidence = "sample_table",
   surveyEvidenceNote = "apc_pointTransect lists every point visited (transects not sampled carry samplingImpractical); a survey is a point with samplingImpractical blank and targetTaxaPresent N (y = 0 for every taxon) or Y with apc_perTaxon rows. The zeros rest on a per-site species pool derived from detections (ruling 19): the taxa surveyed for at a transect are every taxon this table records at its site (__survey_taxa), not a list NEON deposited.",
   responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "occasion = point along the transect at one bout (spatial replicates, visited on one day; a bout spread over two days at a few sites); period = bout (spring, summer, fall), indexed globally by date", occasionKind = "spatial",
+  closure = "closed", closureNote = "occasion = point along the transect at one bout (spatial replicates, visited on one day; a bout spread over two days at a few sites); period = bout (spring, summer, fall), indexed globally by date", periodKind = "session", occasionKind = "spatial",
   taxonInclusion = "recorded",
   geographicCoverage = sprintf("%d NEON wadeable-stream sites in the continental USA, Alaska and Puerto Rico; transect coordinates as published by NEON (WGS 84) in __units; latitude %.1f to %.1f, longitude %.1f to %.1f", uniqueN(base$unit_site), min(units$decimalLatitude), max(units$decimalLatitude), min(units$decimalLongitude), max(units$decimalLongitude)),
   temporalCoverage = sprintf("%s/%s", substr(min(ev$day), 1, 7), substr(max(ev$day), 1, 7)),

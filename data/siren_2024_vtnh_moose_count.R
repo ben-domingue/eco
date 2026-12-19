@@ -77,7 +77,7 @@ dataset <- list(
   samplingProtocol = "Remote cameras at independent locations (not randomised; for example along game trails) operated across years; each May-August month is a survey occasion, and the response is the maximum number of calves and of adult cows detected within one picture at the site in that month.",
   samplingProtocolCode = "camera_trap", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "the authors assumed closure across the four monthly occasions of a May-August season; the population is open between years (Dail-Madsen)",
-  occasionKind = "time", taxonInclusion = "target", surveyEvidence = "deposited_matrix",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target", surveyEvidence = "deposited_matrix",
   temporalCoverage = "2014-05/2019-08",
   geographicCoverage = "Vermont and New Hampshire, USA (no coordinates deposited)",
   notShipped = list(bulls_file = "moose_data_bulls.rds: README describes counts of bulls and cows, but the array has the same two states as the main file (Juveniles identical; Adults greater or equal); not analysed by the authors",

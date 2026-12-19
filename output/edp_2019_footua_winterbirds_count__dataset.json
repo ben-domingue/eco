@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = count within a winter (most point-winters have one); period = winter (calendar year); the replication is mainly across years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Lower Tua valley, Vila Real and Bragança districts, northeast Portugal",

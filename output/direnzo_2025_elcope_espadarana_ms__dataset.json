@@ -18,6 +18,8 @@
   "taxonInclusion": "single",
   "closure": "none",
   "closureNote": "one occasion per season as deposited",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "geographicCoverage": {
     "description": "Stream transects at El Cope, Cocle Province, Panama (8.571 N, 80.587 W)"

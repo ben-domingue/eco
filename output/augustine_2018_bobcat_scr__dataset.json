@@ -24,6 +24,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "single closed session of 187 occasions",
+  "stateKind": "identity_code",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Not stated in the package; the station coordinates (km) are consistent with UTM 11N around 33.6 N, 117.8 W (Orange County, California; inferred); __traps x, y in metres as distributed",

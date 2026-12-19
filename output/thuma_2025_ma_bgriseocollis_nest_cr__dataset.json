@@ -19,6 +19,7 @@
   "unitKind": "individual",
   "closure": "open",
   "closureNote": "nests within a season can die between surveys (the authors estimate apparent survival); each nest exists in one year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Coastal Massachusetts, USA (see the paper); no coordinates deposited",

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasion = visit to the subplot within the calendar year, ordered by bout and date; at the bimodal sites the two bouts are timed to two peaks in greenness and species composition (product design description), so presence may change between them; a few subplots were listed twice within one bout (both kept). Most site-years have one visit; period = calendar year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "47 NEON terrestrial sites, continental USA, Alaska, Hawaii and Puerto Rico; plot-centre coordinates as published by NEON (WGS 84) in __units; latitude 18.0 to 71.3, longitude -156.7 to -66.8",

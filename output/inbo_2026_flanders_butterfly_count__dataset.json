@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "visits span the whole flight season (April to October), across which species emerge and decline",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Flanders, Belgium (route coordinates generalised by INBO to 5 km or 10 km UTM square centroids)",

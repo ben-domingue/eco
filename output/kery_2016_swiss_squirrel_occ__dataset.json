@@ -5,7 +5,10 @@
     "spdx": "GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html"
   },
-  "coordinatesCoarsened": null,
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; no E7 trigger"
+  },
   "title": "Red squirrel detection on up to 3 surveys of 265 Swiss breeding bird survey (MHB) quadrats, 2007",
   "creator": "Swiss Ornithological Institute (data); Kéry, Marc; Royle, J. Andrew (distributed in the AHMbook R package)",
   "pubDate": "2016",

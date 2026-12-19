@@ -22,6 +22,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (weeks within a winter season)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Northwest Arkansas, USA (Fayetteville to the Ozark Mountains; no coordinates deposited)",

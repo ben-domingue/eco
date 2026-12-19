@@ -42,7 +42,7 @@ dataset <- list(
   samplingProtocol = "Camera-trap surveys in 2012, 2014, 2016, 2018, 2020 and 2022, each analysed as 12 weekly occasions; tigers identified individually from photographs; a week is a capture when the tiger was photographed.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   surveyEvidenceNote = "The workbook gives a 0/1 cell for every tiger and week of every session, with no not-surveyed code.",
-  responseType = "detection", unitKind = "individual", closure = "closed", occasionKind = "time", taxonInclusion = "single",
+  responseType = "detection", unitKind = "individual", closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "Robust design: period = biennial session, occasion = week of the session; ids are valid across sessions.",
   geographicCoverage = "Mae Wong and Khlong Lan National Parks, western Thailand (no camera locations deposited)",
   temporalCoverage = "2012/2022",

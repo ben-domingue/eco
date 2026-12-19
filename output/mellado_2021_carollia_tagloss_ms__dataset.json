@@ -24,6 +24,8 @@
     "3": "captured, both tags"
   },
   "closure": "none",
+  "periodKind": "session",
+  "stateKind": "mark_status",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "closureNote": "period = capture occasion (every other month); one colony was monitored for occasions 1-13 only ('.' in the deposit, no rows).",

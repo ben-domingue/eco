@@ -85,7 +85,7 @@ dataset <- list(
   samplingProtocolCode = "mist_net", surveyEvidence = "effort_table",
   surveyEvidenceNote = "nrep in the deposit gives the visits conducted per site x year (1-3; 185 in all); a survey exists for visit <= nrep. The capture array pads later visits with 0, which carry no capture (asserted) and are not surveys.",
   responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "recorded",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   closureNote = "occasion = netting visit within a year; period = year",
   geographicCoverage = "Southern Costa Rica countryside: 18 sites within about 11 km of one another; no coordinates deposited",
   temporalCoverage = "2009/2013",

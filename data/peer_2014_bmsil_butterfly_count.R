@@ -227,7 +227,7 @@ dataset <- list(
   surveyEvidenceNote = "A walk exists where event.txt has any row for its visit id: section events for walks with sightings and an explicit s00 absence event (Lepidoptera, 0) for each of the 221 walks with none; the protocol records only whole-transect walks. Two visit ids that are one empty walk of TR003 on 2014-10-29 are one survey.",
   responseType = "count", unitKind = "site",
   closure = "open", closureNote = "not assumed: visits every two weeks through a season of up to a year follow each species' flight period; period = monitoring season from 1 October",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Israel, from the Golan and Galilee to the Negev (39 transects)",
                             boundingBox = list(west = bb$w, east = bb$e, south = bb$s, north = bb$n)),
   temporalCoverage = sprintf("%s/%s", min(vis$d), max(vis$d)),

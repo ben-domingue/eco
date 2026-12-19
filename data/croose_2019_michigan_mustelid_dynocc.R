@@ -55,7 +55,7 @@ dataset <- list(
   abstract = "Detection/non-detection of American marten and fisher in four 2-week sessions per winter at camera traps in 64 grid cells of the Upper Peninsula of Michigan, winters 2012-13 to 2014-15, with camera-days per session and cell land-cover covariates and coordinates.",
   samplingProtocol = "Camera traps in grid cells operated through winter; detections pooled into four 2-week sessions per winter, with camera-days operating per session.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "closed within a winter's four sessions, open between winters (colext)", occasionKind = "time",
+  closure = "closed", closureNote = "closed within a winter's four sessions, open between winters (colext)", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "target", effortColumn = "obs_effort_days", crs = "UTM as deposited, zone not named (values consistent with UTM zone 16N)",
   geographicCoverage = "Upper Peninsula of Michigan, USA", temporalCoverage = "2013-01/2015-03",
   coordinatesCoarsened = list(value = FALSE, method = "as published: American marten and fisher are IUCN LC"),

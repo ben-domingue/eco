@@ -51,7 +51,7 @@ dataset <- list(
                     `3` = "seen as a subordinate breeder with two tags", `4` = "seen as a subordinate breeder with one tag",
                     `5` = "seen as a dominant breeder with two tags", `6` = "seen as a dominant breeder with one tag",
                     `7` = "seen with an unknown breeding state and two tags", `8` = "seen with an unknown breeding state and one tag"),
-  unitKind = "individual", closure = "none", closureNote = "one event per seal year; open between years (multi-event model)", occasionKind = "none",
+  unitKind = "individual", closure = "none", closureNote = "one event per seal year; open between years (multi-event model)", periodKind = "year_or_season", stateKind = c("biological_state", "mark_status"), occasionKind = "none",
   taxonInclusion = "single", geographicCoverage = "Marion Island (Prince Edward Islands), Southern Ocean; no coordinates deposited", temporalCoverage = "1983/2016",
   notShipped = list(sample = "the E-SURGE sample column S:Sample (always 1)"),
   notes = "Rows run from each seal's tagging year (its first event, a pre-breeder code) to 2016. Female elephant seals from the same programme are oosthuizen_2019_marion_seal_rd (a different deposit).")

@@ -83,7 +83,7 @@ dataset <- list(
   abstract = "Boreal toads were captured, marked and released on breeding-season survey dates at sites along the Buffalo Fork River near Blackrock, Wyoming, from 2003 to 2019 to study how fall soil temperature, snowpack and a second anuran host affect survival under chytrid (Bd) infection; Bd test results are given per capture.",
   samplingProtocol = "Breeding-season capture surveys at each site on several dates a year; toads individually marked, sexed and released; many captures swabbed for Batrachochytrium dendrobatidis.",
   samplingProtocolCode = "visual_encounter", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-  closure = "closed", occasionKind = "time", taxonInclusion = "single",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "Robust design as in the paper: period = year, occasion = survey date (column) within the breeding season; occasion k is a column of the deposit, not one date at every site. Ids are valid across the study.",
   geographicCoverage = list(description = "Buffalo Fork River near Blackrock, Teton County, Wyoming, USA",
                             boundingBox = list(west = -110.4, east = -110.1, south = 43.8, north = 43.9)),

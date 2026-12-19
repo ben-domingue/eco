@@ -61,7 +61,7 @@ common <- list(
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/"),
   samplingProtocol = "Censuses of individually marked plants in permanent study populations in Mexico; at each census every marked plant is searched for and recorded as found (1) or not found (0). Program MARK input for temporal-symmetry (Pradel) models.",
   samplingProtocolCode = "marked_plant_census", surveyEvidence = "deposited_matrix", responseType = "detection",
-  unitKind = "individual", closure = "none", closureNote = "period (one census per period; survival and recruitment between censuses)", occasionKind = "none", taxonInclusion = "single",
+  unitKind = "individual", closure = "none", closureNote = "period (one census per period; survival and recruitment between censuses)", periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Mexico (study populations not located in the deposit; no coordinates deposited)",
   temporalCoverage = "annual censuses (4 to 12 per species) before 2024; calendar years not stated in the deposit", coordinatesCoarsened = NA)
 

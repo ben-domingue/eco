@@ -63,7 +63,7 @@ dataset <- list(
   samplingProtocolCode = "acoustic", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "three nights at one site within the landscape's one-month sampling window",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "Six working forest landscapes in the southeastern United States Coastal Plain (FL, GA, LA, MS, NC, SC); no coordinates deposited",
   temporalCoverage = "2020/2022",
   covariateNote = "obs_temp_sunset_c: temperature at sunset on the night (HOBO logger). unit_temp_sunset_mean_c: the source's mean of the three. unit_canopy_openness_pct (spherical densiometer), unit_basal_area (10-factor prism value as deposited; the README says m2/ha), unit_veg_clutter (modified Nudds board). cluster_id: the state's landscape (sampled in one year).",

@@ -62,7 +62,7 @@ for (fr in names(FR)) {
     abstract = sprintf("Mist-net capture-recapture histories of Cabanis's greenbul (Phyllastrephus cabanisi) in the %s cloud-forest fragment of the Taita Hills, Kenya, over two sampling periods (1996-2000 and 2005-2009) with irregular sessions; birds of the two periods are not linked.", FR[[fr]]),
     samplingProtocol = "Repeated mist-netting sessions in the forest fragment; birds individually colour-ringed; one capture record per bird per session.",
     samplingProtocolCode = "mist_net", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "individual",
-    closure = "none", closureNote = "sessions months apart; open population (CJS)", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "sessions months apart; open population (CJS)", periodKind = "session", occasionKind = "none", taxonInclusion = "single",
     geographicCoverage = sprintf("%s fragment, Taita Hills, Taita-Taveta County, Kenya; no coordinates deposited", FR[[fr]]),
     temporalCoverage = "1996/2009",
     notShipped = list(genetics = "microsatellite genotypes and nestling / fledgling records (not survey data)"),

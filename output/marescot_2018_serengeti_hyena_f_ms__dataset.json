@@ -54,6 +54,8 @@
   },
   "closure": "none",
   "closureNote": "one annual occasion per year",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "designNote": "Multi-event: y is the observed event; codes with infection status Unknown are observations whose CDV status was not determined.",

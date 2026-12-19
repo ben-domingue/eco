@@ -180,7 +180,7 @@ emit <- function(TABLE, exact) {
     samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
     responseType = "count", unitKind = "site", closure = "none",
     closureNote = "Each station is counted once in a year it is surveyed (2010-2025); years are periods. Routes are surveyed in rotating panels, so a station's periods are not consecutive; replication is across years (and across a route's stations, cluster_id).",
-    occasionKind = "none", taxonInclusion = "recorded",
+    periodKind = "year_or_season", occasionKind = "none", taxonInclusion = "recorded",
     geographicCoverage = "Six NPS units of the Klamath Network: Crater Lake NP and Oregon Caves NM (Oregon), Lava Beds NM, Lassen Volcanic NP, Redwood National and State Parks, Whiskeytown NRA (California), USA",
     temporalCoverage = "2010-05/2025-08",
     coordinatesCoarsened = if (exact) list(value = FALSE, method = sprintf("Station coordinates as published by the National Park Service (median of the station's records; 5 surveyed stations have no coordinates in the source). The IUCN-threatened species (%s) are not in this table (E7 scope, 3); klmn_2026_klamath_landbird_count has them, coarsened.", paste(flag, collapse = ", "))) else

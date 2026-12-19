@@ -69,7 +69,7 @@ for (s in names(sx)) {
     samplingProtocol = "Long-term individual-based monitoring of clan members, identified by their spot patterns, with non-invasive sampling to determine CDV infection status; observations pooled to one annual occasion and coded by age class, rank and infection status.",
     samplingProtocolCode = "photo_id", surveyEvidence = "deposited_matrix",
     responseType = "state", unitKind = "individual", stateCodes = codes,
-    closure = "none", closureNote = "one annual occasion per year", occasionKind = "none", taxonInclusion = "single",
+    closure = "none", closureNote = "one annual occasion per year", periodKind = "year_or_season", stateKind = "biological_state", occasionKind = "none", taxonInclusion = "single",
     designNote = "Multi-event: y is the observed event; codes with infection status Unknown are observations whose CDV status was not determined.",
     geographicCoverage = "Serengeti National Park, Tanzania (no locations deposited)", temporalCoverage = "1990/2010",
     notShipped = list(model_output = "the paper's survival, breeding and infection-transition estimates"),

@@ -21,8 +21,16 @@
 #         water-type indicators pond, stream, bpond (0/1). Smith_Goldberg_fp_occu_input.csv:
 #         504 rows = 168 sites x 3 filter samples ("<site>_<sample>"), visual (0 or 2:
 #         unmarked occuFP coding, 2 = certain detection by the visual/dipnet survey, constant
-#         within site) and CSF_rep1..3 (qPCR replicates, 0/1). The .inp/.txt files are MARK
-#         copies of the same data (final_dcomp*: the 30 false-positive resamples of the paper).
+#         within site) and CSF_rep1..3 (qPCR replicates, 0/1). Smith_Goldberg_MARK.inp: the
+#         MARK input the paper analysed: the same 61 watersheds, covariates identical to the
+#         CSV (asserted), but the 24-cell histories differ from the CSV in exactly 4 cells, all
+#         1 in the CSV and 0 in the .inp (watershed 22 slots 7 and 9 = site 3 samples 1 and 3;
+#         watershed 53 slots 4 and 5 = site 2 samples 1 and 2), asserted; 151 positive samples
+#         against 155. The six Table 2 models refit on the .inp histories reproduce the
+#         published AICc (369.73 ... 376.74 vs 376.78) and p; on the CSV they are 2-5 units
+#         higher and the ranking changes (replication series, #225). The CSV is not documented;
+#         its 4 extra positives may be later corrections, so the authors are asked (#225).
+#         final_dcomp*: the 30 false-positive resamples of the paper.
 #         Site identities, coordinates and the survey year of each site are not deposited.
 #         Paper: 220 sites surveyed May-August 2015 (areas A, B, C, G) and 2016 (B, D, E, F);
 #         three temporally replicated 250 ml filter samples per site, each run in triplicate
@@ -30,8 +38,11 @@
 #
 # Mapping (standard E1-E5, E9 experimental: multi-scale occupancy / eDNA):
 #   _edna: cluster_id = watershed W01..W61, unit = site W01_1.., occasion = filter sample
-#          1..3, y = 0/1 sample-level eDNA detection (any of three qPCR replicates). unit_:
+#          1..3, y = 0/1 sample-level eDNA detection (any of three qPCR replicates), from the
+#          .inp histories (what the paper analysed; until eco v28 the CSV's, #225). unit_:
 #          site covariates and the watershed covariates (constant within a site), as deposited.
+#   _qpcr: unchanged; it is the deposited false-positive input, a third version (153
+#          positive samples when collapsed to sample level).
 #   _qpcr: cluster_id = site S001..S168, unit = filter sample S001_1.., occasion = qPCR
 #          replicate 1..3, y = 0/1 amplification; unit_visual_dipnet_detected = 1 where the
 #          site-level visual/dipnet survey detected the frog (deposited code 2), 0 otherwise.
@@ -40,7 +51,7 @@
 #          (qPCR replicate); declared in detectionCertainty (E9 false-positive form 1, #23).
 #   Survey evidence = deposited_matrix for both (the matrices code not-surveyed as "." and
 #   non-detection as 0; the qPCR file is rectangular).
-#   NOT shipped: the MARK .inp copies; the 30 false-positive resamples (final_dcomp*,
+#   NOT shipped: the CSV's 4 differing cells (listed in notes); the 30 false-positive resamples (final_dcomp*,
 #   derived data); the join between the two files (not deposited; the two tables describe
 #   the same 168 sites but cannot be linked).
 #   v1.1: closure = closed, occasionKind = spatial (filter samples; qPCR replicates),
@@ -67,6 +78,18 @@ if (names(mk)[ncol(mk)] %in% c("", "V110")) mk[, (ncol(mk)) := NULL]      # trai
 stopifnot(nrow(mk) == 61, all(mk$X == "1"), identical(names(mk)[1:24], paste0("rep", 1:24)))
 reps <- as.matrix(mk[, paste0("rep", 1:24), with = FALSE]); storage.mode(reps) <- "integer"
 stopifnot(all(reps %in% c(0L, 1L, NA)))
+# the histories the paper analysed: Smith_Goldberg_MARK.inp (#225)
+inp <- readLines(file.path(dir, "Smith_Goldberg_MARK.inp"), warn = FALSE); inp <- inp[nzchar(trimws(inp))]
+tok <- strsplit(sub(";\\s*$", "", trimws(inp)), "\\s+")
+h <- do.call(rbind, strsplit(sapply(tok, `[`, 1), "")); h[h == "."] <- NA; storage.mode(h) <- "integer"
+cv_csv <- as.matrix(mk[, -(1:24)]); cv_csv[cv_csv == "."] <- NA; storage.mode(cv_csv) <- "numeric"
+cv_inp <- do.call(rbind, lapply(tok, function(t) suppressWarnings(as.numeric(t[-1]))))
+dif <- which(h != reps, arr.ind = TRUE); dif <- dif[order(dif[, 1], dif[, 2]), , drop = FALSE]
+stopifnot(length(inp) == 61L, ncol(h) == 24L, all(is.na(h) == is.na(reps)),
+          isTRUE(all.equal(unname(cv_csv), unname(cv_inp))),           # covariates identical
+          identical(unname(dif), matrix(c(22L, 22L, 53L, 53L, 7L, 9L, 4L, 5L), 4)),
+          all(reps[dif] == 1L), all(h[dif] == 0L), sum(reps, na.rm = TRUE) == 155L, sum(h, na.rm = TRUE) == 151L)
+reps <- h
 n_site <- rowSums(!is.na(reps)) / 3
 stopifnot(all(n_site == round(n_site)), all(n_site >= 2 & n_site <= 8), sum(n_site) == 168)
 # a site's three samples are consecutive columns; a missing slot is missing for all three
@@ -89,7 +112,7 @@ rows <- rbindlist(lapply(seq_len(nrow(mk)), function(i) {
 }))
 long1 <- order_eco(rows)
 stopifnot(nrow(long1) == 168 * 3, uniqueN(long1$unit) == 168, uniqueN(long1$cluster_id) == 61,
-          long1[, any(y == 1), by = unit][, sum(V1)] == 64)             # 64 eDNA-positive sites
+          long1[, any(y == 1), by = unit][, sum(V1)] == 63L)             # 63 eDNA-positive sites (64 in the CSV: W53_2 is positive only there)
 T1 <- "smith_2019_greatbasin_csf_edna"
 ds1 <- write_table(long1, T1, c(list(
   title = "Columbia spotted frog eDNA detection in three filter samples at 168 sites nested in 61 Great Basin watersheds, 2015-2016 (multi-scale occupancy dataset)",
@@ -97,7 +120,9 @@ ds1 <- write_table(long1, T1, c(list(
   samplingProtocol = "eDNA: three 250 ml water samples filtered in succession at one location per site (pooled from 2-6 locations at 14 large sites), 0.45 um cellulose nitrate filters, species-specific qPCR in triplicate; sample-level detection = any replicate positive. Visual and dipnet surveys at the same sites are in the companion table smith_2019_greatbasin_csf_qpcr.",
   closure = "closed", closureNote = "occasion (three samples taken seconds apart)", occasionKind = "spatial", taxonInclusion = "single",
   designNote = "Experimental list of E9 (multi-scale / eDNA): cluster_id = watershed is the coarse scale (psi), unit = site the fine scale (theta), occasion = filter sample (p). Watershed covariates are repeated on every site of the watershed with the unit_ws_ prefix. Which of the two field seasons a site belongs to is not deposited.",
-  notShipped = list(MARK_inp_copies = "Smith_Goldberg_MARK.inp and final_dcomp*.inp/.txt are MARK copies and the 30 false-positive resamples (derived data)",
+  notes = "Detection histories from Smith_Goldberg_MARK.inp, the file the paper analysed (until eco v28 they came from Smith_Goldberg_MARK_input.csv). The two deposited files have identical covariates but differ in 4 samples, positive in the CSV and negative in the .inp: W22_3 samples 1 and 3, W53_2 samples 1 and 2 (so W53_2 is eDNA-positive only in the CSV; 63 positive sites here, 64 in the CSV). The paper's Table 2 AICc values reproduce on the .inp histories, not on the CSV. The deposit does not say which file is correct; the authors have been asked (#225). The companion qPCR table is the deposited false-positive input, a third version (153 positive samples at sample level).",
+  notShipped = list(csv_histories = "Smith_Goldberg_MARK_input.csv's histories: they differ from the .inp the paper analysed in the 4 samples listed in notes; its covariates are the ones shipped (identical in both)",
+                    MARK_copies = "final_dcomp*.inp/.txt are the 30 false-positive resamples (derived data)",
                     site_identity = "site names, coordinates and survey year are not in the deposit; the link to the qPCR-level file is not deposited")),
   common), taxa = taxa, script = SCRIPT)
 stage_dict_row(T1,

@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "the authors treat each pond-year as a closed site over its 14 daily visits, although its two 7-day sessions are about seven weeks apart (obs_session; days since snowmelt jumps about 50 days between them); open between years",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2018-05/2019-08",

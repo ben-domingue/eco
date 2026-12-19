@@ -85,7 +85,7 @@ dataset <- list(
   abstract = "Occupancy survey data from the Rocky Mountain Amphibian Project (2012-2019), deposited for autologistic dynamic occupancy modelling of six amphibian species (deposit description). Wetland sites within catchments were surveyed one to eight times per summer by biologists and citizen scientists.",
   samplingProtocol = "Repeated visual-encounter surveys of wetland sites within catchments each summer; detection/non-detection per species per survey; number of observers and surveyor type recorded per survey.",
   samplingProtocolCode = "ves", surveyEvidence = "row_presence",
-  responseType = "detection", unitKind = "site", closure = "closed", occasionKind = "time", taxonInclusion = "target",
+  responseType = "detection", unitKind = "site", closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "target",
   surveyTaxaNote = "The species surveyed for differ by national forest (northern leopard frog and wood frog only in Medicine Bow-Routt; Columbia spotted frog only in Bridger-Teton): __survey_taxa lists them per site.",
   geographicCoverage = list(description = forest_name,
                             boundingBox = list(west = min(d$Longitude), east = max(d$Longitude), south = min(d$Latitude), north = max(d$Latitude))),

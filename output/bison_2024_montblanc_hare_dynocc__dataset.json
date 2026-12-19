@@ -21,6 +21,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (meteorological season; the processor's binning, not the authors', whose season definition is in the paywalled methods)",
+  "periodKind": "other",
+  "periodKindNote": "Meteorological season (Dec-Feb, Mar-May, Jun-Aug, Sep-Nov) used by the processor to group continuously recorded camera-days; not the authors' season definition and not a designed survey round.",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Mont-Blanc massif, Haute-Savoie, France (6.84-7.01 E, 45.88-46.05 N), 1,227-2,740 m",

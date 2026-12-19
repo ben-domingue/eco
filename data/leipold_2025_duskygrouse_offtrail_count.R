@@ -82,7 +82,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "three visits within two weeks per season; spring and summer are separate periods",
-  occasionKind = c("time", "method"), taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = c("time", "method"), taxonInclusion = "single",
   geographicCoverage = "western Montana, USA, Montana FWP region 3 (no coordinates deposited)",
   temporalCoverage = "2019-04/2019-08",
   notShipped = list(

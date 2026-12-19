@@ -93,7 +93,7 @@ dataset <- list(
   samplingProtocol = "Sign survey of a 12 m radius circular plot on talus or lava, up to 30 minutes, recording up to 10 sign observations (old / fresh scat, old / fresh haypile, call, sighting) and Daubenmire cover classes; about 30% of plots resurveyed within two weeks to a month of the original survey each year.",
   samplingProtocolCode = "sign_survey", surveyEvidence = "sample_table",
   responseType = "detection", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "single",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "surveys within a plot-year are treated as closed (the paper: resurveys within two weeks to ensure no occupancy turnover); years are periods. Seven plot-years have three surveys.",
   geographicCoverage = "Crater Lake NP (Oregon), Newberry National Volcanic Monument (Oregon), Craters of the Moon NM&P (Idaho), Lava Beds NM and Lassen Volcanic NP (California), USA",
   temporalCoverage = "2010/2021",

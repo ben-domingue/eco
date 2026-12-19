@@ -112,7 +112,7 @@ build <- function(sheet, taxon, sci, vern, table) {
     samplingProtocol = "Elliott live capture-and-release traps, 60 per site, checked over five successive 24 h trap nights per session; individuals ear-marked. Detection history is individual x trap x night.",
     samplingProtocolCode = "live_trap", surveyEvidence = "inferred",
     surveyEvidenceNote = "Trap usage is not deposited. Every one of the 60 Elliott traps at a site is taken as set on all five nights of every session; the capture files record nights 1-5 and trap numbers 1-60 at every site, and no failures are recorded. Each individual carries rows for all six sessions at its site.",
-    responseType = "detection", unitKind = "individual", closure = "closed", closureNote = "period (population closed within a 5-night session; open between sessions)", occasionKind = "time", taxonInclusion = "single",
+    responseType = "detection", unitKind = "individual", closure = "closed", closureNote = "period (population closed within a 5-night session; open between sessions)", periodKind = "session", occasionKind = "time", taxonInclusion = "single",
     geographicCoverage = "Four forest sites in southern Tasmania, Australia: Southwest (SW), Mt Field (MtF), Wellington Ranges (WR), Tasman Peninsula (TP); Elliott trap coordinates in __traps",
     temporalCoverage = "2009-03/2011-05",
     crs = "EPSG:32755", coordinatesCoarsened = NA,

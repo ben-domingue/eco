@@ -136,7 +136,7 @@ dataset <- list(
   samplingProtocolCode = "pan_trap", surveyEvidence = "sample_table",
   responseType = "count", unitKind = "site", closure = "open",
   closureNote = "Visits of a year span May-September (at least two weeks apart), across which the insect community changes; the station's count per visit is the observation.",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = "United Kingdom: England, Scotland, Wales and Northern Ireland (1 km squares as OS grid references)",
   temporalCoverage = "2017-05/2023-09",
   coordinatesCoarsened = list(value = FALSE, method = "1 km OS grid squares as published by the scheme (UKCEH / JNCC); no point coordinates are deposited"),

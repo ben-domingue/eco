@@ -81,7 +81,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "the seven 3-day surveys of a 21-day deployment within one season are the occasions; seasons (spring, summer, fall, winter) are periods. The authors fit single-season models per season.",
-  occasionKind = "time", taxonInclusion = "target",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "target",
   geographicCoverage = "Yale Myers Forest and adjacent public and private land, Eastford, northeastern Connecticut, USA (no coordinates deposited)",
   temporalCoverage = "2018-04/2019-02",
   covariateNote = "period_canopy_cover_pct and period_foliage_height_div (Shannon index of vegetation in four height classes) are measured per season. unit_cwd_volume (coarse woody debris), unit_snag_density (snags in a 50 m radius plot), unit_dist_river_m / _public_road_m / _skid_road_m, unit_elev_1km_m (National Elevation Data, 1 km buffer), unit_pct_<cover>_1km (proportion of the 1 km buffer in forest, deciduous, evergreen, mixed forest, field, developed, wetland; as deposited, 0-1).",

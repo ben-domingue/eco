@@ -122,7 +122,7 @@ dataset <- list(
   stateCodes = list(`0` = "not captured", `1` = "captured, Bd-negative", `2` = "captured, Bd-positive",
                     `3` = "captured in the last primary (23), not swabbed: infection state not assessed"),
   closure = "closed", closureNote = "occasion = night within a primary occasion (robust design); open between primaries, about six weeks apart",
-  occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
+  periodKind = "session", stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single", lossesOnCapture = "none",
   geographicCoverage = "Brindle Creek, Tuntable Creek and Bat Cave Creek, northern New South Wales, Australia (no coordinates deposited; IUCN EN taxon)",
   temporalCoverage = "2017-08/2021-03",
   designNote = "Three populations stacked, with the site in cluster_id and as the unit prefix; the period index is shared, and each site's own primary dates are in __periods and on date. Not every primary was surveyed at every site (Brindle 21, Tuntable 19, Bat Cave 21 primaries), and the number of nights per primary is 1-3.",

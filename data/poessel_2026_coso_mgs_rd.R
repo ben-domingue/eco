@@ -72,7 +72,7 @@ dataset <- list(
   samplingProtocol = "Live-trapping grids at four study sites, traps checked up to five times a day during trapping sessions (several a spring until 1996, one 3-5 day session a year from 1997); each squirrel sexed, aged and permanently marked.",
   samplingProtocolCode = "live_trap", surveyEvidence = "inferred",
   surveyEvidenceNote = "The trapping schedule is not deposited. A trapping day is a day on which any squirrel was captured at the site, and a site-year is trapped when it has any capture; trapping days, and whole site-years, with no capture are absent.",
-  responseType = "detection", unitKind = "individual", closure = "open", occasionKind = "time",
+  responseType = "detection", unitKind = "individual", closure = "open", periodKind = "year_or_season", occasionKind = "time",
   closureNote = "period = year, occasion = trapping day at the squirrel's site. Until 1996 the days of a site-year span several sessions from February to June (open within the year); from 1997 one 3-5 day session a year. Ids are valid across the whole study.",
   taxonInclusion = "single",
   geographicCoverage = list(description = "Coso Range, Inyo County, California, USA (four study sites)",

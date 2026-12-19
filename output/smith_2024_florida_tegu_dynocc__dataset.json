@@ -21,6 +21,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (year; the paper's colext primary period)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Miami-Dade County, South Florida, USA (Everglades margin, C-113 canal, L-31 levee, US-1 corridor); no coordinates deposited",

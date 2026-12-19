@@ -192,7 +192,7 @@ common <- list(
   intellectualRights = list(spdx = "CC-BY-4.0", url = "https://creativecommons.org/licenses/by/4.0/"),
   samplingProtocolCode = "visual_census", occasionLength = "one 50 x 4 m belt transect (200 m2)",
   surveyEvidence = "inferred", responseType = "count", unitKind = "site",
-  closure = "closed", occasionKind = "spatial", taxonInclusion = "recorded",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "spatial", taxonInclusion = "recorded",
   closureNote = "occasion within period: the one to three replicate transects of a site x depth are surveyed in the same dive, 10 m apart (spatial replicates); open between annual seasons",
   geographicCoverage = list(description = "Aldabra Atoll, Seychelles, western Indian Ocean: nine seaward-reef sites (5 m and 15 m) and three lagoon sites (2 m)",
                             boundingBox = list(west = 46.15, east = 46.55, south = -9.55, north = -9.35)),

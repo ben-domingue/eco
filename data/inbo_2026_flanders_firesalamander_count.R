@@ -80,7 +80,7 @@ dataset <- list(
   samplingProtocol = "Fixed transect of about 1 km walked at night in humid weather between 15 August and 15 November; salamanders searched for by flashlight within 6 m either side of the trail and counted; at least two visits a year (De Bruyn et al. 2015; Speybroeck et al. 2020).",
   samplingProtocolCode = "transect_count", surveyEvidence = "sample_table", responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "occasion = visit within an autumn season; period = calendar year; the population is treated as closed within the season by the protocol's design (repeat counts for N-mixture models)",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Flanders, Belgium (INBO 5 km UTM centroids, coarsened to 0.1-degree cell centres)",
   temporalCoverage = sprintf("%d/%d", min(vis$year), max(vis$year)),
   coordinatesCoarsened = list(value = TRUE, method = "coarsen_coords(): the 5 km UTM-square centroids INBO publishes (coordinateUncertaintyInMeters 3536) snapped to their 0.1-degree cell centre, because Salamandra salamandra is IUCN VU (GBIF IUCN record, asserted) in its native range (E7, ruling on the publisher 2026-11-06); uncertainty = 3536 m plus the cell half-diagonal."),

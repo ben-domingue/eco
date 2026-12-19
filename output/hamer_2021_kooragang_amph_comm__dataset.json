@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occupancy assumed constant within each breeding season (September-April); the paper treats the species pool as closed across both years with a year effect on detection",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "temporalCoverage": "2000-09/2002-04",

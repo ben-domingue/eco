@@ -281,7 +281,7 @@ dataset <- list(
   samplingProtocol = "Environmental DNA: water grab samples (bottles A, B, C per station; one bottle per transect station), filtered (volume in unit_filtration_vol_ml, hours from collection in unit_hrs_to_filtration), DNA extracted after LeBlanc et al. (2020), and assayed in three qPCR replicates with an Atlantic salmon assay and an internal positive control; field blanks (2-6 per day), filtration, extraction and qPCR controls. No detection call is stated: a replicate with a Ct value is a detection (y = 1), 'Undetermined' (All_df) or '0' (Full_trans) is not.",
   samplingProtocolCode = "eDNA", responseType = "detection", unitKind = "site",
   closure = "closed", closureNote = "occasion = three qPCR replicates of one bottle's extract; a bottle belongs to one sampling day; days (3-14 days apart) are open periods; stations are revisited across days (cluster_id)",
-  occasionKind = "spatial", taxonInclusion = "single", surveyEvidence = "deposited_matrix",
+  periodKind = "session", occasionKind = "spatial", taxonInclusion = "single", surveyEvidence = "deposited_matrix",
   temporalCoverage = "2020-07/2021-06",
   geographicCoverage = "One river of the Inner Bay of Fundy, New Brunswick, Canada (about 45.6-45.7 N, 65.0 W); coordinates coarsened to 0.1 degree",
   crs = "EPSG:4326 (datum not stated)",

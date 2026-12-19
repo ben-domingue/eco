@@ -143,7 +143,7 @@ common <- list(
   surveyEvidence = "sample_table",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "within a seasonal period (three consecutive sampling weeks); populations change between April, July and October and between crops",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "session", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Commercial arable plots in Belgium (locations not given in the deposit)"),
   temporalCoverage = "2023/2025",
   coordinatesCoarsened = NA)

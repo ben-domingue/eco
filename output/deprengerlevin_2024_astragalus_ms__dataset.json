@@ -23,6 +23,8 @@
   "surveyEvidenceNote": "A plant-year observation is the stage of that year's row or, failing that, the fate of the previous year's row (a row exists only when the next year's transition was recorded, so a plot's last census and some single years appear only as fates). A plot was censused in a year iff any of its plants has an observation then (including the source's dormant and dead); spans are contiguous, from 1995 (238 and 300 from 1996, 598 from 2004, sites 1-2 from 2014) to 2022, except plots 581, 89 and 578 (last censused 2011, 2019, 2020). Every plant of a plot is a row in every census year of the plot, 0 where it has no observation (y_raw empty); rows before first sighting are kept (E4.4, unknown age), except that a plant first seen as a seedling has no rows before that year (E4.4, marked as a seedling). The authors' Pradel layout instead fills zeros over 1995-2022 for all plots.",
   "closure": "none",
   "closureNote": "period (one census per year; survival, recruitment and stage transitions between years)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "stateCodes": {

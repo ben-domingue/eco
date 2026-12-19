@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (two visits within a breeding season); period = calendar year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Powdermill Nature Reserve, Westmoreland County, Pennsylvania, USA (40.13-40.17 N, 79.29-79.25 W)",

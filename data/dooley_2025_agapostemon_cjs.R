@@ -115,7 +115,7 @@ dataset <- list(
   samplingProtocolCode = "tag_resight", surveyEvidence = "deposited_matrix",
   responseType = "detection", unitKind = "individual",
   closure = "none", closureNote = "open population across the 16 days (CJS); one watch per patch per survey day",
-  occasionKind = "none", taxonInclusion = "single",
+  periodKind = "session", occasionKind = "none", taxonInclusion = "single",
   geographicCoverage = "Cambridge, Somerville and Medford, Massachusetts, USA (no coordinates deposited)",
   temporalCoverage = "2023-07/2023-07",
   notShipped = list(

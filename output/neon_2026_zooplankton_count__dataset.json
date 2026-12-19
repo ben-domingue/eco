@@ -21,6 +21,7 @@
   "subsampleColumn": "obs_subsample_fraction",
   "closure": "closed",
   "closureNote": "occasion = sample within one bout, taken on one day at the buoy and the littoral sensor sets (two per location in two 2014 bouts); period = bout (spring, summer, fall), indexed globally by date",
+  "periodKind": "session",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "geographicCoverage": "7 NEON lake sites in Florida, Wisconsin, North Dakota and Alaska; lake-centre coordinates as published by NEON (WGS 84) in __units; latitude 29.7 to 68.6, longitude -149.6 to -82.0",

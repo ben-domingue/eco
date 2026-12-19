@@ -65,7 +65,7 @@ dataset <- list(
   abstract = "Detection/non-detection of 17 bird species on three visits per breeding season to 37 riparian willow-thicket plots in low-arctic tundra of Finnmark, northern Norway, 2005-2008, with visit dates and plot willow extent, edge density, willow height and patch configuration.",
   samplingProtocol = "Repeated bird counts in fixed riparian plots, three visits per year in late June to July, 2005-2008; species recorded as detected or not per visit.",
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix", responseType = "detection",
-  unitKind = "site", closure = "closed", closureNote = "closed within a season's three visits, open between years", occasionKind = "time",
+  unitKind = "site", closure = "closed", closureNote = "closed within a season's three visits, open between years", periodKind = "year_or_season", occasionKind = "time",
   taxonInclusion = "recorded", geographicCoverage = "Riparian tundra, Finnmark, northern Norway; no coordinates deposited",
   temporalCoverage = "2005/2008",
   notShipped = list(none = "every deposited column is shipped (day of year as date)"),

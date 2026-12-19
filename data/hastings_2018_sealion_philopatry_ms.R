@@ -99,7 +99,7 @@ for (sp in specs) {
     samplingProtocol = "Resighting of branded females from land and boat surveys of rookeries, May-July each year; a female's sightings definitively with a pup (birth, nursing and similar behaviour) in a year are pooled to one annual record of where she pupped.",
     samplingProtocolCode = "resighting", surveyEvidence = "deposited_matrix", responseType = "state",
     stateCodes = sp$codes, unitKind = "individual", closure = "none", closureNote = "one pooled annual record per year",
-    occasionKind = "none", taxonInclusion = "single", geographicCoverage = sp$geo,
+    periodKind = "year_or_season", stateKind = "location", occasionKind = "none", taxonInclusion = "single", geographicCoverage = sp$geo,
     temporalCoverage = sprintf("%d/%d", min(sp$years), max(sp$years)),
     covariateNote = "unit_birth_year: year of birth and branding. obs_release: 1 on the authors' artificial natal sighting in the year before a female's first pup (not an observation), else 0. y_raw: the deposited letter.",
     notShipped = list(within_year = "individual sightings within a year (pooled by the authors; not deposited)"),

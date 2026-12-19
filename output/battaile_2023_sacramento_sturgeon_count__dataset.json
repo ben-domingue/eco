@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "all passes at a pool on one day; the authors fit closed N-mixture models per year",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "upper Sacramento River, California, USA, river miles ~200 to 296; pools deliberately not geolocated by the authors (poaching risk)",

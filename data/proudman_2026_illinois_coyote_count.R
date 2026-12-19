@@ -92,7 +92,7 @@ dataset <- list(
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "the authors fit N-mixture models treating each deployment's weeks as replicates of site-use intensity",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Illinois, USA (statewide)",
   temporalCoverage = "2021-12-13/2024-05-22",
   coordinatesCoarsened = list(value = FALSE, method = "as published (6 decimals); Canis latrans is IUCN LC"),

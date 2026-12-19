@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "sessions within one season; each season is a separate set of stations",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "geographicCoverage": "Southern Carpathians (Fagaras mountains area), Romania; station coordinates as published",

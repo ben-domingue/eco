@@ -23,6 +23,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "robust design: secondary occasions are capture nights within one breeding season; occasion k need not be the same night at different ponds",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": {

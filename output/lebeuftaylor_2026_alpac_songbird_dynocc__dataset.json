@@ -17,6 +17,7 @@
   "responseType": "detection",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "target",
   "closureNote": "occasion = recording within a breeding season (25 May - 15 July); period = year.",

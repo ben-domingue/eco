@@ -74,7 +74,7 @@ dataset <- list(
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix",
   responseType = "count", unitKind = "site",
   closure = "closed", closureNote = "the four counts of one point are in one morning; points resurveyed in the second year are a second period",
-  occasionKind = "time", taxonInclusion = "single",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "western Montana, USA, Montana FWP regions 1-5 (no coordinates deposited)",
   temporalCoverage = "2020-04/2021-05",
   notShipped = list(

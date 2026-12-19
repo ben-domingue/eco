@@ -399,11 +399,13 @@ CLOSURE         <- c("closed", "open", "dependent", "none")
 OCCASION_KINDS  <- c("time", "observer", "method", "spatial", "cell", "none")
 TAXON_INCLUSION <- c("recorded", "target", "single")
 UNIT_IDENTITY   <- c("both", "left", "right")
+PERIOD_KINDS    <- c("year_or_season", "session", "visit", "other")   # E8, #234
+STATE_KINDS     <- c("biological_state", "location", "mark_status", "encounter_type", "identity_code", "detection_class")   # E2, #234
 STANDARD_VERSION <- "eco v1.1-draft (2026-11-03)"
 
 # The metadata contract of standard E10: required fields, controlled vocabularies,
 # (R twin of eco_validate/checks.py; its test asserts RESPONSE_TYPES, SURVEY_EVIDENCE,
-# CLOSURE, OCCASION_KINDS, TAXON_INCLUSION, UNIT_IDENTITY and `req` below match the
+# CLOSURE, OCCASION_KINDS, TAXON_INCLUSION, UNIT_IDENTITY, PERIOD_KINDS, STATE_KINDS and `req` below match the
 # Python vocabularies.)
 # conditional fields. Returns a character vector of problems (empty when fine).
 check_dataset_meta <- function(dataset, long, units = NULL, part = FALSE) {
@@ -423,6 +425,21 @@ check_dataset_meta <- function(dataset, long, units = NULL, part = FALSE) {
   for (k in names(vocab)) { v <- dataset[[k]]
     if (!is.null(v) && !(length(v) == 1 && v %in% vocab[[k]]))
       p <- c(p, sprintf("E8/E10: %s `%s` not in {%s}", k, paste(v, collapse = ","), paste(vocab[[k]], collapse = ", "))) }
+  # E8/E2 (#234): periodKind exactly when there is a period column; stateKind exactly when responseType = state;
+  # periodKindNote exactly when periodKind = other; a stateKind crossing is two distinct kinds
+  pk <- dataset$periodKind; sk <- unlist(dataset$stateKind); pkn <- dataset$periodKindNote
+  if (!is.null(pk) && !(length(pk) == 1 && pk %in% PERIOD_KINDS))
+    p <- c(p, sprintf("E8: periodKind `%s` must be one of {%s}", paste(pk, collapse = ","), paste(PERIOD_KINDS, collapse = ", ")))
+  if (("period" %in% names(long)) != !is.null(pk))
+    p <- c(p, sprintf("E8: periodKind %s but the table %s a period column", if (is.null(pk)) "missing" else "declared",
+                      if ("period" %in% names(long)) "has" else "has no"))
+  if (identical(pk, "other") != (is.character(pkn) && length(pkn) == 1 && nzchar(trimws(pkn))))
+    p <- c(p, "E8: periodKindNote goes with periodKind = other, and only with it")
+  if (!is.null(sk) && !((length(sk) == 1 && sk %in% STATE_KINDS) ||
+                        (length(sk) == 2 && !anyDuplicated(sk) && all(sk %in% STATE_KINDS))))
+    p <- c(p, sprintf("E2: stateKind `%s` must be one of {%s} or two distinct kinds", paste(sk, collapse = ","), paste(STATE_KINDS, collapse = ", ")))
+  if (identical(dataset$responseType, "state") == is.null(sk))
+    p <- c(p, "E2: stateKind exactly when responseType = state")
   has_occ <- "occasion" %in% names(long)
   if (!is.null(okd) && identical(okd, "none") == has_occ)
     p <- c(p, sprintf("E8: occasionKind = %s but the table %s an occasion column", paste(okd, collapse = ","), if (has_occ) "has" else "has no"))

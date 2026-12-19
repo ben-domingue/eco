@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion = camera-trap night within the annual primary (robust design, closed within a year as the paper assumes). In 2010-2012 the two blocks were trapped 120-150 days apart and merged into one primary, so occasion k is the k-th night of the tiger's block, not one calendar night; the paper notes this may violate closure within those primaries (s. 4) and that block-2 tigers had a 6-month interval between the 2012 and 2013 primaries (s. 2.4). Ids are valid across the whole study.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Corbett National Park (521 km2), Uttarakhand, India (no coordinates deposited)",

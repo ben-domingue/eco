@@ -19,6 +19,8 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: infection state fixed within a primary period, open between; nominal interval 2 weeks)",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "stateCodes": {

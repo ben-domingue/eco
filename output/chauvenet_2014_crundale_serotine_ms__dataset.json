@@ -25,6 +25,8 @@
   },
   "closure": "none",
   "closureNote": "one annual occasion per capture year (visits within a year pooled by the authors); capture years are unevenly spaced (__periods)",
+  "periodKind": "year_or_season",
+  "stateKind": "biological_state",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Crundale, Kent, England (roof void of a family home, rural)",

@@ -166,7 +166,7 @@ dataset <- list(
   surveyEvidenceNote = "Every collection is an event (level 5) with its interval and trap-days; collections with no beetles carry an explicit 'Carabidae' absence record, and the Humboldt extension declares complete reporting of Carabidae per trap-year, so a species absent from a collection's records is a zero.",
   responseType = "count", unitKind = "site",
   closure = "open", closureNote = "not assumed: occasions are the successive collections of a whole year, so activity-density follows each species' phenology; period = sampling year",
-  occasionKind = "time", taxonInclusion = "recorded",
+  periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "recorded",
   geographicCoverage = list(description = "Forests, heathlands and bogs in Drenthe, the Netherlands (Mantingerbos, Dwingelderveld, Mantingerveld, Bargerveen, Dalerpeel, Kraloo, Wijster, Bruntinge, Eursinge)",
                             boundingBox = list(west = min(units$unit_decimalLongitude), east = max(units$unit_decimalLongitude),
                                                south = min(units$unit_decimalLatitude), north = max(units$unit_decimalLatitude))),

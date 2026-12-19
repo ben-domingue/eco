@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion = distance class of one count; period = the visit (1-4) within the 2011 season, as in neon_2026_landbirds_ds",
+  "periodKind": "visit",
   "occasionKind": "cell",
   "taxonInclusion": "single",
   "geographicCoverage": "Flevoland, Netherlands (no point coordinates in the package)",

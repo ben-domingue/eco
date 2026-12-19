@@ -25,6 +25,8 @@
   },
   "closure": "closed",
   "closureNote": "occasion = night within a primary occasion (robust design); open between primaries, about six weeks apart",
+  "periodKind": "session",
+  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "lossesOnCapture": "none",

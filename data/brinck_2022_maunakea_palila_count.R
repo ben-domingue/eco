@@ -65,7 +65,7 @@ dataset <- list(
   abstract = "Annual point-count surveys for the critically endangered palila on 32 transects around Mauna Kea, Hawaii Island, from treeline through the mamane-naio forest, 1998-2018; six-minute counts at stations about 150 m apart, with distance and detection type for every palila.",
   samplingProtocol = "Six-minute variable-distance point counts at stations about 150 m apart on transects perpendicular to the elevation gradient, each station counted one to four times a year in January-February; species, horizontal distance and detection type recorded for every bird, with time and weather.",
   samplingProtocolCode = "point_count", surveyEvidence = "row_presence", responseType = "count", unitKind = "site",
-  closure = "closed", occasionKind = "time", taxonInclusion = "single",
+  closure = "closed", periodKind = "year_or_season", occasionKind = "time", taxonInclusion = "single",
   closureNote = "occasion = the primary observer's visits to the station within the January-February survey of a year.",
   geographicCoverage = list(description = "Mauna Kea, Hawaii Island, Hawaii, USA (palila critical habitat)",
                             boundingBox = list(west = -155.6653, east = -155.3851, south = 19.7512, north = 19.9992)),

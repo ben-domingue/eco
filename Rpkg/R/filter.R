@@ -15,7 +15,7 @@
 #'   single-taxon tables, `NULL` (default) both.
 #' @param sample_floor `TRUE` keeps only tables meeting the standard's sample
 #'   floor (30 units and 2 occasions or periods); `NULL` keeps all.
-#' @param temporal_structure,occasion_kind,multinomial_type,coordinates,taxon_inclusion
+#' @param temporal_structure,occasion_kind,multinomial_type,coordinates,taxon_inclusion,period_kind,state_kind
 #'   Design attributes (#234; see `metadata/design_attributes.md` in the
 #'   repository), one or more values, matched exactly, not by substring.
 #'   `temporal_structure` is `none`, `occasions`, `periods` or
@@ -25,7 +25,11 @@
 #'   `method+spatial`). `multinomial_type` is `removal`, `double_observer` or
 #'   `dep_double_observer`. `coordinates` is `none`, `as_published`,
 #'   `coarsened` or `not_declared`. `taxon_inclusion` is `recorded`, `target`
-#'   or `single`.
+#'   or `single`. `period_kind` (what one step of `period` is) is
+#'   `year_or_season`, `session`, `visit` or `other`. `state_kind` (what a
+#'   `state` table's codes distinguish) is `biological_state`, `location`,
+#'   `mark_status`, `encounter_type`, `identity_code` or `detection_class`, and
+#'   also matches tables whose codes cross it with another kind.
 #' @param has_trap,has_distance_bins,is_edna,has_obs_covariates,detection_certainty,effort_declared
 #'   `TRUE` or `FALSE` to keep tables with or without the attribute, `NULL`
 #'   (default) for both. `effort_declared = TRUE` keeps tables that name an
@@ -59,7 +63,8 @@ eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = 
                        temporal_structure = NULL, occasion_kind = NULL, multinomial_type = NULL,
                        coordinates = NULL, taxon_inclusion = NULL, has_trap = NULL,
                        has_distance_bins = NULL, is_edna = NULL, has_obs_covariates = NULL,
-                       detection_certainty = NULL, effort_declared = NULL) {
+                       detection_certainty = NULL, effort_declared = NULL,
+                       period_kind = NULL, state_kind = NULL) {
   m <- eco_metadata(); t <- eco_tags()
   t <- t[, setdiff(names(t), intersect(names(t), setdiff(names(m), "table"))), drop = FALSE]
   d <- merge(m, t, by = "table", all.x = TRUE, sort = TRUE)
@@ -99,11 +104,16 @@ eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = 
   }
   keep <- keep & exact("temporal_structure", temporal_structure) & exact("multinomial_type", multinomial_type) &
     exact("coordinates", coordinates) & exact("taxon_inclusion", taxon_inclusion) &
+    exact("period_kind", period_kind) &
     flag("has_trap", has_trap) & flag("has_distance_bins", has_distance_bins) & flag("is_edna", is_edna) &
     flag("has_obs_covariates", has_obs_covariates) & flag("detection_certainty", detection_certainty)
   if (!is.null(occasion_kind)) {
     parts <- strsplit(need("occasion_kind"), "+", fixed = TRUE)   # a crossing matches each of its kinds
     keep <- keep & vapply(parts, function(p) any(p %in% occasion_kind), TRUE)
+  }
+  if (!is.null(state_kind)) {
+    parts <- strsplit(need("state_kind"), "+", fixed = TRUE)   # a crossing matches each of its kinds
+    keep <- keep & vapply(parts, function(p) any(p %in% state_kind), TRUE)
   }
   if (!is.null(effort_declared)) {
     e <- need("effort_column"); e <- !is.na(e) & nzchar(e)

@@ -73,7 +73,7 @@ common <- list(creator = "Gapinski, Lindsey A.W.; Kinkead, Karen E.; Tucker, Ann
   citation = "Gapinski, L.A., Kinkead, K.E., Tucker, A.M., Dinsmore, S.J., and Bishop, T., 2025, Bird point count and covariate data from wetland easements in Iowa, 2007-2009 and 2022-2023 (ver. 3.0, July 2026): U.S. Geological Survey data release, https://doi.org/10.5066/P13DFQSX.",
   intellectualRights = list(spdx = "CC0-1.0", url = "https://creativecommons.org/publicdomain/zero/1.0/", note = "USGS data release marked CC0 1.0"),
   samplingProtocolCode = "point_count", surveyEvidence = "deposited_matrix", unitKind = "site", closure = "closed",
-  occasionKind = "time", geographicCoverage = geo)
+  periodKind = "year_or_season", occasionKind = "time", geographicCoverage = geo)
 ref <- "Gapinski, L.A., Kinkead, K.E., Tucker, A.M., Dinsmore, S.J., and Bishop, T. (2025). Bird point count and covariate data from wetland easements in Iowa, 2007-2009 and 2022-2023 (ver. 3.0). U.S. Geological Survey data release."
 prop_rows <- function(d) merge(d, cv, by.x = c("PropName", "year", "visit"), by.y = c("P", "year", "visit"))
 mk <- function(d) d[, .(unit = PropName, taxon, y, period = match(year, yrs), occasion = as.integer(visit),

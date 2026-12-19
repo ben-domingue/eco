@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion = survey within a 12-day primary period (robust design; closed within primaries, open between). Ids are valid across the study.",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "The species' only wild site, a coastal strip about 1 km long on the West Coast of South Island, New Zealand (no coordinates deposited; IUCN CR, so none are given here)",

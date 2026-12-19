@@ -18,6 +18,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "occasions are the active days of a station within a calendar year, which can span many months and more than one deployment; period = calendar year. The deposit does not give deployment boundaries.",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Latin America and the southwestern USA: 19 countries from Sonora, Mexico and Big Bend, Texas to southern Patagonia, Chile",

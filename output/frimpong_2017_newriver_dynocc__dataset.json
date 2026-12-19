@@ -19,6 +19,8 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "occasion (years within a 3-year primary period)",
+  "periodKind": "other",
+  "periodKindNote": "A three-year block of calendar years on a fixed grid, with the years within it as occasions.",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": "Upper and Middle New River drainage, Virginia and North Carolina, USA (HUC12 codes; no coordinates deposited)",

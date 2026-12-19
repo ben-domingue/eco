@@ -21,6 +21,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (two resight windows per seal year; the papers treat a breeding-season sighting as a breeding event and a rest-of-year sighting as alive, nonbreeding or unknown); open between seal years (CJS / multi-state)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "occasionCodes": {

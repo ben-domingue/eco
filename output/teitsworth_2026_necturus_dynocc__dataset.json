@@ -19,6 +19,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (study year; colext primary period)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Neuse and Tar-Pamlico River basins, eastern North Carolina, USA; no coordinates deposited",

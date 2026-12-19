@@ -21,6 +21,7 @@
   "transectType": "line",
   "unitKind": "site",
   "closure": "closed",
+  "periodKind": "session",
   "occasionKind": "cell",
   "taxonInclusion": "recorded",
   "closureNote": "occasion (bands of one walk); period = repeat visit",

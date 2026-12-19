@@ -20,6 +20,7 @@
   "unitKind": "individual",
   "closure": "none",
   "closureNote": "One period per monthly session; the three nights of a session are pooled (the deposit's dates allow nights, but nights with no capture on a grid are not recorded).",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "single",
   "geographicCoverage": "Ukaguru Mountains, Gairo District, Morogoro, Tanzania (about 6.4-7.0 S, 36.95-38.0 E; grids H2, L2, D1, D2, no coordinates deposited)",

@@ -18,6 +18,7 @@
   "responseType": "count",
   "unitKind": "site",
   "closure": "dependent",
+  "periodKind": "year_or_season",
   "occasionKind": "spatial",
   "taxonInclusion": "recorded",
   "closureNote": "period = year (index year - 1965); occasion = stop number along the route (1 to the last stop with evidence). Stops are sequential spatial points about 800 m apart along a route of about 39.2 km, counted once, in one morning of about five hours, by one moving observer: they are not temporal repeats at one place, so no closure of the kind that N-mixture or occupancy models assume holds across stops. A bird can be counted at two stops. On spatial subunits as replicates see Kendall and White (2009, doi:10.1111/j.1365-2664.2009.01732.x); on N-mixture reliability, Barker et al. (2018, doi:10.1111/biom.12734) and Link et al. (2018, doi:10.1002/ecy.2362). Across years a route's rows are not a closed population.",

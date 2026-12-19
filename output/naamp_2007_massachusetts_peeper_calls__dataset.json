@@ -24,6 +24,7 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "period (closed within a year's calling season)",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Massachusetts, USA: NAAMP routes (cluster_id) and stops; no coordinates in the package",

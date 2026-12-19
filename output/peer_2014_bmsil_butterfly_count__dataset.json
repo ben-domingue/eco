@@ -20,6 +20,7 @@
   "unitKind": "site",
   "closure": "open",
   "closureNote": "not assumed: visits every two weeks through a season of up to a year follow each species' flight period; period = monitoring season from 1 October",
+  "periodKind": "year_or_season",
   "occasionKind": "time",
   "taxonInclusion": "recorded",
   "geographicCoverage": {
