@@ -119,7 +119,7 @@ long <- order_eco(rd)
 ds <- write_table(long, TABLE, c(COMMON, list(
   title = "Robust-design photo-identification histories of 201 Indo-Pacific bottlenose dolphins off Bunbury, Western Australia, 12 seasons x 6 secondary periods, 2009-2012",
   abstract = "Three-year subsample (December 2009 - November 2012) of the Bunbury long-term dolphin monitoring programme: 201 distinctively marked Indo-Pacific bottlenose dolphins photographed in 72 secondary periods (six per austral season), the data the paper used to show how reducing secondary periods inflates the CV of abundance and delays trend detection.",
-  responseType = "detection", periodKind = "year_or_season",
+  responseType = "detection", periodKind = "session",
   notes = "Dolphin ids are dryad1 row numbers (no catalogue ids deposited). Occasions before a dolphin's first sighting are kept as 0 (E4.4: no ages deposited, so every dolphin is of unknown age and at risk from the first season). The paper's survey-effort simulations (removing secondary periods) are analyses of this table, not data.",
   notShipped = list(`dryad1.txt rows of zeros` = "28 catalogue dolphins with no photograph in the subsample (the paper documents 201)",
                     `dryad2.txt` = "shipped as symons_2018_bunbury_femalecalf_msrd"))),
@@ -140,7 +140,7 @@ long <- order_eco(ms)
 ds <- write_table(long, TABLE, c(COMMON, list(
   title = "Robust-design sighting histories of 91 female Indo-Pacific bottlenose dolphins with and without dependent calves, Bunbury, Western Australia, 2009-2012",
   abstract = "Sighting histories of the reproductively active females of the Bunbury study, with each photograph coded by whether the female's dependent calf was present: 40 calving events (4, 17 and 19 new calves in study years 1-3), used in the paper to show how fewer secondary periods leave calves undocumented in their birth year.",
-  responseType = "state", stateKind = "biological_state", periodKind = "year_or_season",
+  responseType = "state", stateKind = "biological_state", periodKind = "session",
   stateCodes = list(`0` = "not photographed in the secondary period", `1` = "photographed without a dependent calf", `2` = "photographed with her dependent calf (obs_calf_code names the calf)"),
   notes = "Female ids are the deposit's female0..female99 and do not link to the dolphin ids of symons_2018_bunbury_dolphin_rd; the female sightings are a separate selection (10 of the 91 sighted females match no history in the capture-history file). obs_date_sighted is the photograph date; secondary periods span 1-12 days, so unphotographed rows carry no date.",
   notShipped = list(`9 females never photographed` = "known females with no sighting in the subsample",

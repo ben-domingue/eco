@@ -44,7 +44,7 @@ dataset <- list(
   abstract = "Detection/non-detection of ocelot, bobcat and coyote at 28 camera sites in South Texas over 14 seasons, each of five four-week occasions, decoded from the multi-species detection codes of the authors' log-linear co-occurrence example.",
   samplingProtocol = "Camera traps; detections of the three mesocarnivores collapsed to four-week occasions, five per season, and coded jointly as which species were detected.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "deposited_matrix", responseType = "detection", unitKind = "site",
-  closure = "closed", closureNote = "five four-week occasions per season, the authors' dynamic co-occurrence model", periodKind = "year_or_season", occasionKind = "time",
+  closure = "closed", closureNote = "five four-week occasions per season, the authors' dynamic co-occurrence model", periodKind = "other", periodKindNote = "Fourteen undated seasons of five four-week occasions; the deposit gives neither dates nor how often a season comes.", occasionKind = "time",
   taxonInclusion = "target", geographicCoverage = "South Texas, USA; no coordinates deposited", temporalCoverage = "seasons not dated in the deposit (14 seasons)",
   notShipped = list(none = "every data object is shipped (decoded)"),
   notes = "The joint codes 1-8 are decoded with the deposit's state_code(): code c is row c of expand.grid over ocelot, bobcat, coyote. The underlying camera data are Lombardi et al., Dryad doi:10.5061/dryad.931zcrjgp (not built here).")

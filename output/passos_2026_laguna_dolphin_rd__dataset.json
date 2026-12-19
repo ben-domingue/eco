@@ -18,7 +18,7 @@
   "unitKind": "individual",
   "closure": "closed",
   "closureNote": "occasion within period (robust design: hours within a 2-3 day seasonal recording session; open between seasons). A signature whistle stands for one individual dolphin; ids are the authors' whistle catalogue numbers, global across seasons.",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Laguna estuarine system, Santa Catarina, southern Brazil; recorders lie in the 0.1-degree cells centred 28.45 S 48.75 W and 28.45 S 48.85 W (deposited UTM 22S recorder coordinates not shipped: no trap column here, and the taxon is IUCN VU)",

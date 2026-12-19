@@ -26,7 +26,10 @@
   "geographicCoverage": "Four forest sites in southern Tasmania, Australia: Southwest (SW), Mt Field (MtF), Wellington Ranges (WR), Tasman Peninsula (TP); Elliott trap coordinates in __traps",
   "temporalCoverage": "2009-03/2011-05",
   "crs": "EPSG:32755",
-  "coordinatesCoarsened": null,
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Elliott trap coordinates as published; Rattus lutreolus is IUCN LC, not flagged by E7"
+  },
   "designNote": "Experimental list of E9: spatial capture-recapture with a trap key and a __traps side table (easting/northing, WGS 84 / UTM zone 55S as the readme states WGS 84 and the coordinate range places). cluster_id = site is the trapping grid. One species per table because E4.2 reads an individual-unit table with two taxa as a community table.",
   "notShipped": {
     "TD_capt_FC_capt": "camera-trap captures of Sarcophilus harrisii and Felis catus: camera-night usage per session not deposited (recorded nights per site-session span 2-20), coordinates masked by the source; held for a predator table once effort is known",
@@ -50,6 +53,7 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "trap", "period", "occasion", "cluster_id"],
+  "coreMd5": "7354a7f95f0f46b1c05b379b4a8eb931",
   "sideTables": {
     "periods": {
       "rows": 6,
@@ -70,5 +74,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/lazenby_2021_tasmania_smallmammal_scr.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }

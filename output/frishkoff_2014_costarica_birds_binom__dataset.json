@@ -20,7 +20,7 @@
   "responseType": "binomial_count",
   "unitKind": "site",
   "closure": "none",
-  "periodKind": "year_or_season",
+  "periodKind": "session",
   "occasionKind": "none",
   "taxonInclusion": "recorded",
   "closureNote": "period = one season of one year (three surveys, collapsed by the authors); occupancy may change between seasons and years",
