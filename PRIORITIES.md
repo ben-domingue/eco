@@ -40,12 +40,13 @@ agent-facing docs (#9), citations (#11), the `llms.txt` briefing (#12), per-tabl
 landing pages with JSON-LD and EML (#13), the contribution path (#17). Open, roughly
 in this order:
 
-- vignettes (#14), the single-table how-to first: one table fetched, looked at and
-  fitted, the page a new user needs before the cross-corpus ones;
 - the collections registry (#15): at hundreds of tables a user needs groupings
   (a design family, a region, a textbook's datasets, the BBS regional tables)
   more than another table;
 - the Python package (#16), now that the R API has settled.
+
+Vignettes (#14) are on the backburner (Ben, 2026-12-19): the live ones stay
+maintained, but do not start new ones unprompted.
 
 A session that has just shipped a batch looks at this list before starting the
 next batch.
