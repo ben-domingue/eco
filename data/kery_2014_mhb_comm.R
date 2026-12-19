@@ -43,6 +43,11 @@ long <- array_to_eco(y, site_ids = sites$siteID, site_covs = site_covs,
 long[, observer := sites$obs14[match(unit, sites$siteID)]]
 long <- order_eco(long)
 stopifnot(nrow(long) == sum(!is.na(y)), uniqueN(long$unit) == 266, uniqueN(long$taxon) == 158)
+# the sampling frame, all 267 quadrats (#219): Q030 was not surveyed in 2014 and has no rows, but its
+# coordinates and covariates are in the package
+units0 <- data.table(unit = sites$siteID, setNames(as.data.table(site_covs), paste0("unit_", names(site_covs))))
+stopifnot(nrow(units0) == 267, !anyDuplicated(units0$unit), identical(setdiff(units0$unit, long$unit), "Q030"),
+          all(na1[sites$siteID == "Q030", ]), sum(rowSums(!na1) == 0) == 1)
 
 # GBIF's backbone spells the wood warbler with Bechstein's original double l (FUZZY on the
 # MHB spelling): look it up as "Phylloscopus sibillatrix", the same species (key 8128385).
@@ -61,14 +66,18 @@ FLAGGED <- taxa[taxon_iucnCategory %in% c("CR", "EN", "VU"), taxon]
 stopifnot(identical(FLAGGED, "STRTUR"))
 
 emit <- function(TABLE, exact) {
-  lg <- copy(long); tx <- copy(taxa)
+  lg <- copy(long); tx <- copy(taxa); un <- copy(units0)
   if (exact) {
     lg <- lg[!taxon %in% FLAGGED]; tx <- tx[!taxon %in% FLAGGED]
   } else {
     # E7.1 projected pair: centre of the 10 km cell of the source grid; E7.4 elevation to 100 m
-    lg[, `:=`(unit_x = floor(unit_x / 10000) * 10000 + 5000, unit_y = floor(unit_y / 10000) * 10000 + 5000,
-              unit_coordinateUncertainty_m = 7071, unit_elev = round(unit_elev, -2))]
+    for (d in list(lg, un))
+      d[, `:=`(unit_x = floor(unit_x / 10000) * 10000 + 5000, unit_y = floor(unit_y / 10000) * 10000 + 5000,
+               unit_coordinateUncertainty_m = 7071, unit_elev = round(unit_elev, -2))]
   }
+  ucol <- names(un)
+  stopifnot(identical(setdiff(un$unit, lg$unit), "Q030"),
+            isTRUE(all.equal(unique(lg[, ..ucol])[order(unit)], un[unit %in% lg$unit][order(unit)], check.attributes = FALSE)))
   dataset <- list(
   title = paste0("Swiss breeding bird survey MHB 2014: counts of ", nrow(tx), " species on up to 3 surveys of 267 quadrats (AHMbook::MHB2014)",
                  if (exact) ", without the turtle dove, coordinates as published" else ", coordinates coarsened to 10 km"),
@@ -84,9 +93,10 @@ emit <- function(TABLE, exact) {
   crs = "unspecified: the package states the coordinate reference system is intentionally not given; values are metres in a Swiss projected grid",
   coordinatesCoarsened = if (exact) list(value = FALSE, method = "as published in AHMbook (quadrat centres, unspecified CRS); the flagged turtle dove (Streptopelia turtur, IUCN VU) is not in this table (E7.3); the coarsened table with every species is kery_2014_mhb_comm")
                          else list(value = TRUE, method = "E7.1 projected pair: unit_x / unit_y snapped to the centre of the 10 km cell of the source grid (floor(x / 10000) * 10000 + 5000), uncertainty 7,071 m (unit_coordinateUncertainty_m), because the table includes the turtle dove (Streptopelia turtur, IUCN VU); unit_elev rounded to 100 m (E7.4). The table without the turtle dove at source precision is kery_2014_mhb_exact_comm (E7.3)"),
-  notShipped = c(list(unsurveyed_quadrat = "1 quadrat with no survey in 2014 has no rows"),
+  notes = "__units holds the coordinates and covariates of all 267 quadrats, including Q030, which was not surveyed in 2014 and has no rows in the core table (E4, #219).",
+  notShipped = c(list(none = "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units"),
                  if (exact) list(STRTUR = "the turtle dove (IUCN VU) is withheld from this precise-coordinate table (E7.3); it is in kery_2014_mhb_comm with coordinates coarsened to 10 km")))
-  ds <- write_table(lg, TABLE, dataset, taxa = tx, script = "data/kery_2014_mhb_comm.R")
+  ds <- write_table(lg, TABLE, dataset, taxa = tx, units = un, script = "data/kery_2014_mhb_comm.R")
   stage_dict_row(TABLE,
     description = sprintf("Counts of %d bird species on up to 3 surveys of 267 Swiss MHB 1-km2 quadrats in 2014, with quadrat coordinates (unspecified CRS%s), elevation, route length, forest, survey date and duration, observer and species traits (AHMbook::MHB2014; the AHM1 ch. 11 community dataset)%s.",
                           nrow(tx), if (exact) "" else "; coarsened to 10 km cells", if (exact) "; without the turtle dove (IUCN VU), coordinates as published" else ""),

@@ -29,7 +29,7 @@
     "pres_abs": "detection in any week, the maximum of the weekly columns (asserted)",
     "zero_minute_weeks": "39 week cells coded 0 with 0 minutes of recording: no recording, so not a survey"
   },
-  "notes": "A survey is a week with a non-missing detection value and minutes recorded > 0. 39 deposited zeros have no recording behind them and are dropped; 18 NA weeks had recording minutes but no detection value and have no row. date is the first day of the survey week (deposited ordinal date + the point's year). Six of the 305 points have no week with both a value and a recording and so have no rows. Each point was surveyed in one year, so period is the year with no revisits across periods.",
+  "notes": "A survey is a week with a non-missing detection value and minutes recorded > 0. 39 deposited zeros have no recording behind them and are dropped; 18 NA weeks had recording minutes but no detection value and have no row. date is the first day of the survey week (deposited ordinal date + the point's year). Six of the 305 points have no week with both a value and a recording and so have no rows; __units holds the covariates of all 305 (#219). Each point was surveyed in one year, so period is the year with no revisits across periods.",
   "summary": {
     "n_rows": 1431,
     "n_units": 299,
@@ -58,10 +58,15 @@
       "rows": 1,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
       "md5": "93c0d012ea1a03fcf37dad1e89665b61"
+    },
+    "units": {
+      "rows": 305,
+      "columns": ["unit", "unit_rec_duration_h", "unit_basal_area_m2_ha", "unit_stem_density", "unit_stem_density_lt_1_5m", "unit_stem_density_gt_1_5m", "unit_stand_age_yr", "unit_connectivity_5km", "unit_wnv_high_risk_500m", "unit_pct_mixed_oak_500m", "unit_pct_northern_hardwood_500m"],
+      "md5": "c07312164fea7310688acbdd9aae21c7"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/goldman_2025_pennsylvania_grouse_occ.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-19"
 }

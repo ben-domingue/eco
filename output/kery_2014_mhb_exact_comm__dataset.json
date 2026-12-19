@@ -25,8 +25,9 @@
     "value": false,
     "method": "as published in AHMbook (quadrat centres, unspecified CRS); the flagged turtle dove (Streptopelia turtur, IUCN VU) is not in this table (E7.3); the coarsened table with every species is kery_2014_mhb_comm"
   },
+  "notes": "__units holds the coordinates and covariates of all 267 quadrats, including Q030, which was not surveyed in 2014 and has no rows in the core table (E4, #219).",
   "notShipped": {
-    "unsurveyed_quadrat": "1 quadrat with no survey in 2014 has no rows",
+    "none": "quadrat Q030 had no survey in 2014 and has no rows (E4); its coordinates and covariates are in __units",
     "STRTUR": "the turtle dove (IUCN VU) is withheld from this precise-coordinate table (E7.3); it is in kery_2014_mhb_comm with coordinates coarsened to 10 km"
   },
   "summary": {
@@ -46,15 +47,21 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "occasion", "observer", "unit_x", "unit_y", "unit_elev", "unit_rlength", "unit_forest", "unit_nsurvey_planned", "obs_date_doy", "obs_dur_min", "taxon_body_length_cm", "taxon_body_mass_g", "taxon_wing_span_cm", "taxon_specid"],
+  "coreMd5": "b05c8636efe6ff4c7d10c627399d2acf",
   "sideTables": {
     "taxa": {
       "rows": 157,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
       "md5": "97c2fd0d46b44fc9039aa1287034e161"
+    },
+    "units": {
+      "rows": 267,
+      "columns": ["unit", "unit_x", "unit_y", "unit_elev", "unit_rlength", "unit_forest", "unit_nsurvey_planned"],
+      "md5": "9ba377837a376c383ec2c19245ba8b27"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/kery_2014_mhb_comm.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-19"
 }

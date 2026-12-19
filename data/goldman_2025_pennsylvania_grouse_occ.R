@@ -29,6 +29,7 @@
 #   closure = closed within a point-season (the authors' single-season occupancy over five
 #   weeks of the drumming season). wnv_high_500m is a map product of a West Nile Virus decision
 #   support tool, not derived from these detections, and ships as a unit covariate.
+#   __units: all 305 points with their unit_ covariates; 6 have no surveyed week and no rows (#219).
 for (p in c("lib/eco_common.R", "../lib/eco_common.R")) if (file.exists(p)) { source(p); break }
 TABLE <- "goldman_2025_pennsylvania_grouse_occ"
 dir <- download_dryad("10.5061/dryad.pzgmsbd0h", TABLE)
@@ -60,6 +61,13 @@ long[, date := D[cbind(match(unit, raw$point_id), occasion)]]
 stopifnot(nrow(long) == 305 * 5 - 55 - 39, uniqueN(long$unit) == 299,   # 6 points have no recorded week
           sum(long$y) == sum(Y, na.rm = TRUE), all(long$obs_minutes_recorded > 0),
           !anyNA(long$date), substr(long$date, 1, 4) == as.character(2020 + long$period))
+# the sampling frame, all 305 deposited points (#219): six have no week with both a value and a
+# recording, so no rows, but their stand and landscape covariates are deposited
+units <- data.table(unit = raw$point_id, setNames(as.data.table(sc), paste0("unit_", names(sc))))
+nosurv <- setdiff(units$unit, long$unit)
+stopifnot(nrow(units) == 305, length(nosurv) == 6, all(rowSums(!is.na(Y[nosurv, , drop = FALSE])) == 0),
+          isTRUE(all.equal(unique(long[, names(units), with = FALSE])[order(unit)], units[unit %in% long$unit][order(unit)],
+                           check.attributes = FALSE)))
 periods <- data.table(period = 1:3, period_year = 2021:2023)
 taxa <- make_taxa("BONUMB", "Bonasa umbellus", vernacularName = "Ruffed grouse")
 dataset <- list(
@@ -79,9 +87,9 @@ dataset <- list(
   temporalCoverage = "2021-04/2023-08",
   notShipped = list(pres_abs = "detection in any week, the maximum of the weekly columns (asserted)",
                     zero_minute_weeks = "39 week cells coded 0 with 0 minutes of recording: no recording, so not a survey"),
-  notes = "A survey is a week with a non-missing detection value and minutes recorded > 0. 39 deposited zeros have no recording behind them and are dropped; 18 NA weeks had recording minutes but no detection value and have no row. date is the first day of the survey week (deposited ordinal date + the point's year). Six of the 305 points have no week with both a value and a recording and so have no rows. Each point was surveyed in one year, so period is the year with no revisits across periods.")
+  notes = "A survey is a week with a non-missing detection value and minutes recorded > 0. 39 deposited zeros have no recording behind them and are dropped; 18 NA weeks had recording minutes but no detection value and have no row. date is the first day of the survey week (deposited ordinal date + the point's year). Six of the 305 points have no week with both a value and a recording and so have no rows; __units holds the covariates of all 305 (#219). Each point was surveyed in one year, so period is the year with no revisits across periods.")
 dataset$temporalCoverage <- paste(substr(min(long$date), 1, 7), substr(max(long$date), 1, 7), sep = "/")
-ds <- write_table(long, TABLE, dataset, taxa = taxa, periods = periods, script = "data/goldman_2025_pennsylvania_grouse_occ.R")
+ds <- write_table(long, TABLE, dataset, taxa = taxa, periods = periods, units = units, script = "data/goldman_2025_pennsylvania_grouse_occ.R")
 stage_dict_row(TABLE,
   description = "Weekly ARU detection/non-detection of ruffed grouse drumming at 299 managed-forest points in Pennsylvania, 2021-2023, five weeks per point, with recording minutes, stand and landscape covariates.",
   url = "https://doi.org/10.5061/dryad.pzgmsbd0h",
