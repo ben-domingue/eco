@@ -32,7 +32,7 @@
   "notShipped": {
     "temporal_data": "photo date-times behind the histories (activity overlap analysis)"
   },
-  "notes": "Covariates other than land-cover proportions are standardized as deposited.",
+  "notes": "unit_road_std, unit_hydro_std and unit_dist_hydro_std are standardized as deposited. unit_dea_std is not: DEA (not defined in the deposit) is a proportion of the cell (0.007-0.86, mean 0.30), like the land-cover columns; the name is kept to avoid breaking code (#223). The 18 unsurveyed cell-sessions matter to colext: unmarked 1.5.1 changed how missing sessions enter the likelihood, and the paper's Table 3 AICs reproduce with unmarked < 1.5.1 (1.4.3) but are about 6.7 higher with 1.5.2 on the same data.",
   "summary": {
     "n_rows": 1500,
     "n_units": 64,
@@ -66,5 +66,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/croose_2019_michigan_mustelid_dynocc.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-19"
 }

@@ -20,7 +20,8 @@ eco_traps(table)
 whose \code{eco_table} attribute names it).}
 }
 \value{
-A data.frame, or \code{NULL} when the table has no such side table.
+A data.frame sorted by its key (\code{taxon}, \code{period}, \code{unit} or
+\code{trap}), or \code{NULL} when the table has no such side table.
 }
 \description{
 Every core table has a \verb{__taxa} table (taxon code to scientific name, GBIF

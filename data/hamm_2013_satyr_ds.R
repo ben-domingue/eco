@@ -18,7 +18,10 @@
 # Mapping (standard E1-E5, E9 declared stretch: binned line-transect distance sampling):
 #   unit = date_transect (125 transect-walks; transects are not matched across dates in
 #   the deposit, so there is no period), taxon = NEOMIM, occasion = distance bin 1..5 with
-#   y_raw = "0-1 m" .. "4-5 m", y = count in the bin, date = survey date, cluster_id = Site;
+#   y_raw = "0-1 m" .. "4-5 m", y = count in the bin, date = survey date, cluster_id = Site,
+#   with the deposit's "Liberty" (4 July only) relabelled "JCC" (the label of the same
+#   management units A-C on 6-12 July): the paper and the author's script treat it as one
+#   site, JCC (A = 8.321 ha, "total area of the JCC site") (#221). Weaver (unit D) stays;
 #   unit_habitat, unit_length_m, unit_temp_c, unit_rh_pct. distanceBreaks = 0,1,2,3,4,5 m.
 #   Survey evidence = deposited_matrix: each file lists every transect walked that day,
 #   with all-zero rows for transects without detections.
@@ -45,6 +48,12 @@ stopifnot(nrow(raw) == 27 + 24 + 25 + 33 + 16, !anyNA(raw$Transect), !anyDuplica
           all(raw$Length > 0), all(raw$Site %in% c("JCC", "Liberty", "Weaver")), all(raw$Habitat %in% c("A", "B", "C", "D")),
           raw[, uniqueN(Temp) == 1 & uniqueN(RH) == 1, by = date][, all(V1)])
 stopifnot(sum(as.matrix(raw[, D0:D4])) == 114 + 74 + 62 + 63 + 15)   # per-date totals as deposited
+# one site under two labels: "Liberty" on 4 July only, "JCC" on the other days, both units A-C;
+# Weaver is unit D on every day (#221)
+stopifnot(identical(unique(raw[Site == "Liberty", date]), "2011-07-04"), !any(raw[date == "2011-07-04", Site] == "JCC"),
+          all(raw[Site %in% c("JCC", "Liberty"), Habitat] %in% c("A", "B", "C")), all(raw[Site == "Weaver", Habitat] == "D"),
+          all(raw[Habitat == "D", Site] == "Weaver"))
+raw[Site == "Liberty", Site := "JCC"]
 
 y <- as.matrix(raw[, D0:D4]); storage.mode(y) <- "integer"; colnames(y) <- BINS
 unit_ids <- paste(raw$date, raw$Transect, sep = "_")
@@ -54,7 +63,8 @@ long <- array_to_eco(y, taxon = "NEOMIM", site_ids = unit_ids, site_covs = site_
 long[, date := sub("_.*$", "", unit)]
 long[, cluster_id := raw$Site[match(unit, unit_ids)]]
 long <- order_eco(long)
-stopifnot(nrow(long) == nrow(raw) * 5, sum(long$y) == sum(y), uniqueN(long$unit) == nrow(raw))
+stopifnot(nrow(long) == nrow(raw) * 5, sum(long$y) == sum(y), uniqueN(long$unit) == nrow(raw),
+          uniqueN(long[unit_habitat != "D", cluster_id]) == 1L)
 
 taxa <- make_taxa("NEOMIM", "Neonympha mitchellii mitchellii", vernacularName = "Mitchell's satyr", taxonRank = "subspecies")
 dataset <- list(
@@ -68,9 +78,9 @@ dataset <- list(
   samplingProtocolCode = "line_transect", surveyEvidence = "deposited_matrix",
   responseType = "multinomial_cell", distanceBreaks = c(0, 1, 2, 3, 4, 5), distanceUnits = "m", transectType = "line",
   effortColumn = "unit_length_m", unitKind = "site", closure = "closed", closureNote = "occasion (bins of one walk)", occasionKind = "cell", taxonInclusion = "single",
-  geographicCoverage = "One Mitchell's satyr site in lower Michigan, USA (site names JCC, Liberty, Weaver; no coordinates deposited)",
+  geographicCoverage = "One Mitchell's satyr site in lower Michigan, USA (site names JCC, labelled Liberty in the 4 July file, and Weaver; no coordinates deposited)",
   temporalCoverage = "2011-07-04/2011-07-12",
-  notes = "Transect labels are date-specific (P, Q, Y, G, S series) and the deposit does not match them across days, so each walk is its own unit and there is no period. Temperature and humidity are per day, carried at unit level. First distance-sampling table.",
+  notes = "Transect labels are date-specific (P, Q, Y, G, S series) and the deposit does not match them across days, so each walk is its own unit and there is no period. Temperature and humidity are per day, carried at unit level. cluster_id: the 4 July file labels management units A-C 'Liberty', the other four files 'JCC'; the paper and the author's script treat them as one site, JCC (8.321 ha), so cluster_id is JCC on every day (deposited label 'Liberty' on 4 July). Weaver is unit D. The author's script reads csv files (ds_Lib_4a/6a/7b/8b/12b_Jul.csv) that are not deposited, and on 7, 8 and 12 July the deposited counts differ from the paper's Fig. 3 distance histograms (a replication reproduces 4 July exactly); the table ships the deposited xlsx. First distance-sampling table.",
   notShipped = list(none = "all deposited data files shipped; Hamm_JICD_201X.R is analysis code"))
 ds <- write_table(long, TABLE, dataset, taxa = taxa, script = "data/hamm_2013_satyr_ds.R")
 stage_dict_row(TABLE,
