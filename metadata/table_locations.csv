@@ -73,8 +73,16 @@ burgar_2018_alberta_fisher_scr,53.4,-112.9,locality,45,,place name,"stated range
 burgstahler_2026_wa_shrubsteppe_mamm_occ,47.0,-119.5,region,300,,place name,eastern Washington shrub-steppe
 byrom_2009_matakitaki_stoat_scr,-41.9,172.4,site,5,,place name,"Matakitaki Valley, South Island, NZ (geographicCoverage; trap grid local coordinates)"
 calhoun_2023_hopland_mamm_dynocc,39.0,-123.1,locality,10,,place name,"UC Hopland Research and Extension Center, Mendocino County CA (deposit methods: 39 00 N, 123 04 W; station coordinates not deposited)"
+carr_2026_pisco_oregon_fish_count,43.8,-124.3,region,244,,place name,centre of the bounding box of the units' coordinates (42.6 to 44.9 N)
+carr_2026_pisco_oregon_fish_exact_count,43.8,-124.3,region,241,,place name,centre of the bounding box of the units' coordinates (42.7 to 44.8 N)
+carr_2026_pisco_oregon_swath_count,43.8,-124.3,region,244,,place name,centre of the bounding box of the units' coordinates (42.6 to 44.9 N)
+carr_2026_pisco_oregon_swath_exact_count,43.8,-124.3,region,240,,place name,centre of the bounding box of the units' coordinates (42.7 to 44.8 N)
 carro_2023_donana_tracks_count,37.0,-6.5,locality,38,5,unit coordinates,unit_decimalLatitude
 carter_2021_louisiana_lamp_calls,31.1,-91.5,state,689,,bounding box,geographicCoverage.boundingBox
+caselle_2026_mlpa_kelp_fish_count,36.6,-122.0,region,1043,,place name,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+caselle_2026_mlpa_kelp_fish_exact_count,36.6,-122.0,region,1037,,place name,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+caselle_2026_mlpa_kelp_swath_count,36.6,-122.0,region,1043,,place name,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+caselle_2026_mlpa_kelp_swath_exact_count,36.6,-122.0,region,1037,,place name,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
 cayuela_2020_bombina_cjs,46.6,2.4,country,900,,place name,France centroid
 cecala_2026_kiawah_terrapin_cjs,32.6,-80.1,locality,10,,place name,Kiawah River
 cecconi_2025_cricket_occ,38.0,-84.5,region,100,,place name,"Inner Bluegrass, Kentucky"
