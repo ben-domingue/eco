@@ -79,7 +79,10 @@ for an effort table, `glorioso_2025_atchafalaya_ves.R` for a sample table,
 Body, in order: read and assert the source; build `y` (array or long) and the
 covariates at their levels; convert with `array_to_eco()` or the family's
 converter; assert the row count against the survey set and the species count;
-`make_taxa()`; `__periods` if `period` exists; the `dataset` list (every E10 field,
+`make_taxa()`; `__periods` if `period` exists; `__units` (the whole site frame,
+coarsened as the core) if any unit of the source's site table has no rows but has
+covariates or coordinates, with the frame size and those units asserted
+(processing_guide.md, "Units with no rows"); the `dataset` list (every E10 field,
 `surveyEvidence` and, when `inferred`, `surveyEvidenceNote`; `coordinatesCoarsened`
 whenever coordinates exist; `notShipped`); then
 

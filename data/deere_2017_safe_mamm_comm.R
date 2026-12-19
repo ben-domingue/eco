@@ -28,6 +28,7 @@
 #   elephant, macaques, Sunda clouded leopard, sun bear, bearded pig, binturong, sambar), and the coordinates (5
 #   decimals) are finer than 0.1 degree, so the whole table is coarsened to 0.1-degree cell centres; the _exact
 #   sibling carries the unflagged species at the published precision (E7.3).
+#   __units: all 120 effort-table sites, the 5 with no rows included, coordinates as in the core (#219).
 #   Not shipped: Total_Detection (an aggregate, recomputable); Number_of_Photos, CTHs, deployment times.
 for (p in c("lib/eco_common.R", "../lib/eco_common.R")) if (file.exists(p)) { source(p); break }
 SCRIPT <- "data/deere_2017_safe_mamm_comm.R"; CACHE <- "deere_2017_safe_mamm_comm"
@@ -87,6 +88,15 @@ long0[, `:=`(unit = Site, date = format(on + 7L * (occasion - 1L)), y = as.integ
              unit_camera_nights = ctn)]
 stopifnot(!anyNA(long0$unit_habitat), nrow(long0) == 28L * sum(!is.na(as.matrix(d[Species == "Binturong", ..R]))))
 cc <- coarsen_coords(long0$lat, long0$lon, 0.1)
+# the sampling frame, all 120 effort-table sites (#219): the 5 with 0-5 camera nights never completed a
+# 7-day replicate, so they have no detection rows, but their coordinates and camera nights are deposited
+u0 <- e[, .(unit = Site_ID, lat = Latitude, lon = Longitude, unit_camera_nights = CTNs)]
+u0[, unit_habitat := c(CLF = "continuous logged forest", EA = "experimental area (heavily degraded forest)",
+                       OPF = "oil palm forest fragment", OP = "oil palm")[sub("^OM-([A-Z]+)-.*$", "\\1", unit)]]
+nosurv <- setdiff(u0$unit, long0$unit)
+stopifnot(nrow(u0) == 120L, !anyDuplicated(u0$unit), !anyNA(u0), length(nosurv) == 5L,
+          all(u0[unit %in% nosurv, unit_camera_nights] <= 5), all(u0[!unit %in% nosurv, unit_camera_nights] > 5))
+uc0 <- coarsen_coords(u0$lat, u0$lon, 0.1)
 emit <- function(TABLE, exact) {
   L <- copy(long0)
   if (exact) {
@@ -95,6 +105,13 @@ emit <- function(TABLE, exact) {
   } else L[, `:=`(unit_decimalLatitude = cc$lat, unit_decimalLongitude = cc$lon, unit_coordinateUncertaintyInMeters = cc$uncertainty_m)]
   L <- order_eco(L[, .(unit, taxon, y, occasion, date, unit_habitat, unit_camera_nights, unit_decimalLatitude, unit_decimalLongitude, unit_coordinateUncertaintyInMeters)])
   stopifnot(!anyDuplicated(L[, .(unit, taxon, occasion)]))
+  U <- if (exact) u0[, .(unit, unit_habitat, unit_camera_nights, unit_decimalLatitude = lat, unit_decimalLongitude = lon,
+                         unit_coordinateUncertaintyInMeters = 10)] else
+    u0[, .(unit, unit_habitat, unit_camera_nights, unit_decimalLatitude = uc0$lat, unit_decimalLongitude = uc0$lon,
+           unit_coordinateUncertaintyInMeters = uc0$uncertainty_m)]
+  ucol <- names(U)
+  stopifnot(identical(sort(setdiff(U$unit, L$unit)), sort(nosurv)),
+            isTRUE(all.equal(unique(L[, ..ucol])[order(unit)], U[unit %in% L$unit][order(unit)], check.attributes = FALSE)))
   taxa <- taxa_all[taxon %in% L$taxon]
   ex_note <- sprintf("Without the %d IUCN CR/EN/VU species (%s), coordinates as published; deere_2017_safe_mamm_comm has every species with coordinates coarsened.", length(flagged), paste(flagged, collapse = ", "))
   dataset <- list(
@@ -117,10 +134,10 @@ emit <- function(TABLE, exact) {
     covariateNote = "unit_habitat: the site's habitat class from its id prefix. unit_camera_nights: operational camera-trap nights (CTNs). date: first day of the 7-day replicate (deployment date + 7 x (replicate - 1)).",
     notShipped = c(list(total_detection = "Total_Detection: the row sum of the replicates (asserted)",
                         effort_extras = "Number_of_Photos, camera-trap hours and deployment times",
-                        unused_sites = "5 effort-table sites with 0-5 camera nights, which the authors excluded (no detection data)"),
+                        unused_sites = sprintf("detections at the 5 effort-table sites with 0-5 camera nights (%s), which the authors excluded: no 7-day replicate, so no rows; their coordinates and camera nights are in __units", paste(sort(nosurv), collapse = ", "))),
                    if (exact) list(flagged_taxa = ex_note) else list()),
     notes = if (exact) ex_note else "Coordinates coarsened for threatened species; deere_2017_safe_mamm_exact_comm has the unflagged species at published precision. Scientific names assigned from common names.")
-  ds <- write_table(L, TABLE, dataset, taxa = taxa, script = SCRIPT)
+  ds <- write_table(L, TABLE, dataset, taxa = taxa, units = U, script = SCRIPT)
   stage_dict_row(TABLE,
     description = paste0("Weekly camera-trap detections of ", if (exact) "the unflagged " else "28 ", "medium and large mammals at 115 sites across logged forest, fragments and oil palm in the SAFE landscape, Sabah, 2015",
                          if (exact) ", coordinates as published." else ", coordinates coarsened to 0.1 degree."),

@@ -30,7 +30,7 @@
   "notShipped": {
     "total_detection": "Total_Detection: the row sum of the replicates (asserted)",
     "effort_extras": "Number_of_Photos, camera-trap hours and deployment times",
-    "unused_sites": "5 effort-table sites with 0-5 camera nights, which the authors excluded (no detection data)"
+    "unused_sites": "detections at the 5 effort-table sites with 0-5 camera nights (OM-CLF-R5, OM-OP-24, OM-OP-27, OM-OP-7, OM-OPF-RR2), which the authors excluded: no 7-day replicate, so no rows; their coordinates and camera nights are in __units"
   },
   "notes": "Coordinates coarsened for threatened species; deere_2017_safe_mamm_exact_comm has the unflagged species at published precision. Scientific names assigned from common names.",
   "summary": {
@@ -56,10 +56,15 @@
       "rows": 28,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
       "md5": "c7b008f8e343fa490c63c25220cb2e46"
+    },
+    "units": {
+      "rows": 120,
+      "columns": ["unit", "unit_habitat", "unit_camera_nights", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters"],
+      "md5": "c88cccb83b4aeb85b9fafc2435f28ebf"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/deere_2017_safe_mamm_comm.R",
-  "buildDate": "2026-11-06"
+  "buildDate": "2026-12-19"
 }

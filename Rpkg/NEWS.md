@@ -1,5 +1,9 @@
 # eco 0.1.0
 
+`array_to_eco()` (and so `umf_to_eco()` and `mpois_to_eco()`) says when a site
+has no non-NA cell: such a site has no rows (E4), and its `site_covs` go with
+it unless the caller ships them in a `__units` table (ben-domingue/eco#219).
+
 `eco_taxa()`, `eco_periods()`, `eco_units()` and `eco_traps()` return rows
 sorted by their key; Redivis serves them in no fixed order (ben-domingue/eco#229).
 
