@@ -31,7 +31,7 @@
     "po_density": "PO_join_count_truncated (presence-only density)",
     "presence_only": "presence-only records"
   },
-  "notes": "unit = site-year: site names are reused across years at different coordinates. The Northern Zone 2016-2018 coyote detections overlap twining_2024_adirondack_carniv_occ. obs_ordinal_day is the deposited ordinal day of each occasion (relative to 1 January; negative in December); it is not monotone for some site-years, so no ISO date is derived.",
+  "notes": "unit = site-year: site names are reused across years at different coordinates. __units holds the coordinates and covariates of all 3,879 deposited site-years, including 30 with no week surveyed for both species, which have no rows (#219). The Northern Zone 2016-2018 coyote detections overlap twining_2024_adirondack_carniv_occ. obs_ordinal_day is the deposited ordinal day of each occasion (relative to 1 January; negative in December); it is not monotone for some site-years, so no ISO date is derived.",
   "summary": {
     "n_rows": 22376,
     "n_units": 3849,
@@ -55,10 +55,15 @@
       "rows": 2,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
       "md5": "49e2d0191d1dde626bf138867063632f"
+    },
+    "units": {
+      "rows": 3879,
+      "columns": ["unit", "unit_year", "unit_sitename", "unit_utm_x", "unit_utm_y", "unit_grid10km", "unit_deciduous", "unit_coniferous", "unit_mixed_forest", "unit_scrub", "unit_grassland", "unit_pasture", "unit_crops", "unit_road_density", "unit_elevation_m", "unit_forest_edge"],
+      "md5": "ac05abde7c36defdc92dd25e6806fb3c"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/twining_2024_newyork_carniv_occ.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-19"
 }
