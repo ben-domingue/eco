@@ -128,6 +128,7 @@ def describe(table: str) -> str | None:
             f"occasionKind={' x '.join(m['occasionKind']) if isinstance(m['occasionKind'], list) else m['occasionKind']}, "
             f"taxonInclusion={m['taxonInclusion']}. "
             f"Standard: {m['standardVersion']}.")
+    rights_note = rights.get("note") if isinstance(rights, dict) else None
     suffix = side_suffix(table)
     if suffix == "__taxa":
         return f"Taxon side table for {core}: taxon code -> scientificName, GBIF taxonID, traits (taxon_*).\n\n{head}"
@@ -147,7 +148,29 @@ def describe(table: str) -> str | None:
     coarse = m.get("coordinatesCoarsened")
     if isinstance(coarse, dict) and coarse.get("value"):
         body += f" Coordinates coarsened: {coarse.get('method')}."
-    return f"{head}\n\n{body}"
+    return fit_description(head, body, rights_note)
+
+
+DESC_MAX = 2000   # Redivis rejects a longer table description
+
+
+def fit_description(head: str, body: str, rights_note: str | None) -> str:
+    """head, the rights note (a use condition some originators ask to ship with the
+    data, so it is kept whole if anything fits), then body, within DESC_MAX."""
+    if not rights_note:
+        return f"{head}\n\n{body}"[:DESC_MAX]
+    rights = f"Rights: {rights_note}"
+    full = f"{head}\n\n{rights}\n\n{body}"
+    if len(full) <= DESC_MAX:
+        return full
+    # Drop the long body sentences (y values, sample floor, coordinates) first.
+    short = body.split("; y values")[0].rstrip(".;") + ". Full summary in __dataset.json."
+    full = f"{head}\n\n{rights}\n\n{short}"
+    if len(full) <= DESC_MAX:
+        return full
+    tail = " ... (full note: intellectualRights.note in __dataset.json)"
+    room = DESC_MAX - len(head) - len(short) - 4 - len(tail)
+    return f"{head}\n\n{rights[:max(room, 0)]}{tail}\n\n{short}"[:DESC_MAX]
 
 
 def md5_file(path: Path) -> str:
@@ -467,7 +490,7 @@ def main(argv=None) -> int:
             desc = descriptions[r.table]
             if desc:
                 try:
-                    dataset.table(r.table).update(description=desc[:4000])
+                    dataset.table(r.table).update(description=desc[:DESC_MAX])
                 except Exception as exc:     # a description is not worth failing the upload
                     print(f"        description not set: {type(exc).__name__}: {exc}")
         results.append(res)

@@ -3180,3 +3180,78 @@ Judgement calls and things that strained the standard:
   kept (the authors' trap-day count includes them).
 Validator: all four conform; warnings are `sample_floor` (Passos) and IRW-view `cov_prefix` / `imputed_values` /
 `resp_scale_nested_support`.
+
+## Batch 72 — 2026-12-19 (author permission: MLPA integrated kelp forest monitoring and PISCO Oregon kelp forest surveys; eight tables)
+
+Built in `~/eco-b72` (branch `batch-72-kelp`, from `origin/author-replies-2026-12-19` at b0475ce), no agents. Both
+deposits were held on 2026-11-06 under the consult-the-PIs clause; D. Malone, for the PIs M. Carr and J. Caselle,
+approved inclusion (email to B. Domingue, 2026-11-26) provided their collaboration / contact statement ships with the
+data verbatim. It is in every table's `__dataset.json` (`intellectualRights.note` and `notes`), the dictionary notes,
+and the scripts' headers. The uploader's Redivis description (`describe()` in `upload/red_up_eco.py`) prints neither
+field, so on Redivis the statement is not yet visible next to the data (open question below).
+
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| caselle_2026_mlpa_kelp_fish_count | community repeated counts, spatial replicates (random transects), multi-season; fish | DataONE CA_OPC doi:10.25494/P6/MLPA_kelpforest.16 (CC BY 4.0 + PIs' condition) | 11,604,944 (7 period parts, 930 MB) | 1,479 site x depth-zone units at 394 sites, 154 codes, 27 survey years 1999-2025, 96,570 transect levels (BOT / MID / CAN / CNMD); coordinates coarsened; 12 flagged taxa |
+| caselle_2026_mlpa_kelp_fish_exact_count | as above, E7.3 sibling | same | 10,658,730 (6 parts, 1.1 GB) | 142 codes (flagged taxa omitted), site waypoints and names as published |
+| caselle_2026_mlpa_kelp_swath_count | community repeated counts, spatial replicates, multi-season; macroinvertebrates and kelps | same | 1,693,140 | 1,069 units at 367 sites, 185 codes, 19,445 swath transects; coordinates coarsened; 11 flagged taxa (abalone, warty and California sea cucumbers, sunflower star) |
+| caselle_2026_mlpa_kelp_swath_exact_count | as above, E7.3 sibling | same | 1,496,282 | 174 codes |
+| carr_2026_pisco_oregon_fish_count | as MLPA fish; Oregon only | DataONE PISCO doi:10.6085/AA/PISCO_kelpforest.1.11 (CC BY 4.0 + PIs' condition) | 91,917 | 82 units at 28 sites, 123 codes, 2001-2004 and 2010-2011, 750 transect levels; coarsened; 9 flagged |
+| carr_2026_pisco_oregon_fish_exact_count | E7.3 sibling | same | 85,167 | 114 codes |
+| carr_2026_pisco_oregon_swath_count | as MLPA swath; Oregon only | same | 16,274 | 66 units at 30 sites, 88 codes, 186 transects; coarsened; 10 flagged |
+| carr_2026_pisco_oregon_swath_exact_count | E7.3 sibling | same | 14,414 | 78 codes |
+
+**Version.** The PIs named MLPA version .13 (2025 season, explicit zero rows); DataONE resolves .13 -> .14 -> uuid ->
+.15 -> .16 (2026-12-04), which differ only in EML file names and URLs. Built from .16, the citation is the PIs' (.13).
+PISCO 1.11 is frozen.
+
+**Unit.** Sites are fixed waypoints, but transects are placed at random along the isobath of each of 2-4 depth zones,
+afresh each year (Malone; methods document). The unit is the site x depth zone, `cluster_id` the site, `period` the
+survey year, `occasion` a transect (fish: a transect level) of that unit-year, `occasionKind = spatial`, `closure =
+closed`: the stratum within which replicates are placed at random, as `faria_2026_azores_patella_count` took the
+location x shore level for haphazard quadrats (and `faria_2026_azores_mpa_patella_count` quadrats placed afresh each
+campaign). The alternative, unit = site with zone as an `obs_` covariate, would mix depth strata whose communities
+differ in one latent state; a user can still pool zones by `cluster_id`.
+
+**Zeros and taxa surveyed for.** MLPA from version .13 has a row for every transect x code of the union of the
+programmes' lists; the taxon table's `LOOKED<year>` per campus says which were looked for. Asserted: every positive
+count is on a looked-for code, every looked-for code has a row on every transect, and rows of codes not looked for are
+0 (fish, 3,266,004) or NA (swath, 722,966); they are not shipped. `surveyEvidence = row_presence`; `__survey_taxa`
+(unit x period x taxon) carries the campus-year lists (E4.2), `taxonInclusion = target`. One unit-year (SBI_ARCH_POINT
+2008, fish) was surveyed by UCSB and VRG with different lists: it keeps the intersection (832 zero rows dropped, no
+detection lost). PISCO is a record table (empty fish transects carry NO_ORG); its taxon table has no Oregon list, so
+the Oregon lists come from the PIs' integrated MLPA taxon table (campus OREGON), and every Oregon record is on them
+(asserted). Swath: 12 transects with a looked-for code entered as NA ("protocol not followed", CPH 2014-2015) are
+dropped for every code (shared-detector ruling). Codes dropped: NO_ORG (marker), TEST (dead urchin tests) and LAMSTUMP
+(kelp stumps) as remains, ACAHIP / HEDSES (no name), DELETE (VRG, all 0). LAMSAC (CPH) and SACLAT are both Saccharina
+latissima and never on one campus-year list: merged (E6 synonym ruling). Life-stage codes (kelp AD / ADSUB / JUV /
+REC, urchin AD / REC, rockfish young-of-year complexes, shark egg cases) are taxa with `lifeStage` (E6); ADSUB counts
+include plants also counted as AD, as the taxon table says. Fish counts by recorded sex ship as `obs_n_female`,
+`obs_n_male`, `obs_n_transitional`, `obs_n_juvenile` (E8). Diver names are replaced by pseudonymous ids.
+
+**E7.** Site waypoints (8 decimals MLPA, 4-6 PISCO) and IUCN CR / EN / VU taxa in their native range: fish (giant sea
+bass, bocaccio, soupfin, dusky, sevengill and thresher sharks, angel shark, spiny dogfish, sheephead, kelp goby,
+ocean sunfish, banded guitarfish) and swath (seven abalones, two sea cucumbers, sunflower star). `HALSPP` (abalone
+not identified to species) is flagged with its congeners, all CR or EN (asserted); species complexes are flagged when
+a named member is. Each table ships coarsened under its own name with sequential site codes, no MPA names, and an
+`_exact` sibling without the flagged taxa. The introduced Undaria and Sargassum horneri / muticum are not flagged.
+
+**Size.** The coarsened MLPA fish table is 930 MB as CSV, under the 1 GB partition threshold (E4, #72), so it is one
+table in period parts; the script asserts it stays under 1e9 bytes, so growth of the living dataset fails the build
+rather than silently crossing. The programme column was written as a short code (`UCSB`, `UCSC`, `UCSB_CRANE`, `CPH`,
+`VRG`) instead of the 15-character method code, which alone kept it under (it was 1.053 GB with the method codes).
+The `_exact` sibling is 1.1 GB (site names are longer than codes); the ruling measures the table in the form shipped
+under its own name.
+
+**Held: UPC (uniform point contact).** Points at each metre of the swath transects record the primary space holder
+(one class per point), plus relief, substrate and a superlayer. It is percent cover, which `design_landscape.md` lists
+as a source of a new family and no ruling admits; as `binomial_count` (points with the code out of points sampled) the
+taxa at a point are mutually exclusive, so the rows of one transect are a multinomial, not independent binomials. Not
+built; options in the batch report. Size-frequency (sizes, partly at random locations) is not detection data.
+
+Validator: all eight conform (exit 0); only IRW-view warnings (`cov_prefix`, `resp_ordinal`, `imputed_values`,
+`resp_scale_nested_support`, and `sample_floor` for the Oregon tables, 66-82 units).
+
+What strained the standard: (1) where an author-required statement lives (no E10 field; put in
+`intellectualRights.note` and `notes`, not surfaced on Redivis); (2) UPC percent cover; (3) a table at the 1 GB
+partition threshold whose size depends on how covariates are encoded.

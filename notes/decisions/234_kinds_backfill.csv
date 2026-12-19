@@ -576,3 +576,11 @@ saeed_2022_murree_spinyfrogs_dynocc,coordinatesCoarsened,"{""value"": false, ""m
 twining_2024_ny_blackbear_occ,coordinatesCoarsened,"{""value"": false, ""method"": ""as published; no E7 trigger""}",hand,"script: species IUCN LC, camera UTM coordinates kept as published; #236 audit",PR B
 twining_2024_ny_bobcat_coyote_occ,coordinatesCoarsened,"{""value"": false, ""method"": ""as published; no E7 trigger""}",hand,"script: species IUCN LC, camera UTM coordinates kept as published; #236 audit",PR B
 mattioli_2018_arezzo_wolf_scr,coordinatesCoarsened,"{""value"": false, ""method"": ""as published; no E7 trigger""}",hand,"script: Canis lupus IUCN LC asserted (stopifnot), trap coordinates kept as published (E7 does not flag the taxon); #236 audit",PR B
+caselle_2026_mlpa_kelp_fish_count,periodKind,year_or_season,hand,"period = survey year (__periods period_year 1999-2025, one period per year); batch 72",claude batch 72 (PR #243)
+caselle_2026_mlpa_kelp_fish_exact_count,periodKind,year_or_season,hand,"period = survey year (__periods period_year 1999-2025, one period per year); batch 72",claude batch 72 (PR #243)
+caselle_2026_mlpa_kelp_swath_count,periodKind,year_or_season,hand,"period = survey year (__periods period_year 1999-2025, one period per year); batch 72",claude batch 72 (PR #243)
+caselle_2026_mlpa_kelp_swath_exact_count,periodKind,year_or_season,hand,"period = survey year (__periods period_year 1999-2025, one period per year); batch 72",claude batch 72 (PR #243)
+carr_2026_pisco_oregon_fish_count,periodKind,year_or_season,hand,"period = survey year (__periods: 6 years 2001-2011, one period per year); batch 72",claude batch 72 (PR #243)
+carr_2026_pisco_oregon_fish_exact_count,periodKind,year_or_season,hand,"period = survey year (__periods: 6 years 2001-2011, one period per year); batch 72",claude batch 72 (PR #243)
+carr_2026_pisco_oregon_swath_count,periodKind,year_or_season,hand,"period = survey year (__periods: 6 years 2001-2011, one period per year); batch 72",claude batch 72 (PR #243)
+carr_2026_pisco_oregon_swath_exact_count,periodKind,year_or_season,hand,"period = survey year (__periods: 6 years 2001-2011, one period per year); batch 72",claude batch 72 (PR #243)

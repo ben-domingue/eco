@@ -489,3 +489,11 @@ ziolkowski_2026_bbs_bcr37_count,29.1,-94.5,state,928,"BCR 37 route start points 
 ziolkowski_2026_bbs_bcr37_exact_count,29.1,-94.5,state,928,"BCR 37 route start points (0.1-degree cells, mean of 48 routes); the uploader replaces this with the point read from Redivis"
 jordan_2026_botswana_wilddog_grid_scr,-19.45,23.65,region,40,"grid array centroid as a 0.1-degree cell centre (geographicCoverage); traps shipped as local metres (EN taxon)"
 passos_2026_laguna_dolphin_rd,-28.45,-48.8,region,15,"between the two 0.1-degree recorder cells named in geographicCoverage, Laguna estuary (VU taxon, no coordinates shipped)"
+caselle_2026_mlpa_kelp_fish_count,36.6,-121.95,region,1043,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+carr_2026_pisco_oregon_fish_count,43.75,-124.3,region,244,centre of the bounding box of the units' coordinates (42.6 to 44.9 N)
+caselle_2026_mlpa_kelp_fish_exact_count,36.6,-121.95,region,1037,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+carr_2026_pisco_oregon_fish_exact_count,43.75,-124.32,region,241,centre of the bounding box of the units' coordinates (42.7 to 44.8 N)
+caselle_2026_mlpa_kelp_swath_count,36.6,-121.95,region,1043,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+carr_2026_pisco_oregon_swath_count,43.75,-124.3,region,244,centre of the bounding box of the units' coordinates (42.6 to 44.9 N)
+caselle_2026_mlpa_kelp_swath_exact_count,36.6,-121.95,region,1037,"on the coast at Monterey Bay, near the middle of the surveyed range (32.6 to 42.0 N); the bounding-box centre falls inland"
+carr_2026_pisco_oregon_swath_exact_count,43.75,-124.32,region,240,centre of the bounding box of the units' coordinates (42.7 to 44.8 N)
