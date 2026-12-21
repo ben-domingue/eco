@@ -17,7 +17,13 @@ array_to_eco(
   y_raw = NULL
 )
 
-eco_to_array(long, site_ids = NULL, taxa = NULL, drop_species = TRUE)
+eco_to_array(
+  long,
+  site_ids = NULL,
+  taxa = NULL,
+  drop_species = TRUE,
+  full_grid = FALSE
+)
 }
 \arguments{
 \item{y}{Numeric matrix M x J, or array M x J x K with taxa on the third
@@ -45,6 +51,12 @@ of \code{y} (for M x (T*J) layouts); occasion within period is computed.}
 \item{taxa}{Taxon codes in the order wanted on the third dimension.}
 
 \item{drop_species}{Drop the third dimension when there is one taxon.}
+
+\item{full_grid}{Lay the columns out on the full grid, periods \code{1:max(period)}
+by every \code{occasion} value in the table, with \code{NA} where no survey happened,
+so column \code{(p - 1) * n_occasions + j} is always period \code{p}, occasion \code{j}.
+The default (\code{FALSE}) makes one column per \verb{(period, occasion)} pair present.
+\code{eco_to_umf(type = "colext")} needs the full grid (#61).}
 }
 \value{
 \code{array_to_eco()}: a data.table in the eco format. \code{eco_to_array()}:
