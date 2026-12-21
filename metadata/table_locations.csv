@@ -388,7 +388,7 @@ morrison_2023_fundy_salmon_edna,45.6,-65.0,locality,8,2,unit coordinates,unit_de
 mungi_2025_india_invplant_binom,22.0,79.0,country,2500,,place name,India forested tiger landscapes
 murn_2016_kruger_vulture_occ,-24.0,31.5,region,300,,place name,Kruger National Park
 murphy_2021_riogrande_otter_scr,36.5,-105.7,region,100,,place name,"Upper Rio Grande, Taos County"
-murray_2021_chicago_coyote_mange,41.9,-87.9,region,94,115,unit coordinates,unit_decimalLatitude
+murray_2021_chicago_coyote_mange,41.9,-87.8,region,94,122,unit coordinates,unit_decimalLatitude in __units
 muths_2020_blackrock_toad_rd,43.8,-110.2,locality,27,,bounding box,geographicCoverage.boundingBox
 naamp_2001_delaware_frog_calls,39.0,-75.5,state,100,,place name,Delaware NAAMP routes (state centroid; stop locations not in the package)
 naamp_2007_massachusetts_peeper_calls,42.3,-71.8,state,150,,place name,Massachusetts NAAMP routes (state centroid; stop locations not in the package)
