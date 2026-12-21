@@ -666,6 +666,15 @@ pipeline adds `summary`, `sampleFloor`, `columns`, `standardVersion`, `script`,
 `buildDate`, and in the metadata table `components`: the other core tables built from
 the same deposit, and `partition_of` and `partition_by` from the two fields above.
 
+`summary` holds the table's counts as built (`n_rows`, `n_units`, `n_taxa`, `n_periods`,
+`n_occasions`, `n_surveys`, ...). In a table with a `period` column it also holds
+`n_units_multi_period`: the number of units with at least one row in two or more
+periods, out of `n_units`; a table with no `period` column does not carry it. Several
+periods do not mean that units recur (single-year surveys stacked into one table have
+many periods and no unit in more than one), and this count says whether they do. It is
+a count and nothing else: for tables whose units are individuals with at-risk rows
+(E4.4) it is close to `n_units` by construction.
+
 `closure`, `occasionKind` and `periodKind` take the values in E8, `stateKind` those in E2. `taxonInclusion` says which taxa are
 in the table:
 
@@ -841,6 +850,13 @@ shipped and why. Facts about the source are assertions, not comments.
   `__survey_taxa`, markers and PCR replicates as occasions or `obs_` columns.
 - **v1.1-draft, independent-sessions ruling (2026-11-14, #204).** E4.4: whether sessions are linked follows the authors. Sessions the source treats as independent replicate populations give units scoped to the session even with global ids, the global id kept as a `unit_` column; sessions treated as repeated surveys of one population keep the individual across sessions. First table: `howe_2022_ontario_bear_scr`.
 - **v1.1-draft, partitions ruling (2026-11-15, Ben, #72).** E4: an exception to ruling #31 for size. A table that would be over 1 GB as CSV ships split by a regional stratum the source codes for every unit, one complete table per region with its own recorded-taxon pool, each declaring `partitionOf` and `partitionBy` (E10, checked by the validator); the whole table is not also shipped; E7 applies per regional table; zeros outside a region's pool may be added on reassembly (`eco_stack()`) only where every regional table is `taxonInclusion = recorded` with no `__survey_taxa`. First case: the national Breeding Bird Survey table, replaced by 37 tables by Bird Conservation Region (`ziolkowski_2026_bbs_bcr<N>_count`) and withdrawn.
+- **v1.1-draft, `summary.n_units_multi_period` (2026-12-21, #234 PR C).** E10: a table with a
+  `period` column records in `summary` the number of units with a row in two or more periods,
+  out of `n_units`. A count, with no flag derived from it. `write_table()` computes it; the
+  published tables took it from one query each against the table on Redivis
+  (`notes/decisions/234_n_units_multi_period.csv`), written into `__dataset.json` without
+  rebuilding the cores, so their `coreMd5`, `standardVersion` and `buildDate` keep the build's
+  values.
 - **v1.1-draft, `periodKind` decided by count (2026-12-19, Ben, #234 follow-up).** E8: the
   `periodKind` tests apply in a fixed order (visit, then one period per year counted over the
   table, or within the unit where the period is an index kept per unit, then a designed round,

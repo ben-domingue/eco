@@ -1,0 +1,514 @@
+table,n_units,n_units_multi_period,source
+addis_2026_rmap_amph_dynocc,333,333,eco next (draft)
+ademola_2021_ukaguru_praomys_cjs,622,622,eco_2 v6.0
+alchokhachy_2024_duckcreek_bnt_cjs,1200,1200,eco_2 v6.0
+alchokhachy_2024_duckcreek_yct_cjs,1761,1761,eco_2 v6.0
+allen_2021_nj_lanternfly_edna,48,46,eco next (draft)
+ancona_2016_isabel_booby_cjs,4608,4608,eco next (draft)
+arango_2025_mesamphiagrion_apr_cjs,660,656,eco_2 v6.0
+arango_2025_mesamphiagrion_junjul_cjs,1591,1590,eco_2 v6.0
+arango_2026_rhionaeschna_dry_cjs,192,192,eco_2 v6.0
+arango_2026_rhionaeschna_rainy_cjs,70,70,eco_2 v6.0
+armstrong_2024_hydrilla_dynocc,506,506,eco next (draft)
+arsocivil_2019_scotland_dolphin_rd,205,205,eco next (draft)
+arsocivil_2019_scotland_dolphincalf_cjs,56,56,eco next (draft)
+azzurro_2022_med_climatefish_count,183,75,eco_2 v6.0
+barea_2021_sierran_butterfly_exact_count,22,21,eco next (draft)
+barea_2021_sierranevada_butterfly_count,22,21,eco next (draft)
+barrile_2022_bridgerteton_toad_msrd,1415,1415,eco_2 v6.0
+barry_2025_sierra_gho_occ,265,265,eco_2 v6.0
+barry_2025_sierra_owls_comm,517,517,eco_2 v6.0
+battaile_2023_sacramento_sturgeon_count,70,39,eco next (draft)
+bauer_2022_neshrubland_birds_count,66,44,eco next (draft)
+bauwens_2019_belgium_adder_ms,908,908,eco_2 v6.0
+bedwell_2020_sierranevada_edna_binom,10,10,eco next (draft)
+beja_2021_sabor_fish_count,75,30,eco_2 v6.0
+belder_2020_nsw_brthornbill_cjs,50,50,eco next (draft)
+belder_2020_nsw_diamondfiretail_cjs,11,11,eco next (draft)
+belder_2020_nsw_flamerobin_cjs,58,58,eco next (draft)
+belder_2020_nsw_greyshrikethrush_cjs,45,45,eco next (draft)
+belder_2020_nsw_redbrowedfinch_cjs,77,77,eco next (draft)
+belder_2020_nsw_redcappedrobin_cjs,12,12,eco next (draft)
+belder_2020_nsw_rufouswhistler_cjs,16,16,eco next (draft)
+belder_2020_nsw_speckledwarbler_cjs,14,14,eco next (draft)
+belder_2020_nsw_superbfairywren_cjs,450,450,eco next (draft)
+belder_2020_nsw_wbbabbler_cjs,34,34,eco next (draft)
+belder_2020_nsw_williewagtail_cjs,35,35,eco next (draft)
+belder_2020_nsw_yellowthornbill_cjs,80,80,eco next (draft)
+belder_2020_nsw_yrthornbill_cjs,169,168,eco next (draft)
+benoit_2018_costello_fish_count,36,36,eco_2 v6.0
+betancur_2021_antioquia_birds_count,70,70,eco next (draft)
+bishop_1978_cressington_moth_cjs,689,689,eco_2 v6.0
+bisht_2019_corbett_tiger_rd,307,307,eco next (draft)
+bison_2024_montblanc_hare_dynocc,46,46,eco next (draft)
+botsch_2020_tits_territory_count,24,24,eco next (draft)
+brinck_2022_maunakea_palila_count,455,433,eco_2 v6.0
+broekhuis_2020_mara_cheetah_scr,258,0,eco next (draft)
+bruce_2021_wisconsin_monarch_nmix,60,59,eco next (draft)
+buhl_2023_ndmt_grassbirds_count,1160,13,eco_2 v6.0
+buhl_2023_ndmt_grassbirds_exact_count,1160,13,eco_2 v6.0
+burgstahler_2026_wa_shrubsteppe_mamm_occ,141,0,eco next (draft)
+calhoun_2023_hopland_mamm_dynocc,36,36,eco_2 v6.0
+carr_2026_pisco_oregon_fish_count,82,27,eco_2 v6.0
+carr_2026_pisco_oregon_fish_exact_count,82,27,eco_2 v6.0
+carr_2026_pisco_oregon_swath_count,66,25,eco_2 v6.0
+carr_2026_pisco_oregon_swath_exact_count,66,25,eco_2 v6.0
+carro_2023_donana_tracks_count,12,12,eco_2 v6.0
+carter_2021_louisiana_lamp_calls,540,500,eco_2 v6.0
+caselle_2026_mlpa_kelp_fish_count,1479,1200,eco_2 v6.0
+caselle_2026_mlpa_kelp_fish_exact_count,1479,1200,eco_2 v6.0
+caselle_2026_mlpa_kelp_swath_count,1069,940,eco_2 v6.0
+caselle_2026_mlpa_kelp_swath_exact_count,1069,940,eco_2 v6.0
+cayuela_2020_bombina_cjs,11919,11919,eco next (draft)
+cecala_2026_kiawah_terrapin_cjs,1553,1553,eco next (draft)
+chabanne_2017_perth_dolphin_msrd,209,209,eco next (draft)
+chambert_2018_plethodon_fpocc,131,69,eco next (draft)
+chandler_2009_alfl_removal,50,50,eco next (draft)
+chandler_2009_wmnf_cswa_removal,43,43,eco_2 v6.0
+chauvenet_2014_crundale_serotine_ms,228,223,eco next (draft)
+chauvenet_2014_hollingbury_serotine_ms,102,98,eco next (draft)
+cleavitt_2017_hbef_plamac_ms,218,218,eco next (draft)
+cleavitt_2017_hbef_plaorb_ms,241,241,eco next (draft)
+collier_2012_brosnan_deer_dobs,4508,0,eco_2 v6.0
+collier_2013_alice_dove_cjs,8603,8514,eco_2 v6.0
+cortes_2023_sabor_fish_count,69,68,eco_2 v6.0
+coulson_1984_eider_cjs,896,896,eco_2 v6.0
+cove_2018_lowerkeys_dynocc,84,84,eco_2 v6.0
+cove_2018_lowerkeys_exact_dynocc,84,84,eco_2 v6.0
+cox_2018_qubs_treeswallow_cjs,17749,17361,eco_2 v6.0
+croose_2019_michigan_mustelid_dynocc,64,64,eco_2 v6.0
+cubaynes_2021_svalbard_polarbear_ms,158,158,eco next (draft)
+culina_2019_uk_daubenton_ms,583,545,eco_2 v6.0
+culina_2019_uk_natterer_ms,474,474,eco_2 v6.0
+cumming_2021_ngami_waterbird_count,14,11,eco next (draft)
+curtis_2021_sannicolas_ziphius_cjs,127,127,eco next (draft)
+davis_2016_feralswine_removal,49,8,eco next (draft)
+davis_2019_kasungu_hyaena_scr,50,50,eco next (draft)
+davis_2019_kasungu_leopard_scr,48,48,eco next (draft)
+dawson_2009_patuxent_ovenbird_scr,70,70,eco_2 v6.0
+debusschere_2026_bpns_porpoise_occ,172,167,eco_2 v6.0
+deprengerlevin_2024_astragalus_ms,4042,4028,eco next (draft)
+deprengerlevin_2024_astragalus_msrd,1970,1718,eco next (draft)
+dettling_2021_marin_riparian_count,183,182,eco next (draft)
+dezeeuw_2024_nl_waterbeetle_nmix,337,337,eco next (draft)
+direnzo_2025_elcope_espadarana_cjs,415,415,eco_2 v6.0
+direnzo_2025_elcope_espadarana_ms,259,259,eco_2 v6.0
+dittman_2025_genesee_sturgeon_count,23,20,eco_2 v6.0
+dominoni_2024_glasgow_bluetit_cjs,7549,6027,eco_2 v6.0
+dominoni_2024_glasgow_greattit_cjs,2922,2366,eco_2 v6.0
+dooley_2025_agapostemon_cjs,150,150,eco next (draft)
+doser_2022_hbef_trends_dynocc,373,373,eco next (draft)
+duboisgagnon_2021_quebec_chorusfrog_occ,180,20,eco_2 v6.0
+dutta_2024_panna_carnivore_occ,814,0,eco next (draft)
+dwyer_2024_phoenix_bat_occ,50,50,eco_2 v6.0
+dyck_2022_carpathians_carniv_occ,140,0,eco next (draft)
+edp_2018_footua_amph_count,30,30,eco_2 v6.0
+edp_2018_footua_amph_exact_count,30,30,eco_2 v6.0
+edp_2019_footua_winterbirds_count,128,85,eco_2 v6.0
+efford_1995_buller_infraskink_scr,322,322,eco_2 v6.0
+efford_1995_buller_lineoskink_scr,126,126,eco_2 v6.0
+efford_1998_orongorongo_possum_rd,448,448,eco_2 v6.0
+efford_2004_orongorongo_possum_scr,309,306,eco_2 v6.0
+ergon_2014_kielder_vole_scr,158,155,eco_2 v6.0
+evans_2021_maine_marten_dynocc,197,193,eco next (draft)
+evju_2025_hvaler_herminium_count,77,77,eco_2 v6.0
+fabritius_2015_merikarvia_fritillary_cjs,149,149,eco next (draft)
+fabritius_2015_siitama_fritillary_cjs,842,842,eco next (draft)
+fabritius_2015_sorila_fritillary_cjs,251,251,eco next (draft)
+faria_2026_azores_mpa_patella_count,8,8,eco_2 v6.0
+faria_2026_azores_plates_count,4,4,eco_2 v6.0
+feldman_2023_quebec_wetland_comm,50,50,eco_2 v6.0
+feldman_2023_quebec_wetland_exact_comm,50,50,eco_2 v6.0
+fidino_2018_chicago_mesocarn_dynocc,111,103,eco next (draft)
+fidino_2021_lincolnpark_birds_binom,1,1,eco_2 v6.0
+fiss_2024_pennsylvania_birds_aru_occ,571,0,eco_2 v6.0
+fiss_2024_pennsylvania_birds_count,573,0,eco_2 v6.0
+fogarty_2022_greatbasin_birds_count,275,275,eco_2 v6.0
+ford_2025_iowa_grassbirds_count,162,50,eco_2 v6.0
+fouchet_2016_kerguelen_cat_cjs,684,684,eco next (draft)
+frank_2017_costarica_bats_comm,18,18,eco next (draft)
+fraticelli_2026_zakouma_carniv_occ,121,29,eco next (draft)
+freake_2016_hiwassee_hellbender_cjs,197,197,eco_2 v6.0
+frimpong_2017_newriver_dynocc,100,97,eco next (draft)
+frishkoff_2014_costarica_birds_binom,44,44,eco next (draft)
+furnas_2021_ncalifornia_carniv_comm,1340,86,eco next (draft)
+gapinski_2025_iowawrp_birds_occ,55,53,eco_2 v6.0
+gapinski_2025_iowawrp_focal_count,55,53,eco_2 v6.0
+gapinski_2025_iowawrp_point_occ,494,492,eco_2 v6.0
+gardner_2018_nagarahole_tiger_oscr,75,75,eco next (draft)
+gelle_2026_mauritius_parakeet_ms,2734,2734,eco next (draft)
+glorioso_2020_bigthicket_calls,52,52,eco_2 v6.0
+glorioso_2020_bigthicket_ves,52,52,eco_2 v6.0
+glorioso_2025_atchafalaya_calls,70,66,eco next (draft)
+glorioso_2025_atchafalaya_ves,70,66,eco next (draft)
+glorioso_2026_bayouteche_hchr_cjs,853,853,eco_2 v6.0
+glorioso_2026_bayouteche_hcin_cjs,418,418,eco_2 v6.0
+glorioso_2026_bayouteche_hsqu_cjs,2400,2400,eco_2 v6.0
+glorioso_2026_bayouteche_pcru_cjs,36,36,eco_2 v6.0
+glorioso_2026_bayouteche_pipe_count,200,200,eco_2 v6.0
+goldingay_2022_richmond_mammals_dynocc,34,34,eco next (draft)
+goldingay_2026_bendigo_camera_occ,30,30,eco_2 v6.0
+goldingay_2026_diamondhill_nestbox_occ,74,74,eco next (draft)
+goldman_2023_pnw_pika_dynocc,771,653,eco next (draft)
+goldman_2025_pennsylvania_grouse_occ,299,0,eco next (draft)
+grant_2023_canaanvalley_amph_count,108,49,eco_2 v6.0
+green_2018_ncal_fisher_scr,138,138,eco next (draft)
+green_2018_ncal_mesocarn_dynocc,100,98,eco next (draft)
+gustafson_2024_seward_gyrfalcon_dynocc,97,97,eco next (draft)
+haas_2025_sweden_coastal_exact_count,200,200,eco_2 v6.0
+haas_2025_sweden_coastalbirds_count,200,200,eco_2 v6.0
+haas_2025_sweden_waterbird_count,3724,3240,eco_2 v6.0
+haas_2025_sweden_waterbird_exact_count,3724,3240,eco_2 v6.0
+haas_2025_sweden_waterbirdse_exact_count,1645,1060,eco_2 v6.0
+haas_2025_sweden_waterbirdsep_count,1645,1060,eco_2 v6.0
+halstead_2025_yosemite_rasi_cjs,1251,1251,eco_2 v6.0
+hamer_2017_wtp_growlingfrog_dynocc,33,24,eco_2 v6.0
+hamer_2021_kooragang_amph_comm,55,55,eco next (draft)
+hanslowe_2022_marianas_rat_occ,1026,363,eco_2 v6.0
+harding_2010_aukelake_cutthroat_cjs,1684,1684,eco_2 v6.0
+hartley_2024_cpraealtus_occ,113,113,eco next (draft)
+hastings_2018_forrester_philopatry_ms,183,183,eco_2 v6.0
+hastings_2018_seak_philopatry_ms,369,369,eco_2 v6.0
+hastings_2018_seak_sealion_cjs,2795,2795,eco next (draft)
+henden_2013_finnmark_birds_dynocc,37,37,eco next (draft)
+hollanders_2022_brindle_mfleayi_msdis,116,116,eco next (draft)
+hollanders_2022_mfleayi_rdms,686,686,eco next (draft)
+hossack_2020_losttrail_toadfem_rd,167,167,eco_2 v6.0
+hossack_2020_losttrail_toadmale_rd,1232,1232,eco_2 v6.0
+hostetter_2020_minnesota_lynx_dynocc,431,349,eco next (draft)
+howe_2022_ontario_bear_scr,4906,0,eco_2 v6.0
+husemann_2015_ch_greenbul_cjs,264,253,eco_2 v6.0
+husemann_2015_fu_greenbul_cjs,46,43,eco_2 v6.0
+husemann_2015_mb_greenbul_cjs,177,165,eco_2 v6.0
+husemann_2015_nd_greenbul_cjs,38,38,eco_2 v6.0
+husemann_2015_ng_greenbul_cjs,285,270,eco_2 v6.0
+iannarilli_2026_snapshoteurope_comm,2503,0,eco next (draft)
+inbo_2026_flanders_abv_count,757,533,eco_2 v6.0
+inbo_2026_flanders_abv_exact_count,757,533,eco_2 v6.0
+inbo_2026_flanders_alconegg_count,19,19,eco_2 v6.0
+inbo_2026_flanders_amphchorus_count,121,97,eco_2 v6.0
+inbo_2026_flanders_batwinter_count,1380,1012,eco_2 v6.0
+inbo_2026_flanders_butterfly_count,112,89,eco next (draft)
+inbo_2026_flanders_crestednewt_count,145,79,eco_2 v6.0
+inbo_2026_flanders_dragonfly_count,92,81,eco next (draft)
+inbo_2026_flanders_firesalamander_count,83,81,eco_2 v6.0
+inbo_2026_flanders_odonatasite_count,65,62,eco_2 v6.0
+inbo_2026_flanders_priobutterfly_count,144,131,eco_2 v6.0
+jacobson_2020_cookinlet_beluga_cjs,386,386,eco_2 v6.0
+jenkins_2019_olympic_fisher_occ,144,117,eco_2 v6.0
+jhala_2024_india_tiger_binom,7183,7164,eco next (draft)
+jones_2021_mdg_kittlitzplover_cjs,1071,1071,eco next (draft)
+jones_2021_mdg_madagascarplover_cjs,373,373,eco next (draft)
+jones_2021_mdg_whitefrontplover_cjs,399,399,eco next (draft)
+jordan_2025_kapitia_skink_rd,360,360,eco next (draft)
+kanno_2022_bluehead_chub_cjs,429,429,eco next (draft)
+kanno_2022_creek_chub_cjs,664,664,eco next (draft)
+kanno_2022_mottled_sculpin_cjs,928,928,eco next (draft)
+karvemo_2024_nacka_grasssnake_cjs,1113,1113,eco next (draft)
+ke_2022_costarica_birds_exact_nmix,150,150,eco next (draft)
+ke_2022_costarica_birds_nmix,150,150,eco next (draft)
+kery_2010_crossbill_dynocc,267,267,eco next (draft)
+kery_2016_flevoland_wagtail_ds,235,229,eco_2 v6.0
+kery_2021_britain_willowwarbler_cjs,10551,10287,eco_2 v6.0
+kery_2021_jura_peregrine_dynocc,284,283,eco_2 v6.0
+kery_2021_swiss_eagleowl_state,274,241,eco_2 v6.0
+kery_2021_swiss_mspwoodpecker_binom,1545,1510,eco_2 v6.0
+khelifa_2021_seybouse_calexul_cjs,313,313,eco next (draft)
+killion_2023_idaho_mamm_comm,50,38,eco_2 v6.0
+king_2018_lakeerie_watersnake_cjs,13198,13198,eco next (draft)
+kleiven_2020_varanger_dynocc,46,46,eco next (draft)
+klmn_2026_klamath_landbird_count,1621,1620,eco_2 v6.0
+klmn_2026_klamath_landbird_exact_count,1621,1620,eco_2 v6.0
+koester_2023_aldabra_reeffish_count,21,21,eco next (draft)
+koester_2023_aldabra_reeffishext_count,21,19,eco next (draft)
+laramie_2019_bruneau_trout_edna,26,21,eco_2 v6.0
+laytonmatthews_2024_hornoya_gull_cjs,158,158,eco_2 v6.0
+lazenby_2021_tasmania_ltmouse_scr,99,99,eco next (draft)
+lazenby_2021_tasmania_swamprat_scr,154,154,eco next (draft)
+lebeuftaylor_2026_alpac_songbird_dynocc,162,162,eco_2 v6.0
+lebreton_1992_dipper_cjs,294,294,eco next (draft)
+leipold_2025_duskygrouse_offtrail_count,150,50,eco next (draft)
+leipold_2025_duskygrouse_roads_count,2286,837,eco next (draft)
+leith_2022_africanpenguin_ms,899,899,eco next (draft)
+lenzi_2024_alpine_toad_cjs,3117,3117,eco_2 v6.0
+leone_2019_minnesota_monarch_nmix,20,19,eco next (draft)
+letourneux_2022_snowgoose_ms,22599,22599,eco_2 v6.0
+levy_2025_sclerodawsoniae_ms,2595,2588,eco_2 v6.0
+levy_2025_scleroglaucus_ms,896,896,eco_2 v6.0
+lindenmayer_2022_nsw_woodland_birds_comm,259,259,eco next (draft)
+lindstrom_2025_sweden_summerpoints_count,1256,1047,eco next (draft)
+lindstrom_2025_sweden_winterpoints_count,2452,1790,eco_2 v6.0
+lloyd_2020_marion_elephantseal_ms,6245,6245,eco_2 v6.0
+lombardi_2022_virginia_woodrat_occ,226,0,eco_2 v6.0
+ludwig_2026_lusatia_capercaillie_cjs,552,489,eco next (draft)
+macario_2026_serido_sparrow_rd,103,103,eco_2 v6.0
+mackenzie_2021_stexas_mesocarniv_dynocc,28,28,eco_2 v6.0
+maihoff_2023_berchtesgaden_bees_count,33,33,eco next (draft)
+malachowski_2026_koloa_rd,792,792,eco next (draft)
+maphisa_2019_ingula_birds_comm,20,20,eco next (draft)
+marescot_2018_serengeti_hyena_f_ms,625,590,eco_2 v6.0
+marescot_2018_serengeti_hyena_m_ms,815,775,eco_2 v6.0
+margenau_2021_rowsongbirds_nmix,260,207,eco next (draft)
+martel_2020_tidewatergoby_edna,813,0,eco next (draft)
+martinezvillegas_2024_castilleja_cjs,271,271,eco next (draft)
+martinezvillegas_2024_flaveria_cjs,809,809,eco next (draft)
+martinezvillegas_2024_govenia_cjs,319,319,eco next (draft)
+martinezvillegas_2024_mammillaria_cjs,1139,1139,eco next (draft)
+martinezvillegas_2024_neobuxbaumia_cjs,211,211,eco next (draft)
+mattioli_2018_arezzo_wolf_scr,22,0,eco_2 v6.0
+mccaffery_2024_elwha_mammals_count,34,30,eco_2 v6.0
+mccrea_2010_kattegat_cormorant_ms,12659,12017,eco_2 v6.0
+mcknight_2019_kittiwake_fledgling_ms,5090,5090,eco next (draft)
+mcknight_2019_kittiwake_recruit_ms,977,977,eco next (draft)
+mcnew_2025_sagegrouse_lek_count,23,0,eco next (draft)
+mctigue_2023_nwarkansas_comm,355,14,eco next (draft)
+mellado_2021_carollia_injury_ms,1183,1183,eco_2 v6.0
+mellado_2021_carollia_tagloss_ms,1598,1598,eco_2 v6.0
+merker_2021_coweeta_cawa_count,71,71,eco_2 v6.0
+messerman_2020_amb_annulatum_cjs,60,60,eco_2 v6.0
+messerman_2020_amb_maculatum_cjs,60,60,eco_2 v6.0
+messerman_2020_amb_texanum_cjs,54,54,eco_2 v6.0
+meyhoff_2026_ghost_grazers_count,276,252,eco_2 v6.0
+mills_2019_kibale_carnivore_comm,356,0,eco next (draft)
+moe_2020_hunder_trout_ld,13975,13900,eco next (draft)
+moinet_2024_nz_mouse_scr,230,138,eco next (draft)
+molinarijobin_2012_alps_lynx_fpocc,942,942,eco_2 v6.0
+morganti_2017_carmagnola_pallidswift_cjs,93,93,eco next (draft)
+morganti_2017_modena_commonswift_cjs,213,213,eco next (draft)
+morrison_2023_fundy_salmon_edna,547,0,eco next (draft)
+mungi_2025_india_invplant_binom,21703,21703,eco next (draft)
+murray_2021_chicago_coyote_mange,115,113,eco next (draft)
+muths_2020_blackrock_toad_rd,3509,3509,eco_2 v6.0
+naamp_2007_massachusetts_peeper_calls,280,180,eco_2 v6.0
+neateclegg_2018_cusuco_birds_count,25,25,eco next (draft)
+neon_2026_aqplants_occ,240,240,eco_2 v6.0
+neon_2026_carabids_count,2029,1846,eco next (draft)
+neon_2026_dipmer_rd,1926,1926,eco_2 v6.0
+neon_2026_fish_exact_removal,223,210,eco_2 v6.0
+neon_2026_fish_removal,223,210,eco next (draft)
+neon_2026_landbirds_count,3434,3196,eco next (draft)
+neon_2026_landbirds_ds,3434,3211,eco next (draft)
+neon_2026_landbirds_exact_count,3434,3196,eco_2 v6.0
+neon_2026_macroinverts_count,24,24,eco_2 v6.0
+neon_2026_macroinverts_dna_exact_occ,34,34,eco_2 v6.0
+neon_2026_macroinverts_dna_occ,34,34,eco_2 v6.0
+neon_2026_macroinverts_exact_count,24,24,eco_2 v6.0
+neon_2026_micpen_rd,3435,3435,eco next (draft)
+neon_2026_mosquitoes_count,518,481,eco next (draft)
+neon_2026_myogap_rd,2255,2255,eco_2 v6.0
+neon_2026_myorut_rd,3327,3327,eco_2 v6.0
+neon_2026_napins_rd,2073,2069,eco_2 v6.0
+neon_2026_pergos_rd,1900,1900,eco_2 v6.0
+neon_2026_perleu_rd,13647,13644,eco next (draft)
+neon_2026_perman_rd,17503,17498,eco next (draft)
+neon_2026_plants_exact_occ,12622,11686,eco_2 v6.0
+neon_2026_plants_occ,12622,11686,eco_2 v6.0
+neon_2026_sighis_rd,4474,4474,eco next (draft)
+neon_2026_smallmammals_count,332,325,eco next (draft)
+neon_2026_ticks_count,287,279,eco next (draft)
+neon_2026_zooplankton_count,7,7,eco_2 v6.0
+neon_2026_zooplankton_dna_exact_occ,7,7,eco_2 v6.0
+neon_2026_zooplankton_dna_occ,7,7,eco_2 v6.0
+neon_2026_zooplankton_exact_count,7,7,eco_2 v6.0
+neubauer_2021_bialowieza_marshtit_nmix,4,4,eco next (draft)
+nichols_1984_patuxent_femvole_cjs,137,136,eco_2 v6.0
+nichols_1984_patuxent_vole_rd,180,177,eco_2 v6.0
+nicolau_2021_porsanger_vole_ccr,3145,0,eco next (draft)
+nina_2026_norway_pollinator_count,2651,1781,eco next (draft)
+nina_2026_norway_pollinator_exact_count,2651,1781,eco next (draft)
+nowicki_2019_sharkbay_count,11,11,eco next (draft)
+nrm_2024_sweden_porpoise_occ,34,33,eco_2 v6.0
+ohrens_2026_latam_puma_occ,13148,3391,eco next (draft)
+oosthuizen_2019_marion_seal_rd,1729,1691,eco next (draft)
+osborne_2026_largeheath_dynocc,380,351,eco next (draft)
+pakanen_2020_dunlin_ms,337,337,eco next (draft)
+palacio_2020_pampasbirds_comm,10,10,eco next (draft)
+paquet_2015_weaver_helpers_ms,168,168,eco_2 v6.0
+parren_2021_centralvalley_mesocarn_occ,266,0,eco next (draft)
+parren_2021_mojave_mesocarn_occ,319,0,eco next (draft)
+passos_2026_laguna_dolphin_rd,25,25,eco_2 v6.0
+peer_2014_bmsil_butterfly_count,39,31,eco next (draft)
+perea_2025_coastalplain_bats_comm,240,0,eco next (draft)
+peron_2017_sabap2_broodparasites_occ,1846,1543,eco_2 v6.0
+peters_2026_carabid_emergence_count,185,183,eco next (draft)
+peters_2026_carabid_pitfall_count,300,288,eco next (draft)
+pilger_2022_gila_fish_count,16,16,eco next (draft)
+poessel_2026_coso_mgs_rd,1403,1402,eco_2 v6.0
+price_2018_mtr_salamanders_count,23,23,eco next (draft)
+priol_2014_quebec_flyingsquirrel_rd,300,300,eco next (draft)
+proudman_2026_illinois_coyote_count,164,0,eco next (draft)
+raman_2024_nilgiris_birds_ds,8,6,eco next (draft)
+raman_2024_nilgiris_birds_exact_ds,8,6,eco next (draft)
+rees_2023_victoria_cat_smr,137,39,eco_2 v6.0
+riecke_2018_tutakoke_brant_rd,7845,7845,eco next (draft)
+rivera_2022_chicago_coyote_dielocc,105,104,eco next (draft)
+rivest_2004_duchenier_vole_rd,560,560,eco_2 v6.0
+roberts_2019_sierrane_birds_exact_count,1353,1353,eco next (draft)
+roberts_2019_sierranevada_birds_count,1353,1353,eco next (draft)
+roberts_2025_arkansas_birds_count,416,0,eco_2 v6.0
+roberts_2025_arkansas_birds_exact_count,416,0,eco_2 v6.0
+rodenhouse_2019_hbef_warblers_count,373,373,eco_2 v6.0
+roder_2020_valais_ungulates_count,218,218,eco_2 v6.0
+roderiksen_2023_norway_tundra_carniv_occ,96,88,eco next (draft)
+rogers_2024_bighunting_sculpin_cjs,385,385,eco_2 v6.0
+rooney_2025_snapshotusa_comm,9694,0,eco next (draft)
+rooney_2025_snapshotusa_exact_comm,9694,0,eco next (draft)
+rose_2024_sjvalley_leglesslizard_occ,89,39,eco_2 v6.0
+roth_2014_aargau_marbledwhite_dynocc,519,518,eco_2 v6.0
+rowe_2021_deschutes_ospfrog_rd,482,482,eco_2 v6.0
+ruiz_2021_oaxaca_wetbirds_count,20,20,eco_2 v6.0
+saeed_2022_murree_spinyfrogs_dynocc,34,34,eco_2 v6.0
+sandercock_2022_norway_insects_edna,225,0,eco next (draft)
+sandercock_2022_norway_plants_comm,60,0,eco next (draft)
+saracco_2019_saipan_bridwhiteeye_cjs,414,414,eco_2 v6.0
+saracco_2019_saipan_fantail_cjs,1077,1077,eco_2 v6.0
+saracco_2019_saipan_goldwhiteeye_cjs,486,486,eco_2 v6.0
+saracco_2019_saipan_kingfisher_cjs,85,85,eco_2 v6.0
+saracco_2019_saipan_myzomela_cjs,134,134,eco_2 v6.0
+schaub_2005_egermany_stork_ld,691,634,eco_2 v6.0
+schaub_2007_vex_horseshoebat_cjs,574,574,eco_2 v6.0
+schaub_2012_valais_hoopoe_cjs,3844,3684,eco_2 v6.0
+schaub_2021_albvorland_woodchat_cjs,1079,1053,eco_2 v6.0
+schleimer_2019_gsl_finwhale_cjs,507,507,eco next (draft)
+schorr_2021_yampa_mylu_rd,1741,1741,eco next (draft)
+sepulveda_2019_streamgage_dreis_edna,200,0,eco next (draft)
+sepulveda_2019_streamgage_fish_edna,190,0,eco next (draft)
+seys_2020_belgium_arenicola_count,14,11,eco_2 v6.0
+seys_2020_belgium_patella_count,13,11,eco_2 v6.0
+seys_2020_belgium_seawatch_count,14,10,eco_2 v6.0
+shyvers_2020_ppr_sagegrouse_rd,543,543,eco next (draft)
+siren_2024_vtnh_moose_count,225,167,eco next (draft)
+smith_2024_florida_tegu_dynocc,87,74,eco next (draft)
+sossover_2026_outerbanks_coyote_ms,62,62,eco next (draft)
+stallings_2025_gulfreefs_count,14,14,eco next (draft)
+stallings_2025_gulfreefs_exact_count,14,14,eco next (draft)
+steinmetz_2025_maewong_tiger_rd,33,33,eco_2 v6.0
+stokes_1987_logan_bunting_cjs,1681,1681,eco_2 v6.0
+strebel_2026_swiss_mhb_count,267,267,eco next (draft)
+strebel_2026_swiss_mhb_exact_count,267,267,eco next (draft)
+strebel_2026_swiss_mhb_total_count,267,267,eco next (draft)
+strebel_2026_swiss_mhb_total_exact_count,267,267,eco next (draft)
+sullivan_2026_powdermill_count,101,101,eco next (draft)
+sutherland_2012_scotland_vole_dynocc,114,107,eco_2 v6.0
+swanson_2018_iowa_amph_occ,27,27,eco_2 v6.0
+sweeney_2026_ocracoke_plover_cjs,399,399,eco_2 v6.0
+sweeney_2026_ocracoke_plover_count,1,1,eco_2 v6.0
+symons_2018_bunbury_dolphin_rd,201,201,eco next (draft)
+symons_2018_bunbury_femalecalf_msrd,91,91,eco next (draft)
+szewczyk_2019_colorado_ants_binom,551,0,eco_2 v6.0
+szewczyk_2019_colorado_ants_exact_binom,551,0,eco_2 v6.0
+taraporevala_2025_kansas_canids_dynocc,74,68,eco_2 v6.0
+teitsworth_2026_necturus_dynocc,176,107,eco next (draft)
+tetzlaff_2026_crotalus_cjs,707,707,eco next (draft)
+thomas_2025_oregon_murrelet_av_occ,69,19,eco_2 v6.0
+thomas_2025_oregon_murrelet_pam_occ,69,19,eco_2 v6.0
+thuma_2025_ma_bgriseocollis_nest_cr,46,0,eco_2 v6.0
+thuma_2025_ma_bimpatiens_nest_cr,58,0,eco_2 v6.0
+tjornlov_2020_christianso_eider_ld,11192,10880,eco next (draft)
+tjornlov_2020_vlieland_eider_ld,10236,9901,eco next (draft)
+todaro_2025_wyoming_shrike_dynocc,445,439,eco next (draft)
+toledolima_2024_elaenia_cjs,175,174,eco next (draft)
+tsuboi_2020_japan_charr_ms,1373,1373,eco next (draft)
+tsuboi_2020_japan_masu_ms,1335,1335,eco next (draft)
+tumursukh_2016_tost_argali_dobs,33,0,eco next (draft)
+tumursukh_2016_tost_ibex_dobs,267,0,eco next (draft)
+twining_2024_adirondack_carniv_occ,195,193,eco next (draft)
+uherkoch_2019_npra_paloon_ms,50,50,eco_2 v6.0
+uherkoch_2019_npra_ybloon_ms,38,38,eco_2 v6.0
+uherkoch_2021_npraloon_dynocc,117,117,eco next (draft)
+ukpoms_2026_uk_pantrap_count,480,439,eco_2 v6.0
+valenzuela_2018_neltume_rhidar_rd,311,311,eco next (draft)
+vandeweyer_2024_australia_mouse_scr,1656,1656,eco next (draft)
+vanklink_2025_wijster_carabid_count,156,72,eco next (draft)
+volzke_2021_macquarie_seal1950s_cjs,7531,7531,eco next (draft)
+volzke_2021_macquarie_seal1990s_cjs,18371,18371,eco next (draft)
+warretrodrigues_2022_iguana_msrd,1156,1156,eco next (draft)
+whittington_2025_banff_grizzly_occ,625,478,eco_2 v6.0
+whitworth_2019_manu_terr_mamm_binom,68,9,eco next (draft)
+wiens_2021_socal_goldeneagle_dynocc,175,175,eco_2 v6.0
+work_2026_ocala_odonatenymph_exact_count,16,16,eco next (draft)
+work_2026_ocala_odonatenymphs_count,16,16,eco next (draft)
+work_2026_ocala_odonates_comm,16,16,eco next (draft)
+work_2026_ocala_odonates_exact_comm,16,16,eco next (draft)
+zamuda_2022_yalemyers_mesopred_dynocc,56,56,eco next (draft)
+ziolkowski_2026_bbs_bcr10_count,320,307,eco_3 v1.0
+ziolkowski_2026_bbs_bcr10_exact_count,320,307,eco_3 v1.0
+ziolkowski_2026_bbs_bcr11_count,342,333,eco_3 v1.0
+ziolkowski_2026_bbs_bcr11_exact_count,342,333,eco_3 v1.0
+ziolkowski_2026_bbs_bcr12_count,314,304,eco_3 v1.0
+ziolkowski_2026_bbs_bcr12_exact_count,314,304,eco_3 v1.0
+ziolkowski_2026_bbs_bcr13_count,191,190,eco_3 v1.0
+ziolkowski_2026_bbs_bcr13_exact_count,191,190,eco_3 v1.0
+ziolkowski_2026_bbs_bcr14_count,308,301,eco_3 v1.0
+ziolkowski_2026_bbs_bcr14_exact_count,308,301,eco_3 v1.0
+ziolkowski_2026_bbs_bcr15_block,40,38,eco next (draft)
+ziolkowski_2026_bbs_bcr15_count,40,38,eco_3 v1.0
+ziolkowski_2026_bbs_bcr15_exact_block,40,38,eco_2 v6.0
+ziolkowski_2026_bbs_bcr15_exact_count,40,38,eco_3 v1.0
+ziolkowski_2026_bbs_bcr15_exact_stop,34,34,eco_2 v6.0
+ziolkowski_2026_bbs_bcr15_stop,34,34,eco next (draft)
+ziolkowski_2026_bbs_bcr16_count,245,242,eco_3 v1.0
+ziolkowski_2026_bbs_bcr16_exact_count,245,242,eco_3 v1.0
+ziolkowski_2026_bbs_bcr17_count,140,139,eco_3 v1.0
+ziolkowski_2026_bbs_bcr17_exact_count,140,139,eco_3 v1.0
+ziolkowski_2026_bbs_bcr18_count,137,133,eco_3 v1.0
+ziolkowski_2026_bbs_bcr18_exact_count,137,133,eco_3 v1.0
+ziolkowski_2026_bbs_bcr19_count,130,126,eco_3 v1.0
+ziolkowski_2026_bbs_bcr19_exact_count,130,126,eco_3 v1.0
+ziolkowski_2026_bbs_bcr1_count,1,1,eco_3 v1.0
+ziolkowski_2026_bbs_bcr1_exact_count,1,1,eco_3 v1.0
+ziolkowski_2026_bbs_bcr20_count,21,20,eco_3 v1.0
+ziolkowski_2026_bbs_bcr20_exact_count,21,20,eco_3 v1.0
+ziolkowski_2026_bbs_bcr21_count,74,73,eco_3 v1.0
+ziolkowski_2026_bbs_bcr21_exact_count,74,73,eco_3 v1.0
+ziolkowski_2026_bbs_bcr22_count,278,277,eco_3 v1.0
+ziolkowski_2026_bbs_bcr22_exact_count,278,277,eco_3 v1.0
+ziolkowski_2026_bbs_bcr23_count,161,161,eco_3 v1.0
+ziolkowski_2026_bbs_bcr23_exact_count,161,161,eco_3 v1.0
+ziolkowski_2026_bbs_bcr24_count,166,165,eco_3 v1.0
+ziolkowski_2026_bbs_bcr24_exact_count,166,165,eco_3 v1.0
+ziolkowski_2026_bbs_bcr25_count,111,108,eco_3 v1.0
+ziolkowski_2026_bbs_bcr25_exact_count,111,108,eco_3 v1.0
+ziolkowski_2026_bbs_bcr26_count,74,74,eco_3 v1.0
+ziolkowski_2026_bbs_bcr26_exact_count,74,74,eco_3 v1.0
+ziolkowski_2026_bbs_bcr27_count,348,346,eco_3 v1.0
+ziolkowski_2026_bbs_bcr27_exact_count,348,346,eco_3 v1.0
+ziolkowski_2026_bbs_bcr28_count,406,405,eco_3 v1.0
+ziolkowski_2026_bbs_bcr28_exact_count,406,405,eco_3 v1.0
+ziolkowski_2026_bbs_bcr29_count,172,169,eco_3 v1.0
+ziolkowski_2026_bbs_bcr29_exact_count,172,169,eco_3 v1.0
+ziolkowski_2026_bbs_bcr2_count,24,22,eco_3 v1.0
+ziolkowski_2026_bbs_bcr2_exact_count,24,22,eco_3 v1.0
+ziolkowski_2026_bbs_bcr30_count,164,163,eco_3 v1.0
+ziolkowski_2026_bbs_bcr30_exact_count,164,163,eco_3 v1.0
+ziolkowski_2026_bbs_bcr31_count,82,80,eco_3 v1.0
+ziolkowski_2026_bbs_bcr31_exact_count,82,80,eco_3 v1.0
+ziolkowski_2026_bbs_bcr32_count,122,120,eco_3 v1.0
+ziolkowski_2026_bbs_bcr32_exact_count,122,120,eco_3 v1.0
+ziolkowski_2026_bbs_bcr33_count,89,87,eco_3 v1.0
+ziolkowski_2026_bbs_bcr33_exact_count,89,87,eco_3 v1.0
+ziolkowski_2026_bbs_bcr34_count,37,36,eco_3 v1.0
+ziolkowski_2026_bbs_bcr34_exact_count,37,36,eco_3 v1.0
+ziolkowski_2026_bbs_bcr35_count,57,56,eco_3 v1.0
+ziolkowski_2026_bbs_bcr35_exact_count,57,56,eco_3 v1.0
+ziolkowski_2026_bbs_bcr36_count,28,28,eco_3 v1.0
+ziolkowski_2026_bbs_bcr36_exact_count,28,28,eco_3 v1.0
+ziolkowski_2026_bbs_bcr37_count,48,47,eco_3 v1.0
+ziolkowski_2026_bbs_bcr37_exact_count,48,47,eco_3 v1.0
+ziolkowski_2026_bbs_bcr3_count,13,9,eco_3 v1.0
+ziolkowski_2026_bbs_bcr3_exact_count,13,9,eco_3 v1.0
+ziolkowski_2026_bbs_bcr4_count,130,120,eco_3 v1.0
+ziolkowski_2026_bbs_bcr4_exact_count,130,120,eco_3 v1.0
+ziolkowski_2026_bbs_bcr5_count,222,208,eco_3 v1.0
+ziolkowski_2026_bbs_bcr5_exact_count,222,208,eco_3 v1.0
+ziolkowski_2026_bbs_bcr6_count,169,159,eco_3 v1.0
+ziolkowski_2026_bbs_bcr6_exact_count,169,159,eco_3 v1.0
+ziolkowski_2026_bbs_bcr7_count,19,17,eco_3 v1.0
+ziolkowski_2026_bbs_bcr7_exact_count,19,17,eco_3 v1.0
+ziolkowski_2026_bbs_bcr8_count,174,157,eco_3 v1.0
+ziolkowski_2026_bbs_bcr8_exact_count,174,157,eco_3 v1.0
+ziolkowski_2026_bbs_bcr9_count,298,294,eco_3 v1.0
+ziolkowski_2026_bbs_bcr9_exact_count,298,294,eco_3 v1.0
+zipkin_2014_maryland_dusky_count,21,21,eco_2 v6.0
+zipkin_2017_oregon_barredowl_count,106,60,eco_2 v6.0
+zipkin_2017_oregon_barredowl_dynocc,106,106,eco_2 v6.0

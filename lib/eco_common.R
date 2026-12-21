@@ -367,9 +367,16 @@ coarsen_coords <- function(lat, lon, cell = 0.1) {
 # ---------------------------------------------------------------------------
 # Output: core table + side tables + dataset.json. Validates before writing.
 # ---------------------------------------------------------------------------
+# n_units_multi_period (#234 PR C): units with a row in two or more periods, out of
+# n_units; recorded exactly when the table has a period column. A count, not a flag:
+# n_periods > 1 does not say that any unit recurs (stacked single-year tables).
+n_units_multi_period <- function(long) {
+  up <- unique(as.data.table(long)[, .(unit, period)])
+  sum(up[, .N, by = unit]$N >= 2)
+}
 table_summary <- function(long) {
   long <- as.data.table(long)
-  list(n_rows = nrow(long), n_units = uniqueN(long$unit), n_taxa = uniqueN(long$taxon),
+  s <- list(n_rows = nrow(long), n_units = uniqueN(long$unit), n_taxa = uniqueN(long$taxon),
        n_periods = if ("period" %in% names(long)) uniqueN(long$period) else 1L,
        n_occasions = if ("occasion" %in% names(long)) uniqueN(long$occasion) else 1L,
        n_surveys = nrow(unique(long[, intersect(c("unit", "trap", "period", "occasion"), names(long)), with = FALSE])),
@@ -380,6 +387,9 @@ table_summary <- function(long) {
        n_traps = if ("trap" %in% names(long)) uniqueN(long$trap) else 1L,
        n_zero = sum(long$y == 0), n_positive = sum(long$y > 0),
        n_units_detected = uniqueN(long$unit[long$y > 0]), max_y = max(long$y))
+  if ("period" %in% names(long))
+    s <- append(s, list(n_units_multi_period = n_units_multi_period(long)), after = match("n_periods", names(s)))
+  s
 }
 
 # Sample floor (standard section 10, ruled 2026-11-01 a reported attribute, not an
@@ -598,6 +608,7 @@ write_table_parts <- function(parts, build, name, dataset, taxa = NULL, periods 
   cols <- NULL; taxa_set <- NULL; best <- NULL; units_seen <- character(); occ_seen <- integer()
   traps_seen <- character(); units_hit <- character(); n_pos <- 0; max_y <- -Inf
   n_rows <- 0; n_surveys <- 0; n_zero <- 0; yvals <- numeric(); manifest <- vector("list", length(parts))
+  unit_periods <- NULL   # periods per unit, summed over parts: a period is in one part only, so the sum is the union's count
   for (k in seq_along(parts)) {
     long <- order_eco(build(parts[[k]]))
     tag <- sprintf("%s part %d of %d", name, k, length(parts))
@@ -617,6 +628,7 @@ write_table_parts <- function(parts, build, name, dataset, taxa = NULL, periods 
     b <- long[, .(m = max(y)), by = taxon]
     best <- if (is.null(best)) b else rbind(best, b)[, .(m = max(m)), by = taxon]
     units_seen <- union(units_seen, unique(long$unit))
+    unit_periods <- rbind(unit_periods, unique(long[, .(unit = as.character(unit), period)])[, .N, by = unit])[, .(N = sum(N)), by = unit]
     if ("occasion" %in% names(long)) occ_seen <- union(occ_seen, unique(long$occasion))
     n_rows <- n_rows + nrow(long); n_zero <- n_zero + sum(long$y == 0)
     n_pos <- n_pos + sum(long$y > 0); max_y <- max(max_y, long$y)
@@ -652,6 +664,7 @@ write_table_parts <- function(parts, build, name, dataset, taxa = NULL, periods 
   }
   s <- list(n_rows = n_rows, n_units = length(units_seen), n_taxa = length(taxa_set),
             n_periods = length(unique(unlist(lapply(manifest, `[[`, "periods")))),
+            n_units_multi_period = sum(unit_periods$N >= 2),
             n_occasions = if (length(occ_seen)) length(occ_seen) else 1L, n_surveys = n_surveys,
             y_values = if (length(yvals) <= 12) paste(sort(yvals), collapse = ",") else sprintf("%s-%s (more than 12 distinct)", yr[1], yr[2]),
             prop_zero = round(n_zero / n_rows, 3),

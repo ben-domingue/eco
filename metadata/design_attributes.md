@@ -40,6 +40,7 @@ value and one that doesn't. The negative is a near miss where possible.
 | `coordinates` | `none`, `as_published`, `coarsened`, `not_declared` | No coordinate column in `columns`, the `__units` header or the `__traps` header → `none`. Otherwise `coordinatesCoarsened.value`: false → `as_published`, true → `coarsened`, null → `not_declared` | `azzurro_2022_med_climatefish_count` (`coarsened`) | `kery_2016_swiss_squirrel_occ` (coordinates present, `coordinatesCoarsened` null: `not_declared`) |
 | `has_obs_covariates` | TRUE, FALSE | Some `obs_` column in `columns` other than the `effortColumn`, `obs_trials`, the `subsampleColumn` and `obs_date_doy` (the stand-in for `date`, E8). `obs_removed` counts: losses on capture are an observation-level fact. This is the covariate level as declared by the prefix, for every table (for individuals: values that vary between captures) | `bedson_2021_holmemoss_hare_cam_ds` | `bedwell_2020_sierranevada_edna_binom` (its only `obs_` column is `obs_trials`) |
 | `period_kind` | `year_or_season`, `session`, `visit`, `other`, empty | `periodKind` (E8); empty exactly when there is no `period` column. Says what one step of `period` is | `kery_2010_crossbill_dynocc` (`year_or_season`) | `chandler_2009_wmnf_cswa_removal` (`visit`, not a season) |
+| `n_units_multi_period` | an integer from 0 to `n_units`, or empty | `summary.n_units_multi_period`: the number of units with a row in two or more periods; empty exactly when there is no `period` column. The denominator is `n_units`. A count and nothing else: no multi-season flag is derived from it. `n_periods > 1` does not say that any unit recurs, and this does. For tables whose units are individuals with at-risk rows (E4.4) it is close to `n_units` by construction | `kery_2010_crossbill_dynocc` (267 of 267 quadrats, 9 years) | `fiss_2024_pennsylvania_birds_count` (two years stacked, each of 573 points surveyed in one: 0) |
 | `state_kind` | E2 `stateKind` vocabulary; a crossing is the two kinds joined by `+`; empty | `stateKind` (E2); empty exactly when `responseType` is not `state` | `mccrea_2010_kattegat_cormorant_ms` (`biological_state+location`) | `glorioso_2025_atchafalaya_calls` (`ordinal`: empty) |
 | `detection_certainty` | TRUE, FALSE | `detectionCertainty` present (a confirmation survey by a second method, E9) | `chambert_2018_plethodon_fpocc` | `ferguson_2015_macon_bawa_fpocc` (false-positive states coded in `y`, no declared confirmation method) |
 
@@ -82,6 +83,7 @@ Declared after the audit: `fraticelli_2026_zakouma_carniv_occ` (`obs_effort_days
 - A declared `effort_column` is a column of the table.
 - `period_kind` is non-empty exactly when the table has a `period` column.
 - `state_kind` is non-empty exactly when `response_type = state`.
+- `n_units_multi_period` is non-empty exactly when the table has a `period` column, and then `0 <= n_units_multi_period <= n_units`.
 
 ## Baseline (2026-12-19, 678 tables, published plus the eco_2 draft, after the #235 repairs)
 

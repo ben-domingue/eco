@@ -37,6 +37,7 @@
     "n_units": 200,
     "n_taxa": 1,
     "n_periods": 6,
+    "n_units_multi_period": 0,
     "n_occasions": 4,
     "n_surveys": 776,
     "y_values": "0,1",
