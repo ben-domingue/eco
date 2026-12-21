@@ -38,7 +38,7 @@ ATTRS = [
     "unit_kind", "response_type", "occasion_kind", "temporal_structure", "multinomial_type",
     "has_distance_bins", "has_trap", "is_edna", "multi_species", "taxon_inclusion",
     "effort_column", "coordinates", "has_obs_covariates", "detection_certainty", "has_coordinates",
-    "period_kind", "state_kind",
+    "period_kind", "state_kind", "n_units_multi_period",
 ]
 BOOL = {"has_distance_bins", "has_trap", "is_edna", "multi_species", "has_obs_covariates",
         "detection_certainty", "has_coordinates"}
@@ -82,6 +82,8 @@ def attributes(ds: dict) -> dict:
         "has_coordinates": coordinates != "none",   # alias kept for eco_meta readers
         "period_kind": ds.get("periodKind") or "",
         "state_kind": "+".join(ds["stateKind"]) if isinstance(ds.get("stateKind"), list) else (ds.get("stateKind") or ""),
+        # a count, not a flag (#234 PR C): absent from summary exactly when there is no period column
+        "n_units_multi_period": (ds.get("summary") or {}).get("n_units_multi_period", ""),
     }
 
 
@@ -98,6 +100,11 @@ def invariants(t: str, ds: dict, a: dict) -> list[str]:
         bad.append(f"period_kind={a['period_kind']!r} but period column {'present' if 'period' in (ds.get('columns') or []) else 'absent'}")
     if (a["state_kind"] != "") != (a["response_type"] == "state"):
         bad.append(f"state_kind={a['state_kind']!r} with response_type={a['response_type']}")
+    m = a["n_units_multi_period"]
+    if (m != "") != ("period" in (ds.get("columns") or [])):
+        bad.append(f"n_units_multi_period={m!r} but period column {'present' if 'period' in (ds.get('columns') or []) else 'absent'}")
+    elif m != "" and not (isinstance(m, int) and 0 <= m <= (ds.get("summary") or {}).get("n_units", -1)):
+        bad.append(f"n_units_multi_period={m!r} is not an integer in 0..n_units")
     if a["effort_column"] and a["effort_column"] not in (ds.get("columns") or []):
         bad.append(f"effortColumn {a['effort_column']} is not a column")
     return bad

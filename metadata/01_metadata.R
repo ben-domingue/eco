@@ -26,6 +26,8 @@
 # multinomial_type, has_distance_bins, has_trap, is_edna, multi_species, effort_column, coordinates,
 # has_obs_covariates, detection_certainty, period_kind, state_kind (#234 PR B; a stateKind crossing joined by +). Each is a pure function of __dataset.json, named for the
 # data and never for a model; tools/check_design_attributes.py recomputes them in CI.
+# n_units_multi_period (#234 PR C): summary.n_units_multi_period, the units with a row in two or more
+# periods, out of n_units; empty exactly when there is no period column. A count, not a flag.
 suppressPackageStartupMessages({ library(data.table); library(jsonlite) })
 options(scipen = 999)
 root <- normalizePath(if (file.exists("standard.md")) "." else "..")
@@ -76,12 +78,16 @@ rows <- lapply(tables, function(t) {
   if (length(miss)) stop(t, ": __dataset.json summary lacks ", paste(miss, collapse = ", "),
                          "; rebuild the table (Rscript data/<table>.R) so write_table() records them", call. = FALSE)
   vars <- unlist(ds$columns)
+  # units with a row in two or more periods (#234 PR C): recorded exactly when there is a period column
+  if (("period" %in% vars) != !is.null(s$n_units_multi_period))
+    stop(t, ": summary.n_units_multi_period must be present exactly when the table has a period column",
+         "; rebuild the table (Rscript data/<table>.R)", call. = FALSE)
   if (is.null(ds$sideTables)) stop(t, ": __dataset.json has no sideTables; rebuild the table (Rscript data/<table>.R)", call. = FALSE)
   cols <- c(vars, unlist(ds$sideTables$units$columns))   # the __units header, as write_table() recorded it (#88)
   da <- design_attributes(ds, vars, unlist(ds$sideTables$units$columns), unlist(ds$sideTables$traps$columns), s)
   data.table(
     table = t, n_rows = s$n_rows, n_units = s$n_units, n_taxa = s$n_taxa,
-    n_periods = s$n_periods, n_occasions = s$n_occasions, n_traps = s$n_traps,
+    n_periods = s$n_periods, n_units_multi_period = s$n_units_multi_period %||% NA_integer_, n_occasions = s$n_occasions, n_traps = s$n_traps,
     n_surveys = s$n_surveys,
     density = round(s$n_rows / (s$n_surveys * s$n_taxa), 4),
     prop_zero = round(s$n_zero / s$n_rows, 4),

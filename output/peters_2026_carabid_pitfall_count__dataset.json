@@ -40,6 +40,7 @@
     "n_units": 300,
     "n_taxa": 70,
     "n_periods": 8,
+    "n_units_multi_period": 288,
     "n_occasions": 3,
     "n_surveys": 3070,
     "y_values": "0-384 (218 distinct)",
