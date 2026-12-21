@@ -5698,7 +5698,7 @@
   publisher = {Zenodo},
   year = {2025},
   copyright = {Creative Commons Attribution 4.0 International}
-}","automated","2026-11-05","Surveys from the deposited weekly effort (NA exactly where the week is missed). Classifier detections (PNW-Cnet v5). Fetched from Zenodo."
+}","automated","2026-12-21","Surveys from the deposited weekly effort (NA exactly where the week is missed). Classifier detections (PNW-Cnet v5). Fetched from Zenodo."
 "ruiz_2021_oaxaca_wetbirds_count","Monthly 10-minute point counts of 149 bird species at 20 sites in mangrove and marsh, coastal lagoon in Oaxaca, Mexico, June 2010-May 2013","Monthly point counts of 149 bird species at 20 mangrove and marsh sites in a coastal lagoon in Oaxaca, Mexico, June 2010-May 2013, spanning Hurricane Carlotta.","Ruiz, Mateo D. M.","2021","Ruiz, M. D. M. & Rangel Salazar, J. L. (2022). Guild-level response to Hurricane Carlotta among birds in a Mexican wetland. Ibis 164, 587-595. https://doi.org/10.1111/ibi.13028","Ruiz, M. D. M. (2021). Thirty-six consecutive months of bird point count data from twenty count sites in a Mexican wetland [Dataset]. Dryad. https://doi.org/10.5061/dryad.x95x69pk6","10.1111/ibi.13028","10.5061/dryad.x95x69pk6","https://doi.org/10.5061/dryad.x95x69pk6","Zenodo mirror of Dryad (file API)","https://doi.org/10.5061/dryad.x95x69pk6","CC0 1.0","CC0-1.0","CC0-1.0","https://creativecommons.org/publicdomain/zero/1.0/","@misc{ruiz_2021_oaxaca_wetbirds_count,
   doi = {10.5061/DRYAD.X95X69PK6},
   url = {https://datadryad.org/dataset/doi:10.5061/dryad.x95x69pk6},

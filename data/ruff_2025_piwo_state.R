@@ -23,9 +23,11 @@
 #         Checked: week_k is NA exactly where effort_week_k and date_week_k are NA (398
 #         station-weeks), and effort > 0 wherever a week is scored.
 #
-# Mapping (multi-state occupancy, standard E2 responseType = state):
+# Mapping (standard E2 responseType = ordinal; the authors fitted multi-state occupancy.
+#   Ruled 2026-12-21, #239: the codes bin a count of detection-days per week, an ordered
+#   index and not a state of the site; the table keeps its published name):
 #   unit = station (hex-stn), cluster_id = hex; occasion = week 1-6; taxon = PIWO;
-#   y = the deposited state 0/1/2 (stateCodes from step_2_data_prep.r). Survey evidence:
+#   y = the deposited index 0/1/2 (stateCodes from step_2_data_prep.r). Survey evidence:
 #   effort_table (a station-week is a survey iff effort_week_k is recorded and > 0).
 #   obs_ = day of year of the week (obs_date_doy; the deposit gives no calendar date, and
 #   whether it is the first day of the week is not stated, so no date column), hours of
@@ -87,10 +89,10 @@ dataset <- list(
   abstract = "Weekly multi-state encounter histories of Pileated Woodpecker at autonomous recording units in about 1,000 500-ha hexagons across the Northwest Forest Plan area (western Washington and Oregon, northwestern California), from the first six weeks of 2023 recordings, with weekly recording effort, noise and weather and raw forest-structure, topographic and climate covariates per station.",
   samplingProtocol = "Passive acoustic monitoring: about four ARUs per 500-ha hexagon recording Mar-Oct 2023; audio classified with the PNW-Cnet v5 neural network (score >= 0.95 for the Pileated Woodpecker class), with manual review at stations with 10 or fewer detections; each of the first six weeks scored 0 (no detection), 1 (detections on 1-3 days) or 2 (detections on 4 or more days).",
   samplingProtocolCode = "acoustic", surveyEvidence = "effort_table", effortColumn = "obs_effort_hours",
-  responseType = "state",
+  responseType = "ordinal",
   stateCodes = list(`0` = "no Pileated Woodpecker detection in the week", `1` = "detections on 3 or fewer days of the week", `2` = "detections on 4 or more days of the week"),
   unitKind = "site", closure = "closed", closureNote = "six consecutive weeks of recording at each station, one season (2023)",
-  stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single",
+  occasionKind = "time", taxonInclusion = "single",
   geographicCoverage = "Northwest Forest Plan area: western Washington and Oregon and northwestern California, USA", temporalCoverage = "2023-02/2023-09",
   coordinatesCoarsened = list(value = FALSE, method = "as published; Dryocopus pileatus is IUCN Least Concern, not flagged"),
   notShipped = list(Hex_Centroid_Covariate_Values_Raw.csv = "covariates at the centres of the prediction hexagons, not surveys",
