@@ -43,6 +43,10 @@
 #   unit_impervious_cover as deposited (NA for 2 stations not in model_covariates.csv);
 #   unit_decimalLatitude / unit_decimalLongitude converted from the deposited UTM 16N
 #   (coyote is not a flagged taxon; kept at source precision).
+#   __units: all 122 stations of the detection file with the same unit_ columns. 7 were never
+#   active in any season and have no rows; they have coordinates but no entry in
+#   model_covariates.csv, so their three urbanisation covariates are NA (#219). The 14 sites
+#   of raw_site_coords.csv that are not in the detection file stay out.
 #   Not shipped: images outside the sampling windows or on inactive days; the authors' PCA
 #   urbanisation axes and the seasonal temperature vector (both derived in their code, not
 #   deposited); their exclusion of stations with fewer than 2 seasons of data (all active
@@ -115,6 +119,18 @@ stopifnot(all(stations$unit %in% xy$site), sum(!stations$unit %in% cov$site) == 
 stations <- merge(stations, xy[, .(unit = site, lat, lon)], by = "unit")
 stations <- merge(stations, cov[, .(unit = site, house, tree, imp)], by = "unit", all.x = TRUE)
 
+# sampling frame: every station of the detection file, active or not (E6, #219)
+never <- c("D03-HOR1", "J01-NOR1", "J01-TFS1", "S02-PLP1", "S02-TNE1", "S02-TNW1", "S06-CBW2")
+frame <- data.table(unit = sort(unique(det$StationID)))
+stopifnot(nrow(frame) == 122, identical(sort(setdiff(frame$unit, stations$unit)), never),
+          det[StationID %in% never, all(is.na(Coyote))], all(never %in% xy$site), !any(never %in% cov$site),
+          nrow(xy) - sum(xy$site %in% frame$unit) == 14)
+frame <- merge(frame, xy[, .(unit = site, lat, lon)], by = "unit")
+frame <- merge(frame, cov[, .(unit = site, house, tree, imp)], by = "unit", all.x = TRUE)
+units <- frame[, .(unit, unit_decimalLatitude = lat, unit_decimalLongitude = lon,
+                   unit_house_km2 = house, unit_tree_cover = tree, unit_impervious_cover = imp)]
+stopifnot(nrow(units) == 122, !anyNA(units$unit_decimalLatitude), sum(is.na(units$unit_house_km2)) == 9)
+
 long <- merge(long, stations, by.x = "StationID", by.y = "unit")
 long <- long[, .(unit = StationID, taxon = "CANLAT", y, period, occasion, date = format(Date),
                  unit_decimalLatitude = lat, unit_decimalLongitude = lon,
@@ -122,7 +138,9 @@ long <- long[, .(unit = StationID, taxon = "CANLAT", y, period, occasion, date =
                  obs_week = week, obs_n_images = n_images, obs_n_mange_images = n_mange, obs_mean_blur = mean_blur,
                  obs_prop_in_color = prop_color, obs_max_propbodyvis = max_bodyvis)]
 long <- order_eco(long)
-stopifnot(nrow(long) == 32898, uniqueN(long$unit) == 115, !anyDuplicated(long[, .(unit, period, occasion)]))
+stopifnot(nrow(long) == 32898, uniqueN(long$unit) == 115, !anyDuplicated(long[, .(unit, period, occasion)]),
+          isTRUE(all.equal(unique(long[, names(units), with = FALSE])[order(unit)], units[unit %in% long$unit][order(unit)],
+                           check.attributes = FALSE)))
 
 taxa <- make_taxa("CANLAT", "Canis latrans", vernacularName = "Coyote")
 periods <- merge(seasons, long[, .(n_units_active = uniqueN(unit), n_units_mange = uniqueN(unit[y == 2])), by = period], by = "period")
@@ -140,7 +158,7 @@ dataset <- list(
   samplingProtocol = "Motion-triggered trail cameras, one per site, 28 consecutive days per season; daily coyote detection / non-detection (NA when the camera was not active); each coyote image classified for visible mange signs and three image-quality measures.",
   samplingProtocolCode = "camera_trap", occasionLength = "1 day", effortColumn = NA,
   surveyEvidence = "effort_table",
-  surveyEvidenceNote = "The deposited daily Coyote column is NA when the camera was not active and 0/1 otherwise; a row exists iff the camera was active that day. 607 of 1,952 station-seasons and 7 of 122 stations were never active and have no rows.",
+  surveyEvidenceNote = "The deposited daily Coyote column is NA when the camera was not active and 0/1 otherwise; a row exists iff the camera was active that day. 607 of 1,952 station-seasons and 7 of 122 stations were never active and have no rows; __units lists all 122 stations.",
   responseType = "state", unitKind = "site",
   closure = "closed", closureNote = "period (coyote occupancy and mange state are modelled per site-season; days within the 28-day window are replicate observations)", periodKind = "session", stateKind = "biological_state", occasionKind = "time", taxonInclusion = "single",
   stateCodes = list(`0` = "camera active, no coyote detected", `1` = "coyote detected, no image that day shows signs of mange", `2` = "coyote detected and at least one image that day shows visible signs of sarcoptic mange"),
@@ -152,8 +170,8 @@ dataset <- list(
                     `urbanisation PCA axes, seasonal temperature` = "derived in the authors' code repository, not deposited; the three raw urbanisation covariates are shipped",
                     `station exclusion` = "the authors dropped stations with fewer than 2 seasons of data; all 115 active stations are shipped",
                     `weekly aggregation` = "the authors' detection model used 4 weekly occasions (max over days); obs_week lets a user reproduce it"),
-  notes = "y = 2 requires an image with mange signs on that day; days with a coyote detection but no retained image (331 of 2,027) are y = 1. Image-quality covariates (blur, colour, proportion of body visible) are per-day aggregates of per-image values and are NA on days without an image. Two active stations (R02-GFP1, D03-STB1) have no entry in model_covariates.csv, so their unit_house_km2 / unit_tree_cover / unit_impervious_cover are NA.")
-ds <- write_table(long, TABLE, dataset, taxa = taxa, periods = periods, script = "data/murray_2021_chicago_coyote_mange.R")
+  notes = "y = 2 requires an image with mange signs on that day; days with a coyote detection but no retained image (331 of 2,027) are y = 1. Image-quality covariates (blur, colour, proportion of body visible) are per-day aggregates of per-image values and are NA on days without an image. Two active stations (R02-GFP1, D03-STB1) have no entry in model_covariates.csv, so their unit_house_km2 / unit_tree_cover / unit_impervious_cover are NA. Seven of the 122 deposited stations (D03-HOR1, J01-NOR1, J01-TFS1, S02-PLP1, S02-TNE1, S02-TNW1, S06-CBW2) were never active and have no rows; __units holds the coordinates of all 122, with the three urbanisation covariates NA for those seven, which are also absent from model_covariates.csv (#219).")
+ds <- write_table(long, TABLE, dataset, taxa = taxa, periods = periods, units = units, script = "data/murray_2021_chicago_coyote_mange.R")
 
 stage_dict_row(TABLE,
   description = "Daily multi-state camera-trap observations of coyotes (0 none / 1 detected / 2 detected with visible sarcoptic mange signs) at 115 Chicago-area camera stations over 16 seasons (2010-2014, 28 days each), with per-day image-quality covariates, site urbanisation covariates and coordinates.",
