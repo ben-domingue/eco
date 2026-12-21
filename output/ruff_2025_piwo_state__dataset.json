@@ -15,7 +15,7 @@
   "samplingProtocolCode": "acoustic",
   "surveyEvidence": "effort_table",
   "effortColumn": "obs_effort_hours",
-  "responseType": "state",
+  "responseType": "ordinal",
   "stateCodes": {
     "0": "no Pileated Woodpecker detection in the week",
     "1": "detections on 3 or fewer days of the week",
@@ -24,7 +24,6 @@
   "unitKind": "site",
   "closure": "closed",
   "closureNote": "six consecutive weeks of recording at each station, one season (2023)",
-  "stateKind": "biological_state",
   "occasionKind": "time",
   "taxonInclusion": "single",
   "geographicCoverage": "Northwest Forest Plan area: western Washington and Oregon and northwestern California, USA",
@@ -66,5 +65,5 @@
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/ruff_2025_piwo_state.R",
-  "buildDate": "2026-11-05"
+  "buildDate": "2026-12-21"
 }
