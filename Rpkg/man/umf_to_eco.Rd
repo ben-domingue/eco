@@ -29,7 +29,9 @@ or (for \code{mpois_to_eco}) \code{unmarkedFrameMPois}.}
 \item{long}{A table in the eco format.}
 
 \item{type}{For \code{eco_to_umf()}: \code{"occu"}, \code{"pcount"} or \code{"colext"}
-(multi-period). For \code{eco_to_mpois()}: \code{"removal"}, \code{"double"} or
+(multi-period).  A \code{"colext"} frame has one primary period per
+period in \code{1:max(period)} and the same occasion slots in each, with \code{NA}
+for a period or occasion with no survey, so primary \code{p} is always \code{period} \code{p}. For \code{eco_to_mpois()}: \code{"removal"}, \code{"double"} or
 \code{"depDouble"}, as \code{unmarked::unmarkedFrameMPois()} takes it.}
 
 \item{obsToY}{For \code{eco_to_mpois()}: passed to \code{unmarked::unmarkedFrameMPois()}.}

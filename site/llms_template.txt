@@ -192,6 +192,8 @@ None of these throws an error. Each gives numbers that look fine.
     eco_filter(model_family = "occupancy", min_units = 30)
     eco_filter(response_type = "count", taxon_group = "Birds", sample_floor = TRUE)
     eco_filter(protocol = "camera_trap", multi_species = TRUE) |> eco_fetch()
+    eco_collections()            # named sets of tables: camera_trap, repeated_counts, spatial_capture, ...
+    eco_collection("spatial_capture")        # the table names in one collection
 
 eco_filter() matches its tag arguments (model_family, taxon_group, protocol, ...)
 as substrings, case-insensitive, and returns a data.frame that goes straight into

@@ -1,4 +1,5 @@
-# The three tables of eco_meta (metadata, biblio, tags), built by the repository's
+# The per-table tables of eco_meta (metadata, biblio, tags; collections are in
+# collections.R), built by the repository's
 # metadata/ pipeline from the tables themselves. They describe every table the
 # pipeline has built, which can run ahead of what Redivis has released; the
 # readers below keep only rows for tables in the eco version being read, so

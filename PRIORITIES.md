@@ -40,9 +40,9 @@ agent-facing docs (#9), citations (#11), the `llms.txt` briefing (#12), per-tabl
 landing pages with JSON-LD and EML (#13), the contribution path (#17). Open, roughly
 in this order:
 
-- the collections registry (#15): at hundreds of tables a user needs groupings
-  (a design family, a region, a textbook's datasets, the BBS regional tables)
-  more than another table;
+- the collections registry (#15) is built: `collections/registry.csv`, 21
+  rule-based collections, `eco_collections()`. Adding one is a line in the
+  registry;
 - the Python package (#16), now that the R API has settled.
 
 Vignettes (#14) are on the backburner (Ben, 2026-12-19): the live ones stay

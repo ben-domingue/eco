@@ -66,6 +66,8 @@ website:
           # Written by the post-render step, not a .qmd (#13).
           - href: tables/index.html
             text: Table pages (A-Z)
+          - href: collections.qmd
+            text: Collections
           - href: data_notes.qmd
             text: Data notes
           - href: corrections.qmd

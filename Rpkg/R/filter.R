@@ -35,6 +35,9 @@
 #'   (default) for both. `effort_declared = TRUE` keeps tables that name an
 #'   effort column (`effort_column`); `FALSE` means none is declared, not that
 #'   effort was unrecorded.
+#' @param collection Keep tables in any of these collections (see
+#'   [eco_collections()]). For tables in all of several, intersect
+#'   [eco_collection()] calls.
 #' @param licence The licence a table is redistributed under (the `spdx`
 #'   column of [eco_biblio()]; each table keeps its source's licence). One or
 #'   more SPDX ids (`"CC0-1.0"`, `"CC-BY-4.0"`, ...), or a shortcut:
@@ -64,7 +67,7 @@ eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = 
                        coordinates = NULL, taxon_inclusion = NULL, has_trap = NULL,
                        has_distance_bins = NULL, is_edna = NULL, has_obs_covariates = NULL,
                        detection_certainty = NULL, effort_declared = NULL,
-                       period_kind = NULL, state_kind = NULL) {
+                       period_kind = NULL, state_kind = NULL, collection = NULL) {
   m <- eco_metadata(); t <- eco_tags()
   t <- t[, setdiff(names(t), intersect(names(t), setdiff(names(m), "table"))), drop = FALSE]
   d <- merge(m, t, by = "table", all.x = TRUE, sort = TRUE)
@@ -119,6 +122,7 @@ eco_filter <- function(model_family = NULL, response_type = NULL, taxon_group = 
     e <- need("effort_column"); e <- !is.na(e) & nzchar(e)
     keep <- keep & if (isTRUE(effort_declared)) e else !e
   }
+  if (!is.null(collection)) keep <- keep & d$table %in% unlist(lapply(collection, eco_collection, quiet = TRUE))
   out <- d[keep %in% TRUE, , drop = FALSE]
   rownames(out) <- NULL
   out

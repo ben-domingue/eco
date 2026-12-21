@@ -31,7 +31,8 @@ eco_filter(
   detection_certainty = NULL,
   effort_declared = NULL,
   period_kind = NULL,
-  state_kind = NULL
+  state_kind = NULL,
+  collection = NULL
 )
 }
 \arguments{
@@ -77,6 +78,10 @@ also matches tables whose codes cross it with another kind.}
 (default) for both. \code{effort_declared = TRUE} keeps tables that name an
 effort column (\code{effort_column}); \code{FALSE} means none is declared, not that
 effort was unrecorded.}
+
+\item{collection}{Keep tables in any of these collections (see
+\code{\link[=eco_collections]{eco_collections()}}). For tables in all of several, intersect
+\code{\link[=eco_collection]{eco_collection()}} calls.}
 }
 \value{
 A data.frame of the matching tables with their metadata and tags

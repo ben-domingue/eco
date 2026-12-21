@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Ship metadata/metadata.csv, biblio.csv and tags.csv to the Redivis dataset
-`eco_meta` as tables `metadata`, `biblio`, `tags`, with IRW's `red_up` (true
+"""Ship metadata/metadata.csv, biblio.csv, tags.csv, collections.csv and
+collection_members.csv to the Redivis dataset `eco_meta` as tables of the same
+names, with IRW's `red_up` (true
 replace, row counts verified). Draft only; publishing is a human click.
 
     python3 metadata/upload_meta.py --dry-run
@@ -23,7 +24,7 @@ from red_up.targets import load_registry
 ROOT = Path(__file__).resolve().parent.parent
 MD = ROOT / "metadata"
 DATASET = "eco_meta"
-TABLES = ("metadata", "biblio", "tags")
+TABLES = ("metadata", "biblio", "tags", "collections", "collection_members")
 
 
 def main(argv=None) -> int:
@@ -47,6 +48,18 @@ def main(argv=None) -> int:
         other = {r["table"] for r in csv.DictReader((MD / f"{t}.csv").open(encoding="utf-8"))}
         if other != tabs:
             print(f"{t}.csv and metadata.csv list different tables: {sorted(tabs ^ other)}", file=sys.stderr); return 2
+
+    # Collections (#15): every member is a table, every collection is in the registry
+    # output, and n_tables is the membership count, so a stale stage 10 cannot ship.
+    mem = list(csv.DictReader((MD / "collection_members.csv").open(encoding="utf-8")))
+    colls = {r["collection"]: int(r["n_tables"]) for r in csv.DictReader((MD / "collections.csv").open(encoding="utf-8"))}
+    stray = sorted({r["table"] for r in mem} - tabs)
+    counts = {}
+    for r in mem:
+        counts[r["collection"]] = counts.get(r["collection"], 0) + 1
+    if stray or counts != colls:
+        print("collections.csv / collection_members.csv are stale against metadata.csv"
+              + (f" (not tables: {stray[:5]})" if stray else "") + "; run metadata/run_pipeline.sh 10", file=sys.stderr); return 2
 
     print(f"upload_meta -- {len(plan)} table(s) -> {owner}.{args.dataset}:next")
     for p, t, n in plan:

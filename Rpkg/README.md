@@ -33,6 +33,7 @@ a character vector) a named list. `eco_to_unmarked()` maps over a list.
 |---|---|
 | `eco_list_tables()`, `eco_metadata()`, `eco_biblio()`, `eco_tags()`, `eco_tag_options()` | the corpus and its descriptions, from the `eco_meta` dataset |
 | `eco_filter(model_family=, response_type=, taxon_group=, protocol=, min_units=, min_occasions=, multi_species=, sample_floor=, licence=)` | choose tables; `licence = "permissive"` keeps tables open to commercial use ([Using eco responsibly](https://ben-domingue.github.io/eco/use.html)) |
+| `eco_collections()`, `eco_collection(name)`, `eco_collection_members()`, `eco_filter(collection=)` | collections: named sets of tables that share a design, a field method or a source (`camera_trap`, `repeated_counts`, `spatial_capture`, ...) |
 | `eco_fetch(x)`; `eco_taxa()`, `eco_periods()`, `eco_units()`, `eco_traps()` | a table and its side tables |
 | `eco_info(table)` | one table, or the corpus totals |
 | `eco_stack(partition, taxa=, fill_zeros=, exact=)` | reassemble a deposit shipped as regional tables (`partition_of` in `eco_metadata()`, e.g. the Breeding Bird Survey by Bird Conservation Region), optionally with explicit zeros between regions |

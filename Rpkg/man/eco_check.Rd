@@ -4,10 +4,16 @@
 \alias{eco_check}
 \title{Check a table against the standard}
 \usage{
-eco_check(long)
+eco_check(long, survey_taxa = NULL, unit_kind = NULL)
 }
 \arguments{
 \item{long}{A table in the eco format.}
+
+\item{survey_taxa}{Optional \verb{__survey_taxa} side table: which taxa were
+surveyed for at which surveys (E4.2, E6).}
+
+\item{unit_kind}{Optional \code{"site"} or \code{"individual"}; with \code{"individual"} an
+individual with no detection is a problem (E4.4).}
 }
 \value{
 A list: \code{ok}, \code{problems} (character, each starting with its clause

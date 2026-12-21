@@ -109,6 +109,13 @@ jobs:
             cat(length(files), "files parsed,", length(bad), "failed\n")
             if (length(bad)) quit(status = 1)'
 
+      # Stage 10 is base R and offline: rerun it and require the committed
+      # collections to be what the registry gives on the committed metadata (#15).
+      - name: Collections are current
+        run: |
+          Rscript metadata/10_collections.R
+          git diff --exit-code -- metadata/collections.csv metadata/collection_members.csv
+
       - name: R package installs
         run: |
           Rscript -e 'install.packages(c("data.table", "jsonlite"))'

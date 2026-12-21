@@ -32,8 +32,8 @@ python3 tools/check_design_attributes.py    # design attributes in metadata.csv 
 python3 validate/validate_redivis.py         # re-validate the tables on the Redivis draft, update validate/report.csv (after a validator change; validate-redivis.yml runs it by hand)
 Rscript metadata/fetch_bibtex.R              # after a batch: BibTeX for new DOIs into metadata/bibtex/ (network; commit them)
 python3 tools/table_locations.py            # homepage map points; the uploader and pipeline stage 12 run it for you, check_coverage.py fails a table with no point
-metadata/run_pipeline.sh                     # metadata.csv, biblio.csv, tags.csv, status.json from output/*__dataset.json, dictionary/, tags/
-python3 metadata/upload_meta.py --dry-run    # ship those three to Redivis eco_meta (draft)
+metadata/run_pipeline.sh                     # metadata.csv, biblio.csv, tags.csv, collections, status.json from output/*__dataset.json, dictionary/, tags/, collections/registry.csv
+python3 metadata/upload_meta.py --dry-run    # ship metadata, biblio, tags and the two collections tables to Redivis eco_meta (draft)
 python3 releases/manifest.py                 # after Ben publishes: append the eco version (incremental, seconds; --full rebuilds all)
 python3 upload/red_up_eco.py --dry-run       # what would ship, and to which shard; never publishes
 python3 upload/red_up_eco.py                 # the gate: validate, upload to the Redivis draft, write report rows (confirms first)

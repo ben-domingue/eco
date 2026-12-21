@@ -7,7 +7,13 @@
 \usage{
 ch_to_eco(df, taxon = "SP1", ch_col = "ch", freq_col = "freq")
 
-eco_to_ch(long, collapse_freq = TRUE)
+eco_to_ch(
+  long,
+  collapse_freq = TRUE,
+  by_period = FALSE,
+  drop_zero_sessions = TRUE,
+  fill = c(before = "0", gap = ".", after = ".")
+)
 }
 \arguments{
 \item{df}{data.frame with a capture-history column and optional frequency.}
@@ -19,6 +25,28 @@ eco_to_ch(long, collapse_freq = TRUE)
 \item{long}{A table in the eco format with \code{period} as the occasion index.}
 
 \item{collapse_freq}{Aggregate identical histories into a \code{freq} column.}
+
+\item{by_period}{For \code{eco_to_ch()}: \code{FALSE} (the default) gives one history
+per individual across all periods and occasions (CJS, MARK); \code{TRUE} gives one
+history per individual x period across that period's occasions, with a
+\code{period} column, for closed models fitted session by session (\code{secr}, M0/Mt/Mh).}
+
+\item{drop_zero_sessions}{With \code{by_period = TRUE}, drop the individual x period
+histories with no capture (standard E4.4, ruling #30): the table keeps them,
+because the individual was at risk and the session happened, but a closed
+model conditioned on capture cannot use them. A message says how many.}
+
+\item{fill}{For \code{eco_to_ch()}: what to write in a history cell that has no row
+because the individual was not at risk (standard E4.4). A named character
+vector \code{c(before = "0", gap = ".", after = ".")} (the default): \code{before} the
+individual's first row (an animal marked at birth or hatching, whose rows begin
+at its marking period) a \code{"0"}, which CJS ignores because it conditions on
+first capture and which MARK and \code{marked} expect, since histories have one
+length; within the history (\code{gap}) and \code{after} its last row (removed, mark lost)
+a \code{"."}, MARK's code for an occasion at which the animal could not be
+encountered, because a \code{"0"} there would be read as a missed detection of a
+live, marked animal and bias survival low. \code{fill = NULL} stops on any absent
+cell, as before.}
 }
 \value{
 \code{ch_to_eco()}: a data.table in the eco format. \code{eco_to_ch()}: a

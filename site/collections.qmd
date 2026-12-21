@@ -1,0 +1,41 @@
+---
+title: "Collections"
+---
+
+```{r}
+#| label: load
+# Read from the pipeline's outputs (metadata/run_pipeline.sh stage 10); the
+# registry behind them is collections/registry.csv.
+reg <- read.csv("../metadata/collections.csv", stringsAsFactors = FALSE)
+mem <- read.csv("../metadata/collection_members.csv", stringsAsFactors = FALSE)
+n_tab <- nrow(read.csv("../metadata/metadata.csv", stringsAsFactors = FALSE))
+kinds <- c(design = "By the structure of the data", protocol = "By field method", source = "By source")
+stopifnot(all(reg$kind %in% names(kinds)))
+```
+
+A collection is a named set of tables that share something a user is likely to
+ask for: camera-trap tables, repeated counts at sites, capture histories with
+trap locations. There are `r nrow(reg)` collections over the `r n_tab` tables,
+and a table belongs to as many as apply.
+
+Each collection is defined by a rule on facts the tables already declare, so
+its members are every table that meets the rule, not a hand-picked sample. In
+R, `eco_collection("camera_trap")` returns the table names and
+`eco_filter(collection = "camera_trap", taxon_group = "Mammals")` narrows them
+([R package](r.html)).
+
+```{r}
+#| results: asis
+for (k in names(kinds)) {
+  r <- reg[reg$kind == k, ]
+  if (!nrow(r)) next
+  cat("\n## ", kinds[[k]], "\n\n", sep = "")
+  for (i in seq_len(nrow(r))) {
+    tabs <- sort(mem$table[mem$collection == r$collection[i]])
+    cat("### ", r$label[i], " {#", r$collection[i], "}\n\n", sep = "")
+    cat(r$definition[i], " `", r$collection[i], "`, ", length(tabs), " tables.\n\n", sep = "")
+    cat("<details><summary>The tables</summary>\n\n",
+        paste0("[", tabs, "](tables/", tabs, "/)", collapse = " · "), "\n\n</details>\n\n", sep = "")
+  }
+}
+```
