@@ -500,6 +500,12 @@ a visit × a method), `occasionKind` is the list of both, outer first
 intervals (three intervals within a point count), the occasion is the visit, and the
 detection or count in each interval ships as an `obs_` column (`obs_int1`, `obs_int2`,
 ...). Nothing is lost: a removal or interval model rebuilds the intervals from them.
+This holds where a value for the visit exists or follows from the intervals without a
+choice (a detection in any interval is a detection at the visit). Where the source deposits
+only a count per interval, the same animals counted again in each, no visit count can be
+formed without a rule of the processor's (a sum counts them twice, a maximum discards the
+replication), so the intervals are the occasions, `occasionKind = time`, and `closureNote`
+says they are parts of one visit (`merker_2021_coweeta_cawa_count`; ruled 2026-12-21, #249).
 
 **Ruling (repeated rows within a visit, 2026-11-06).** When a source records one species in
 several rows of one visit (by interval, distance band, or both, as in a point count that
@@ -802,6 +808,7 @@ shipped and why. Facts about the source are assertions, not comments.
   - E4: `inferred` covers a survey set inferred from detections (a survey iff anything was detected there).
   - E6: names the source treats as synonyms are one taxon; no merging on outside authority; a non-species name stays at the rank it identifies.
   - E8: within-visit timed intervals: the occasion is the visit, the intervals are `obs_` columns.
+  - E8 (2026-12-21, #249): repeated counts per interval with no visit count deposited keep the intervals as occasions.
   - E9: count-detector SCR admitted (`responseType = count`, `trap`, `__traps`, effort `obs_`, no `occasion` for one occasion).
   - E9: eDNA detection call: the source's call, else y = 1 where the replicate amplified, Ct in `y_raw`; `obs_blank_positive` for a positive field blank.
   - E9: time to detection ships as `detection` 0/1 with the time and a censoring flag as `obs_` columns.

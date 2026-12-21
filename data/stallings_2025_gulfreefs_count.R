@@ -61,7 +61,9 @@
 #   stallings_2025_gulfreefs_exact_count has every unflagged taxon at the published reef
 #   coordinates, with the reef names.
 #   v1.1: closure = dependent (side-by-side divers; the authors say the counts of an event are not
-#   independent; closureNote), occasionKind = time, taxonInclusion = recorded (every taxon of
+#   independent; closureNote), occasionKind = observer x time (the counts of an event are
+#   numbered diver by diver, each diver making one to three consecutive 10-minute counts; the
+#   `observer` column gives the diver; #249), taxonInclusion = recorded (every taxon of
 #   taxa.csv is counted at least once). Genus / family / suborder codes carry taxonRemarks (E6).
 #   Not shipped: individual and school lengths (biomass can be rebuilt from the deposit with
 #   the taxa.csv coefficients); start / stop times (several are clearly mistyped, and every
@@ -181,7 +183,7 @@ emit <- function(TABLE, lg, tx2, un, exact) {
     samplingProtocolCode = "visual_census", occasionLength = "10 minutes", surveyEvidence = "sample_table",
     surveyEvidenceNote = "surveys.csv lists all 1,349 counts; every fishes.csv row belongs to a listed count, so a taxon absent from a count's rows is a zero. The 17 codes missing from taxa.csv (larvae, bait fish, unknowns, unresolved family / genus codes; 183 rows) are dropped as taxa, not as surveys.",
     responseType = "count", unitKind = "site",
-    closure = "dependent", periodKind = "session", occasionKind = "time", taxonInclusion = "recorded",
+    closure = "dependent", periodKind = "session", occasionKind = c("observer", "time"), taxonInclusion = "recorded",
     closureNote = "occasion within period (the two to four counts of one reef in one quarter, made within minutes or a few days by side-by-side divers; the authors warn that within-survey sample units are not independent); open between quarters",
     geographicCoverage = list(description = "Artificial and natural reefs 8-30 m deep off Pinellas and Manatee counties, west-central Florida, eastern Gulf of Mexico, USA",
                               boundingBox = list(west = min(un$unit_decimalLongitude), east = max(un$unit_decimalLongitude), south = min(un$unit_decimalLatitude), north = max(un$unit_decimalLatitude))),

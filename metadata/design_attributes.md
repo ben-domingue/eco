@@ -92,7 +92,7 @@ These counts move with every batch, so they are a record here, not an assertion.
 |---|---|
 | `unit_kind` | site 455, individual 223 |
 | `response_type` | detection 349, count 222, state 57, binomial_count 24, multinomial_cell 21, ordinal 5 |
-| `occasion_kind` | time 428, none 167, spatial 37, cell 21, method 7, observer 4; crossings: method+spatial 4, spatial+method 4, time+method 4, time+observer 2 |
+| `occasion_kind` | time 426, none 167, spatial 45, cell 21, method 7, observer 4; crossings: method+spatial 4, spatial+method 4, time+method 4, time+observer 2, observer+time 2 |
 | `temporal_structure` | site: none 14, occasions 125, periods 24, periods_and_occasions 292; individual: none 4, occasions 30, periods 125, periods_and_occasions 64 |
 | `multinomial_type` | removal 7, double_observer 3, dep_double_observer 1 |
 | `has_distance_bins` | 13 |
