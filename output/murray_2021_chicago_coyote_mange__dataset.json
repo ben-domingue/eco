@@ -17,7 +17,7 @@
   "occasionLength": "1 day",
   "effortColumn": null,
   "surveyEvidence": "effort_table",
-  "surveyEvidenceNote": "The deposited daily Coyote column is NA when the camera was not active and 0/1 otherwise; a row exists iff the camera was active that day. 607 of 1,952 station-seasons and 7 of 122 stations were never active and have no rows.",
+  "surveyEvidenceNote": "The deposited daily Coyote column is NA when the camera was not active and 0/1 otherwise; a row exists iff the camera was active that day. 607 of 1,952 station-seasons and 7 of 122 stations were never active and have no rows; __units lists all 122 stations.",
   "responseType": "state",
   "unitKind": "site",
   "closure": "closed",
@@ -51,7 +51,7 @@
     "station exclusion": "the authors dropped stations with fewer than 2 seasons of data; all 115 active stations are shipped",
     "weekly aggregation": "the authors' detection model used 4 weekly occasions (max over days); obs_week lets a user reproduce it"
   },
-  "notes": "y = 2 requires an image with mange signs on that day; days with a coyote detection but no retained image (331 of 2,027) are y = 1. Image-quality covariates (blur, colour, proportion of body visible) are per-day aggregates of per-image values and are NA on days without an image. Two active stations (R02-GFP1, D03-STB1) have no entry in model_covariates.csv, so their unit_house_km2 / unit_tree_cover / unit_impervious_cover are NA.",
+  "notes": "y = 2 requires an image with mange signs on that day; days with a coyote detection but no retained image (331 of 2,027) are y = 1. Image-quality covariates (blur, colour, proportion of body visible) are per-day aggregates of per-image values and are NA on days without an image. Two active stations (R02-GFP1, D03-STB1) have no entry in model_covariates.csv, so their unit_house_km2 / unit_tree_cover / unit_impervious_cover are NA. Seven of the 122 deposited stations (D03-HOR1, J01-NOR1, J01-TFS1, S02-PLP1, S02-TNE1, S02-TNW1, S06-CBW2) were never active and have no rows; __units holds the coordinates of all 122, with the three urbanisation covariates NA for those seven, which are also absent from model_covariates.csv (#219).",
   "summary": {
     "n_rows": 32898,
     "n_units": 115,
@@ -69,6 +69,7 @@
   },
   "sampleFloor": "meets",
   "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_decimalLatitude", "unit_decimalLongitude", "unit_house_km2", "unit_tree_cover", "unit_impervious_cover", "obs_week", "obs_n_images", "obs_n_mange_images", "obs_mean_blur", "obs_prop_in_color", "obs_max_propbodyvis"],
+  "coreMd5": "7cd2644589a4e06d4874e32fc4aa2d91",
   "sideTables": {
     "periods": {
       "rows": 16,
@@ -79,10 +80,15 @@
       "rows": 1,
       "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
       "md5": "2645f1f41e03f1947280a62fa729af42"
+    },
+    "units": {
+      "rows": 122,
+      "columns": ["unit", "unit_decimalLatitude", "unit_decimalLongitude", "unit_house_km2", "unit_tree_cover", "unit_impervious_cover"],
+      "md5": "d3b64a316eb0293eb29a69710aa47d25"
     }
   },
   "standardVersion": "eco v1.1-draft (2026-11-03)",
   "builtBy": "data/ script, see `script`",
   "script": "data/murray_2021_chicago_coyote_mange.R",
-  "buildDate": "2026-11-03"
+  "buildDate": "2026-12-21"
 }
