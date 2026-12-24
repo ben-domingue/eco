@@ -1,0 +1,82 @@
+{
+  "table": "theuerkauf_2026_newcaledonia_birds_count",
+  "title": "Bird point counts at 5,990 points over 12,091 surveys, New Caledonia, 2001 to 2026 (coordinates coarsened)",
+  "creator": "Theuerkauf, Joern; Barre, Nicolas; Chartendrault, Vivien; Desmoulins, Frederic; Duval, Thomas; Ravary, Fabien; Ugolini, David; Villard, Pascal",
+  "pubDate": "2026-12-15",
+  "doi": "10.5281/zenodo.25215896",
+  "sourceURL": "https://doi.org/10.5281/zenodo.25215896",
+  "citation": "Theuerkauf, J., Barre, N., Chartendrault, V., Desmoulins, F., Duval, T., Ravary, F., Ugolini, D., & Villard, P. (2026). A 25-year database of multispecies audiovisual point-count surveys of birds in the New Caledonia archipelago [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25215896",
+  "paperDOI": "10.3161/15052249PJE2026.74.006",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "samplingProtocol": "Audiovisual point counts of 5, 10 or 15 minutes by one observer: the number of individuals of each bird species heard or seen. A compilation of surveys from many projects, not a systematic monitoring programme, so effort is uneven in space and time.",
+  "samplingProtocolCode": "point_count",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "count",
+  "unitKind": "site",
+  "effortColumn": "obs_duration_min",
+  "closure": "open",
+  "closureNote": "the period is the calendar year and the occasions are the surveys of a point within it, in order of start time; they are not designed replicates: of the 1,687 point-years with two or more surveys, 452 span more than 30 days (up to 332), so closure within a year is not given by the design. Use date to choose the surveys a closed model needs. A point is the set of surveys at one deposited position (identical UTM coordinates to the metre); the source's ID is per survey.",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2001/2026",
+  "surveyTaxaNote": "__survey_taxa (taxon, unit, period, occasion) lists the species counted at each survey. The source gives NA, not 0, for a species 'not yet observed on the given island', so a species has rows only on the islands where the source gives it counts (76 species on Grande Terre, 48 on Ile des Pins, 36 on Lifou, 36 on Mare, 34 on Ouvea, 19 on Tiga); and Aerodramus spodiopygius has no row at the 2,937 surveys where the observer did not tell it from Collocalia uropygialis.",
+  "covariateNote": "unit_island: island (names without accents, as in the csv). observer: the name as deposited. obs_duration_min: length of the survey (5, 10 or 15 minutes). obs_start_hour: local start time, decimal hours. obs_survey_id: the source's ID of the survey. obs_swiftlets_combined = 1 on the Collocalia uropygialis row of a survey where the count also holds Aerodramus spodiopygius.",
+  "notes": "5,990 points: 4,962 surveyed once, 1,028 more than once (7,129 surveys), 828 in two or more years. Point identity is derived from the coordinates: surveys with the same UTM easting and northing are one point. Nine surveys start before the previous survey at the same position ended (as deposited). No survey in 2008. Survey length differs between surveys (obs_duration_min), so counts are not comparable without it.",
+  "abstract": "Point counts of birds on the six main islands of New Caledonia (Grande Terre, Ile des Pins, Ouvea, Lifou, Mare, Tiga), 2001 to 2026: 12,091 surveys of 5, 10 or 15 minutes by eight observers, compiled from many projects, with a count for each of 82 species (22 endemic) at every survey on the islands where the species is known. One row per survey x species; surveys at the same position are one point. Coordinates coarsened to 0.1 degree because threatened endemics are in the table; theuerkauf_2026_newcal_birds_exact_count has the other taxa at the published coordinates.",
+  "geographicCoverage": "New Caledonia: Grande Terre, Ile des Pins and the Loyalty Islands (Ouvea, Lifou, Mare, Tiga); about 19.9 to 22.8 S, 163.5 to 168.2 E; point coordinates coarsened to 0.1 degree",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "point coordinates replaced by 0.1 degree cell centres (coarsen_coords) because these taxa, native here, are in the table: Cyanoramphus saisseti (IUCN category unresolved, treated as flagged), Eugymnomyza aubryana (IUCN CR), Eunymphicus cornutus (IUCN VU), Eunymphicus uvaeensis (IUCN VU), Rhynochetos jubatus (IUCN EN). Units are numbered, not named; island names are kept."
+  },
+  "notShipped": {
+    "projected_coordinates": "UTM (zone 58S) and RGNC91-93 Lambert coordinate pairs: projections of the positions shipped in WGS84",
+    "end_time": "End survey (start time plus obs_duration_min)",
+    "xlsx": "the xlsx copy of the data (species cells asserted equal to the csv's)",
+    "exact_coordinates": "the exact point coordinates (in theuerkauf_2026_newcal_birds_exact_count, without the flagged taxa)"
+  },
+  "summary": {
+    "n_rows": 888497,
+    "n_units": 5990,
+    "n_taxa": 82,
+    "n_periods": 25,
+    "n_units_multi_period": 828,
+    "n_occasions": 9,
+    "n_surveys": 12091,
+    "y_values": "0-120 (44 distinct)",
+    "prop_zero": 0.888,
+    "n_traps": 1,
+    "n_zero": 789158,
+    "n_positive": 99339,
+    "n_units_detected": 5990,
+    "max_y": 120
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "unit_island", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "obs_duration_min", "obs_start_hour", "obs_survey_id", "obs_swiftlets_combined"],
+  "coreMd5": "6790a45a09677665f96ce8c96f9cae1b",
+  "sideTables": {
+    "periods": {
+      "rows": 25,
+      "columns": ["period", "year", "n_surveys", "n_points"],
+      "md5": "5714d37c0a05554703cc2a67d525ff00"
+    },
+    "survey_taxa": {
+      "rows": 888497,
+      "columns": ["taxon", "unit", "period", "occasion"],
+      "md5": "e9d8ca611ab667ccd3512d222ec25176"
+    },
+    "taxa": {
+      "rows": 82,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "94c4331c1af54aa9edc24e572d8b4630"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/theuerkauf_2026_newcaledonia_birds_count.R",
+  "buildDate": "2026-12-23"
+}

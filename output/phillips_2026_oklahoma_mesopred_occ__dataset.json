@@ -1,0 +1,72 @@
+{
+  "table": "phillips_2026_oklahoma_mesopred_occ",
+  "title": "Camera-trap detections of five mesopredators by camera-day at 220 random camera sites, McCurtain County, Oklahoma, USA, April to June 2024 and 2025",
+  "creator": "Phillips, Cyrena; Chitwood, M. Colter",
+  "pubDate": "2026",
+  "doi": "10.5061/dryad.08kprr5jh",
+  "sourceURL": "https://doi.org/10.5061/dryad.08kprr5jh",
+  "citation": "Phillips, C., & Chitwood, M. C. (2026). Data and code from: Unmarked density estimation for common mesopredators [Dataset]. Dryad. https://doi.org/10.5061/dryad.08kprr5jh",
+  "paperDOI": "10.1002/ece3.74876",
+  "abstract": "Motion-triggered camera traps at spatially balanced random (GRTS) points in two study sites of managed pine forest in McCurtain County, southeastern Oklahoma, set to estimate the density of coyote, bobcat, northern raccoon, Virginia opossum and striped skunk without marked animals. Cameras ran in two 28-day rounds each spring (10 April to 7 May, 20 May to 16 June) in 2024 and 2025, at new random points each round. The deposit lists every image with the number of each species in it; this table gives, for each camera and day, whether each species was photographed. The authors used the space-to-event estimator and obtained density estimates for coyote and raccoon only.",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "samplingProtocol": "Unbaited motion-triggered camera traps (3-image bursts) 30-40 cm above the ground at generalised random tessellation stratified points, 30 per study site per round, two 28-day rounds a year at re-randomised points; cameras that malfunctioned or flooded are excluded by the authors; every image was tagged for five mesopredator species, and a species is detected on a camera-day when any image of that day shows it.",
+  "samplingProtocolCode": "camera_trap",
+  "occasionLength": "1 day",
+  "effortColumn": "obs_camera_hours",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "A camera-day is surveyed when it lies inside the camera's start-end window in the source's deployment table (28 days for every retained camera; the paper says cameras were set before the window opened, retrieved after it, and that failed cameras were removed). Camera-days with no image are kept as surveyed. The deposited image list runs five hours behind the windows (nothing before 05:00 on the first day; 390 images from 00:00-05:00 after the last day, dropped), so the first day holds 19 hours (obs_camera_hours).",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "28 consecutive days per camera within one spring round; the authors' own model (space-to-event) does not assume site closure.",
+  "periodKind": "session",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Two study sites (44.9 and 48.2 km2) in McCurtain County, southeastern Oklahoma, USA (no coordinates in the deposit)",
+  "temporalCoverage": "2024-04/2025-06",
+  "covariateNote": "unit_study_site: N or S, the northern or southern study site. unit_viewshed_m2: the camera's viewshed area as the authors computed it (5 m trigger distance, 50 degree lens), 10.9 m2 for every camera. obs_camera_hours: hours of the day covered by the deposited images (19 on the first day of a window, else 24). obs_n_images: images of that camera-day showing the taxon. obs_max_count: the most individuals of the taxon in one image that day. obs_images_total: all images the camera took that day, whatever they show (the same on each taxon's row).",
+  "notShipped": {
+    "image_times": "The time of each image within the day. The authors' space-to-event model samples the images at instantaneous occasions (1 s every 5 minutes, 19:00-07:00); the standard has no form for that table, so the camera-day history is shipped and the image list stays at the source.",
+    "images_after_window": "390 images (21 cameras) dated 00:00-05:00 on the day after a window ends, outside the deployment table's windows; 43 show raccoon, 12 bobcat and 6 opossum.",
+    "estimates": "Density and abundance estimates (in the paper only)."
+  },
+  "notes": "Every camera id is its own site: points were re-randomised for the second round and for 2025, so no unit recurs across periods. Period 1 and 2 are the 2024 rounds, 3 and 4 the 2025 rounds. The image timestamps are camera clock time written with a 'Z'. The paper's Table 1 reports more images of each species (for example 900 coyote images in 2024) than the deposited files hold inside the windows (619); cameras with a detection agree for 2025 and differ by one camera for coyote, bobcat and raccoon in 2024. Camera 2025_1N_GRTS08 is in the deployment table and has no image. The study sites were delineated with permission from private landowners (paper); the deposit has no coordinates.",
+  "summary": {
+    "n_rows": 30800,
+    "n_units": 220,
+    "n_taxa": 5,
+    "n_periods": 4,
+    "n_units_multi_period": 0,
+    "n_occasions": 28,
+    "n_surveys": 6160,
+    "y_values": "0,1",
+    "prop_zero": 0.991,
+    "n_traps": 1,
+    "n_zero": 30515,
+    "n_positive": 285,
+    "n_units_detected": 124,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_study_site", "unit_viewshed_m2", "obs_camera_hours", "obs_n_images", "obs_max_count", "obs_images_total"],
+  "coreMd5": "7590c98d9bd2c0e91bcf78b9cfaff775",
+  "sideTables": {
+    "periods": {
+      "rows": 4,
+      "columns": ["period", "year", "round", "start_date", "end_date", "n_cameras"],
+      "md5": "690341e2b888cf34e1e29f8c5bcf0ab1"
+    },
+    "taxa": {
+      "rows": 5,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "f61e8406691f020c80d034a0eca23124"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/phillips_2026_oklahoma_mesopred_occ.R",
+  "buildDate": "2026-12-23"
+}

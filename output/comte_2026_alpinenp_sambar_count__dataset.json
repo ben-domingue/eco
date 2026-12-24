@@ -1,0 +1,90 @@
+{
+  "table": "comte_2026_alpinenp_sambar_count",
+  "title": "Monthly camera-trap counts of introduced sambar deer at 50 stations in two grids, Alpine National Park, Victoria, Australia, April 2015 to November 2024",
+  "creator": "Comte, Sebastien; Bengsen, Andrew; Davis, Naomi; Bennett, Ami; Thomas, Anthony; Thomas, Elaine; Forsyth, David M.",
+  "pubDate": "2026-12-15",
+  "doi": "10.6084/m9.figshare.35321488",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.35321488",
+  "citation": "Comte, S., Bengsen, A., Davis, N., Bennett, A., Thomas, A., Thomas, E., & Forsyth, D. M. (2026). Data and R code for the publication: From Experiment to Regional-Scale Management: Variable Recovery of Alpine Peatland Metrics Associated With Culling of Sambar Deer in Alpine National Park, Australia [Dataset]. figshare. https://doi.org/10.6084/m9.figshare.35321488.v1",
+  "paperDOI": "10.1111/emr.70078",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "As stated in figshare's OAI-PMH record (dc:rights: CC BY 4.0) and its DataCite registration (asserted in the script); the figshare JSON API returns no licence for this item."
+  },
+  "abstract": "Monitoring of a ten-year sambar deer culling programme on alpine peatlands in Alpine National Park, Victoria: a Before-After Control-Impact experiment with ground-based shooting in two of four units (Phase 1, 2015-2019), then annual helicopter-based shooting across all units (Phase 2, 2019-2025). Deer were monitored with two grids of 25 camera traps (units B and C); this table holds the deposited monthly deer totals per camera station, with station covariates.",
+  "samplingProtocol": "Two grids of 25 camera traps (unit B, ground-shot in Phase 1, and unit C, not shot in Phase 1) operated from April 2015 to November 2024; the deposit gives the monthly total of sambar deer detections per station, split into two classes.",
+  "samplingProtocolCode": "camera_trap",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "closureNote": "Occasions are the calendar months of a year (period); cameras ran year-round while deer were being culled, so abundance changes within and between years. The authors model the monthly totals with a negative binomial GLMM, not an N-mixture model.",
+  "periodKind": "year_or_season",
+  "occasionLength": "1 calendar month",
+  "surveyEvidence": "deposited_matrix",
+  "geographicCoverage": {
+    "description": "Bogong High Plains, Alpine National Park, Victoria, Australia: two camera grids of about 4,300 ha (experimental units B and C)",
+    "westBoundingCoordinate": 147.2,
+    "eastBoundingCoordinate": 147.6,
+    "southBoundingCoordinate": -37,
+    "northBoundingCoordinate": -36.8
+  },
+  "temporalCoverage": "2015-04/2024-11",
+  "crs": "EPSG:28355 (GDA94 / MGA zone 55): camcov.csv names no CRS; this is the CRS of the deposit's deer_killed_total shapefile, and the camera coordinates fall in the study area under it",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Kept as published. Sambar (Rusa unicolor) is IUCN Vulnerable in its native Asian range but introduced and invasive in Australia, so it is not flagged (E7, non-native ruling of 2026-11-02); the stations are in a national park."
+  },
+  "notShipped": {
+    "faecal pellet counts": "fpi_2015-2025.csv: pellet counts on 114 transects in three sessions (342 rows, 243 zeros), one count per transect-session; a count of sign, which the standard does not cover as a response, with no dates in the deposit",
+    "impact metrics": "veg_, pool_, wallow_ and peat_2015-2025.csv: vegetation degradation, pool, wallow and peatland condition scores; not detection data",
+    "cull records": "deer_killed_total (csv and shapefile): location, date, sex and age of 3,302 deer culled",
+    "wallow cameras": "five cameras at wallows listed in camcov.csv have no data in cam_data_month.csv; their covariates are in __units",
+    "rain": "timecov.csv rain is one value (109.91) in all twelve months",
+    "Habitat_Description": "free-text description of each station; the habitat type is shipped",
+    "climate standard errors": "tmax.se, tmin.se, rain.se, snow.se"
+  },
+  "notes": "y is the deposited monthly total (tot) of sambar deer detections at a station; the authors' script labels it 'monthly deer detection'. The deposit has no readme and the paper could not be read by script, so the detection rule behind a count (independence interval, or individuals summed) and the two classes obs_nm and obs_nfj (y = obs_nm + obs_nfj; the authors' script uses nm for 'group sizes'; the names suggest males, and females with juveniles) are not defined here: check doi:10.1111/emr.70078 before using them. A station-month with NA in the deposit has no row (487 of 5,800); days of operation within a month are not deposited, so months of deployment, failure or retrieval are partial months of unknown length (unit_phase1_start, unit_phase1_finish; April 2015 is the deployment month). After Phase 1 the deposit gives no deployment dates. Grid B (unit_hunting = Yes) was ground-shot in Phase 1 and grid C was the unculled control; from 2019 both were subject to aerial shooting (deposit abstract); __periods model_phase is the authors' phase term (0 = 2015-2018, 1 = 2019-2024). obs_tmax, obs_tmin and obs_snow are monthly climate values from timecov.csv, the same in every year (units not stated). Two stations (CAM013, CAM120) have no data after November 2017. __units lists the source's 55 cameras, including five wallow cameras with no deposited data.",
+  "summary": {
+    "n_rows": 5313,
+    "n_units": 50,
+    "n_taxa": 1,
+    "n_periods": 10,
+    "n_units_multi_period": 50,
+    "n_occasions": 12,
+    "n_surveys": 5313,
+    "y_values": "0-59 (40 distinct)",
+    "prop_zero": 0.386,
+    "n_traps": 1,
+    "n_zero": 2051,
+    "n_positive": 3262,
+    "n_units_detected": 50,
+    "max_y": 59
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "unit_grid", "unit_x", "unit_y", "unit_phase1_start", "unit_phase1_finish", "unit_hunting", "unit_camera_model", "unit_habitat_type", "unit_dem", "unit_slope", "unit_aspect", "unit_tri", "unit_veg_wood", "unit_veg_herb", "unit_water_distance", "unit_road_distance", "unit_peat_distance", "obs_nm", "obs_nfj", "obs_tmax", "obs_tmin", "obs_snow"],
+  "coreMd5": "ab0ccbf038c272058ca33e49e0e6f82e",
+  "sideTables": {
+    "periods": {
+      "rows": 10,
+      "columns": ["period", "year", "first_month", "last_month", "n_units", "n_station_months", "model_phase"],
+      "md5": "d3e02ce5f50354c49fe11d5116c2ec5f"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "cd9e5b02b1e100438dcd0b3e1bb63f8a"
+    },
+    "units": {
+      "rows": 55,
+      "columns": ["unit", "unit_grid", "unit_x", "unit_y", "unit_phase1_start", "unit_phase1_finish", "unit_hunting", "unit_camera_model", "unit_habitat_type", "unit_dem", "unit_slope", "unit_aspect", "unit_tri", "unit_veg_wood", "unit_veg_herb", "unit_water_distance", "unit_road_distance", "unit_peat_distance", "unit_camera_type"],
+      "md5": "72e1c8653e2b6e92f69a4ed5ea3dd1b4"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/comte_2026_alpinenp_sambar_count.R",
+  "buildDate": "2026-12-23"
+}

@@ -1,0 +1,63 @@
+{
+  "table": "stergio_2026_pa_aru_birds_comm",
+  "title": "Bird detections in stationary recorder recordings at 54 points in a mixed woodland site, Pennsylvania, May-June 2023",
+  "creator": "Stergio, Jake; Anderson, Katherine; Wilson, Andrew",
+  "pubDate": "2026-12-03",
+  "doi": "10.5061/dryad.wm37pvn4g",
+  "sourceURL": "https://doi.org/10.5061/dryad.wm37pvn4g",
+  "citation": "Stergio, J., Anderson, K., & Wilson, A. (2026). Data from: Highly efficient bird occupancy estimation with airborne bioacoustics [Dataset]. Dryad. https://doi.org/10.5061/dryad.wm37pvn4g",
+  "paperDOI": "10.22541/authorea.15003731/v1",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Acoustic bird surveys at each of 54 points at a mixed woodland site in Pennsylvania, USA, in the 2023 breeding season, by two methods: two 10-minute recordings from stationary autonomous recording units and three recordings of about one minute from a recorder mounted on an unmanned aircraft. Each recording was run through an automated detector and reviewed by a human observer; the deposit lists every species either of them noted, classed as true positive, false negative or false positive. The authors fitted single-season occupancy models for 27 species by each method.",
+  "samplingProtocol": "Acoustic recordings by stationary autonomous recording units (ARU), two 10-minute recordings per point; each recording reviewed by a human observer and by an automated detector (BirdNET / Merlin). y = 1 where the observer confirmed the species in the recording.",
+  "samplingProtocolCode": "acoustic",
+  "occasionLength": "10 minutes",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "occasionKind": "time",
+  "taxonInclusion": "recorded",
+  "surveyEvidence": "sample_table",
+  "geographicCoverage": "A mixed woodland site in Pennsylvania, USA (no coordinates or site name deposited)",
+  "temporalCoverage": "2023-05/2023-06",
+  "notShipped": {
+    "AGOL, BAOW": "94 records (AGOL 93, BAOW 1 in the deposit) under two codes that are not AOU / IBP alpha codes and that the deposit does not define",
+    "detector-only species": "46 false-positive records of 26 species the automated detector flagged in this method's recordings and the observer never confirmed (not recorded, so not taxa of the table)",
+    "record with no point": "one ARU visit-1 record (CEDW, FN) whose Code is 'ARU_1_'",
+    "duplicate entry": "UAS_3_12 x AMRE is entered twice (0:06 and 0:11); one row, the earlier time",
+    "NumOfYear, Day1, Day2": "day of year; the dates are shipped (UAScovars' Day columns are one less than the day of year of their dates)"
+  },
+  "notes": "One of two tables from this deposit, one per recording method; the other is stergio_2026_pa_uas_birds_comm (the same 54 points, different days). y is the human observer's confirmation (the source's ground truth: Error TP or FN); obs_birdnet is the automated detector's call, 1 also on its false positives (y = 0, y_raw = FP), so a detector-based history is y_raw in (TP, FP). The paper's full text could not be read; which call its occupancy models used, how its 27 species were chosen and whether the models used the whole recording are not stated in the deposit. obs_ttd_s is seconds from the start of the recording to the observer's confirmation, the recording length where not confirmed (obs_ttd_censored = 1). obs_first_minute is the source's IS1min flag (the detection falls in the first minute, for comparison with the 1-minute drone recordings). Taxa are the species the observer confirmed at least once by this method; AGOL (93 records over both methods) and BAOW (1) are undefined codes and have no rows. The README counts 55 points and 96 species; the files hold 54 points with covariates plus point 12, and 95 codes.",
+  "summary": {
+    "n_rows": 6480,
+    "n_units": 54,
+    "n_taxa": 60,
+    "n_periods": 1,
+    "n_occasions": 2,
+    "n_surveys": 108,
+    "y_values": "0,1",
+    "prop_zero": 0.738,
+    "n_traps": 1,
+    "n_zero": 4783,
+    "n_positive": 1697,
+    "n_units_detected": 54,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "occasion", "date", "unit_dist_river_m", "unit_dist_edge_m", "unit_woodland_pct", "unit_treeline_pct", "unit_shrubs_pct", "unit_wetlands_pct", "unit_trees_pct", "obs_start_hour", "obs_birdnet", "obs_ttd_s", "obs_ttd_censored", "obs_birdnet_time_s", "obs_first_minute"],
+  "coreMd5": "be607fd3a7802b46f3a6c95b16e0905f",
+  "sideTables": {
+    "taxa": {
+      "rows": 60,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "62b73312e02362bde7e8d7c28ae95c35"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/stergio_2026_pa_birds_comm.R",
+  "buildDate": "2026-12-23"
+}

@@ -1,0 +1,77 @@
+{
+  "table": "kusuma_2026_seasia_watermonitor_occ",
+  "title": "Camera-trap detections of Asian water monitors (Varanus salvator) in 978 sampling units of 20 camera surveys in Thailand, Peninsular Malaysia, Singapore, Sumatra and Borneo, 2013-2019, daily occasions",
+  "creator": "Kusuma, S. A.; Ho, S. C. L.; Indraswari, K.; Luskin, M. S.; Nursamsi, I.; Amir, Z.",
+  "pubDate": "2026-12-17",
+  "doi": "10.6084/m9.figshare.35355466",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.35355466",
+  "citation": "Kusuma, S. A., Ho, S. C. L., Indraswari, K., Luskin, M. S., Nursamsi, I., & Amir, Z. (2026). Data and code for: Monitoring the Monitors: Leveraging Camera Trap Bycatch to Assess Land-Use Change Impacts on Asian Water Monitors (Varanus salvator) [Dataset]. figshare. https://doi.org/10.6084/m9.figshare.35355466.v1",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "As stated in figshare's OAI-PMH record (dc:rights: CC BY 4.0) and its DataCite registration (asserted in the script); the figshare JSON API returns no licence for this item."
+  },
+  "abstract": "Asian water monitors recorded as bycatch in 20 mammal-focused camera-trap surveys of forest landscapes in Southeast Asia (2013-2019). Cameras were resampled by the authors into 3.46 km2 hexagonal sampling units; this table gives, for each unit and each day on which at least one of its cameras was deployed, whether a water monitor was recorded, with the number of cameras active and unit-level covariates (elevation, distance to river and forest edge, forest cover, degradation and loss, oil palm cover, human population density, Human Footprint, Forest Landscape Integrity).",
+  "samplingProtocol": "Unbaited camera traps deployed for mammal surveys; cameras resampled by the authors into 3.46 km2 hexagonal sampling units (hexagon x survey), detections of several cameras in a unit pooled. A detection is one or more independent events (photographs of the species at least 30 minutes apart) on the day.",
+  "samplingProtocolCode": "camera_trap",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "closureNote": "The authors fit single-season occupancy models to each unit's first 91 days in 7-day occasions; a unit's deployment here runs 1 to 237 days (median 53), so closure over the whole span is the user's assumption to check.",
+  "occasionLength": "1 day",
+  "effortColumn": "obs_camera_nights",
+  "surveyEvidence": "effort_table",
+  "geographicCoverage": {
+    "description": "Twenty camera-trap surveys in forest landscapes of southern Thailand (Khao Chong, Khao Yai), Peninsular Malaysia (Pasoh, Ulu Muda), Singapore, Sumatra (Leuser, Kerinci, Bukit Barisan Selatan) and Malaysian Borneo (Lambir, Danum Valley)",
+    "westBoundingCoordinate": 98,
+    "eastBoundingCoordinate": 117.8,
+    "southBoundingCoordinate": -5.4,
+    "northBoundingCoordinate": 14.5
+  },
+  "temporalCoverage": "2013-05/2019-09",
+  "crs": "EPSG:4087 (WGS 84 / World Equidistant Cylindrical; the README names it for the deposit's MaxEnt files, and the unit centroids fall on the survey landscapes under it)",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Kept as published: centroids of the 3.46 km2 sampling units. Varanus salvator is IUCN Least Concern, and the source replaced every other species by the label non-target_detection, so the table holds no flagged taxon."
+  },
+  "notShipped": {
+    "Danum_2020": "41 cameras (8 monitor captures) deposited at camera level only; the authors' script drops the survey as not yet resampled, and it has no sampling units or covariates",
+    "non-target detections": "per-date counts of records of other species (species masked by the source); they are used here only as part of the source's record of which cameras were active",
+    "total_indiv_records": "individuals summed over the records of a date; the detection and its event count are shipped",
+    "2_GLMM files": "one capture count and effort per camera survey (270 surveys, most from the published CamTrapAsia compilation): an aggregate per survey with no replication",
+    "1_Maxent files": "presence-only points (GBIF and CamTrapAsia records among them) and MaxEnt result summaries: out of scope and model output",
+    "unit-dates with no camera active": "359 dates of 31 units between Sampling_begin and Sampling_end on which none of the unit's cameras was deployed; the authors' history counts them as surveyed, this table does not"
+  },
+  "notes": "Units are hexagon x survey, as in the authors' analysis: a hexagon surveyed in several surveys (Pasoh 2013-2017, Ulu Muda 2015a-2016c) is several units (unit_polygon, unit_survey), which are not independent. unit_survey_part is the survey label inside the unit id, which splits BBS, Kerinci, Leuser and Singapore into parts (BBS_main, Leuser_frag7, Singapore_PU); the authors' models use survey_id (unit_survey). The authors' occupancy models use only the 8 surveys with a monitor detection (Lambir2017, Pasoh_TEAM_2017, Singapore and five Ulu Muda surveys), 7-day occasions and the first 91 days; all 20 surveys ship here with daily occasions counted from each unit's first sampling date. Water monitors were detected on 31 unit-days in 19 units. obs_camera_nights is the number of the unit's cameras deployed that day, from the deposited camera start and end dates (both days counted); unit_cell_effort is the authors' Cell_Effort (sum over cameras of end minus start). Cameras that captured nothing at all are not in the deposit. The same camera surveys underlie amir_2022_seasia_coabundance_count (tiger, clouded leopard, sambar and red muntjac counts in 3-km cells and 5-day occasions, doi:10.5061/dryad.b8gtht7h3; there Leuser, Kerinci and BBS are split into main and fragment parts): same deployments, different taxa, different cells, no shared observation, and that table carries no coordinates.",
+  "summary": {
+    "n_rows": 49875,
+    "n_units": 978,
+    "n_taxa": 1,
+    "n_periods": 1,
+    "n_occasions": 237,
+    "n_surveys": 49875,
+    "y_values": "0,1",
+    "prop_zero": 0.999,
+    "n_traps": 1,
+    "n_zero": 49844,
+    "n_positive": 31,
+    "n_units_detected": 19,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "occasion", "date", "unit_survey", "unit_survey_part", "unit_polygon", "unit_x", "unit_y", "unit_cell_effort", "unit_n_cameras", "unit_elevation", "unit_dist_to_edge", "unit_human_pop_density_1km", "unit_dist_to_river", "unit_forest_integrity", "unit_human_footprint", "unit_forest_cover_1km", "unit_forest_cover_2km", "unit_degraded_forest_1km", "unit_degraded_forest_2km", "unit_oil_palm_1km", "unit_oil_palm_2km", "unit_forest_loss_1km", "unit_forest_loss_2km", "obs_camera_nights"],
+  "coreMd5": "c03e7194f0387cc8c0df980c8b058548",
+  "sideTables": {
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "d45f7b94b47d0424c99d0f167cc594f0"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/kusuma_2026_seasia_watermonitor_occ.R",
+  "buildDate": "2026-12-23"
+}

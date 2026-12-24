@@ -1,0 +1,75 @@
+{
+  "table": "clyne_2026_upmichigan_canid_occ",
+  "title": "Monthly camera-trap detections of gray wolf, coyote, red fox and gray fox in 843 hexagonal grid cells, Upper Peninsula of Michigan, USA, October 2023 to June 2024",
+  "creator": "Clyne, Anthony; Petroelje, Tyler; Belant, Jerrold; Nelson, J. Matthew; Lafferty, Diana",
+  "pubDate": "2026",
+  "doi": "10.5061/dryad.v9s4mw7bt",
+  "sourceURL": "https://doi.org/10.5061/dryad.v9s4mw7bt",
+  "citation": "Clyne, A., Petroelje, T., Belant, J., Nelson, J. M., & Lafferty, D. (2026). Data from: Intraguild interference among canids: Wolves, coyotes, and red foxes as potential competitors of the gray fox [Dataset]. Dryad. https://doi.org/10.5061/dryad.v9s4mw7bt",
+  "abstract": "Camera traps that ran without interruption from October 2023 through June 2024 across Michigan's Upper Peninsula, aggregated to a hexagonal grid: for each of 843 grid cells and nine months, whether gray wolf, coyote, red fox and gray fox were photographed. The authors fitted two-species single-season co-occurrence models for pairs involving the two foxes and estimated diel activity overlap; gray foxes were detected in only 20 cells. Road density and the proportions of conifer, hardwood and developed land cover are given for each cell.",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "samplingProtocol": "Motion-triggered camera traps of a regional camera survey, one or two per hexagonal grid cell (874 cameras in 843 cells), kept only if the deployment record showed the camera functioning from before 1 October 2023 until after 30 June 2024 (274 nights each); a species is detected in a cell-month when any camera in the cell photographed it in that calendar month (UTC).",
+  "samplingProtocolCode": "camera_trap",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "The authors treat October to June as one closure window and read occupancy as site use; nine months is a long season for wide-ranging canids.",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Upper Peninsula of Michigan, USA",
+  "temporalCoverage": "2023-10/2024-06",
+  "crs": "EPSG:32612 (WGS 84 / UTM zone 12N, as the source shapefile's .prj declares)",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "E7 (a): the source README says 'Original camera-trap detection and deployment records are not publicly distributed because they contain sensitive information' and publishes only the hexagonal grid cell (about 3.4 km across) of each camera. The cell centre (centre of the polygon's bounding box in the source shapefile, WGS 84 / UTM zone 12N) is snapped to the centre of its 10 km cell of that grid (floor(x / 10000) * 10000 + 5000; unit_coordinateUncertaintyInMeters 7071; E7 scope 1). The statement covers all records, so all four taxa are coarsened and there is no _exact sibling. All four are IUCN Least Concern. The deposit makes no statement about land ownership."
+  },
+  "covariateNote": "unit_road_density_km_per_km2, unit_conifer, unit_developed, unit_hardwood: the 2024 row of the source's grid covariates, in original units (km of road per km2; proportions of the cell); the authors standardised them for modelling. obs_month: the calendar month of the occasion (YYYY-MM).",
+  "notShipped": {
+    "two_species_codes": "The 0-3 two-species codes of the six pao objects: a recode of the four single-species histories shipped here (each species' history is identical in the three files that hold it).",
+    "standardised_covariates": "The pao objects' standardised covariates and month dummies; the raw 2024 covariates are shipped. Covariate rows for 2018-2023 are not used by the authors.",
+    "diel_events": "overlap_input_octjun_30min.rds: 29,990 events thinned to one per species x cell x 30 minutes, with local timestamps, clipped at 2024-06-20 15:51. Not attached as a count because its months are local-time and the occupancy months are UTC, so 184 cell-months have a detection and no event and 47 the reverse.",
+    "polygons": "The hexagon polygons (UnitATess shapefile); only the coarsened centres are shipped.",
+    "model_outputs": "Model selection tables, fitted model objects, overlap estimates and figures.",
+    "raw_records": "The detection and deployment records are not in the deposit (withheld by the authors as sensitive)."
+  },
+  "notes": "The survey set is the authors' filter on a deployment table that is not deposited: a cell is in the table only if a camera there functioned through the whole window. 31 cells had two cameras; the deposit does not say which, so effort per cell is not shipped. __units holds the whole sampling frame, the 6,555 hexagons of the source's tessellation, with coarsened centres and the 2024 covariates (missing for 331 unsurveyed cells); 5,712 of them have no rows here.",
+  "summary": {
+    "n_rows": 30348,
+    "n_units": 843,
+    "n_taxa": 4,
+    "n_periods": 1,
+    "n_occasions": 9,
+    "n_surveys": 7587,
+    "y_values": "0,1",
+    "prop_zero": 0.666,
+    "n_traps": 1,
+    "n_zero": 20226,
+    "n_positive": 10122,
+    "n_units_detected": 793,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "unit_x", "unit_y", "unit_coordinateUncertaintyInMeters", "unit_road_density_km_per_km2", "unit_conifer", "unit_developed", "unit_hardwood", "obs_month"],
+  "coreMd5": "0df23bbd81e90e28ac2e97c586517467",
+  "sideTables": {
+    "taxa": {
+      "rows": 4,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "e044f0295eba75c6096ec54b3e4b5266"
+    },
+    "units": {
+      "rows": 6555,
+      "columns": ["unit", "unit_x", "unit_y", "unit_coordinateUncertaintyInMeters", "unit_road_density_km_per_km2", "unit_conifer", "unit_developed", "unit_hardwood"],
+      "md5": "9540f53117e26871cc39a912eddc769e"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/clyne_2026_upmichigan_canid_occ.R",
+  "buildDate": "2026-12-23"
+}

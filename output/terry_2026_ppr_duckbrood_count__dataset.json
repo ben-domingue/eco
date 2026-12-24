@@ -1,0 +1,60 @@
+{
+  "table": "terry_2026_ppr_duckbrood_count",
+  "title": "Repeated counts of duck broods on wetlands in crop-dominated landscapes of the Prairie Pothole Region (North Dakota, South Dakota, Minnesota, Iowa), 2019-2020",
+  "creator": "Terry, Catrina",
+  "pubDate": "2026-12-11",
+  "doi": "10.6084/m9.figshare.33910009",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.33910009",
+  "citation": "Terry, C. (2026). Duck Brood Abundance in Crop-Dominated Landscapes in the Prairie Pothole Region [Dataset]. figshare. https://doi.org/10.6084/m9.figshare.33910009.v1 (README: Terry CV, Mitchell BJ, Janke AK, Kemink KM, Anteau MJ, Nicolai CA, Ringelman KM)",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "As stated in figshare's OAI-PMH record (dc:rights: CC BY 4.0) and its DataCite registration; the figshare JSON API returns no licence for this item."
+  },
+  "abstract": "Brood surveys of wetlands at 45 sites in North Dakota, South Dakota, Minnesota and Iowa in 2019 and 2020. Each wetland was surveyed twice in a sampling round, the number of unique duck broods being recorded at each survey, with weather at each survey and wetland covariates (emergent vegetation, wet area, depth, invertebrate abundance, surrounding grass) for use in N-mixture models of brood abundance and detection.",
+  "samplingProtocol": "Wetlands grouped around 45 site centres; in each sampling round (one or two per year) a wetland was surveyed twice by a pilot and the number of unique duck broods recorded at each survey. The survey method itself (the deposit's keywords include UAV) is described in the manuscript, not in the deposit.",
+  "samplingProtocolCode": "aerial_survey",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "closureNote": "The two surveys of a row are the replicate counts of one wetland within one sampling round; their dates are not deposited, only clock times (one survey is usually in the morning and the other in the evening).",
+  "surveyEvidence": "deposited_matrix",
+  "geographicCoverage": "Prairie Pothole Region of North Dakota, South Dakota, Minnesota and Iowa, USA (no coordinates deposited)",
+  "temporalCoverage": "2019/2020",
+  "notShipped": {
+    "Models.R": "described as the N-mixture model code, but it is the code of another study (nest attendance and survival) and does not read BroodData.csv",
+    "unnamed trailing columns": "three empty columns holding one stray cell ('wa', row 5)"
+  },
+  "notes": "A unit is a deposited row: one wetland in one sampling round of one year (unit_year, unit_sampling_round). The deposit has no wetland identifier, so the same wetland surveyed in two rounds or two years appears as different units, and units within a site (cluster_id) are not independent across rounds; a wetland cannot be matched by its wet area, which changes between rounds. y is the number of unique broods seen at the survey, all duck species together. Minnesota and South Dakota were surveyed in 2019 only. obs_temp is as deposited (units not stated; the values look like degrees Fahrenheit). unit_invertebrate_abundance comes from a separate invertebrate sample of the wetland. The authors' model code is not in the deposit (Models.R belongs to another study), and the manuscript is not yet published.",
+  "summary": {
+    "n_rows": 824,
+    "n_units": 412,
+    "n_taxa": 1,
+    "n_periods": 1,
+    "n_occasions": 2,
+    "n_surveys": 824,
+    "y_values": "0,1,2,3,4,5,6",
+    "prop_zero": 0.694,
+    "n_traps": 1,
+    "n_zero": 572,
+    "n_positive": 252,
+    "n_units_detected": 156,
+    "max_y": 6
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "observer", "cluster_id", "unit_state", "unit_year", "unit_sampling_round", "unit_emergent_pct", "unit_wet_area_ha", "unit_invertebrate_abundance", "unit_grass_pct_50m", "unit_emergent_cattail_pct", "unit_emergent_other_pct", "unit_depth_cm", "obs_start_hour", "obs_temp", "obs_wind_kph", "obs_humidity_pct"],
+  "coreMd5": "a7c7e2bfbda86868fbae503513f17e8a",
+  "sideTables": {
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "e787e17633f9eb0fa9d23cf13758a95f"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/terry_2026_ppr_duckbrood_count.R",
+  "buildDate": "2026-12-23"
+}

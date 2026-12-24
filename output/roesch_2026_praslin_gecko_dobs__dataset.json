@@ -1,0 +1,77 @@
+{
+  "table": "roesch_2026_praslin_gecko_dobs",
+  "title": "Dependent double-observer counts of three bronze geckos (Ailuronyx) on 59 path sections on Praslin, Seychelles, in three survey sessions, 2023-2024",
+  "creator": "Roesch, Markus A.; Kaiser-Bunbury, Christopher N.; Harris, D. James; Rocha, Sara; Monthy, Maria; Constance, Annabelle; Jean-Baptiste, Marc; Fleischer-Dogley, Frauke; Bunbury, Nancy",
+  "pubDate": "2026-04-29",
+  "doi": "10.5281/zenodo.19885647",
+  "sourceURL": "https://doi.org/10.5281/zenodo.19885647",
+  "citation": "Roesch, M. A., Kaiser-Bunbury, C. N., Harris, D. J., Rocha, S., Monthy, M., Constance, A., Jean-Baptiste, M., Fleischer-Dogley, F., & Bunbury, N. (2026). Dataset: Dependent double-observer surveys reduce abundance bias and identify priority habitat for cryptic arboreal geckos [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.19885647",
+  "paperDOI": "10.1007/s10531-026-03547-x",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Dependent double-observer surveys of arboreal bronze geckos (Ailuronyx) along paths in three palm forest sites on Praslin, Seychelles. Eight transects were divided into 59 sections; each section was walked three times per session (morning, afternoon and night) in December 2023 (24 sections), May-June 2024 and October-November 2024 (all 59), a primary observer recording geckos and a secondary observer recording those the primary missed, with weather, effort, section area and the number of coco de mer palms. The authors fitted a multi-species abundance model with a multinomial double-observer observation model.",
+  "samplingProtocol": "Dependent double-observer path transects: on each visit to a section the primary observer records every gecko seen and the secondary observer records the geckos the primary missed; observers swap roles between sections; three visits per session, one in the morning, one in the afternoon and one at night.",
+  "samplingProtocolCode": "double_observer",
+  "responseType": "multinomial_cell",
+  "multinomialType": "dep_double_observer",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "The authors' model holds abundance constant within a section x session (N[site, session, species]) across its three visits, which fall within one to four weeks; the two cells of a visit are simultaneous.",
+  "occasionKind": ["time", "cell"],
+  "periodKind": "session",
+  "taxonInclusion": "target",
+  "surveyEvidence": "sample_table",
+  "geographicCoverage": "Three palm forest sites on Praslin, Seychelles (no coordinates deposited; site names withheld, E7)",
+  "temporalCoverage": "2023-12/2024-11",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "No coordinates deposited. The source's location names (three forest sites of 20 to 80 ha) are replaced by codes L1-L3 in unit, cluster_id and unit_location (E7.4), because Ailuronyx trachygaster is IUCN CR (GBIF) in its native range. The names are in roesch_2026_praslin_gecko_exact_dobs, without that species."
+  },
+  "notShipped": {
+    "\"Other\" records": "1,659 records of genus 'Other', species 'Other', all by the primary observer; the deposit does not define them and the authors' model does not use them",
+    "distance, record time": "per-record distance to the animal (1,546 primary-observer Ailuronyx records) and time of each record; the table holds cell counts",
+    "time": "equal to time_end in 421 of 426 transect rows",
+    "cdm_density": "derived in the authors' scripts as cdm_count / area",
+    "R scripts": "the authors' NIMBLE model and its outputs",
+    "location names": "the three site names (E7.4); in roesch_2026_praslin_gecko_exact_dobs"
+  },
+  "notes": "occasion = (visit rank - 1) x 2 + cell: occasions 1-2 are the first visit of the session, 3-4 the second, 5-6 the third; the odd occasion is the primary observer's count (y_raw = primary) and the even one the secondary observer's count of animals the primary missed (y_raw = secondary). obs_cell gives the cell and obs_visit the source's visit number, which is not in time order in 7 of 142 section-sessions. observer is the observer whose count the row holds. Session 1 covered 24 sections, sessions 2 and 3 all 59 (__periods). unit_cdm_count is the number of coco de mer palms in the section; wind units are not stated in the deposit. unit_location is a code; roesch_2026_praslin_gecko_exact_dobs holds the two unflagged species with the location names (same unit ids).",
+  "summary": {
+    "n_rows": 2556,
+    "n_units": 59,
+    "n_taxa": 3,
+    "n_periods": 3,
+    "n_units_multi_period": 59,
+    "n_occasions": 6,
+    "n_surveys": 852,
+    "y_values": "0-25 (20 distinct)",
+    "prop_zero": 0.674,
+    "n_traps": 1,
+    "n_zero": 1724,
+    "n_positive": 832,
+    "n_units_detected": 59,
+    "max_y": 25
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "date", "observer", "cluster_id", "unit_location", "unit_area_ha", "unit_cdm_count", "obs_visit", "obs_observer_primary", "obs_observer_secondary", "obs_time_of_day", "obs_direction", "obs_start_hour", "obs_end_hour", "obs_effort_min", "obs_temp_start_c", "obs_temp_end_c", "obs_humidity_start_pct", "obs_humidity_end_pct", "obs_wind_mean_start", "obs_wind_mean_end", "obs_wind_max_start", "obs_wind_max_end", "obs_cloud_cover_start_pct", "obs_cloud_cover_end_pct", "obs_weather_start", "obs_weather_end", "obs_rain_24h", "obs_rain_7d", "obs_cell"],
+  "coreMd5": "717c21fc44b05bf1cc8b7240c917db79",
+  "sideTables": {
+    "periods": {
+      "rows": 3,
+      "columns": ["period", "season", "first_date", "last_date", "n_sections", "n_section_visits"],
+      "md5": "76e1f1d70583cb2d48bb4eeec6542bd7"
+    },
+    "taxa": {
+      "rows": 3,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "de503df2d15656b1489ef9256576aeaf"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/roesch_2026_praslin_gecko_dobs.R",
+  "buildDate": "2026-12-23"
+}

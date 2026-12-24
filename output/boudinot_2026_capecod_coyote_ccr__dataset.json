@@ -1,0 +1,68 @@
+{
+  "table": "boudinot_2026_capecod_coyote_ccr",
+  "title": "Closed-capture histories of coyotes identified from genotyped scats, Cape Cod National Seashore, Massachusetts, 2022-2023",
+  "creator": "Boudinot, Koryna; Rosenblatt, Elias; Hanrahan, Carolyn; McKay, Stephanie; Medeiros, Kelly; Sacks, Benjamin; Murdoch, James",
+  "pubDate": "2026-12-08",
+  "doi": "10.5061/dryad.hhmgqnkzq",
+  "sourceURL": "https://doi.org/10.5061/dryad.hhmgqnkzq",
+  "citation": "Boudinot, K., Rosenblatt, E., Hanrahan, C., McKay, S., Medeiros, K., Sacks, B., & Murdoch, J. (2026). Data and code from: Estimating population size using pedigree-based reconstruction of a widespread mesocarnivore [Dataset]. Dryad. https://doi.org/10.5061/dryad.hhmgqnkzq",
+  "paperDOI": "10.1002/wlb3.01807",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Noninvasive genetic sampling of eastern coyotes in Cape Cod National Seashore, Massachusetts, USA: scats collected along 60 transects of 1.5 km, each surveyed four times per year in 2022 and 2023, and genotyped at 12 microsatellite loci, identifying a total of 57 individuals in 2022 and 55 in 2023 (21 in both). The authors estimated abundance by Huggins closed capture-recapture, spatially explicit capture-recapture and pedigree reconstruction, each year separately.",
+  "samplingProtocolCode": "scat_genotyping",
+  "unitKind": "individual",
+  "closure": "closed",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "single",
+  "temporalCoverage": "2022/2023",
+  "samplingProtocol": "Scats collected along 60 transects of 1.5 km, each surveyed four times per year, and genotyped at 12 microsatellite loci to identify individuals; an individual is captured in an occasion when one of its scats was collected on any transect.",
+  "responseType": "detection",
+  "closureNote": "Each year is one closed session of four occasions (Huggins models, 1_CMR.R). The RMark files carry no individual ids, so a unit is a row of its year's file and is not linked to any unit of the other year, although the deposit's secr files show that 21 animals were detected in both years.",
+  "surveyEvidence": "deposited_matrix",
+  "geographicCoverage": "Cape Cod National Seashore, Massachusetts, USA",
+  "notShipped": {
+    "genotypes_22.csv, genotypes_23.csv": "consensus microsatellite genotypes; genetic data, not survey observations",
+    "secr files": "captures by transect and the transect coordinates, shipped as boudinot_2026_capecod_coyote_scr",
+    "model outputs": "abundance estimates"
+  },
+  "notes": "The histories as deposited for the authors' Huggins analysis: every row has at least one capture, and all four occasions were surveyed in both years. unit_sex is given for 2022 only (RMARK_23.txt has no sex column). The deposit's secr capture files and RMark histories do not agree: in 2022 one animal is 1001 in the secr file and 1000 in RMark; in 2023 the animals detected per occasion are 15 / 24 / 24 / 4 in secrcaps23.txt and 15 / 14 / 14 / 26 in RMARK_23.txt. The deposit does not say which is right; each table follows its own file. The spatial table, with individual ids and sex for both years, is boudinot_2026_capecod_coyote_scr; use one table or the other, not both. The paper's DOI as Dryad gives it did not resolve when the table was built; the paper was not read.",
+  "summary": {
+    "n_rows": 448,
+    "n_units": 112,
+    "n_taxa": 1,
+    "n_periods": 2,
+    "n_units_multi_period": 0,
+    "n_occasions": 4,
+    "n_surveys": 448,
+    "y_values": "0,1",
+    "prop_zero": 0.663,
+    "n_traps": 1,
+    "n_zero": 297,
+    "n_positive": 151,
+    "n_units_detected": 112,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "unit_sex"],
+  "coreMd5": "71b326bf0b9f8d61b334e9fa261e1f04",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "year", "n_individuals", "n_occasions"],
+      "md5": "0a7f193182135f550baaca868799240e"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "d6f86384f9b546881af55250f56bbb32"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/boudinot_2026_capecod_coyote_scr.R",
+  "buildDate": "2026-12-23"
+}

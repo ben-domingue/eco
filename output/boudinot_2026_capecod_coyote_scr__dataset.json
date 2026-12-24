@@ -1,0 +1,80 @@
+{
+  "table": "boudinot_2026_capecod_coyote_scr",
+  "title": "Spatial capture-recapture of coyotes from genotyped scats on 60 transects, Cape Cod National Seashore, Massachusetts, 2022-2023",
+  "creator": "Boudinot, Koryna; Rosenblatt, Elias; Hanrahan, Carolyn; McKay, Stephanie; Medeiros, Kelly; Sacks, Benjamin; Murdoch, James",
+  "pubDate": "2026-12-08",
+  "doi": "10.5061/dryad.hhmgqnkzq",
+  "sourceURL": "https://doi.org/10.5061/dryad.hhmgqnkzq",
+  "citation": "Boudinot, K., Rosenblatt, E., Hanrahan, C., McKay, S., Medeiros, K., Sacks, B., & Murdoch, J. (2026). Data and code from: Estimating population size using pedigree-based reconstruction of a widespread mesocarnivore [Dataset]. Dryad. https://doi.org/10.5061/dryad.hhmgqnkzq",
+  "paperDOI": "10.1002/wlb3.01807",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Noninvasive genetic sampling of eastern coyotes in Cape Cod National Seashore, Massachusetts, USA: scats collected along 60 transects of 1.5 km, each surveyed four times per year in 2022 and 2023, and genotyped at 12 microsatellite loci, identifying a total of 57 individuals in 2022 and 55 in 2023 (21 in both). The authors estimated abundance by Huggins closed capture-recapture, spatially explicit capture-recapture and pedigree reconstruction, each year separately.",
+  "samplingProtocolCode": "scat_genotyping",
+  "unitKind": "individual",
+  "closure": "closed",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "single",
+  "temporalCoverage": "2022/2023",
+  "samplingProtocol": "Scats collected along 60 transects of 1.5 km, each surveyed four times per year, and genotyped at 12 microsatellite loci to identify individuals; each transect is one detector at its centre point, and y is the number of an individual's scats collected on the transect in an occasion (secr 'count' detector).",
+  "responseType": "count",
+  "closureNote": "The authors analyse each year as its own closed session of four occasions; the dates of the occasions are not deposited. Individuals are carried across the two years (21 detected in both) and every individual has rows in both years.",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "The deposit has no per-transect survey record. Its README states that each of the 60 transects was surveyed 4 times per year, and secrtraps.txt is 'used for both years'; every transect x occasion x year is a survey on that statement. 19 transects have no detection in 2022 and 19 in 2023.",
+  "geographicCoverage": "Cape Cod National Seashore, Massachusetts, USA (transect centres around 41.95 N, 70.05 W)",
+  "crs": "EPSG:32619 (WGS 84 / UTM zone 19N), per the deposited 2_SECR.R; the README leaves the datum to be confirmed",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "transect centre points in __traps as deposited (metres, EPSG:32619); Canis latrans is IUCN LC and the source makes no statement about land ownership or sensitivity"
+  },
+  "notShipped": {
+    "genotypes_22.csv, genotypes_23.csv": "consensus microsatellite genotypes of the individuals (no ids in the files); genetic data, not survey observations",
+    "RMARK_22.txt, RMARK_23.txt": "closed-capture histories; not a recode of the secr files, shipped as boudinot_2026_capecod_coyote_ccr",
+    "CapeCodNationalSeashoreBoundary.*": "park boundary shapefile used for the secr habitat mask",
+    "model outputs": "pedigree-reconstruction results and abundance estimates in 3_CRE.R"
+  },
+  "notes": "Experimental (E9): trap key with __traps. A transect is represented by one point (its centre), as in the authors' secr analysis; the transect lines are not deposited. y is a count of scats (155 individual-transect-occasions with one scat, 11 with two, 2 with three). Individuals first identified in 2023 (ids CCNS23_) have all-zero rows in 2022 (E4.4, at risk from the first period). The deposit's secr capture files and RMark histories do not agree: in 2022 one animal is 1001 in the secr file and 1000 in RMark; in 2023 the animals detected per occasion are 15 / 24 / 24 / 4 in secrcaps23.txt and 15 / 14 / 14 / 26 in RMARK_23.txt. The deposit does not say which is right; each table follows its own file. The RMark histories are boudinot_2026_capecod_coyote_ccr. The paper's DOI as Dryad gives it did not resolve when the table was built; the paper was not read.",
+  "summary": {
+    "n_rows": 43680,
+    "n_units": 91,
+    "n_taxa": 1,
+    "n_periods": 2,
+    "n_units_multi_period": 91,
+    "n_occasions": 4,
+    "n_surveys": 43680,
+    "y_values": "0,1,2,3",
+    "prop_zero": 0.996,
+    "n_traps": 60,
+    "n_zero": 43512,
+    "n_positive": 168,
+    "n_units_detected": 91,
+    "max_y": 3
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "trap", "period", "occasion", "unit_sex"],
+  "coreMd5": "cc42eaee1ce6cc16508a8130cfae1dff",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "year", "n_transects", "n_occasions", "n_individuals_detected", "n_scats_genotyped"],
+      "md5": "b0d846eca27865b692aee507821e5c4e"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "d6f86384f9b546881af55250f56bbb32"
+    },
+    "traps": {
+      "rows": 60,
+      "columns": ["trap", "x", "y", "n_occasions_2022", "n_occasions_2023"],
+      "md5": "d1b682ca311d1088ac504b24a7fd061d"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/boudinot_2026_capecod_coyote_scr.R",
+  "buildDate": "2026-12-23"
+}

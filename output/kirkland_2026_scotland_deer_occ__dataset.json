@@ -1,0 +1,72 @@
+{
+  "table": "kirkland_2026_scotland_deer_occ",
+  "title": "Camera-trap detections of red, sika and roe deer by day at 12 upland birchwood sites, Scotland, May to October 2023",
+  "creator": "Kirkland, Hannah; Brice, Elaine; Blossey, Bernd",
+  "pubDate": "2026",
+  "doi": "10.5061/dryad.59zw3r2q2",
+  "sourceURL": "https://doi.org/10.5061/dryad.59zw3r2q2",
+  "citation": "Kirkland, H., Brice, E., & Blossey, B. (2026). Data from: Monarch or menace of the glen? Gauging deer browse pressure in upland birchwoods [Dataset]. Dryad. https://doi.org/10.5061/dryad.59zw3r2q2",
+  "paperDOI": "10.1002/ece3.74749",
+  "abstract": "One trail camera at each of 12 upland birchwood sites in Scotland where woody seedlings were transplanted in spring 2023 to gauge deer browse pressure. Cameras ran for about two months from planting (one from late July to October), and every image was tagged with the number of red, sika, roe and unidentified Cervus deer. This table gives, for each site and day, whether each was photographed. The authors pooled the Cervus records into a daily detection history and fitted a Royle-Nichols model to estimate site-level deer abundance, which they related to browsing of the transplants.",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "samplingProtocol": "One infrared-triggered trail camera per site, on a tree about 70 cm above ground near the centre of the transplant plot, three photos per trigger; every image tagged with counts of red, sika, roe and unidentified Cervus deer; a taxon is detected on a site-day when any image of that calendar day shows it. Days on which the camera was non-functional (images tagged as errors) are excluded.",
+  "samplingProtocolCode": "camera_trap",
+  "occasionLength": "1 day",
+  "effortColumn": "obs_camera_hours",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "A site-day is surveyed when it lies between the installation and retrieval dates of the source's deployment table and is not a non-functional day under the authors' rule (an image tagged error that shows no Cervus, no person and is not tagged empty): 14 days at site6. Deployment times equal the first and last image to the minute; for site8 the table's start (23 July 2023) is two days before the first image (25 July, same minute of the day) and the image is believed, so 23 and 24 July are not shipped. Site-days with no image are kept as surveyed.",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "One deployment of 53 to 78 days per site; the authors fit a Royle-Nichols model across the days.",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Twelve upland birchwood sites across Scotland, United Kingdom (sites are de-identified in the deposit; no coordinates)",
+  "temporalCoverage": "2023-05/2023-10",
+  "covariateNote": "unit_canopy_pct: canopy cover (%) from upward photographs. unit_grassland_500m_prop, _2km_prop, _5km_prop: proportion of grassland within that radius (Scotland Habitat and Land Cover Map 2022). unit_veg_cover_pct: vegetation cover within 1 m of the transplants, averaged over plants. unit_road_dist_m: distance to the nearest paved road. unit_elev_m, unit_slope_deg: Copernicus DEM. unit_cull_2020 ... unit_cull_2024: deer culled on the property in the year to April of that year (empty where there is no cull record). unit_property_km2: property size. obs_camera_hours: hours of the day the camera was deployed (part days at installation and retrieval). obs_date_doy: day of year (the authors' detection covariate). obs_n_images: images of that site-day showing the taxon. obs_max_count: the most individuals of the taxon in one image that day. obs_images_total: all images of the site-day, whatever they show.",
+  "notShipped": {
+    "abundance_estimates": "CamTrap_Data_Abundance.csv: site-level abundance estimates from the authors' Royle-Nichols model (model output).",
+    "non_functional_days": "14 site-days at site6 on which the camera was non-functional (the authors' rule); the camera is shared by all taxa, so they have no rows.",
+    "site8_first_days": "23 and 24 July 2023 at site8: inside the deployment table's dates but before the camera's first image, which matches the table's start time two days later.",
+    "transplant_data": "Woody_Data.csv and Herb_Data.csv: survival, growth and browsing of planted seedlings (an experiment, not a detection survey).",
+    "image_tags": "The animal, empty and human tags, image file names and image times; other animals are not identified."
+  },
+  "notes": "The authors modelled the three Cervus columns pooled, left roe deer out, and dropped site7, where Cervus is reported absent; all 12 camera sites and four taxa are shipped here, and the script reproduces the paper's 658 sampling days and 135 Cervus detections under the authors' rules. The authors' code also marks one more site-day (a site code 'BU' on 2023-06-15) as non-functional, but the deposited site names are replaced by numbers, so that line matches nothing and the day is kept. Site8's camera ran from late July to October (the paper says one camera was moved because its view was obstructed). No Cervus was photographed at site7 or site10. __units holds the source's 17 sites, five of them with no camera (site1H, site4H, site13, site14, site15).",
+  "summary": {
+    "n_rows": 2872,
+    "n_units": 12,
+    "n_taxa": 4,
+    "n_periods": 1,
+    "n_occasions": 78,
+    "n_surveys": 718,
+    "y_values": "0,1",
+    "prop_zero": 0.931,
+    "n_traps": 1,
+    "n_zero": 2675,
+    "n_positive": 197,
+    "n_units_detected": 11,
+    "max_y": 1
+  },
+  "sampleFloor": "below (12 units < 30)",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "unit_canopy_pct", "unit_grassland_500m_prop", "unit_grassland_2km_prop", "unit_grassland_5km_prop", "unit_veg_cover_pct", "unit_road_dist_m", "unit_elev_m", "unit_slope_deg", "unit_cull_2020", "unit_cull_2021", "unit_cull_2022", "unit_cull_2023", "unit_cull_2024", "unit_property_km2", "obs_camera_hours", "obs_date_doy", "obs_n_images", "obs_max_count", "obs_images_total"],
+  "coreMd5": "3bc893f169148cca92b04005d5dee378",
+  "sideTables": {
+    "taxa": {
+      "rows": 4,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "1cebfe4e54967cb9e5bf119aa3c890f7"
+    },
+    "units": {
+      "rows": 17,
+      "columns": ["unit", "unit_canopy_pct", "unit_grassland_500m_prop", "unit_grassland_2km_prop", "unit_grassland_5km_prop", "unit_veg_cover_pct", "unit_road_dist_m", "unit_elev_m", "unit_slope_deg", "unit_cull_2020", "unit_cull_2021", "unit_cull_2022", "unit_cull_2023", "unit_cull_2024", "unit_property_km2"],
+      "md5": "b35e6ed8232b89a64b8ea06a8baab446"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/kirkland_2026_scotland_deer_occ.R",
+  "buildDate": "2026-12-23"
+}

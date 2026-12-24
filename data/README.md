@@ -488,6 +488,24 @@ CSVs with `upload/red_up_eco.py`.
 | `howe_2022_ontario_bear_scr.R` | black bear genetic SCR at barbed-wire hair corrals on 100 array x year sessions across Ontario, 2017-2019 and 2022; unit = bear within session | Dryad | CC0 |
 | `caselle_2026_mlpa_kelp_count.R` | MLPA integrated kelp forest monitoring (PISCO, VRG, Cal Poly Humboldt), California 1999-2025: fish transect counts and benthic swath counts, site x depth zone units with random transects as spatial replicates; coarsened tables and `_exact` siblings (four tables; fish in period parts) | DataONE (authors' permission, statement required) | CC BY 4.0 |
 | `carr_2026_pisco_oregon_count.R` | PISCO kelp forest surveys, Oregon only (2001-2004, 2010-2011): fish and swath counts as the MLPA tables; coarsened and `_exact` (four tables) | DataONE (authors' permission, statement required) | CC BY 4.0 |
+| `theuerkauf_2026_newcaledonia_birds_count.R` | community counts, point counts 2001-2026, 82 bird species, New Caledonia; coarsened and `_exact` (two tables) | Zenodo | CC BY 4.0 |
+| `santulli_2014_spain_mink_dynocc.R` | dynamic occupancy, European and American mink, 10 km cells, northern Spain 2000-2011 | PANGAEA | CC BY 3.0 |
+| `frenzel_2017_tereno_birds_count.R` | community counts, point counts, farmland birds, Saxony-Anhalt 2001-2014; inferred survey set; coarsened and `_exact` (two tables) | PANGAEA | CC BY 3.0 |
+| `infantevarela_2026_araucania_comm.R` | community occupancy, effort table, carnivores, five seasons 2012-2019, La Araucanía | figshare | CC BY 4.0 |
+| `stergio_2026_pa_birds_comm.R` | community occupancy, acoustic: stationary recorders and drone recordings, Pennsylvania 2023 (two tables, one per method) | Dryad | CC0 |
+| `boudinot_2026_capecod_coyote_scr.R` | genetic SCR on scat transects (count detector) and closed-capture histories, coyotes, Cape Cod 2022-2023 (two tables) | Dryad | CC0 |
+| `terry_2026_ppr_duckbrood_count.R` | N-mixture, repeated duck brood counts on wetlands, Prairie Pothole Region 2019-2020 | figshare | CC BY 4.0 |
+| `roesch_2026_praslin_gecko_dobs.R` | dependent double observer (multinomial cells), Ailuronyx geckos, Praslin; coded sites and `_exact` (two tables) | Zenodo | CC BY 4.0 |
+| `bendiksen_2026_roa_veg_binom.R` | binomial count (microplots occupied of ten), plants, bryophytes and lichens, Roa, Norway 1982 | GBIF sampling event | CC BY 4.0 |
+| `gould_2026_west_leopardfrog_edna.R` | single-season occupancy, eDNA samples and a visual survey per site, leopard frog and bullfrog, western USA 2022-2024 | Zenodo | CC BY 4.0 |
+| `kusuma_2026_seasia_watermonitor_occ.R` | single-season occupancy, camera traps (daily occasions from deployment dates), Asian water monitor, 20 Southeast Asian surveys | figshare | CC BY 4.0 |
+| `alzahrani_2026_karr_felids_comm.R` | community detection, camera traps (daily), wildcat, sand cat and feral cat, Saudi Arabia 2024-2025 | Zenodo | CC BY 4.0 |
+| `comte_2026_alpinenp_sambar_count.R` | repeated counts, camera traps (monthly), sambar deer under culling, Alpine National Park 2015-2024 | figshare | CC BY 4.0 |
+| `phillips_2026_oklahoma_mesopred_occ.R` | community occupancy, camera-days from an image list and deployment table, five mesopredators, Oklahoma 2024-2025 | Dryad | CC0 |
+| `clyne_2026_upmichigan_canid_occ.R` | community occupancy from deposited two-species RPresence matrices, four canids, Upper Peninsula of Michigan 2023-2024 | Dryad | CC0 |
+| `kirkland_2026_scotland_deer_occ.R` | community occupancy, camera-days, deer in upland birchwoods, Scotland 2023 | Dryad | CC0 |
+| `ballard_2026_ross_adelie_ms.R` | multi-state CMR (colony x breeding status), Adélie penguins, Ross Island 1994-2025; two deposited versions (two tables); manual download | USAP-DC | CC BY 4.0 |
+| `altstatt_2026_ptconception_mb.R` | eDNA metabarcoding (12S, 18S, COI), rocky intertidal, Point Conception 2023-2026; laboratory sequence-match taxonomy; coarsened and `_exact` (two tables) | Dryad | CC0 |
 
 Batch 2 (2026-11-01) was rebuilt against v1.0-draft and uploaded; batch 3 (2026-11-01) is the six round-trip
 textbook datasets routed through `data/` (issue #18), loaded from package data rather than a download; batch 4 (2026-11-01) adds five public-deposit tables; batch 5 (2026-11-01) adds the first SCR and distance-sampling tables; batch 6 (2026-11-01) the first eDNA multi-scale and double-observer tables, built once Ben supplied the two open-access papers in `../queue/papers/`; see `../BATCH_LOG.md`. `aux/` holds lookup tables

@@ -1,0 +1,78 @@
+{
+  "table": "gould_2026_west_leopardfrog_edna",
+  "title": "Northern leopard frog and American bullfrog eDNA samples and visual encounter surveys at 244 historical and control sites, western United States, 2022-2024",
+  "creator": "Gould, Philip R.",
+  "pubDate": "2026",
+  "doi": "10.5281/zenodo.24845818",
+  "sourceURL": "https://doi.org/10.5281/zenodo.24845818",
+  "citation": "Gould, P. R. (2026). Northern leopard frog rangewide and historical occupancy: survey data and JAGS models (v1.1.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24845818",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Targeted 2022-2024 survey of 244 sites in ten western US states for the northern leopard frog (Lithobates pipiens) and the invasive American bullfrog (L. catesbeianus): 119 sites with a documented past leopard frog record and 125 paired control sites, each visited once. Up to four environmental DNA water samples per site (occasions 1-4, 0/1 call per species, volume filtered and PCR inhibition score) and, at 236 of them, a timed visual encounter survey (occasion 5, minutes and perimeter walked). The authors fit a two-species occupancy model with separate eDNA and visual detection processes (Hossack et al., in press, Ecosphere). Site locations are withheld by the source.",
+  "samplingProtocol": "One visit per site: up to four water samples filtered in the field and assayed by species-specific qPCR for northern leopard frog and American bullfrog eDNA (the source deposits a 0/1 detection per sample and species, the volume filtered and a PCR inhibition score 0-3), and a timed visual encounter survey of the waterbody perimeter recording both species.",
+  "samplingProtocolCode": "eDNA",
+  "surveyEvidence": "deposited_matrix",
+  "surveyEvidenceNote": "A row exists where the source's detection cell is 0 or 1; NA (sample or survey not attempted, or the species not scored) is no row. A leopard frog eDNA cell exists exactly where the sample has a filtered volume, and a VES cell exactly where VES_yn = 1 (asserted).",
+  "surveyTaxaNote": "The bullfrog was scored on fewer eDNA samples (442 of 453) and visual surveys (131 of 236) than the leopard frog; __survey_taxa lists the taxa scored at each unit x occasion, as the authors' effort indicators (ef1-ef4) do.",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "all occasions of a site are from its single visit (one date); occasion = eDNA water sample 1-4 or the visual encounter survey (5)",
+  "occasionKind": ["method", "spatial"],
+  "taxonInclusion": "target",
+  "occasionCodes": {
+    "1": "eDNA water sample 1",
+    "2": "eDNA water sample 2",
+    "3": "eDNA water sample 3",
+    "4": "eDNA water sample 4",
+    "5": "visual encounter survey"
+  },
+  "designNote": "Experimental list of E9 (multi-method paired design): unit = site, occasion = eDNA sample or the visual survey of the same visit, obs_method distinguishes the two detection processes, which the authors model separately.",
+  "geographicCoverage": "244 streams, lakes, ponds, wetlands and tanks in Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Oregon, Utah, Washington and Wyoming, USA (site locations withheld by the source; state, EPA ecoregion and elevation given)",
+  "temporalCoverage": "2022-06/2024-08",
+  "notes": "Each site was visited once, in 2022, 2023 or 2024 (unit_survey_year); there is no period. unit_site_class is the design stratum (historical = a documented past leopard frog record; control = paired reference site). The SPI and land-use covariates are the authors' centred and scaled values; raw values are not deposited. unit_bullfrog_in_huc8 comes from separate records of bullfrog invasion, not from these surveys. Site names and codes are the source's arbitrary identifiers. Occasion numbers are the source's sample numbers (one site has sample 2 without sample 1).",
+  "notShipped": {
+    "incidental amphibians": "0/1/NA columns for ten other amphibian species seen during the visual survey (the README calls them incidental detections; what NA means for them is not stated)",
+    "site-level aggregates": "NLF_detect_any, NLF_detect_eDNAany, Bullfrog_detect_any, Bullfrog_detect_eDNAany: rebuilt exactly from the shipped cells (asserted)",
+    "derived dates": "jday and jday.s (day of year and its scaled value; date is shipped)",
+    "effort without a survey": "SurvMins or Perimeter_m recorded at the 8 sites with no visual survey (VES_yn = 0)",
+    "rangewide compilation": "RangewideData_no location.csv: 2,260 site records, 1985-2024, pooled from 15 agency, university and published survey programmes, one 0/1 per site over nvisits (1-96) surveys; an aggregate across surveys, not a survey-level response",
+    "models": "the two JAGS model files and the R script; no estimates are deposited"
+  },
+  "summary": {
+    "n_rows": 1262,
+    "n_units": 244,
+    "n_taxa": 2,
+    "n_periods": 1,
+    "n_occasions": 5,
+    "n_surveys": 689,
+    "y_values": "0,1",
+    "prop_zero": 0.875,
+    "n_traps": 1,
+    "n_zero": 1104,
+    "n_positive": 158,
+    "n_units_detected": 74,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "unit_site_name", "unit_state", "unit_site_class", "unit_last_record_year", "unit_years_since_last_record", "unit_survey_year", "unit_time_start", "unit_time_end", "unit_elevation_m", "unit_lentic_lotic", "unit_waterbody_type", "unit_maxdepth_class", "unit_dom_substrate", "unit_aquatic_veg_pct", "unit_data_source", "unit_ecoregion_l1", "unit_ecoregion_l2", "unit_ecoregion_l3", "unit_spi_diff_scaled", "unit_spi_historical_scaled", "unit_spi_current_scaled", "unit_landuse_change_to_developed", "unit_landuse2023_developed", "unit_bullfrog_in_huc8", "obs_method", "obs_volume_ml", "obs_inhibition", "obs_duration_min", "obs_perimeter_m"],
+  "coreMd5": "f61aae6186aa03f3fa333461c4445af6",
+  "sideTables": {
+    "survey_taxa": {
+      "rows": 1262,
+      "columns": ["taxon", "unit", "occasion"],
+      "md5": "1c8712f9afd7d20926e0db5833ae1dc6"
+    },
+    "taxa": {
+      "rows": 2,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory", "taxonRemarks"],
+      "md5": "e515438fe8f1ebcd09bf42fd918278eb"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/gould_2026_west_leopardfrog_edna.R",
+  "buildDate": "2026-12-23"
+}

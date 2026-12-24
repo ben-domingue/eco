@@ -3268,3 +3268,75 @@ and `__units` carries `unit_reserved` and `unit_mark_applied`; bears B133, B149 
 while collared and keep their rows (every y = 0). `never_detected` skips only those units; the new `mark_resight`
 check holds the declaration to its contract. An individual known only by a natural mark is still not a unit until
 sighted, so `rees_2023_victoria_cat_smr` is unaffected; it predates the field and gains it at its next rebuild.
+
+## Batch 74 — 2026-12-23 (discovery pass 2026-12-23: 25 needs-look deposits, 18 built as 25 tables)
+
+Built in `~/eco-b73` (branch `batch-73`, named before the Whittington batch took the number; from main at ce368a5), agents two at a time. Rows came from the 2026-12-23
+term-query discovery pass (queue rows added in PR #260; Harvard Dataverse was down, author queries not rerun). Ben
+asked for every viable candidate; thin cells went first after the first two groups (reptile double-observer, plant
+binomial count, eDNA, marine multi-state). Papers could mostly not be read by script (publisher 403s), so several
+designs rest on the deposits' READMEs and code; each table's notes say so.
+
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| theuerkauf_2026_newcaledonia_birds_count, theuerkauf_2026_newcal_birds_exact_count | community counts, point counts, multi-season | Zenodo doi:10.5281/zenodo.25215896 (CC BY 4.0) | 888,497 / 842,888 | 12,091 surveys, 82 species, six islands, 2001-2026; the source has no point id, so a unit is the surveys at identical UTM coordinates (5,990 points, 1,028 resurveyed, 828 in two or more years); per-island species lists (NA = species not yet seen on the island) and the unseparated swiftlets of one observer in `__survey_taxa`; coarsened for four CR/EN/VU endemics plus Cyanoramphus saisseti (GBIF holds it only as a synonym of an LC species, category unresolved, treated as flagged), `_exact` sibling without the five; effort = `obs_duration_min` (5/10/15) |
+| santulli_2014_spain_mink_dynocc | dynamic occupancy, two species, live traps | PANGAEA doi:10.1594/PANGAEA.831490 (.831488, .831489; CC BY 3.0) | 3,004 | 204 cells of 10 km x 12 years x 2 surveys; code 3 (not surveyed) = no row, pattern identical in both files; European mink is CR but the unit is the 10 km UTM cell and the coordinate its corner, so shipped as published (`coordinatesCoarsened = FALSE`, uncertainty 14,142 m) |
+| frenzel_2017_tereno_birds_count, frenzel_2017_tereno_birds_exact_count | community counts, point counts, multi-season | PANGAEA doi:10.1594/PANGAEA.875038 (CC BY 3.0) | 210,528 / 208,896 | 120 points in six landscapes, 2001 and 2009-2014, 129 taxa; survey set inferred (event listed with at least one species, ruling 2026-11-06): 1,632 of 1,680 scheduled counts, 40 lumped under two 2014 labels and dropped, 8 without an event; y = individuals summed over cue x distance band (eight `obs_n_*` columns); territory estimates not shipped; coarsened for turtle dove (VU), `_exact` sibling |
+| infantevarela_2026_araucania_comm | community occupancy, multi-season camera traps | figshare doi:10.6084/m9.figshare.35213959 (CC BY 4.0) | 20,615 | 474 stations in 199 landscapes x 7 carnivores x 5 seasons 2012-2019 x up to 7 ten-day occasions; `effort_table`; season 5 is the survey of `galvez_2021_araucania_comm` re-cut (overlapping-deposits ruling: both ship, notes name each other); dog and cat capture rates not shipped; no coordinates |
+| stergio_2026_pa_aru_birds_comm, stergio_2026_pa_uas_birds_comm | community occupancy, acoustic (stationary recorder and drone) | Dryad doi:10.5061/dryad.wm37pvn4g (CC0) | 6,480 / 10,269 | 54 points, Pennsylvania 2023; one table per method (ruling #31, separate survey sets); y = human-confirmed, `obs_birdnet` = automated call, time to detection kept; codes AGOL (93 records) and BAOW (1) undefined in the deposit and dropped; UAS visit 3 inferred |
+| boudinot_2026_capecod_coyote_scr, boudinot_2026_capecod_coyote_ccr | SCR (genetic, count detector) and closed captures | Dryad doi:10.5061/dryad.hhmgqnkzq (CC0) | 43,680 / 448 | 91 coyotes x 60 scat transects x 2 years x 4 occasions; usage from a README sentence (`inferred`); individuals linked across years (21 in both); the RMark histories disagree with the secr files (2023: 15/14/14/26 against 15/24/24/4 animals per occasion), so they are their own `_ccr` table |
+| terry_2026_ppr_duckbrood_count | N-mixture, repeated brood counts | figshare doi:10.6084/m9.figshare.33910009 (CC BY 4.0) | 824 | 412 wetland-rounds at 45 sites x 2 surveys, ND/SD/MN/IA 2019-2020; no wetland ids in the deposit (unit = deposited row); broods pooled over duck species (family-level taxon); the deposited model code belongs to another study |
+| roesch_2026_praslin_gecko_dobs, roesch_2026_praslin_gecko_exact_dobs | dependent double observer (multinomial) | Zenodo doi:10.5281/zenodo.19885647 (CC BY 4.0) | 2,556 / 1,704 | 59 path sections x 3 Ailuronyx x 3 sessions x 3 visits x 2 observer cells, Praslin; A. trachygaster is CR and the deposit names three small forest sites, so location names are coded and the `_exact` sibling omits it (buhl_2023 precedent); "Other" records and per-record distances not shipped |
+| bendiksen_2026_roa_veg_binom | binomial count, plants, spatial replicates | GBIF (NINA IPT) doi:10.15468/vgxn27 (CC BY 4.0) | 1,746 | 9 spruce-forest macroplots x 194 plant, bryophyte and lichen taxa, 1982; y = microplots occupied of 10 (ruling #34, Jiménez-Franco precedent); below sample floor (9 units) |
+| gould_2026_west_leopardfrog_edna | single-season occupancy, eDNA + visual surveys paired | Zenodo doi:10.5281/zenodo.24845818 (CC BY 4.0) | 1,262 | 244 historical / control sites in ten western US states, 2022-2024, up to four eDNA samples and one visual survey; leopard frog and bullfrog, bullfrog scored at a subset (`__survey_taxa`); locations withheld by the source; ten "incidental" amphibian species not shipped; range-wide compilation not shipped (one pooled 0/1 per site over 1-96 visits) |
+| kusuma_2026_seasia_watermonitor_occ | single-season occupancy, camera traps | figshare doi:10.6084/m9.figshare.35355466 (CC BY 4.0) | 49,875 | 978 hexagon x survey units of 20 Southeast Asian surveys 2013-2019, daily occasions from camera deployment dates; 31 detection-days; same surveys as `amir_2022_seasia_coabundance_count` (different taxa and cells, no shared observation); EPSG:4087 centroids as published (monitor LC, other species masked by the source) |
+| alzahrani_2026_karr_felids_comm | community detection, camera traps | Zenodo doi:10.5281/zenodo.25157678 (CC BY 4.0) | 216,000 | 3 felids x 100 stations x 720 days (2024-2025); the operation matrix is all active (as deposited, said in notes); authors analyse 709 days (`obs_analysis_window`); "Wildcat" resolved to Felis lybica by us (taxonRemarks) |
+| comte_2026_alpinenp_sambar_count | repeated counts, camera traps | figshare doi:10.6084/m9.figshare.35321488 (CC BY 4.0) | 5,313 | 50 stations in 2 grids (BACI, then both culled), monthly totals Apr 2015 - Nov 2024; NA pattern is the survey set; `obs_nm` / `obs_nfj` undefined in the deposit (paper not readable by script); `__units` holds 55 cameras |
+| phillips_2026_oklahoma_mesopred_occ | community occupancy, camera-day | Dryad doi:10.5061/dryad.08kprr5jh (CC0) | 30,800 | 220 GRTS camera sites x 28 days x 5 mesopredators, 4 rounds 2024-25; built from the image list and deployment table as a camera-day history, not as the authors' space-to-event sample; 390 images after the windows (a five-hour clock offset) dropped |
+| clyne_2026_upmichigan_canid_occ | community occupancy, deposited matrix | Dryad doi:10.5061/dryad.v9s4mw7bt (CC0) | 30,348 | 843 hexagonal cells x 9 months x 4 canids, decoded from two-species RPresence objects; centres snapped to 10 km (the source withholds camera records as sensitive); `__units` = the 6,555-hexagon frame |
+| kirkland_2026_scotland_deer_occ | community occupancy, camera-day | Dryad doi:10.5061/dryad.59zw3r2q2 (CC0) | 2,872 | 12 sites x 53-78 days x 4 deer taxa, 2023; reproduces the paper's 658 sampling days; below sample floor; Royle-Nichols abundance output not shipped |
+| ballard_2026_ross_adelie_ms, ballard_2026_ross_adelie_2025_ms | multi-state CMR (colony x pre-breeder / breeder / non-breeder) | USAP-DC doi:10.15784/602102 (CC BY 4.0; manual download, reCAPTCHA) | 999,287 / 994,459 | 54,071 / 53,893 Adélie penguins x 31 seasons 1994-95 to 2024-25; December 2026 rebuild and the November 2025 version analysed in Dugger et al. 2026 differ in 233 cells, neither rebuilt from the other; survey set inferred from the README (band resighting 1998+, PIT 1995+); partly searched seasons keep their rows with `states_not_surveyed` in `__periods` |
+| altstatt_2026_ptconception_mb, altstatt_2026_ptconception_exact_mb | eDNA metabarcoding, multi-scale, three markers | Dryad doi:10.5061/dryad.1rn8pk1bx v6 (CC0) | 3,755,478 / 3,741,642 | 661 filters at 24 sites, 12 sampling events, 3,048 libraries, 3,841 / 3,831 taxa; taxon = the laboratory's (Jonah Ventures) site-invariant sequence-match assignment from `raw_inputs.zip`, not the authors' site-conditioned TaxaID calls (ruling below; the table does not reproduce the authors' species lists); every assigned ESV at the rank assigned, no rank or % match floor and no plausibility screen (`taxon_pct_match_min/max` in `__taxa`), so human, livestock and some plainly wrong low-match names are in it; ids, sequences, reads and depths asserted equal to the deposit; 12S pools dropped; coarsened for 10 CR/EN/VU native species, `_exact` sibling |
+
+Held, blocked or not built (reasons in `queue/human_review.csv`):
+- Lesser florican / spiny-tailed lizard (PANGAEA.832225): florican per-visit xlsx unreachable (AWI handle server, HTTP
+  500 all day); lizard plots single-visit.
+- Slovakia mosquitoes (GBIF vj84ry): events exist only where a mosquito was recorded (289 of 352 site-weeks) and the
+  publisher disclaims reporting completeness; IPT down.
+- Roa fungi (same archive as `bendiksen_2026_roa_veg_binom`): fungi have no `taxon_group` value; microplot trials are
+  pooled over three seasons; macroplot values are peaks over four seasons.
+- Cantabrian brown bear SCR (figshare 30466325): blocked on the paper (survey years and occasions undocumented).
+- Beatty acoustic multiscale (figshare 33000212): shape needs a ruling (#233).
+- Benin wetland cameras (zenodo 24988836): deployments derived from image records.
+- Kosciuszko scavengers (dryad.1g1jwsvcf): feeding events only, no camera operation record; insect files are averages.
+- Taiwan camera indices (zenodo 25402631): index without counts, derived from controlled-access agency records.
+
+Judgement calls (Ben, 2026-12-23: go with the processor's vote where it is objective and reversible):
+- Stergio: `y` is the human listener's confirmation, from the README. AGOL is almost certainly American Goldfinch; an
+  author query would restore it.
+- Coyote: the secr and RMark capture files disagree; both ship, as separate tables, until the authors say which is right.
+- Sambar: camera table kept; faecal pellet counts not shipped (a sign count as a response has no rule).
+- Leopard frog: a taxon the source calls incidental, with unexplained NAs, was not surveyed for and is not shipped.
+- Kirkland: deployment times equal first and last image because the cameras photograph their own installation and
+  retrieval (retrievals 08:00-10:30 on consecutive days); read as operation records, not spans derived from detections.
+- Phillips: the deployment table is one uniform 28-day window per round; accepted as `effort_table` because it
+  reproduces the paper's retained cameras and trap nights.
+
+What strained the standard:
+1. **Partly searched multi-site seasons in a location-state table** (penguins): no clause; the sossover_2026 precedent
+   was followed (rows kept, unsearched states declared in `__periods`). The source advises treating those seasons as
+   missing.
+2. **Which identification layer is the observation in metabarcoding** when the deposit's taxon calls are conditioned
+   on occurrence priors at the site (Point Conception). Ruled for this batch: a call conditioned on an occurrence
+   prior, the study's own detections or expert range exclusions is a model output; the site-invariant sequence-match
+   assignment is the observation. Candidate line for `standard.md`.
+3. **Space-to-event and instantaneous-sampling camera designs** are in none of E9's lists (Phillips shipped as
+   camera-days).
+4. **A sign count as a response** (sambar pellets) and **fungi as a taxon group** (Roa).
+5. **Unit identity derived from coordinate coincidence** (New Caledonia) and **a deposit with no unit id at all**
+   (duck broods: unit = deposited row).
+6. **Named small sites without coordinates for a flagged taxon** (geckos): E7 speaks only of coordinates.
+
+Validator: all 25 tables conform (exit 0). Warnings: `survey_evidence` on the inferred tables (TERENO, Stergio UAS,
+coyote SCR, penguins), `sample_floor` (Roa 9 units, Kirkland 12), and IRW-view `cov_prefix` / `imputed_values` /
+`resp_scale_nested_support` / `resp_scale_mixed` / `sample_floor`.

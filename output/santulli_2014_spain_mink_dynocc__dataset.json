@@ -1,0 +1,72 @@
+{
+  "table": "santulli_2014_spain_mink_dynocc",
+  "title": "Live-trapping detection histories of European and American mink in 204 cells of 10 x 10 km, northern Spain, 2000 to 2011",
+  "creator": "Santulli Sanzo, Giulia; Palazon, Santiago; Melero, Yolanda; Gosalbez, Joaquim; Lambin, Xavier",
+  "pubDate": "2014-04-07",
+  "doi": "10.1594/PANGAEA.831490",
+  "paperDOI": "10.1016/j.biocon.2014.05.002",
+  "sourceURL": "https://doi.org/10.1594/PANGAEA.831490",
+  "citation": "Santulli Sanzo, G., Palazon, S., Melero, Y., Gosalbez, J., & Lambin, X. (2014). European mink (Mustela lutreola) and American mink (Neovison vison) detection histories in Northern Spain between 2000 and 2011 [dataset publication series]. PANGAEA. https://doi.org/10.1594/PANGAEA.831490",
+  "intellectualRights": {
+    "spdx": "CC-BY-3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "abstract": "Detection histories of the critically endangered European mink and the invasive American mink from live-trapping surveys run by regional governments across the whole Spanish range of the European mink, 2000 to 2011. Sites are cells of 10 x 10 km; each year has up to two surveys (January - March and September - December). The authors fitted a two-species multi-season occupancy model and found the native mink more likely to go locally extinct where the invasive mink occurred. American mink caught were culled.",
+  "samplingProtocol": "Live-trapping surveys of riparian mustelids under the European mink conservation plan and the American mink control plan; trapping events grouped by the authors into cells of 10 x 10 km, years (primary periods) and two secondary periods a year (January - March, September - December); a species is detected in a cell at a secondary period if it was trapped there then; American mink caught were culled.",
+  "samplingProtocolCode": "live_trap",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "site",
+  "taxonInclusion": "target",
+  "closure": "closed",
+  "closureNote": "the authors treat the two secondary periods of a year (January - March and September - December) as closed and model change between years; American mink trapped were removed (culled), so its state can change within a year through the survey itself",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "temporalCoverage": "2000/2011",
+  "geographicCoverage": "Northern Spain (the Spanish range of the European mink; about 41.5 to 43.4 N, 4.2 to 0.9 W): 204 cells of 10 x 10 km of the UTM grid, zone 30T",
+  "coordinatesCoarsened": {
+    "value": false,
+    "rule": "taxon",
+    "method": "Mustela lutreola (IUCN CR, native) is in the table, but the source's sites are 10 x 10 km UTM cells and its coordinates are the south-west corners of those cells, so the source locates a survey no finer than a 100 km2 cell, the resolution E7 coarsens to (E7 scope 1: the 10 km cell of the source's grid). Shipped as published; unit_coordinateUncertaintyInMeters is the cell diagonal."
+  },
+  "covariateNote": "y_raw: the source's digit (1 detected, 2 not detected). unit_decimalLatitude / unit_decimalLongitude: the south-west corner of the 10 km cell, as deposited.",
+  "notShipped": {
+    "model_output": "the authors' occupancy, colonisation, extinction and co-occurrence estimates (in the paper, not the deposit)"
+  },
+  "notes": "unit is the MGRS code of the 10 km cell. Occasion 1 is the first digit of the source's two-digit code and occasion 2 the second; the source lists the two surveys as January - March and September - December, and the digits are taken in that order. A cell-year-survey coded 3 (not surveyed) has no rows; the not-surveyed pattern is the same for both species. 1,502 surveys at 204 cells; no cell was surveyed at all 24 occasions.",
+  "summary": {
+    "n_rows": 3004,
+    "n_units": 204,
+    "n_taxa": 2,
+    "n_periods": 12,
+    "n_units_multi_period": 189,
+    "n_occasions": 2,
+    "n_surveys": 1502,
+    "y_values": "0,1",
+    "prop_zero": 0.649,
+    "n_traps": 1,
+    "n_zero": 1950,
+    "n_positive": 1054,
+    "n_units_detected": 176,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters"],
+  "coreMd5": "6508a5b24762fd05c23fa154e9d37d73",
+  "sideTables": {
+    "periods": {
+      "rows": 12,
+      "columns": ["period", "year", "n_surveys", "n_sites"],
+      "md5": "9ce7f1eafc2aac1989f8cd2a091992fe"
+    },
+    "taxa": {
+      "rows": 2,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory", "taxonRemarks"],
+      "md5": "d8261f25437394e3a2d2687de4ee7255"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/santulli_2014_spain_mink_dynocc.R",
+  "buildDate": "2026-12-23"
+}
