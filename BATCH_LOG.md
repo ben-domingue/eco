@@ -3340,3 +3340,57 @@ What strained the standard:
 Validator: all 25 tables conform (exit 0). Warnings: `survey_evidence` on the inferred tables (TERENO, Stergio UAS,
 coyote SCR, penguins), `sample_floor` (Roa 9 units, Kirkland 12), and IRW-view `cov_prefix` / `imputed_values` /
 `resp_scale_nested_support` / `resp_scale_mixed` / `sample_floor`.
+
+## Batch 75 — 2026-12-24 (targeted pass 2026-12-24: 26 available deposits, 25 built as 34 tables)
+
+Built in `~/eco-b75` (branch `batch-75`, from main at d430be7) by agents two at a time, from the rows the targeted search
+marked `available` (PR #266). Several papers could not be opened by script (publisher 403s or paywalls); each table's
+notes say which, and those designs rest on the deposit, its code or a companion paper.
+
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| prowse_2021_mtlofty_birds_count | community counts, multi-season | https://doi.org/10.5061/dryad.c2fqz617c (CC0-1.0) | 475,464 | 151 sites x 16 years x 3 sessions, 66 taxa; English names only in the deposit, scientific names assigned here ("Adelaide Rosella" = Platycercus elegans, remark); no coordinates; paper paywalled |
+| valentine_2021_stkitts_mosquito_count | community counts | https://doi.org/10.5061/dryad.02v6wwq19 (CC0-1.0) | 5,488 | 30 sites x 14 monthly events, BG-Sentinel traps, females only (the queue note on trap types and sexes was wrong); coarsened under private land: the paper mentions landowner consent for access, not for publication; `samplingProtocolCode = suction_trap` is a new token |
+| chen_2019_ntaiwan_fish_trammel_count, chen_2019_ntaiwan_fish_uvc_count | community counts, two gears | https://doi.org/10.5061/dryad.7hf2j (CC0-1.0) | 48,807 / 56,316 | 4 stations, 2000/2001-2017; individual totals match the paper; a second set of "12" labels at one station is read as 2014 (asserted); below sample floor |
+| kabota_2025_morogoro_hoverfly_count | community counts, paired methods | https://doi.org/10.5061/dryad.4xgxd25q6 (CC0-1.0) | 633,600 | 60 subplots x 32 weeks, 3 hand-net and 3 pan-trap replicates each week, so one table with `obs_method` (ruling #31 as clarified); deposited coordinates follow the week, not the field, and are not shipped |
+| hahn_2021_montana_bees_pantrap_count | community counts by genus | https://doi.org/10.5061/dryad.2z34tmpmd (CC0-1.0) | 2,286 | 20 plots, 2015-2017; `inferred` (254 of 260 plot-weeks present, smallest catch 3 bees); net counts not shipped, an empty net sample cannot be told from no sample; below sample floor |
+| frishkoff_2019_dr_anolis_count, frishkoff_2019_dr_anolis_exact_count | mark-resight counts | https://doi.org/10.6084/m9.figshare.7476413.v1 (CC-BY-4.0) | 3,531 / 2,568 | 56 plots x 3-6 visits, 11 / 8 Anolis species; y = new + resighted, parts in `obs_n_*`; coarsened for two EN and one VU species, `_exact` sibling |
+| hillyard_2026_aldabra_tortoise_count | N-mixture, open | https://doi.org/10.5061/dryad.0p2ngf2hj (CC0-1.0) | 4,022 | 430 sections of 50 m on 17 transects x 10 seasons; 9,162 exact distances not shipped (open ruling); GTK and GTT in 2018 dry dropped (63 rows, 89 tortoises: two walks share one code); second walks split out by walk id |
+| furnas_2019_mojave_lizards_ds | distance sampling, binned, repeat visits | https://doi.org/10.5061/dryad.j1m1t3t (CC0-1.0) | 12,042 | 229 sites x 3 visits x 6 author bins, 3 species; `cluster_id` from the site code is inferred |
+| yeiser_2018_kentucky_bobwhite_ds | distance sampling, binned, open | https://doi.org/10.5061/dryad.bn7p2f5 (CC0-1.0) | 7,330 | 247 points x 6 years x 5 bands; design from the first author's dissertation, whose yearly totals are 2-10 birds above the deposit |
+| glorioso_2025_louisiana_turtles_count | community counts, hoop nets | https://doi.org/10.5066/P9EQTSTQ (CC0-1.0) | 9,648 | 404 net sets x 3 checks, 8 species, net log is the survey set; water bodies coded for Macrochelys temminckii (EN), roesch_2026 precedent; no CMR table (7 recaptures) |
+| shitikov_2021_vologda_bootedwarbler_cjs, shitikov_2021_vologda_whinchat_cjs, shitikov_2021_vologda_wagtail_cjs | CJS from hatching | https://doi.org/10.5061/dryad.44j0zpc9h (CC0-1.0) | 11,980 / 11,970 / 2,664 | 1,363 / 1,699 / 395 birds; only 12 / 29 / 13 ever seen again; paper not readable |
+| lok_2014_spoonbill_cjs | CJS, seasonal | https://doi.org/10.5061/dryad.kt845 (CC0-1.0) | 9,438 | 538 birds x 28 three-month periods; rows start at first detection (the authors omit sightings before the first adult winter record); wintering region is fixed per bird, so not multi-state |
+| ausems_2023_churchill_whimbrel70s_cjs, ausems_2023_churchill_whimbrel10s_cjs | CJS | https://doi.org/10.5061/dryad.wm37pvms3 (CC0-1.0) | 316 / 735 | 79 birds 1973-1976, 105 birds 2010-2014 plus 2018-2019 (joined; reproduces the abstract's 105 marked, 61 resighted) |
+| johns_2021_farallon_auklet_cjs | CJS / Pradel | https://doi.org/10.5061/dryad.9kd51c5j9 (CC0-1.0) | 36,738 | 942 birds x 39 years, 44 boxes; `inferred` from the annual box-use table; the deposit does not name the island |
+| nuijten_2020_bewickswan_cjs | CJS | https://doi.org/10.5061/dryad.g1jwstqpj (CC0-1.0) | 175,592 | 3,736 swans x 47 winters; age at marking not deposited, so all rows start in 1969 and some early zeros precede hatching |
+| kuhn_2017_marmot_sealion_ms | multi-state (location), daily | https://doi.org/10.1371/journal.pone.0189061.s001 (CC-BY-4.0) | 17,054 | 586 brand-seasons (414 brands) x 11 seasons; `inferred`: a day counts if any animal of the season was seen (473 of the paper's 499 days) |
+| flint_2016_ykd_eider_cjs | CJS | https://doi.org/10.5066/F74B2ZCK (CC0-1.0) | 17,539 | 1,912 eiders, areas A and B, 1992-2004 and 2022; `inferred` by area-year; coarsened because the author's report calls the species federally threatened (IUCN NT) |
+| jayanth_2025_andaman_birds_count, jayanth_2025_andaman_birds_exact_count | community counts, transects | https://doi.org/10.5281/zenodo.14762448 (CC-BY-NC-4.0) | 14,526 / 13,719 | 27 transects, 269 walks, 54 / 51 taxa; coarsened for three VU species; NC clause propagates; below sample floor |
+| seymour_2026_gcfr_birds_comm | paired methods, detection | https://doi.org/10.5281/zenodo.25573198 (CC-BY-4.0) | 84,822 | 633 surveys x point count and BirdNET (automated call, zero threshold, E9); unit = survey: ids are recorder numbers and the deposit does not say which surveys share a site; listening checks in `__taxa` |
+| bakermedard_2026_madagascar_bruv_count | community counts (MaxN), spatial replicates | https://doi.org/10.6084/m9.figshare.35470519.v1 (CC-BY-4.0) | 167,940 | 270 drops at 94 sites (the queue said 254 at 89), 622 taxa, 14 months; MaxN built from sightings; site names withheld for EN / VU species |
+| santanagarcon_2014_wa_bruv_count, santanagarcon_2014_wa_longline_count | community counts, two gears, spatial replicates | https://doi.org/10.5061/dryad.178cf (CC0-1.0) | 748 / 646 | 11 sites x 3-4 deployments per gear; empty sets are explicit; the paper has 10 sites and 31 deployments, the deposit 11 and 34; below sample floor |
+| heinold_2020_colorado_salmonfly_removal | removal (multinomial) | https://doi.org/10.5061/dryad.v15dv41st (CC0-1.0) | 57 | 19 sampling events at 8 sites x 3 passes; date and transect not deposited; below sample floor |
+| sollmann_2013_corebanks_raccoon_smr | spatial mark-resight | https://doi.org/10.6084/m9.figshare.3555381.v1 (CC0-1.0) | 12,600 | 104 marked raccoons plus `unmarked` x 20 traps x 6 occasions; second use of the E4.4 exception (86 never resighted); 49 marked-unidentified photos have no camera and are not shipped; years 2007/2008 come from a search summary, not a document read |
+| twedt_2020_gcpo_bbs_stop_count, twedt_2020_gcpo_bbs_stop_exact_count | point counts, time and distance to detection | https://doi.org/10.5066/P9AFKXXK (CC0-1.0) | 2,887,449 / 2,871,318 | 5,279 BBS stops, 328 runs, 8 years, 179 / 178 taxa; y = 3-minute total, six minute x distance cells in `obs_n_int*`; coarsened for Chimney Swift (VU); 29 runs lack stops and only 4 stops are written as empty, so a few empty stops may be missing; route totals may overlap `ziolkowski_2026_bbs_*` (not matched) |
+| baeldejansen_2026_collinsbay_rov_count, baeldejansen_2026_collinsbay_algae_occ | community, spatial replicates | https://doi.org/10.15468/wqmzyd (CC-BY-4.0) | 105,090 / 27,798 | 14 dives x 20-94 frames; 155 animal taxa counted, 41 seaweed taxa detected; each dive is one pass, frames are the replicates (E8 `spatial`); below sample floor |
+
+Held (reason in `queue/human_review.csv`):
+- Sierra Nevada de Santa Marta endemic birds (dryad.5dv41nscw): 763 transect counts, but visits with no detection carry no
+  date or year.
+
+What strained the standard:
+1. **Marked young whose usable history starts later** (spoonbills: rows from first detection) and **mixed-age marking
+   with no ages deposited** (swans: rows from the first period, some before hatching). E4.4 covers neither.
+2. **Exact distances** are still an open ruling (tortoises shipped as counts; Colombian birds would need it too).
+3. **Named places without coordinates for a flagged taxon** (turtles, Madagascar fish): names coded on the roesch_2026
+   precedent; E7 speaks only of coordinates.
+4. **Protection stated in a companion report, not the deposit** (eider): treated as the source saying so.
+5. **Consent for access versus consent to publish** (St Kitts): coarsened, which leaves 30 sites in 6 cells.
+6. **Counts the paper says were estimated but the deposit does not mark** (Taiwan census, schools over about 50 fish): E2
+   has no rule; said in the notes.
+7. **Marked but unidentified animals known per occasion and not per trap** (raccoons).
+8. **One pass per unit with frames as spatial replicates** (Antarctic ROV): follows E8, but a dive is never revisited.
+
+Validator: all 34 tables conform (exit 0). Warnings: `survey_evidence` on the inferred tables (bees, auklet, sea lion,
+eider), `sample_floor` where noted, and IRW-view warnings.

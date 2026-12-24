@@ -1,0 +1,64 @@
+{
+  "table": "ausems_2023_churchill_whimbrel70s_cjs",
+  "title": "Annual mark-resight histories of 79 adult whimbrels breeding near Churchill, Manitoba, 1973-1976",
+  "creator": "Ausems, Anne; Perz, Johanna; Johnson, Andrew; Senner, Nathan; Skeel, Margaret; Nol, Erica",
+  "pubDate": "2023",
+  "doi": "10.5061/dryad.wm37pvms3",
+  "sourceURL": "https://doi.org/10.5061/dryad.wm37pvms3",
+  "citation": "Ausems, A., Perz, J., Johnson, A., Senner, N., Skeel, M., & Nol, E. (2023). Consistent apparent adult survival and nest-site fidelity of Whimbrel (Numenius phaeopus) near Churchill, Manitoba, Canada over a 40-year period [Dataset]. Dryad. https://doi.org/10.5061/dryad.wm37pvms3",
+  "paperDOI": "10.1111/jav.03077",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Capture and resighting histories of banded adult whimbrels breeding in the subarctic Churchill region, used to estimate apparent adult survival with Cormack-Jolly-Seber models in two study periods, 1973-1976 and 2010-2014. This table is the first study period.",
+  "samplingProtocol": "Banded breeding adults recaptured or resighted in the study area each breeding season; one record per year.",
+  "samplingProtocolCode": "ring_resight",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one annual record per bird",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Churchill region, Manitoba, Canada (nests at 58.66-58.75 N, 93.77-94.05 W in 2010-2014)",
+  "temporalCoverage": "1973/1976",
+  "covariateNote": "unit_sex: female, male or unknown (NA in the source). ",
+  "notes": "Rows run from the table's first year for every bird (adults of unknown age, E4.4). The paper could not be opened, so whether effort was equal between years is not known. Histories were deposited as numbers without leading zeros and are padded to four digits. The other study period is ausems_2023_churchill_whimbrel10s_cjs; no bird is in both.",
+  "summary": {
+    "n_rows": 316,
+    "n_units": 79,
+    "n_taxa": 1,
+    "n_periods": 4,
+    "n_units_multi_period": 79,
+    "n_occasions": 1,
+    "n_surveys": 316,
+    "y_values": "0,1",
+    "prop_zero": 0.668,
+    "n_traps": 1,
+    "n_zero": 211,
+    "n_positive": 105,
+    "n_units_detected": 79,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_sex"],
+  "coreMd5": "3e79677f9df93f0a9a045038f1c094b3",
+  "sideTables": {
+    "periods": {
+      "rows": 4,
+      "columns": ["period", "year"],
+      "md5": "3c2dd569bb2afe217c19333610692950"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "33125b5d82db0933d222e9b02f144e7e"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/ausems_2023_churchill_whimbrel_cjs.R",
+  "buildDate": "2026-12-23"
+}

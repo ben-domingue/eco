@@ -1,0 +1,68 @@
+{
+  "table": "glorioso_2025_louisiana_turtles_count",
+  "title": "Hoop-net counts of eight turtle species in 404 net sets at 16 water bodies over three nights, Louisiana, 2020-2022",
+  "creator": "Glorioso, Brad M.; Waddle, J. Hardin",
+  "pubDate": "2025-12-18",
+  "doi": "10.5066/P9EQTSTQ",
+  "sourceURL": "https://doi.org/10.5066/P9EQTSTQ",
+  "citation": "Glorioso, B. M., & Waddle, J. H. (2025). Data from a Louisiana trapping effort targeting Razor-backed Musk Turtles (Sternotherus carinatus) from 2020 to 2022 [Data set]. U.S. Geological Survey. https://doi.org/10.5066/P9EQTSTQ",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Baited hoop nets set for three consecutive nights at each of 16 water bodies across Louisiana, September 2020 to June 2022, targeting razor-backed musk turtles. One row per net, daily check and species, for the eight turtle species caught, with net type, bait and daily water measures.",
+  "samplingProtocol": "Baited hoop nets of three types (3 ft and 1.5 ft fibreglass hoops, 30 cm spring cage), 25 to 29 per water body, set the day before and checked on three consecutive days with fresh bait each day; every turtle caught is identified, measured and released, and two species are marked by shell notches.",
+  "samplingProtocolCode": "live_trap",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the three checks are on consecutive days. Turtles were released after measuring and may be caught again: seven razor-backed musk turtle captures are known recaptures (obs_n_recaptured), and recaptures of unmarked species cannot be told.",
+  "occasionKind": "time",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "The net log lists every net set, with set and retrieval dates three days apart; a survey is a daily check of a net that was in place. The log's comments remove nine checks: three nets stolen by the second check (checks 2 and 3) and one net missing from the first check on (all three; it has no rows and is in __units).",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2020-09-16/2022-06-30",
+  "geographicCoverage": "Louisiana, USA: 16 rivers, bayous and lakes in 12 parishes; 29.65 to 31.54 N, 89.49 to 93.82 W; no net coordinates in the deposit, water bodies given as codes",
+  "covariateNote": "unit_net_type: Catfish Net (1.5 ft hoops), Drasry (30 cm spring cage), 3 ft. Fiberglass. unit_net_comment: the log's comment (sardine can empty, net out of the water, hole repaired). obs_air_temp_c, obs_water_temp_c, obs_water_salinity_ppt, obs_water_ph, obs_water_turbidity_ntu: one measurement per water body and day; turbidity is text because low values are recorded as ranges (<5). obs_n_recaptured: captures already marked, empty for the six species that were not marked.",
+  "notes": "Water bodies are coded S01 to S16 in order of trapping because the alligator snapping turtle (Macrochelys temminckii, IUCN EN) is in the table; the names are at the source. Each water body was trapped once, in different months and years. Four extra nets at S09 tested shad as bait, which replaced sardines afterwards. A small razor-backed musk turtle that escaped from one net at S10 at the third check is not in the capture file and not counted.",
+  "notShipped": {
+    "water_body_names": "Location / Site: named water bodies, replaced by codes for the flagged species",
+    "capture_records": "individual ids, sex, gravidity, shell measures, mass, leeches and tags of the 328 captures; 209 marked individuals in 15 water bodies gave seven recaptures, too few for a capture-recapture table",
+    "personnel": "names of the people on each net set",
+    "water_on_set_day": "water measures on the day the nets were set (no check that day)"
+  },
+  "summary": {
+    "n_rows": 9648,
+    "n_units": 404,
+    "n_taxa": 8,
+    "n_periods": 1,
+    "n_occasions": 3,
+    "n_surveys": 1206,
+    "y_values": "0,1,2,3,4",
+    "prop_zero": 0.975,
+    "n_traps": 1,
+    "n_zero": 9410,
+    "n_positive": 238,
+    "n_units_detected": 156,
+    "max_y": 4
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "cluster_id", "unit_parish", "unit_net_type", "unit_bait", "unit_net_comment", "obs_n_recaptured", "obs_air_temp_c", "obs_water_temp_c", "obs_water_salinity_ppt", "obs_water_ph", "obs_water_turbidity_ntu"],
+  "coreMd5": "1884ca1598216b6e7620a42f9748cba4",
+  "sideTables": {
+    "taxa": {
+      "rows": 8,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "c94ac76c059177fa85551970c23458c0"
+    },
+    "units": {
+      "rows": 405,
+      "columns": ["unit", "unit_parish", "unit_net_type", "unit_bait", "unit_net_comment"],
+      "md5": "1a4e99b34ed42cd98894eae0a8e45f5f"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/glorioso_2025_louisiana_turtles_count.R",
+  "buildDate": "2026-12-23"
+}

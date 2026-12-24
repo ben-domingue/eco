@@ -1,0 +1,66 @@
+{
+  "table": "chen_2019_ntaiwan_fish_uvc_count",
+  "title": "Quarterly underwater visual census counts of reef fish at four stations off two nuclear power plants, northern Taiwan, 2000-2017",
+  "creator": "Chen, Hungyen; Chen, Ching-Yi; Shao, Kwang-Tsao",
+  "pubDate": "2019",
+  "doi": "10.5061/dryad.7hf2j",
+  "sourceURL": "https://doi.org/10.5061/dryad.7hf2j",
+  "citation": "Chen, H., Chen, C.-Y., & Shao, K.-T. (2019). Data from: Time series dataset of fish assemblages near thermal discharges at nuclear power plants in northern Taiwan [Dataset]. Dryad. https://doi.org/10.5061/dryad.7hf2j",
+  "paperDOI": "10.1038/sdata.2018.85",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Long-term monitoring of whether thermal discharge affects fish assemblages: divers counted reef fish about four times a year along a transect at the outlet-bay jetty and at a control jetty of each of two nuclear power plants in northern Taiwan.",
+  "samplingProtocol": "Two divers recorded species and abundance along a 120 m (outlet-bay jetty) or 110 m (control jetty) transect for 40-50 minutes per census, about four times a year, at 4-8 m depth at Plant I and 3-6 m at Plant II.",
+  "samplingProtocolCode": "visual_census",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "closureNote": "Occasions are the up to four samples of a calendar year, months apart; the source describes seasonal species.",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2000/2017",
+  "geographicCoverage": "Coastal waters off the 1st (Shihmen, about 25.3 N 121.6 E) and 2nd (Yehliu, about 25.2 N 121.7 E) nuclear power plants, northern Taiwan",
+  "notShipped": {
+    "station_coordinates": "station positions are printed in the paper, not deposited; not added because the assemblage includes species listed CR, EN or VU"
+  },
+  "notes": "The paper says schools of more than about 50 individuals were counted in units of 15 or 25, so large counts are estimates; the deposit does not mark them and no flag is added. Four Plant I station-b columns labelled 2012 a second time (May, Jun, Aug, Oct) are read as 2014 from their position and months. Station I_b was surveyed from 2007. Two July 2006 censuses at I_a are occasions 3 and 4. Below the sample floor (4 stations).",
+  "summary": {
+    "n_rows": 56316,
+    "n_units": 4,
+    "n_taxa": 228,
+    "n_periods": 18,
+    "n_units_multi_period": 4,
+    "n_occasions": 4,
+    "n_surveys": 247,
+    "y_values": "0-10000 (105 distinct)",
+    "prop_zero": 0.908,
+    "n_traps": 1,
+    "n_zero": 51125,
+    "n_positive": 5191,
+    "n_units_detected": 4,
+    "max_y": 10000
+  },
+  "sampleFloor": "below (4 units < 30)",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "unit_plant", "unit_station_type", "unit_transect_length_m", "obs_month"],
+  "coreMd5": "5dad5d43c1db8cb0b1d710d62cd15565",
+  "sideTables": {
+    "periods": {
+      "rows": 18,
+      "columns": ["period", "year"],
+      "md5": "bc86377bb50aa55a9bedb1de65e32bf9"
+    },
+    "taxa": {
+      "rows": 228,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "sourceNameWithAuthority"],
+      "md5": "8085da4ae2c57d6f36e74ea41a2bdd32"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/chen_2019_ntaiwan_fish.R",
+  "buildDate": "2026-12-23"
+}

@@ -1,0 +1,80 @@
+{
+  "table": "sollmann_2013_corebanks_raccoon_smr",
+  "title": "Spatial mark-resight of raccoons: photos of 104 marked raccoons and of unmarked raccoons at 20 camera traps on South Core Banks, North Carolina",
+  "creator": "Sollmann, Rahel; Gardner, Beth; Parsons, Arielle W.; Stocking, Jessica J.; McClintock, Brett T.; Simons, Theodore R.; Pollock, Kenneth H.; O'Connell, Allan F.",
+  "pubDate": "2016",
+  "doi": "10.6084/m9.figshare.3555381.v1",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.3555381.v1",
+  "citation": "Sollmann, R., Gardner, B., Parsons, A. W., Stocking, J. J., McClintock, B. T., Simons, T. R., Pollock, K. H., & O'Connell, A. F. (2016). Supplement 1. R code and data to run spatial mark-resight model for raccoon camera trap and telemetry data [Data set]. Wiley. https://doi.org/10.6084/m9.figshare.3555381.v1",
+  "paperDOI": "10.1890/12-1256.1",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Raccoons on South Core Banks, a barrier island of Cape Lookout National Seashore, were tagged, 38 of them with radio collars, and then photographed by 20 camera traps over six sampling periods. The authors fitted a spatial mark-resight model with telemetry. One row per marked raccoon x camera x sampling period, and per camera x sampling period for photos of unmarked raccoons.",
+  "samplingProtocol": "Twenty camera traps run over six sampling periods of 7 to 43 days; photos of marked raccoons identified to the individual where possible.",
+  "samplingProtocolCode": "camera_trap",
+  "surveyEvidence": "effort_table",
+  "effortColumn": "obs_effort_days",
+  "responseType": "count",
+  "unitKind": "individual",
+  "markResight": true,
+  "closure": "closed",
+  "closureNote": "the six sampling periods are one mark-resight study in the authors' model; their dates are not in the deposit.",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "crs": "EPSG:32618",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "camera positions as published (UTM km, shipped in metres). Zone 18N and WGS84 are inferred. Not flagged (E7): raccoon is IUCN LC (GBIF IUCN record)."
+  },
+  "temporalCoverage": "2007/2008",
+  "geographicCoverage": "South Core Banks, Cape Lookout National Seashore, North Carolina, USA",
+  "covariateNote": "obs_effort_days: days the camera worked in the sampling period. __units: unit_reserved (1 for 'unmarked'), unit_mark_applied (1 for every tagged raccoon), unit_radio_collar, unit_mark. __traps: x, y (EPSG:32618, metres).",
+  "designNote": "Spatial mark-resight (E9). Sampling periods are occasions; there is no period column.",
+  "notes": "Marks were applied at capture, before or outside this table. 86 marked raccoons were never identified in a photo and keep their rows (all y = 0): every marked unit except R006, R009, R011, R012, R016, R017, R021, R042, R043, R044, R046, R047, R054, R072, R082, R086, R093, R094. Photos of marked raccoons that could not be identified are known only per sampling period, not per camera, so they are not in the table: 14, 10, 11, 4, 4, 6 in occasions 1 to 6. Survey dates are not in the deposit: temporalCoverage 2007-2008 comes from a search summary of a North Carolina State University thesis on the same raccoons and is not verified.",
+  "notShipped": {
+    "telemetry": "radio locations of 38 collared raccoons (telemetry: out of scope, E9)",
+    "marked_unidentified": "49 photos of marked, unidentified raccoons, given per sampling period without a camera (14, 10, 11, 4, 4, 6)",
+    "model_inputs": "augmentation size, island outline shapefile, MCMC code"
+  },
+  "summary": {
+    "n_rows": 12600,
+    "n_units": 105,
+    "n_taxa": 1,
+    "n_periods": 1,
+    "n_occasions": 6,
+    "n_surveys": 12600,
+    "y_values": "0,1,2,3,4,5,6,7,9",
+    "prop_zero": 0.995,
+    "n_traps": 20,
+    "n_zero": 12531,
+    "n_positive": 69,
+    "n_units_detected": 19,
+    "max_y": 9
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "trap", "occasion", "obs_effort_days"],
+  "coreMd5": "de2719e3b57bc3c7bdbdf8d8f03965c6",
+  "sideTables": {
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "c6f6d24dd34081819f3e4d71c852a2c2"
+    },
+    "traps": {
+      "rows": 20,
+      "columns": ["trap", "x", "y"],
+      "md5": "109e41ff7ecc5a66524e723d72115756"
+    },
+    "units": {
+      "rows": 105,
+      "columns": ["unit", "unit_reserved", "unit_mark_applied", "unit_radio_collar", "unit_mark"],
+      "md5": "860ecceb46671498bfa48ad71f804e38"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/sollmann_2013_corebanks_raccoon_smr.R",
+  "buildDate": "2026-12-23"
+}

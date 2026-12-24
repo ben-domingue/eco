@@ -1,0 +1,68 @@
+{
+  "table": "ausems_2023_churchill_whimbrel10s_cjs",
+  "title": "Annual mark-resight histories of 105 adult whimbrels breeding near Churchill, Manitoba, 2010-2014 and 2018-2019",
+  "creator": "Ausems, Anne; Perz, Johanna; Johnson, Andrew; Senner, Nathan; Skeel, Margaret; Nol, Erica",
+  "pubDate": "2023",
+  "doi": "10.5061/dryad.wm37pvms3",
+  "sourceURL": "https://doi.org/10.5061/dryad.wm37pvms3",
+  "citation": "Ausems, A., Perz, J., Johnson, A., Senner, N., Skeel, M., & Nol, E. (2023). Consistent apparent adult survival and nest-site fidelity of Whimbrel (Numenius phaeopus) near Churchill, Manitoba, Canada over a 40-year period [Dataset]. Dryad. https://doi.org/10.5061/dryad.wm37pvms3",
+  "paperDOI": "10.1111/jav.03077",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Capture and resighting histories of banded adult whimbrels breeding in the subarctic Churchill region, used to estimate apparent adult survival with Cormack-Jolly-Seber models in two study periods, 1973-1976 and 2010-2014. This table is the second study period with the later resightings of 2018-2019.",
+  "samplingProtocol": "Banded breeding adults recaptured or resighted in the study area each breeding season; one record per year.",
+  "samplingProtocolCode": "ring_resight",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one annual record per bird",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Churchill region, Manitoba, Canada (nests at 58.66-58.75 N, 93.77-94.05 W in 2010-2014)",
+  "temporalCoverage": "2010/2019",
+  "covariateNote": "unit_sex: female, male or unknown (NA in the source). obs_nest_decimalLatitude / obs_nest_decimalLongitude: position of the bird's nest that year (WGS84 assumed), 2010-2014, on detection rows only.",
+  "notes": "Rows run from the table's first year for every bird (adults of unknown age, E4.4). The paper could not be opened, so whether effort was equal between years is not known. The authors' survival models used 2010-2014 only; 2018-2019 come from a separate sheet of 22 birds, and a bird absent from it was not observed in those years (the join reproduces the abstract's 105 marked and 61 resighted birds). 2015-2017 have no data, so the step from period 5 to 6 is four years. The other study period is ausems_2023_churchill_whimbrel70s_cjs; no bird is in both.",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "nest positions as published (whimbrel is IUCN LC); one longitude deposited without its minus sign is corrected"
+  },
+  "summary": {
+    "n_rows": 735,
+    "n_units": 105,
+    "n_taxa": 1,
+    "n_periods": 7,
+    "n_units_multi_period": 105,
+    "n_occasions": 1,
+    "n_surveys": 735,
+    "y_values": "0,1",
+    "prop_zero": 0.709,
+    "n_traps": 1,
+    "n_zero": 521,
+    "n_positive": 214,
+    "n_units_detected": 105,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_sex", "obs_nest_decimalLatitude", "obs_nest_decimalLongitude"],
+  "coreMd5": "5f968b5ad6638b8811714e50fa3f8b72",
+  "sideTables": {
+    "periods": {
+      "rows": 7,
+      "columns": ["period", "year"],
+      "md5": "87fb9fa98f7eadb4e6f3453bed9c4952"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "33125b5d82db0933d222e9b02f144e7e"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/ausems_2023_churchill_whimbrel_cjs.R",
+  "buildDate": "2026-12-23"
+}

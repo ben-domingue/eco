@@ -1,0 +1,79 @@
+{
+  "table": "twedt_2020_gcpo_bbs_stop_count",
+  "title": "Three-minute counts of 179 bird taxa at 5,279 Breeding Bird Survey stops in the south-central USA, by minute and distance of detection, 2009-2016",
+  "creator": "Twedt, Daniel J.",
+  "pubDate": "2020",
+  "doi": "10.5066/P9AFKXXK",
+  "sourceURL": "https://doi.org/10.5066/P9AFKXXK",
+  "citation": "Twedt, D. J. (2020). Time and Distance of Detection and Stop Locations along North American Breeding Bird Survey routes within the Gulf Coastal Plains & Ozarks Landscape Conservation Cooperative [Data release]. U.S. Geological Survey. https://doi.org/10.5066/P9AFKXXK",
+  "paperDOI": "10.1111/jofo.12118",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Volunteer observers on North American Breeding Bird Survey routes, and equivalent routes, in and near the Gulf Coastal Plains and Ozarks region recorded for each bird the minute of the 3-minute stop count in which it was first detected and whether it was within 50 m, so that detection probability and effective distance could be estimated. One row per stop visit and taxon, with the count in each minute and distance class.",
+  "samplingProtocol": "Breeding Bird Survey routes of 50 stops about 0.5 mile (800 m) apart, one 3-minute point count per stop; each bird assigned to the minute of first detection and to within or beyond 50 m.",
+  "samplingProtocolCode": "point_count",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "periodKind": "year_or_season",
+  "closure": "closed",
+  "closureNote": "most stops are counted once a year; the replication within a visit is the minute of first detection (obs_n_int columns). A few routes were run two or three times in a year (occasion).",
+  "occasionKind": "time",
+  "taxonInclusion": "recorded",
+  "coordinatesCoarsened": {
+    "value": true,
+    "method": "coarsen_coords(): stop coordinates snapped to the 0.1-degree cell centre, uncertainty the cell half-diagonal, because Chimney Swift (Chaetura pelagica, IUCN VU) is in the table within its native range (E7). Coordinates as published are in twedt_2020_gcpo_bbs_stop_exact_count, without that species."
+  },
+  "geographicCoverage": "Alabama, Arkansas, Louisiana, Mississippi, Missouri, Oklahoma, Tennessee and Texas, USA (Gulf Coastal Plains and Ozarks)",
+  "temporalCoverage": "2009-05/2016-07",
+  "covariateNote": "cluster_id: route (state code and route number). observer: BBS observer number. obs_n_int1_lt50 to obs_n_int3_gt50: birds first detected in minute 1, 2 or 3, within (lt50) or beyond (gt50) 50 m; obs_n_cell_unknown: birds with no distance recorded. obs_cars: vehicles passing during the count. obs_run_start_min: start of the route run, minutes after midnight; obs_start_temp_f, obs_start_wind, obs_start_sky: temperature (F), wind and sky codes (BBS) at the start of the run. __units: unit_bcr (Bird Conservation Region), coordinates, unit_coordinate_quality (100 GPS, 200 placed on imagery, 300 spaced from stop 1).",
+  "notes": "y is the sum of the six minute x distance cells (plus obs_n_cell_unknown). Cells: minutes 0-1, 1-2, 2-3; distance 0-50 m and beyond 50 m. A bird is counted once, when first detected. 328 runs of 106 routes; 29 runs lack some stops, which have no rows here; most are the unrun end or start of a route, but a single missing stop may be one where no bird was heard, since the source writes only 4 stops as empty. The same runs' route totals may also be in the ziolkowski_2026_bbs tables. 201 stops have no location in the deposit.",
+  "notShipped": {
+    "stop_51": "stop 51 of one run (outside the route)",
+    "codes": "one bird each under codes ycbc, CAEW and UNKN, not resolvable to a taxon",
+    "end_weather": "end time and end-of-run weather",
+    "descriptions": "written stop descriptions; locations of stops without counts"
+  },
+  "summary": {
+    "n_rows": 2887449,
+    "n_units": 5279,
+    "n_taxa": 179,
+    "n_periods": 8,
+    "n_units_multi_period": 3693,
+    "n_occasions": 3,
+    "n_surveys": 16131,
+    "y_values": "0-600 (77 distinct)",
+    "prop_zero": 0.959,
+    "n_traps": 1,
+    "n_zero": 2770323,
+    "n_positive": 117126,
+    "n_units_detected": 5279,
+    "max_y": 600
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "cluster_id", "obs_n_int1_lt50", "obs_n_int1_gt50", "obs_n_int2_lt50", "obs_n_int2_gt50", "obs_n_int3_lt50", "obs_n_int3_gt50", "obs_n_cell_unknown", "obs_cars", "obs_run_start_min", "obs_start_temp_f", "obs_start_wind", "obs_start_sky"],
+  "coreMd5": "f23fc2b460b071b68d358293142d0dca",
+  "sideTables": {
+    "periods": {
+      "rows": 8,
+      "columns": ["period", "year", "n_stop_visits", "n_routes"],
+      "md5": "7bdbd318d3a8ae16b10f845db0984938"
+    },
+    "taxa": {
+      "rows": 179,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "d0b6433f15e03874ed1caf4a1205c948"
+    },
+    "units": {
+      "rows": 5279,
+      "columns": ["unit", "unit_bcr", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinate_quality", "unit_coordinateUncertaintyInMeters"],
+      "md5": "35f733c916f45a6b28b41619bdc1ab12"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/twedt_2020_gcpo_bbs_stop_count.R",
+  "buildDate": "2026-12-24"
+}

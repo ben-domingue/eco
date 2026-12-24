@@ -1,0 +1,68 @@
+{
+  "table": "kabota_2025_morogoro_hoverfly_count",
+  "title": "Weekly hand-net and pan-trap counts of 55 hoverfly taxa in 60 cucurbit subplots, Morogoro, Tanzania, 2022-2023",
+  "creator": "Kabota, Sija Amos; Tairo, Jenipher C.; Kudra, Abdul B.; Majubwa, Ramadhani; De Meyer, Marc; Virgilio, Massimiliano; Jordaens, Kurt; Mwatawala, Maulid",
+  "pubDate": "2025",
+  "doi": "10.5061/dryad.4xgxd25q6",
+  "sourceURL": "https://doi.org/10.5061/dryad.4xgxd25q6",
+  "citation": "Kabota, S. A., Tairo, J. C., Kudra, A. B., Majubwa, R., De Meyer, M., Virgilio, M., Jordaens, K., & Mwatawala, M. (2025). Comparison of hand netting and pan trapping methods for estimating hover fly (Diptera: Syrphidae) diversity in the tropical agroecosystems of East Africa [Dataset]. Dryad. https://doi.org/10.5061/dryad.4xgxd25q6",
+  "paperDOI": "10.1111/afe.70026",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Hoverflies were sampled weekly for eight weeks in the rainy and the dry season of 2022 and 2023 in 20 cucurbit fields in two landscapes (plateau and mountainous) of the Morogoro region, Tanzania, with hand nets and yellow pan traps side by side, to compare the two methods and conventional with agroecological management.",
+  "samplingProtocol": "In each 15 x 45 m subplot (one of three cucurbit crops per field) and week, three permanent 15 m transects were hand-netted for 15 minutes each within a 2 m belt, and three yellow pan traps (15 cm, soapy water) were placed at random between the transects for 48 hours.",
+  "samplingProtocolCode": "hand_net_pan_trap",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "Occasions are the six samples of one subplot in one week: three transects and three pan traps.",
+  "occasionKind": ["method", "spatial"],
+  "periodKind": "session",
+  "taxonInclusion": "recorded",
+  "designNote": "Experimental list of E9 (paired multi-method design): obs_method separates two observation processes with different effort; do not pool occasions across methods.",
+  "temporalCoverage": "2022-04/2023-10",
+  "geographicCoverage": "Morogoro region, Tanzania (about 6.9 S, 37.6 E)",
+  "notShipped": {
+    "coordinates": "latitude and longitude as deposited follow the sampling date, not the field (every field has the same 20 positions), so they do not locate the units",
+    "total_catch": "the sum of the species columns"
+  },
+  "notes": "The method-comparison paper was not readable; the design is from the Dryad record and the open companion paper on the same samples (doi:10.1371/journal.pone.0327126). The companion paper gives the farms as land of Sokoine University of Agriculture and Sustainable Agriculture Tanzania. collection_date is one date per week for all fields and both methods, as deposited. The season labelled April-June 2023 has dates from 18 May to 6 July.",
+  "summary": {
+    "n_rows": 633600,
+    "n_units": 60,
+    "n_taxa": 55,
+    "n_periods": 32,
+    "n_units_multi_period": 60,
+    "n_occasions": 6,
+    "n_surveys": 11520,
+    "y_values": "0-34 (24 distinct)",
+    "prop_zero": 0.989,
+    "n_traps": 1,
+    "n_zero": 626495,
+    "n_positive": 7105,
+    "n_units_detected": 60,
+    "max_y": 34
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "cluster_id", "unit_crop", "unit_management", "unit_zone", "unit_elevation_m", "obs_method", "obs_replicate"],
+  "coreMd5": "c233dff4b3a23bc5008b39ad1e125d7f",
+  "sideTables": {
+    "periods": {
+      "rows": 32,
+      "columns": ["period", "date", "year", "season", "week_in_season"],
+      "md5": "9498ac54dbe437ef6555141005dcbd53"
+    },
+    "taxa": {
+      "rows": 55,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "b8a4033e1df9613013f1d91c0a3d6c73"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/kabota_2025_morogoro_hoverfly_count.R",
+  "buildDate": "2026-12-23"
+}

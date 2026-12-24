@@ -1,0 +1,66 @@
+{
+  "table": "prowse_2021_mtlofty_birds_count",
+  "title": "Counts of 66 woodland bird species at 151 sites in the Mount Lofty Ranges, South Australia, three sessions a year, 2001-2016",
+  "creator": "Prowse, Thomas; O'Connor, Patrick; Collard, Stuart; Peters, Kristian; Possingham, Hugh",
+  "pubDate": "2021",
+  "doi": "10.5061/dryad.c2fqz617c",
+  "sourceURL": "https://doi.org/10.5061/dryad.c2fqz617c",
+  "citation": "Prowse, T., O'Connor, P., Collard, S., Peters, K., & Possingham, H. (2021). Data from: Optimising monitoring for trend detection after 16 years of woodland-bird surveys [Dataset]. Dryad. https://doi.org/10.5061/dryad.c2fqz617c",
+  "paperDOI": "10.1111/1365-2664.13860",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Citizen-science woodland bird monitoring in the Mount Lofty Ranges, South Australia: sites were visited three times annually from 2001 to 2016, and the authors resampled the data to ask how site, session and year effort affect the detection of population trends.",
+  "samplingProtocol": "Three survey sessions per site and year; the program's brochure describes a 20-minute survey of a 2-hectare site by the Birds Australia Atlas method, by expert volunteers and ornithologists. The deposit gives the count per species and session.",
+  "samplingProtocolCode": "area_count",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "Sessions are three visits within one year; their dates are not deposited, so the time between them is unknown.",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2001/2016",
+  "geographicCoverage": "Mount Lofty Ranges, South Australia (about 2,500 km2; no coordinates deposited)",
+  "notShipped": {
+    "other_species": "the deposit holds 66 species columns; whether other species were recorded in the surveys is not stated"
+  },
+  "notes": "The paper could not be opened (abstract only); the field method is from the monitoring program's 2014 brochure. The abstract speaks of 65 species analysed, the file holds one more. Scientific names were assigned from the deposited English names. Survey dates, observers and site coordinates are not in the deposit. Nine surveys recorded none of the listed species.",
+  "summary": {
+    "n_rows": 475464,
+    "n_units": 151,
+    "n_taxa": 66,
+    "n_periods": 16,
+    "n_units_multi_period": 151,
+    "n_occasions": 3,
+    "n_surveys": 7204,
+    "y_values": "0-199 (55 distinct)",
+    "prop_zero": 0.863,
+    "n_traps": 1,
+    "n_zero": 410147,
+    "n_positive": 65317,
+    "n_units_detected": 151,
+    "max_y": 199
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion"],
+  "coreMd5": "c514ee39baadee7c629a36cf675102ed",
+  "sideTables": {
+    "periods": {
+      "rows": 16,
+      "columns": ["period", "year"],
+      "md5": "bc4320127f38a67c4b86a87338269d80"
+    },
+    "taxa": {
+      "rows": 66,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "d16efddd88a0238710cf545b3dd1e647"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/prowse_2021_mtlofty_birds_count.R",
+  "buildDate": "2026-12-23"
+}

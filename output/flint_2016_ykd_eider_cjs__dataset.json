@@ -1,0 +1,78 @@
+{
+  "table": "flint_2016_ykd_eider_cjs",
+  "title": "Annual capture and resight histories of 1,912 spectacled eiders at two study areas, Yukon-Kuskokwim Delta, Alaska, 1992-2004 and 2022",
+  "creator": "Flint, Paul L. (U.S. Geological Survey, Alaska Science Center)",
+  "pubDate": "2016",
+  "doi": "10.5066/F74B2ZCK",
+  "sourceURL": "https://doi.org/10.5066/F74B2ZCK",
+  "citation": "Flint, P. L. (2016). Spectacled Eider (Somateria fischeri) nest, capture, and resight records, Yukon-Kuskokwim Delta, Alaska (ver 2.0, May 2023). U.S. Geological Survey data release. https://doi.org/10.5066/F74B2ZCK",
+  "paperDOI": "10.3996/nafa.81.0001",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Captures and resightings of marked spectacled eiders, mostly nesting females and ducklings, at two study areas of the Yukon-Kuskokwim Delta, collected to estimate nest success, duckling and adult survival and the effect of lead poisoning. Records are pooled here to one detection per bird and year.",
+  "samplingProtocol": "Study areas searched on foot for nests in June; females captured on nests, some birds in spring and females with ducklings after hatch; metal bands plus coded tarsal bands and nasal disks; later captures and marker readings recorded with date. Pooled to one record per bird and year.",
+  "samplingProtocolCode": "tag_resight",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "The release lists captures and resights only. A year counts as a survey of a study area iff that area has any record in it: area A 1992-2002 and 2022, area B 1992-2004. Nest records show area A was also searched for nests in 2003-2004, with no capture or resight recorded; those years have no rows. Every bird of an area is taken as surveyed for in each of its years.",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "One pooled annual record. Birds are at risk only in the study area where they were recorded; no bird was recorded in both.",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Two study areas on the Yukon-Kuskokwim Delta, Alaska, USA (about 61.35 N 165.55 W and 60.85 N 164.95 W, 0.1 degree cells)",
+  "temporalCoverage": "1992/2022",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "coarsen_coords(): 0.1-degree cell centre of the first located record of the bird that year, because the author's report on these data (USGS OFR 2023-1052) states that the species is listed as threatened under the US Endangered Species Act (E7 a); IUCN category NT. Study-area names replaced by codes."
+  },
+  "covariateNote": "unit_study_area: A or B. unit_sex: female if any record says so (seven birds have conflicting or later-determined sex), male, or unknown. unit_marked_as_duckling: 1 if first recorded as a flightless young. On rows with y = 1: obs_n_records, obs_first_date, obs_age (source classes L, SY, TY, ASY, ATY, AHY), obs_weight_g and the coarsened position are from the first record of the year that has them. obs_removed: 1 in the year a bird died at capture or was found dead.",
+  "notes": "Survival by sex needs care: males leave after mating and were rarely caught again. In 2022 only 34 percent of area A was searched and no bird banded earlier was seen (USGS OFR 2023-1052), 20 years after the previous period. Band numbers are the last five digits; three numbers belong to two birds each and are separate units (two ducklings carry the suffix _L). The source deleted marker readings that matched no captured bird.",
+  "notShipped": {
+    "nestVisits csv": "2,344 nest records (nest fate): a nest-survival design, not a capture history",
+    "study-area names, nest numbers, comments, observers, marker codes": "place locators (E7 scope 4) or marker bookkeeping",
+    "culmen, tarsus, wing, time": "measurements of single captures, left at the source",
+    "one 2002 record": "band 57630, found dead in 1995, recorded again in 2002 by its nasal code with a different tarsal code: a misattributed marker",
+    "within-year records": "2,894 dated records pooled to one per bird and year; count in obs_n_records",
+    "six positions": "entry errors far outside both study areas"
+  },
+  "summary": {
+    "n_rows": 17539,
+    "n_units": 1912,
+    "n_taxa": 1,
+    "n_periods": 14,
+    "n_units_multi_period": 1912,
+    "n_occasions": 1,
+    "n_surveys": 17539,
+    "y_values": "0,1",
+    "prop_zero": 0.85,
+    "n_traps": 1,
+    "n_zero": 14903,
+    "n_positive": 2636,
+    "n_units_detected": 1912,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_study_area", "unit_sex", "unit_marked_as_duckling", "obs_n_records", "obs_first_date", "obs_age", "obs_weight_g", "obs_removed", "obs_decimalLatitude", "obs_decimalLongitude", "obs_coordinateUncertaintyInMeters"],
+  "coreMd5": "2252fd6c84d29068fa893fcf895421aa",
+  "sideTables": {
+    "periods": {
+      "rows": 14,
+      "columns": ["period", "year", "n_records_area_A", "n_records_area_B"],
+      "md5": "0ed2772e604574f9ee6deed8213b42c6"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "9a32fc8242efbb21db1b484f4db7d7e7"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/flint_2016_ykd_eider_cjs.R",
+  "buildDate": "2026-12-23"
+}

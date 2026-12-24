@@ -1,0 +1,62 @@
+{
+  "table": "santanagarcon_2014_wa_longline_count",
+  "title": "Longline catches of 19 shark, ray and bony fish taxa, 34 deployments at 11 sites off Western Australia, August 2012",
+  "creator": "Santana-Garcon, Julia; Braccini, Matias; Langlois, Tim J.; Newman, Stephen J.; McAuley, Rory B.; Harvey, Euan S.",
+  "pubDate": "2014",
+  "doi": "10.5061/dryad.178cf",
+  "sourceURL": "https://doi.org/10.5061/dryad.178cf",
+  "citation": "Santana-Garcon, J., Braccini, M., Langlois, T. J., Newman, S. J., McAuley, R. B., & Harvey, E. S. (2014). Data from: Calibration of pelagic stereo-BRUVs and scientific longline surveys for sampling sharks [Dataset]. Dryad. https://doi.org/10.5061/dryad.178cf",
+  "paperDOI": "10.1111/2041-210X.12216",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Pelagic stereo baited cameras and scientific longlines were set side by side along 950 km of the Western Australian coast in August 2012 to compare what each gear samples, with a focus on requiem sharks. This table holds the longline deployments: individuals of each species caught.",
+  "samplingProtocol": "500 m longlines of about 50 baited 12/0 hooks set before dawn, hooks about 8 m above the seafloor; all individuals caught identified.",
+  "samplingProtocolCode": "longline",
+  "surveyEvidence": "row_presence",
+  "effortColumn": "obs_soak_h",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the three (at one site four) deployments of a site were made at the same time, at least 1 km apart: spatial replicates.",
+  "occasionKind": "spatial",
+  "taxonInclusion": "recorded",
+  "geographicCoverage": "Continental shelf off Western Australia, about 950 km of coast including the Houtman Abrolhos Islands; no coordinates deposited",
+  "temporalCoverage": "2012-08/2012-08",
+  "covariateNote": "obs_soak_h: hours the gear was in the water. Hooks per line (about 50) are not deposited. obs_depth_m: site depth from the deposit's length sheet, empty for deployments with no measured fish.",
+  "notes": "The other gear at the same sites is santanagarcon_2014_wa_bruv_count. The paper analyses 10 sites and 31 deployments of each gear; the deposit has 11 sites and 34, all shipped here. Fewer than 30 units.",
+  "notShipped": {
+    "lengths": "individual lengths and maturity stage (sheet LENGTH DATA)",
+    "small_pelagics": "small pelagic fish (Clupeidae, small carangids) were left out by the authors and are not in the deposit"
+  },
+  "summary": {
+    "n_rows": 646,
+    "n_units": 11,
+    "n_taxa": 19,
+    "n_periods": 1,
+    "n_occasions": 4,
+    "n_surveys": 34,
+    "y_values": "0,1,2,3,4,5,6,8,10,17,20,27",
+    "prop_zero": 0.816,
+    "n_traps": 1,
+    "n_zero": 527,
+    "n_positive": 119,
+    "n_units_detected": 11,
+    "max_y": 27
+  },
+  "sampleFloor": "below (11 units < 30)",
+  "columns": ["unit", "taxon", "y", "occasion", "obs_soak_h", "obs_depth_m"],
+  "coreMd5": "9fa09f8d6a3d91a48630baf0817c4faf",
+  "sideTables": {
+    "taxa": {
+      "rows": 19,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_group"],
+      "md5": "371a6d4febbd162f93f5976b5a18d130"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/santanagarcon_2014_wa_bruv_count.R",
+  "buildDate": "2026-12-23"
+}

@@ -1,0 +1,76 @@
+{
+  "table": "jayanth_2025_andaman_birds_count",
+  "title": "Repeated line-transect counts of 54 forest bird species on 27 transects in evergreen and deciduous forest, South Andaman Island, India, 2022-2023",
+  "creator": "Jayanth, Arpitha; Patel, Zankhna; Mubeen, Mohammed; M, Karthikayan; Naniwadekar, Rohit",
+  "pubDate": "2025",
+  "doi": "10.5281/zenodo.14762448",
+  "sourceURL": "https://doi.org/10.5281/zenodo.14762448",
+  "citation": "Jayanth, A., Patel, Z., Mubeen, M., M, K., & Naniwadekar, R. (2025). Data from: Deciduous forests hold conservation value for birds within South Andaman Island, India [Data set]. Zenodo. https://doi.org/10.5281/zenodo.14762448",
+  "paperDOI": "10.1002/eap.70014",
+  "intellectualRights": {
+    "spdx": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "abstract": "Twenty-seven 500 m transects in evergreen and deciduous forest on South Andaman Island were walked seven times in March-May 2022, and ten of them eight more times between December 2022 and May 2023. Every bird seen or heard was recorded, except flying birds and nocturnal species. One row per walk and species with the number of detections, and habitat measured on each transect.",
+  "samplingProtocol": "Line-transect walks of 500 m in the morning or afternoon by one to three observers; species, group size (if visible), time, and whether seen or heard noted for every detection. Flying birds and nocturnal species (owls and nightjars) excluded.",
+  "samplingProtocolCode": "line_transect",
+  "surveyEvidence": "row_presence",
+  "effortColumn": "obs_duration_min",
+  "responseType": "count",
+  "unitKind": "site",
+  "periodKind": "year_or_season",
+  "closure": "closed",
+  "closureNote": "seven or eight walks within one season (March-May 2022; December 2022-May 2023); the source gives no statement on closure.",
+  "occasionKind": "time",
+  "taxonInclusion": "recorded",
+  "crs": "EPSG:32646",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "Transect centroids (UTM 46N) snapped to the centre of their 10 km grid cell, uncertainty 7,071 m, because Dryocopus hodgei, Spilornis elgini and Psittacula longicauda are IUCN VU. The sibling jayanth_2025_andaman_birds_exact_count omits these three and keeps the published coordinates."
+  },
+  "geographicCoverage": "South Andaman Island, Andaman and Nicobar Islands, India",
+  "temporalCoverage": "2022-03/2023-05",
+  "covariateNote": "cluster_id: the source's two-letter code for the site within the island. unit_ habitat values are the source's transect measurements (transects_veg.csv): unit_habitat is the authors' clustering of the vegetation variables; unit_cut_adults cut logs of DBH >= 30 cm, unit_cut_poles of 10-30 cm, in a 20 m belt; unit_prop_* proportions of point-centred-quarter points (or, for unit_prop_deciduous, of measured trees). observer: the source's team codes. obs_n_individuals: sum of group sizes, a heard detection counted as 1; empty where a group was entered as FLOCK. obs_n_seen, obs_n_heard: detections by cue.",
+  "notes": "y is the number of detections (birds or groups), the authors' own response; it equals their data_hmsc.csv for the 33 species in it. The same surveys without the three flagged species, at the published coordinates, are jayanth_2025_andaman_birds_exact_count. The UTM zone is not stated in the source; zone 46N is inferred from the island's position. One walk (MH05, 2022-04-13) has an end time before its start time in the source, so its obs_duration_min is empty. Fewer than 30 units.",
+  "notShipped": {
+    "traits": "traits_all.csv and birdtraits_hmsc.csv (AVONET and EltonTraits values)",
+    "phylogeny": "all_birds.nex and bird_P.nex (birdtree.org)",
+    "detection_time": "sp_time, the clock time of each detection"
+  },
+  "summary": {
+    "n_rows": 14526,
+    "n_units": 27,
+    "n_taxa": 54,
+    "n_periods": 2,
+    "n_units_multi_period": 10,
+    "n_occasions": 8,
+    "n_surveys": 269,
+    "y_values": "0-19 (18 distinct)",
+    "prop_zero": 0.728,
+    "n_traps": 1,
+    "n_zero": 10575,
+    "n_positive": 3951,
+    "n_units_detected": 27,
+    "max_y": 19
+  },
+  "sampleFloor": "below (27 units < 30)",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "observer", "cluster_id", "unit_x", "unit_y", "unit_habitat", "unit_tree_density_ha", "unit_basal_area_m2_ha", "unit_n_large_trees", "unit_cut_logs", "unit_cut_poles", "unit_cut_adults", "unit_prop_cane", "unit_prop_bamboo_runners", "unit_prop_bamboo_stands", "unit_canopy_cover", "unit_prop_deciduous", "unit_dist_village_m", "unit_coordinateUncertaintyInMeters", "obs_duration_min", "obs_start_time", "obs_session", "obs_weather", "obs_n_individuals", "obs_n_seen", "obs_n_heard"],
+  "coreMd5": "345a67a60d162c7dfcf5a7f0ae35a295",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "source_year", "start_date", "end_date", "n_transects", "n_walks_per_transect"],
+      "md5": "e05a7e272817fd28caccdf62eb82f328"
+    },
+    "taxa": {
+      "rows": 54,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "edf871f11aa173dc409faaac1f0b5098"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/jayanth_2025_andaman_birds_count.R",
+  "buildDate": "2026-12-23"
+}

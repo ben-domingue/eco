@@ -1,0 +1,70 @@
+{
+  "table": "hillyard_2026_aldabra_tortoise_count",
+  "title": "Aldabra giant tortoise counts on 430 transect sections of 50 m over ten seasons, Aldabra Atoll, 2018-2023",
+  "creator": "Hillyard, Lara; Bunbury, Nancy; Kaiser-Bunbury, Chris; Hodgson, Dave; A'Bear, Luke; Sanchez, Cheryl; Jones, Christopher; Burt, April; Fleischer-Dogley, Frauke; Hudson, Dave",
+  "pubDate": "2026-09-29",
+  "doi": "10.5061/dryad.0p2ngf2hj",
+  "sourceURL": "https://doi.org/10.5061/dryad.0p2ngf2hj",
+  "citation": "Hillyard, L., Bunbury, N., Kaiser-Bunbury, C., Hodgson, D., A'Bear, L., Sanchez, C., Jones, C., Burt, A., Fleischer-Dogley, F., & Hudson, D. (2026). Data and code from: Inferring the abundance of an island megaherbivore from semi-structured distance sampling [Data set]. Dryad. https://doi.org/10.5061/dryad.0p2ngf2hj",
+  "paperDOI": "10.1002/ece3.74282",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Counts of Aldabra giant tortoises on 17 line transects divided into 50 m sections, walked in the dry (May to October) and wet (November to April) seasons of 2018 to 2022 on Aldabra Atoll, Seychelles. One row per section and walk, with the section's habitat.",
+  "samplingProtocol": "Two observers walk a transect between sunrise and 09:00 and record every tortoise seen within 50 m of the line with its 50 m section and perpendicular distance. Mostly visible adults and sub-adults: small juveniles are cryptic.",
+  "samplingProtocolCode": "line_transect",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "closureNote": "most transect-seasons have one walk; 15 have two, 36 days to about five months apart, so the count on a section may change between them as tortoises move.",
+  "periodKind": "session",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "surveyEvidence": "row_presence",
+  "surveyEvidenceNote": "The deposited section table has a row, zero included, for every section of a transect surveyed in a season. Where the tortoise records of a transect-season come from two dated walks, each walk is taken to cover all sections of the transect; a second walk that met no tortoise at all would leave no trace.",
+  "temporalCoverage": "2018-06-05/2023-01-27",
+  "geographicCoverage": "Aldabra Atoll, Seychelles (islands of Grande Terre, Picard and Malabar); no coordinates in the deposit",
+  "covariateNote": "unit_habitat: MAN mangroves, OMX open mixed scrub, SMX standard mixed scrub, PEM Pemphis scrub, GRA grassland, EXP exposed surface, CHP champignon rock, SND sand (labels as harmonised by the authors).",
+  "notes": "The authors analyse the wet-season counts, summed per section and season, in a hierarchical distance-sampling model. In 2021 Wet the walk codes of transects GTK and GTT are swapped in the individual records; the section codes are followed. Counts are of tortoises within 50 m of the line.",
+  "notShipped": {
+    "distances": "the exact perpendicular distance of each of the 9,162 tortoises (torts.rds, DistFromTransect): the standard has no settled form for unbinned distances; the counts are complete without them",
+    "gtk_gtt_2018_dry": "transects GTK and GTT in 2018 Dry (63 section rows, 89 tortoises): the two walks of 2018-09-13 both carry GTT section codes, so GTT holds the tortoises of two walks and GTK's 40 zeros are not evidence of absence",
+    "helper_columns": "M (count + 200) and the factor-coded copies of section and habitat"
+  },
+  "summary": {
+    "n_rows": 4022,
+    "n_units": 430,
+    "n_taxa": 1,
+    "n_periods": 10,
+    "n_units_multi_period": 430,
+    "n_occasions": 2,
+    "n_surveys": 4022,
+    "y_values": "0-64 (48 distinct)",
+    "prop_zero": 0.447,
+    "n_traps": 1,
+    "n_zero": 1796,
+    "n_positive": 2226,
+    "n_units_detected": 376,
+    "max_y": 64
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "cluster_id", "unit_habitat"],
+  "coreMd5": "de41a25df3903edec9d7699487294c24",
+  "sideTables": {
+    "periods": {
+      "rows": 10,
+      "columns": ["period", "season", "start_date", "end_date", "n_walks"],
+      "md5": "50522dceffaa54f6da4cc36cef393168"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
+      "md5": "61209c038adae72893b0b906423e0678"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/hillyard_2026_aldabra_tortoise_count.R",
+  "buildDate": "2026-12-23"
+}

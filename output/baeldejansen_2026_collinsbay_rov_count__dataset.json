@@ -1,0 +1,70 @@
+{
+  "table": "baeldejansen_2026_collinsbay_rov_count",
+  "title": "Counts of 155 megafauna morphotypes in 678 seabed video frames from 14 ROV dives in Collins Bay, Antarctica, December 2024",
+  "creator": "Baelde Jansen, Djoeke F. B.; González-Aravena, Marcelo; Santa Cruz, Francisco; Landaeta, Mauricio F.; Hinojosa Saez, Antonia; Cárdenas, César A.",
+  "pubDate": "2026",
+  "doi": "10.15468/wqmzyd",
+  "sourceURL": "https://doi.org/10.15468/wqmzyd",
+  "citation": "Baelde Jansen, D. F. B., González-Aravena, M., Santa Cruz, F., Landaeta, M. F., Hinojosa Saez, A., & Cárdenas, C. A. (2026). Benthic megafauna and seaweeds from ROV video surveys in Collins Bay (King George Island, Antarctica), December 2024. Version 1.0. Instituto de Biodiversidad de Ecosistemas Antárticos y Subantárticos (BASE). https://doi.org/10.15468/wqmzyd",
+  "paperDOI": "10.1038/s41598-026-49555-3",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "A remotely operated vehicle filmed the seabed in 14 dives, three of them at one station, between the front of Collins Glacier and 3 km from it, 7 to 79 m deep, in December 2024. All animals larger than about 1 cm were counted in each annotated frame. One row per frame and taxon, absences included.",
+  "samplingProtocol": "ROV flown about 0.5 m above the seafloor along two radial transects about 60 degrees apart, within 50 m of the deployment point; at least 35 frames per station extracted from the video and annotated by one observer.",
+  "samplingProtocolCode": "underwater_video",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "frames are taken along the transects of one dive: spatial replicates of the station, not repeat views of the same seabed.",
+  "occasionKind": "spatial",
+  "taxonInclusion": "target",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "dive positions as published (WGS84). No taxon identified to species is IUCN CR, EN or VU (GBIF IUCN record)."
+  },
+  "geographicCoverage": "Collins Bay, Maxwell Bay, King George Island, South Shetland Islands, Antarctica",
+  "temporalCoverage": "2024-12-09/2024-12-31",
+  "covariateNote": "cluster_id: station. obs_depth_m, obs_substrate: depth of the frame and its dominant substrate (mud, pebble, cobble, boulders). __units: station, position, distance from the glacier front, depth range, camera, video effort, air temperature, wind speed and cloud cover of the dive.",
+  "notes": "occasion is the frame number within the dive in the source's order. Dives have 20 to 94 frames. Station A4 has three dives at different depths and positions, kept as three units; at station C1 the ROV was redeployed within the dive. Frame area is not in the deposit. Colonial animals were counted as one unless physically separate. Many taxa are morphotypes at a higher rank; verbatimIdentification in __taxa has the source's label.",
+  "notShipped": {
+    "event_detail": "wind direction, boat and glacier-distance category",
+    "other": "seaweed presence: in baeldejansen_2026_collinsbay_algae_occ"
+  },
+  "summary": {
+    "n_rows": 105090,
+    "n_units": 14,
+    "n_taxa": 155,
+    "n_periods": 1,
+    "n_occasions": 94,
+    "n_surveys": 678,
+    "y_values": "0-257 (74 distinct)",
+    "prop_zero": 0.967,
+    "n_traps": 1,
+    "n_zero": 101631,
+    "n_positive": 3459,
+    "n_units_detected": 14,
+    "max_y": 257
+  },
+  "sampleFloor": "below (14 units < 30)",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "cluster_id", "obs_depth_m", "obs_substrate"],
+  "coreMd5": "34db4471550be7c02878989be7eddffc",
+  "sideTables": {
+    "taxa": {
+      "rows": 155,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "scientificNameID", "verbatimIdentification", "taxon_kingdom", "taxon_phylum", "taxon_class", "taxonRemarks"],
+      "md5": "a2327dbb172f92d6ca29e5b8eef415d4"
+    },
+    "units": {
+      "rows": 14,
+      "columns": ["unit", "unit_station", "unit_decimalLatitude", "unit_decimalLongitude", "unit_glacier_distance_km", "unit_min_depth_m", "unit_max_depth_m", "unit_camera", "unit_video_effort", "unit_air_temp_c", "unit_wind_speed_kmh", "unit_cloud_oktas"],
+      "md5": "5501cac0e08047ba5280e23f993d02af"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/baeldejansen_2026_collinsbay_rov_count.R",
+  "buildDate": "2026-12-24"
+}
