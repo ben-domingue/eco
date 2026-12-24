@@ -57,7 +57,7 @@ class Dataset:
 CORE_SHARDS: tuple[Dataset, ...] = (
     Dataset("eco", "4j5q"),
     Dataset("eco_2", "3fnj"),     # created by Ben 2026-11-05, with eco near 700 tables
-    Dataset("eco_3", "7j7b"),     # created by Ben 2026-11-15 for the 74 BBS BCR tables (#72); eco_2 keeps CORE_DEFAULT
+    Dataset("eco_3", "7j7b"),     # created by Ben 2026-11-15 for the 74 BBS BCR tables (#72); takes all new tables from batch 75
 )
 
 #: The pipeline's own tables (metadata, biblio, tags). Not a shard.
@@ -65,7 +65,7 @@ META = Dataset("eco_meta", "241c")
 
 #: Where NEW core tables go, overriding the fill rule while set (a shard
 #: name). None: the oldest shard under SWITCH_AT.
-CORE_DEFAULT: str | None = "eco_2"   # eco reached 951 tables and was published 2026-11-11 (Ben): it takes no new tables
+CORE_DEFAULT: str | None = "eco_3"   # eco (951, 2026-11-11) and eco_2 (955 with its draft, 2026-12-24) are past SWITCH_AT: no new tables
 
 TABLE_CAP = 1000        # Redivis' limit; an upload past it is refused
 SWITCH_AT = 950         # a shard at or above this takes no new tables

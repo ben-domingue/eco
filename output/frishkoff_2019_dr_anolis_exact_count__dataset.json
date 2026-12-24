@@ -1,0 +1,68 @@
+{
+  "table": "frishkoff_2019_dr_anolis_exact_count",
+  "title": "Mark-resight counts of eight Anolis species at 56 plots over up to six visits, Dominican Republic, 2016-2017 (without threatened species, coordinates as published)",
+  "creator": "Frishkoff, Luke O.",
+  "pubDate": "2019-02-25",
+  "doi": "10.6084/m9.figshare.7476413.v1",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.7476413.v1",
+  "citation": "Frishkoff, L. (2019). anthropogenic_anolis_abundance_DR [Data set]. figshare. https://doi.org/10.6084/m9.figshare.7476413.v1",
+  "paperDOI": "10.1038/s41559-019-0819-0",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "samplingProtocol": "Mark-resight visual surveys of Anolis lizards: up to six visits to a plot by day and by night over two to four days; at each visit the observer counts individuals with a mark (resighted) and without one (new), and marks new animals that are caught.",
+  "samplingProtocolCode": "visual_encounter",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the visits to a plot fall within two to four days and the authors' model holds abundance constant across them. Visits are not independent draws of one unmarked population: animals are marked as the visits proceed (obs_n_marked_before), and an individual seen but not marked can be counted as new again.",
+  "occasionKind": "time",
+  "surveyEvidence": "effort_table",
+  "surveyEvidenceNote": "a visit exists where the visit number is at most the source's nrep (visits made to the plot); observer and date are given for exactly those visits. The source's count arrays hold 0 at the 15 visits not made, and those cells have no rows.",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2016-07-18/2017-08-20",
+  "covariateNote": "obs_n_new + obs_n_resighted = y. obs_n_new: individuals with no evidence of a mark; obs_n_resighted: individuals with evidence of a previous mark; obs_n_newly_marked: new animals marked at the visit; obs_n_marked_before: animals of the species marked at the plot before the visit. obs_night: 1 for a night visit, 0 for a day visit. unit_canopy_open_pct: average of 20 densiometer readings; unit_canopy_closed: 1 for a closed canopy; unit_habitat: Forest (natural forest) or Anthro (pasture, agriculture or otherwise disturbed); unit_mean_temp_c and unit_precip_mm: mean annual temperature and precipitation. observer: the source's code. taxon_stratum (in __taxa): the vegetation stratum the authors assign to the species.",
+  "notes": "The paper was not readable by script; the design is from the deposited read_me and code. The authors fit a multi-species mark-resight model with a day/night effect, an observer effect and canopy openness on detection. cluster_id is the source's region (landscape) code; plot codes are the source's.",
+  "abstract": "Repeated counts of Anolis lizards at 56 plots in natural forest and human-modified habitat in 13 landscapes of the Dominican Republic, along elevation gradients from sea level to above 2,300 m: 321 visits, with new and resighted individuals told apart by marks. The E7.3 sibling of frishkoff_2019_dr_anolis_count without Anolis etheridgei (IUCN VU), Anolis fowleri (IUCN EN), Anolis insolitus (IUCN EN).",
+  "geographicCoverage": "Dominican Republic: 56 plots in 13 landscapes, 18.3 to 19.9 N, 68.3 to 71.3 W ",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published; the flagged species are not in this table (they are in frishkoff_2019_dr_anolis_count, coarsened): Anolis etheridgei (IUCN VU), Anolis fowleri (IUCN EN), Anolis insolitus (IUCN EN)"
+  },
+  "notShipped": {
+    "model_output": "model_output.rdata, the fitted model (abundance estimates)",
+    "average_mass": "avmass: average body mass per species and plot predicted by a model",
+    "standardised_covariates": "centred and scaled copies of canopy openness, elevation, temperature and precipitation, and the scaling constants (the unscaled values ship)",
+    "threatened_species": "Anolis etheridgei (IUCN VU), Anolis fowleri (IUCN EN), Anolis insolitus (IUCN EN): in frishkoff_2019_dr_anolis_count only"
+  },
+  "summary": {
+    "n_rows": 2568,
+    "n_units": 56,
+    "n_taxa": 8,
+    "n_periods": 1,
+    "n_occasions": 6,
+    "n_surveys": 321,
+    "y_values": "0-37 (30 distinct)",
+    "prop_zero": 0.852,
+    "n_traps": 1,
+    "n_zero": 2188,
+    "n_positive": 380,
+    "n_units_detected": 47,
+    "max_y": 37
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "observer", "cluster_id", "unit_decimalLatitude", "unit_decimalLongitude", "unit_elevation_m", "unit_canopy_open_pct", "unit_canopy_closed", "unit_habitat", "unit_mean_temp_c", "unit_precip_mm", "obs_night", "obs_n_new", "obs_n_resighted", "obs_n_newly_marked", "obs_n_marked_before"],
+  "coreMd5": "7d55f4fbde3a5115ce03cb33533c3233",
+  "sideTables": {
+    "taxa": {
+      "rows": 8,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_stratum", "taxon_iucnCategory", "taxonRemarks"],
+      "md5": "dfd7a44db708eb574c97226a3200ab6d"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/frishkoff_2019_dr_anolis_count.R",
+  "buildDate": "2026-12-23"
+}

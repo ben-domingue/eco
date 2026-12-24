@@ -1,0 +1,70 @@
+{
+  "table": "hahn_2021_montana_bees_pantrap_count",
+  "title": "Pan-trap counts of nine bee genera at 20 plots on MPG Ranch, Montana, April to July 2015-2017",
+  "creator": "Hahn, Philip; Kuhlman, Marirose; Burrows, Skylar; Mummey, Dan; Ramsey, Philip",
+  "pubDate": "2021",
+  "doi": "10.5061/dryad.2z34tmpmd",
+  "sourceURL": "https://doi.org/10.5061/dryad.2z34tmpmd",
+  "citation": "Hahn, P., Kuhlman, M., Burrows, S., Mummey, D., & Ramsey, P. (2021). Data from: Relative bee abundance varies by collection method and flowering richness: implications for understanding patterns in bee community data [Dataset]. Dryad. https://doi.org/10.5061/dryad.2z34tmpmd",
+  "paperDOI": "10.1002/2688-8319.12071",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Bees were sampled with pan traps and aerial nets at plots on MPG Ranch near Missoula, Montana, to test how the two methods represent the bee community through the season and along a gradient of flowering plant richness. This table holds the pan-trap counts of the nine most common genera.",
+  "samplingProtocol": "Pan traps set at each plot in three to five survey weeks a year, April to mid-July; bees identified and counted per genus. The number of flowering plant species at the plot was recorded in the same survey. Trap number and exposure are not in the deposit.",
+  "samplingProtocolCode": "pan_trap",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "A survey exists where the deposit has a plot-week for pan traps, which it has only where at least one bee of the nine genera was caught; a survey that caught none would be absent. 254 of the 260 plot-weeks (20 plots x 13 weeks) are present and the smallest catch is 3 bees, so at most six surveys are missing.",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "closureNote": "Occasions are weeks from April to July, across which the source reports strong seasonal change in abundance.",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2015/2017",
+  "geographicCoverage": "MPG Ranch, near Missoula, Montana, USA (no plot coordinates deposited)",
+  "notShipped": {
+    "net_counts": "aerial-net counts of the same genera (174 plot-weeks): plot-weeks with no bee are absent, 45 of the 174 hold a single bee and 2 to 18 plots appear per week, so empty samples cannot be told from plots not netted",
+    "other_genera": "the source deposits only the nine most common genera at plot level",
+    "bee_richness": "a derived richness per sample, not defined in the metadata",
+    "site_totals": "weekly bee abundance and richness pooled over the ranch (two files, including the late season and 2014)"
+  },
+  "notes": "The paper could not be opened by script; the design is from the Dryad record and its metadata file. Weeks are numbered as deposited (obs_week_of_year); no dates are given. Below the sample floor (20 plots).",
+  "summary": {
+    "n_rows": 2286,
+    "n_units": 20,
+    "n_taxa": 9,
+    "n_periods": 3,
+    "n_units_multi_period": 20,
+    "n_occasions": 5,
+    "n_surveys": 254,
+    "y_values": "0-544 (132 distinct)",
+    "prop_zero": 0.483,
+    "n_traps": 1,
+    "n_zero": 1105,
+    "n_positive": 1181,
+    "n_units_detected": 20,
+    "max_y": 544
+  },
+  "sampleFloor": "below (20 units < 30)",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "obs_week_of_year", "obs_flower_richness"],
+  "coreMd5": "2e839ca9772546aded4de6280c9ed5e7",
+  "sideTables": {
+    "periods": {
+      "rows": 3,
+      "columns": ["period", "year"],
+      "md5": "5139d613a148fb835a5c000d455e63c9"
+    },
+    "taxa": {
+      "rows": 9,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
+      "md5": "41411c9183ac0006fe3951096afba08a"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/hahn_2021_montana_bees_pantrap_count.R",
+  "buildDate": "2026-12-23"
+}

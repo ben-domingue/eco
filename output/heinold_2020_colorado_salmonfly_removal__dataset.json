@@ -1,0 +1,67 @@
+{
+  "table": "heinold_2020_colorado_salmonfly_removal",
+  "title": "Three-pass removal of salmonfly exuviae in 19 sampling events at eight sites on the Fraser, Colorado and Gunnison Rivers, Colorado, 2010",
+  "creator": "Kowalski, Dan",
+  "pubDate": "2020",
+  "doi": "10.5061/dryad.v15dv41st",
+  "sourceURL": "https://doi.org/10.5061/dryad.v15dv41st",
+  "citation": "Kowalski, D. (2020). Estimating densities of larval Salmonflies (Pteronarcys californica) through multiple pass removal of post-emergent exuvia in Colorado rivers [Dataset]. Dryad. https://doi.org/10.5061/dryad.v15dv41st",
+  "paperDOI": "10.1371/journal.pone.0227088",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Cast skins (exuviae) of the salmonfly were collected from river banks during the June 2010 emergence in repeated removal passes, to estimate larval density without benthic sampling. One row per sampling event and pass, with the exuviae collected, for the events in which three passes were made.",
+  "samplingProtocol": "Search for exuviae along 30.5 m bank transects within 10 m of the river, two to four people, three passes with identical effort and personnel; exuviae attached to dry substrate counted and removed.",
+  "samplingProtocolCode": "removal",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "multinomial_cell",
+  "multinomialType": "removal",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the three passes of one sampling event are successive removals from one set of exuviae.",
+  "occasionKind": "cell",
+  "taxonInclusion": "single",
+  "occasionCodes": {
+    "1": "pass 1",
+    "2": "pass 2",
+    "3": "pass 3"
+  },
+  "geographicCoverage": "Fraser, Colorado and Gunnison Rivers, Colorado, USA; no coordinates deposited",
+  "temporalCoverage": "2010-06/2010-06",
+  "covariateNote": "cluster_id: river site as numbered in the source; sites 1A and 4A are the source's extra sites. unit_river: river.",
+  "notes": "Unit = sampling event in the order deposited; the deposit does not give the date or bank transect that tells the events of a site apart. The paper's nineteen events are those with enough exuviae for three passes, so low-density sites are not represented. For the Gunnison event (E19) the deposited two-pass estimate does not follow from the deposited counts (5,031.5 against 5,141.9); the other 18 agree. Fewer than 30 units.",
+  "notShipped": {
+    "estimates": "two-pass and Huggins population estimates, capture probabilities and AIC weights (model output)",
+    "densities": "exuvia and larval densities per m2 at ten sites (estimates, and means of three benthic samples)"
+  },
+  "summary": {
+    "n_rows": 57,
+    "n_units": 19,
+    "n_taxa": 1,
+    "n_periods": 1,
+    "n_occasions": 3,
+    "n_surveys": 57,
+    "y_values": "4-5561 (50 distinct)",
+    "prop_zero": 0,
+    "n_traps": 1,
+    "n_zero": 0,
+    "n_positive": 57,
+    "n_units_detected": 19,
+    "max_y": 5561
+  },
+  "sampleFloor": "below (19 units < 30)",
+  "columns": ["unit", "taxon", "y", "y_raw", "occasion", "cluster_id", "unit_river"],
+  "coreMd5": "d61eaf0c4f8086c36ec28adf09ecb8d9",
+  "sideTables": {
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "lifeStage"],
+      "md5": "193603acba0e53cae3499930bc654198"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/heinold_2020_colorado_salmonfly_removal.R",
+  "buildDate": "2026-12-23"
+}

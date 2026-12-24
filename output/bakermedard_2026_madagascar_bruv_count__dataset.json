@@ -1,0 +1,69 @@
+{
+  "table": "bakermedard_2026_madagascar_bruv_count",
+  "title": "MaxN of 622 reef fish taxa in 270 baited remote underwater video drops at 94 sites in Madagascar, 2022-2024",
+  "creator": "Baker-Médard, Merrill; White, Easton; Gyory, Joanna; Haidodiado, Herdinand",
+  "pubDate": "2026",
+  "doi": "10.6084/m9.figshare.35470519.v1",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.35470519.v1",
+  "citation": "Baker-Médard, M., White, E., Gyory, J., & Haidodiado, H. (2026). Environmental and Seasonal Drivers of Reef Fish Diversity in Marine Protected Areas of Madagascar Data & Metadata [Data set]. figshare. https://doi.org/10.6084/m9.figshare.35470519.v1",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Baited remote underwater video cameras were dropped at reef sites inside and outside marine reserves in the southwest, northeast and northwest of Madagascar between August 2022 and September 2024, to compare fish diversity and abundance by reserve status, season, depth and region. One row per drop and fish taxon, with the largest number of the taxon recorded at one moment (MaxN).",
+  "samplingProtocol": "Baited remote underwater video (sardine bait used most consistently), 65-minute deployments with the first 5 minutes left out, drops about 200 m apart; fish identified and counted at each appearance; MaxN is the maximum number of a taxon in one frame.",
+  "samplingProtocolCode": "baited_video",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "periodKind": "session",
+  "closure": "closed",
+  "closureNote": "drops at a site within a month, on the same day at nearly every site: spatial replicates about 200 m apart.",
+  "occasionKind": "spatial",
+  "taxonInclusion": "recorded",
+  "geographicCoverage": "Coastal reefs near 22 villages in southwest, northeast and northwest Madagascar; no coordinates deposited",
+  "temporalCoverage": "2022-08/2024-09",
+  "covariateNote": "unit: village and a number (site names not shipped). obs_drop: the source's drop number within the day. obs_in_reserve: 1 inside a marine reserve; it varies between drops at some sites. obs_depth_m, obs_sst_c, obs_visibility_m: depth, sea surface temperature, Secchi visibility; obs_visibility_at_least = 1 where the source gives a lower bound (\"8.2+\"). obs_n_records: records of the taxon in the drop. obs_count_unrecorded: 1 where the source records the taxon without a usable count and y is set to 1.",
+  "notes": "y is MaxN, not a total count. 7 drops have no fish. For three taxon-drops the taxon is recorded with no count (or 0) and y = 1, flagged by obs_count_unrecorded. Drop numbers show drops missing from the deposit on two village-days (Antaravy, 2024-01-31 drop 6 and 2024-02-01 drops 1-3). The authors analyse 252 drops of 2023-2024; all recorded drops are shipped. Some near-identical site names in the source may be the same site and are kept apart. Taxon names are the source's; 11 have no GBIF match.",
+  "notShipped": {
+    "site_names": "names of the fishing spots (an IUCN EN species, Cheilinus undulatus, is recorded at them)",
+    "other_animals": "24 records of turtles, octopus, mantis shrimp, a shrimp and people: the methods describe counts of fish only",
+    "cocoon": "one record of a mucous cocoon",
+    "records": "time stamp, certainty score, photo quality, camera and video number of each record"
+  },
+  "summary": {
+    "n_rows": 167940,
+    "n_units": 94,
+    "n_taxa": 622,
+    "n_periods": 14,
+    "n_units_multi_period": 33,
+    "n_occasions": 8,
+    "n_surveys": 270,
+    "y_values": "0-400 (69 distinct)",
+    "prop_zero": 0.961,
+    "n_traps": 1,
+    "n_zero": 161349,
+    "n_positive": 6591,
+    "n_units_detected": 93,
+    "max_y": 400
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_village", "unit_region", "obs_drop", "obs_in_reserve", "obs_depth_m", "obs_sst_c", "obs_visibility_m", "obs_visibility_at_least", "obs_n_records", "obs_count_unrecorded"],
+  "coreMd5": "c0af50e49ae14349e843846e9c029d3f",
+  "sideTables": {
+    "periods": {
+      "rows": 14,
+      "columns": ["period", "year", "month", "n_units", "n_drops"],
+      "md5": "d8040f23f27abb7c7bb64f5264b70974"
+    },
+    "taxa": {
+      "rows": 622,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_family", "taxonRemarks"],
+      "md5": "db2fcee60717f6f06b845da6fa85462d"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/bakermedard_2026_madagascar_bruv_count.R",
+  "buildDate": "2026-12-23"
+}

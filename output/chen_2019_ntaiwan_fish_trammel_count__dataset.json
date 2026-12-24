@@ -1,0 +1,66 @@
+{
+  "table": "chen_2019_ntaiwan_fish_trammel_count",
+  "title": "Quarterly trammel-net catches of fish at four stations off two nuclear power plants, northern Taiwan, 2001-2017",
+  "creator": "Chen, Hungyen; Chen, Ching-Yi; Shao, Kwang-Tsao",
+  "pubDate": "2019",
+  "doi": "10.5061/dryad.7hf2j",
+  "sourceURL": "https://doi.org/10.5061/dryad.7hf2j",
+  "citation": "Chen, H., Chen, C.-Y., & Shao, K.-T. (2019). Data from: Time series dataset of fish assemblages near thermal discharges at nuclear power plants in northern Taiwan [Dataset]. Dryad. https://doi.org/10.5061/dryad.7hf2j",
+  "paperDOI": "10.1038/sdata.2018.85",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Long-term monitoring of whether thermal discharge affects fish assemblages: bottom-set trammel nets fished about four times a year at an experimental and a control station off each of two nuclear power plants in northern Taiwan.",
+  "samplingProtocol": "Three-layer bottom-set trammel net (500 m x 3 m per layer, 15 cm outer and 5 cm inner mesh) set by fishermen for about 12 hours overnight at 300 m (experimental) and 800 m (control) from the outlet bay, about four times a year; all fish identified and counted in the laboratory.",
+  "samplingProtocolCode": "gill_net",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "closureNote": "Occasions are the up to four samples of a calendar year, months apart; the source describes seasonal species.",
+  "occasionKind": "time",
+  "periodKind": "year_or_season",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2001/2017",
+  "geographicCoverage": "Coastal waters off the 1st (Shihmen, about 25.3 N 121.6 E) and 2nd (Yehliu, about 25.2 N 121.7 E) nuclear power plants, northern Taiwan",
+  "notShipped": {
+    "station_coordinates": "station positions are printed in the paper, not deposited; not added because the assemblage includes species listed CR, EN or VU"
+  },
+  "notes": "Months per sample are as deposited (no days). Fifteen samples caught no fish and are kept. The paper says sampling began in January 2001 at Station 1A; the deposit has that sample (no fish) under station I_B. Below the sample floor (4 stations).",
+  "summary": {
+    "n_rows": 48807,
+    "n_units": 4,
+    "n_taxa": 187,
+    "n_periods": 17,
+    "n_units_multi_period": 4,
+    "n_occasions": 4,
+    "n_surveys": 261,
+    "y_values": "0-80 (24 distinct)",
+    "prop_zero": 0.972,
+    "n_traps": 1,
+    "n_zero": 47429,
+    "n_positive": 1378,
+    "n_units_detected": 4,
+    "max_y": 80
+  },
+  "sampleFloor": "below (4 units < 30)",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "unit_plant", "unit_station_type", "unit_distance_from_outlet_m", "obs_month"],
+  "coreMd5": "040c96f91679582dce26246ab16e024c",
+  "sideTables": {
+    "periods": {
+      "rows": 17,
+      "columns": ["period", "year"],
+      "md5": "c8e6c5826a878a7507f991f93d41991f"
+    },
+    "taxa": {
+      "rows": 187,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "sourceNameWithAuthority"],
+      "md5": "e8de3d10e926008808122a289871e42e"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/chen_2019_ntaiwan_fish.R",
+  "buildDate": "2026-12-23"
+}

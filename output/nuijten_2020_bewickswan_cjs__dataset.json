@@ -1,0 +1,69 @@
+{
+  "table": "nuijten_2020_bewickswan_cjs",
+  "title": "Winter resighting histories of 3,736 leg-ringed or neck-banded Bewick's swans, northwest Europe, 1969-2015",
+  "creator": "Nuijten, Rascha; Vriend, Stefan; Wood, Kevin; Haitjema, Trinus; Rees, Eileen; Jongejans, Eelke; Nolet, Bart",
+  "pubDate": "2020",
+  "doi": "10.5061/dryad.g1jwstqpj",
+  "sourceURL": "https://doi.org/10.5061/dryad.g1jwstqpj",
+  "citation": "Nuijten, R., Vriend, S., Wood, K., Haitjema, T., Rees, E., Jongejans, E., & Nolet, B. (2020). Apparent breeding success drives long-term population dynamics of a migratory swan [Dataset]. Dryad. https://doi.org/10.5061/dryad.g1jwstqpj",
+  "paperDOI": "10.1111/jav.02574",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Mark-resighting histories of Bewick's swans from two ringing schemes, the Wildfowl & Wetlands Trust (leg rings) and the Netherlands Institute of Ecology and its predecessor (neck bands, since 1989), over 47 winters. The authors combined them with census totals and juvenile proportions in an integrated population model.",
+  "samplingProtocol": "Swans caught and marked on the wintering grounds; marked birds reported by volunteer bird watchers across northwest Europe; a bird is recorded for a winter if seen at least once from December to February.",
+  "samplingProtocolCode": "ring_resight",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one pooled record per winter",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Wintering range in northwest Europe, chiefly the United Kingdom and the Netherlands (no coordinates deposited)",
+  "temporalCoverage": "1969/2015",
+  "covariateNote": "unit_marker: leg_ring (WWT scheme) or neck_band (Dutch scheme), read from the length of the id (6 or 4 characters) and confirmed by the paper's totals of birds and bird-winters.",
+  "notShipped": {
+    "counts-jp.csv": "population census totals (imputed between census years) and juvenile percentages: aggregates, not surveys of units",
+    "ipm-output.xlsx": "model estimates",
+    "age_at_marking": "used by the authors, not deposited"
+  },
+  "notes": "Age at marking is not in the deposit, so every bird has rows from 1969 (E4.4); the paper reports 909 birds marked in their first winter and 562 as yearlings, for whom the earliest zeros precede hatching. Condition on the first detection for a survival model. Neck-banding began in 1989. Period labels are the source's Year for each index; the paper's winters run December to February.",
+  "summary": {
+    "n_rows": 175592,
+    "n_units": 3736,
+    "n_taxa": 1,
+    "n_periods": 47,
+    "n_units_multi_period": 3736,
+    "n_occasions": 1,
+    "n_surveys": 175592,
+    "y_values": "0,1",
+    "prop_zero": 0.911,
+    "n_traps": 1,
+    "n_zero": 160033,
+    "n_positive": 15559,
+    "n_units_detected": 3736,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_marker"],
+  "coreMd5": "a970a9c1f6cab2503b77ded5ef493b32",
+  "sideTables": {
+    "periods": {
+      "rows": 47,
+      "columns": ["period", "year"],
+      "md5": "5302ffec193bddf1bdd0f1fc0bdc439b"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "3ed1d55229ae47ba71700cc4d8c7695f"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/nuijten_2020_bewickswan_cjs.R",
+  "buildDate": "2026-12-23"
+}

@@ -506,6 +506,31 @@ CSVs with `upload/red_up_eco.py`.
 | `kirkland_2026_scotland_deer_occ.R` | community occupancy, camera-days, deer in upland birchwoods, Scotland 2023 | Dryad | CC0 |
 | `ballard_2026_ross_adelie_ms.R` | multi-state CMR (colony x breeding status), Adélie penguins, Ross Island 1994-2025; two deposited versions (two tables); manual download | USAP-DC | CC BY 4.0 |
 | `altstatt_2026_ptconception_mb.R` | eDNA metabarcoding (12S, 18S, COI), rocky intertidal, Point Conception 2023-2026; laboratory sequence-match taxonomy; coarsened and `_exact` (two tables) | Dryad | CC0 |
+| `prowse_2021_mtlofty_birds_count.R` | community counts, multi-season: 66 bird species x 151 sites x 16 years x 3 sessions, Mount Lofty Ranges, South Australia | Dryad | CC0 |
+| `valentine_2021_stkitts_mosquito_count.R` | community counts, BG-Sentinel traps: 14 mosquito species x 30 sites x 14 monthly events, St Kitts; coarsened (private land) | Dryad | CC0 |
+| `chen_2019_ntaiwan_fish.R` | community counts, fish near two nuclear plants, northern Taiwan 2000-2017: trammel net and visual census (two tables) | Dryad | CC0 |
+| `kabota_2025_morogoro_hoverfly_count.R` | community counts, hand net and pan trap paired in one table: 55 hoverfly taxa x 60 subplots x 32 weeks, Morogoro, Tanzania | Dryad | CC0 |
+| `hahn_2021_montana_bees_pantrap_count.R` | community counts by genus, pan traps: 9 bee genera x 20 plots, 2015-2017, Montana; net counts not shipped (weak zeros) | Dryad | CC0 |
+| `frishkoff_2019_dr_anolis_count.R` | multi-species mark-resight counts: 11 Anolis species x 56 plots x 3-6 visits, Dominican Republic; coarsened and `_exact` (two tables) | figshare | CC BY 4.0 |
+| `hillyard_2026_aldabra_tortoise_count.R` | repeated counts, open: giant tortoises on 430 transect sections of 50 m x 10 seasons, Aldabra; exact distances not shipped | Dryad | CC0 |
+| `furnas_2019_mojave_lizards_ds.R` | binned distance sampling, repeat visits: 3 lizard species x 229 sites x 3 visits x 6 bins, Mojave Desert | Dryad | CC0 |
+| `yeiser_2018_kentucky_bobwhite_ds.R` | binned distance sampling, open population: Northern Bobwhite x 247 points x 6 years x 5 bands, Kentucky | Dryad | CC0 |
+| `glorioso_2025_louisiana_turtles_count.R` | community counts, hoop nets: 8 turtle species x 404 net sets x 3 daily checks, Louisiana 2020-2022; water bodies coded | ScienceBase | CC0 |
+| `shitikov_2021_vologda_passerine_cjs.R` | CJS from hatching: Booted Warbler, Whinchat and Western Yellow Wagtail ringed as nestlings, Vologda region, Russia, 2002-2018 (three tables) | Dryad | CC0 |
+| `lok_2014_spoonbill_cjs.R` | CJS, 28 three-month periods: 538 Eurasian spoonbills, 2005-2012; rows start at first detection | Dryad | CC0 |
+| `ausems_2023_churchill_whimbrel_cjs.R` | CJS: Whimbrel at Churchill, 1973-1976 and 2010-2019 (two tables) | Dryad | CC0 |
+| `johns_2021_farallon_auklet_cjs.R` | CJS / Pradel: 942 Cassin's auklets in 44 nest boxes, Southeast Farallon Island, 1981-2019 | Dryad | CC0 |
+| `nuijten_2020_bewickswan_cjs.R` | CJS: 3,736 Bewick's swans x 47 winters, northwest Europe, 1969-2015 | Dryad | CC0 |
+| `kuhn_2017_marmot_sealion_ms.R` | multi-state, daily (home beach / other beach): 586 branded Steller sea lion seasons, Marmot Island, 2000-2013 | PLOS ONE supplement | CC BY 4.0 |
+| `flint_2016_ykd_eider_cjs.R` | CJS: 1,912 Spectacled Eiders, two study areas, Yukon-Kuskokwim Delta, 1992-2022; coarsened | ScienceBase | CC0 |
+| `jayanth_2025_andaman_birds_count.R` | community counts, transects: 54 bird taxa x 27 transects x 2 seasons x up to 8 walks, South Andaman; coarsened and `_exact` (two tables) | Zenodo | CC BY-NC 4.0 |
+| `seymour_2026_gcfr_birds_comm.R` | paired methods: point count and BirdNET, 67 bird species x 633 surveys, Greater Cape Floristic Region, 2023 | Zenodo | CC BY 4.0 |
+| `bakermedard_2026_madagascar_bruv_count.R` | community counts (MaxN), baited video: 622 taxa, 270 drops at 94 sites, Madagascar 2022-2024; site names withheld | figshare | CC BY 4.0 |
+| `santanagarcon_2014_wa_bruv_count.R` | community counts: pelagic stereo-BRUV (MaxN) and longline catch, 11 sites x 3-4 deployments, Western Australia, 2012 (two tables) | Dryad | CC0 |
+| `heinold_2020_colorado_salmonfly_removal.R` | removal, 3 passes: salmonfly exuviae at 19 sampling events, Colorado, 2010 | Dryad | CC0 |
+| `sollmann_2013_corebanks_raccoon_smr.R` | spatial mark-resight, cameras: 104 marked raccoons plus `unmarked` x 20 traps x 6 occasions, South Core Banks, North Carolina | figshare | CC0 |
+| `twedt_2020_gcpo_bbs_stop_count.R` | stop-level point counts with minute x distance-band detections: 179 bird taxa x 5,279 BBS stops x 8 years, Gulf Coastal Plains and Ozarks; coarsened and `_exact` (two tables) | ScienceBase | CC0 |
+| `baeldejansen_2026_collinsbay_rov_count.R` | ROV frames as spatial replicates: 155 megafauna taxa (counts) and 41 seaweed taxa (detections), 14 dives, Collins Bay, Antarctica (two tables) | GBIF | CC BY 4.0 |
 
 Batch 2 (2026-11-01) was rebuilt against v1.0-draft and uploaded; batch 3 (2026-11-01) is the six round-trip
 textbook datasets routed through `data/` (issue #18), loaded from package data rather than a download; batch 4 (2026-11-01) adds five public-deposit tables; batch 5 (2026-11-01) adds the first SCR and distance-sampling tables; batch 6 (2026-11-01) the first eDNA multi-scale and double-observer tables, built once Ben supplied the two open-access papers in `../queue/papers/`; see `../BATCH_LOG.md`. `aux/` holds lookup tables

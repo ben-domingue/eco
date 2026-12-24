@@ -1,0 +1,72 @@
+{
+  "table": "valentine_2021_stkitts_mosquito_count",
+  "title": "Monthly counts of female mosquitoes of 14 species in BG-Sentinel traps at 30 sites on St Kitts, November 2017 to March 2019",
+  "creator": "Valentine, Matthew; Murdock, Courtney; Ciraola, Brenda; Jacobs, Greg; Kelly, Patrick; Arnot, Charlie",
+  "pubDate": "2021",
+  "doi": "10.5061/dryad.02v6wwq19",
+  "sourceURL": "https://doi.org/10.5061/dryad.02v6wwq19",
+  "citation": "Valentine, M., Murdock, C., Ciraola, B., Jacobs, G., Kelly, P., & Arnot, C. (2021). St Kitts Mosquito Survey and Model November 2017 to March 2019 [Dataset]. Dryad. https://doi.org/10.5061/dryad.02v6wwq19",
+  "paperDOI": "10.1186/s13071-020-04421-7",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Island-wide mosquito survey on St Kitts: six sites at least 1 km apart in each of five land covers (agricultural, mangrove, rainforest, scrub, urban), trapped monthly from November 2017 to March 2019, used to model species richness and the effects of land cover and rainfall on relative abundance.",
+  "samplingProtocol": "One Biogents Sentinel 2 trap per site and month, baited with BG lure and yeast-generated CO2, run for 48 hours with bait, batteries and catch bag replaced at 24 hours; adults identified by morphology. The deposited counts are of females.",
+  "samplingProtocolCode": "suction_trap",
+  "surveyEvidence": "row_presence",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "none",
+  "occasionKind": "none",
+  "periodKind": "session",
+  "taxonInclusion": "target",
+  "temporalCoverage": "2017-11/2019-03",
+  "geographicCoverage": "St Kitts, Saint Kitts and Nevis (17.3 N, 62.75 W)",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "private_land",
+    "method": "All 30 sites replaced by 0.1 degree cell centres (coarsen_coords): the paper's methods say 'Final site selection was ultimately dependent on accessibility and landowner consent' and do not say that landowners agreed to the locations being published (E7 private-land ruling)."
+  },
+  "notShipped": {
+    "exact_coordinates": "site coordinates to about 1 m, coarsened under E7",
+    "males_and_unidentified": "the paper's totals include males and unidentified Aedes and Culex; they are not in the deposit",
+    "lc.csv": "the same land-cover fractions as in the main file"
+  },
+  "notes": "Females only. Of the 14 taxa, 10 were caught; Culex bahamensis, C. declarator, C. madininensis and C. bisulcatus are the source's zeros for species recorded earlier on the island. No trapping in April and December 2018 (weather). __periods$precip_in is the source's monthly rainfall at the airport, as deposited. unit_cover_* are fractions of the 1 km2 around the trap. The August 2018 event is dated 15 August in the deposit and 13 August in the paper's Additional file 4.",
+  "summary": {
+    "n_rows": 5488,
+    "n_units": 30,
+    "n_taxa": 14,
+    "n_periods": 14,
+    "n_units_multi_period": 30,
+    "n_occasions": 1,
+    "n_surveys": 392,
+    "y_values": "0-1871 (53 distinct)",
+    "prop_zero": 0.954,
+    "n_traps": 1,
+    "n_zero": 5233,
+    "n_positive": 255,
+    "n_units_detected": 28,
+    "max_y": 1871
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "date", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "unit_landuse", "unit_cover_agricultural", "unit_cover_mangrove", "unit_cover_pond", "unit_cover_rainforest", "unit_cover_ocean", "unit_cover_scrub", "unit_cover_urban"],
+  "coreMd5": "03c66977c2b9033c27993d01b26b7aaa",
+  "sideTables": {
+    "periods": {
+      "rows": 14,
+      "columns": ["period", "date", "year", "month", "precip_in"],
+      "md5": "bd04a13edd5546d512e995ea9df74b82"
+    },
+    "taxa": {
+      "rows": 14,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "6a8d080a1fa45960f4cf090a4920e886"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/valentine_2021_stkitts_mosquito_count.R",
+  "buildDate": "2026-12-23"
+}

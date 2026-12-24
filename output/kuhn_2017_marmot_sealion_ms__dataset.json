@@ -1,0 +1,74 @@
+{
+  "table": "kuhn_2017_marmot_sealion_ms",
+  "title": "Daily brand resighting of Steller sea lion pups and mothers, Marmot Island, Alaska: 586 animal-seasons at or away from the home beach, 2000-2013",
+  "creator": "Kuhn, Carey E.; Chumbley, Kathryn; Fritz, Lowell; Johnson, Devin",
+  "pubDate": "2017",
+  "doi": "10.1371/journal.pone.0189061.s001",
+  "sourceURL": "https://doi.org/10.1371/journal.pone.0189061.s001",
+  "citation": "Kuhn, C. E., Chumbley, K., Fritz, L., & Johnson, D. (2017). S1 Table: Steller sea lion brand resight dataset used for dispersal analysis. PLoS ONE, 12(12), e0189061. https://doi.org/10.1371/journal.pone.0189061.s001",
+  "paperDOI": "10.1371/journal.pone.0189061",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Daily resighting histories of hot-branded Steller sea lion pups and adult females with pups at two rookery beaches of Marmot Island during the pupping season (24 May to 31 July). Each sighting is at the animal's home beach or at another beach. The authors fitted a multistate mark-recapture model with state uncertainty to estimate when mother-pup pairs leave the rookery for good.",
+  "samplingProtocol": "Observers on cliff-top overlooks above two rookery beaches read brands daily, weather permitting, between 10:00 and 18:00; one record per animal and day, home if seen at the home beach at any time that day.",
+  "samplingProtocolCode": "tag_resight",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "The deposited strings hold 0 on days without observers and the daily effort is not deposited. A day is taken as a survey if any animal of that season's data was seen on it (branding releases excepted), so survey days on which none of them was seen are absent: 473 days against the 499 resight days of the paper's Table 1.",
+  "responseType": "state",
+  "stateKind": "location",
+  "stateCodes": {
+    "0": "not seen",
+    "1": "seen at the home beach (H)",
+    "2": "seen at another beach (U): away for the day or for good, not known"
+  },
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "One record per day, open between days. Seasons are independent sessions, as the authors treated them: the unit is the brand within a season, unit_brand links seasons, and 37 adult females recur.",
+  "periodKind": "session",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Marmot Island, Kodiak archipelago, Alaska, USA (rookery beaches 4 and 7; no coordinates in the data file)",
+  "temporalCoverage": "2000/2013",
+  "covariateNote": "unit_age_class: pup or adult_female. unit_home_beach: branding beach (pups) or beach where the female was first seen with a pup. obs_release: 1 on a pup's branding day, the authors' release, not a resighting.",
+  "notes": "Only pups seen with a female, and females seen with a pup, at least once in the season are included. Before 2005 beach 7 was visited about once a week, so the 0s of the three adult females with that home beach in 2002 and 2004 mean less than the others'. Seasons 2001, 2003 and 2006 are not in the source. On the branding day of 2000, 2002, 2004 and 2008 only the pups have rows. Brands beginning with = are written eq in unit.",
+  "notShipped": {
+    "days_without_detection": "days with no detection of any animal of the season: not known to have been surveyed (26 fewer days than the paper's effort total)"
+  },
+  "summary": {
+    "n_rows": 17054,
+    "n_units": 586,
+    "n_taxa": 1,
+    "n_periods": 477,
+    "n_units_multi_period": 586,
+    "n_occasions": 1,
+    "n_surveys": 17054,
+    "y_values": "0,1,2",
+    "prop_zero": 0.563,
+    "n_traps": 1,
+    "n_zero": 9609,
+    "n_positive": 7445,
+    "n_units_detected": 586,
+    "max_y": 2
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "date", "unit_brand", "unit_year", "unit_age_class", "unit_home_beach", "obs_release"],
+  "coreMd5": "a8341cd9d0f8a8a59318c645903d1e2c",
+  "sideTables": {
+    "periods": {
+      "rows": 477,
+      "columns": ["period", "date", "year", "day_of_season", "surveyed", "release_day"],
+      "md5": "17a20f324e36b510b09ffbb6c472d61a"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "e3d0cfe442180ceedb1b6631d9e1bde2"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/kuhn_2017_marmot_sealion_ms.R",
+  "buildDate": "2026-12-23"
+}

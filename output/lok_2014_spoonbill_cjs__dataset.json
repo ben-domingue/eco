@@ -1,0 +1,68 @@
+{
+  "table": "lok_2014_spoonbill_cjs",
+  "title": "Seasonal resighting histories of 538 adult Eurasian spoonbills wintering in France, Iberia or Mauritania, October 2005 to September 2012",
+  "creator": "Lok, Tamar; Overdijk, Otto; Piersma, Theunis",
+  "pubDate": "2014",
+  "doi": "10.5061/dryad.kt845",
+  "sourceURL": "https://doi.org/10.5061/dryad.kt845",
+  "citation": "Lok, T., Overdijk, O., & Piersma, T. (2014). Data from: The cost of migration: spoonbills suffer higher mortality during trans-Saharan spring migrations only [Dataset]. Dryad. https://doi.org/10.5061/dryad.kt845",
+  "paperDOI": "10.1098/rsbl.2014.0944",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Four-times-a-year resighting histories of adult Eurasian spoonbills colour-ringed as chicks in the Netherlands, used in Cormack-Jolly-Seber models to compare summer, autumn, winter and spring survival among birds migrating about 1,000 km (France), 2,000 km (Iberia) and 4,500 km (Mauritania).",
+  "samplingProtocol": "Resightings of colour-ringed birds by a network of amateur and professional observers and by expeditions to the Banc d'Arguin (Mauritania), pooled to four periods a year: Oct-Dec and Jan-Mar in the bird's wintering area, Apr-Jun and Jul-Sep in the breeding areas.",
+  "samplingProtocolCode": "ring_resight",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one pooled record per three-month period; survival is estimated between periods",
+  "periodKind": "other",
+  "periodKindNote": "Three-month bins imposed by the authors on continuous resighting, four a year.",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Breeding areas in the Netherlands and Germany; wintering areas in France, Iberia and Mauritania (no coordinates deposited)",
+  "temporalCoverage": "2005-10/2012-09",
+  "covariateNote": "unit_winter_region: the bird's wintering region (France, Iberia, Mauritania).",
+  "notes": "Rows begin at each bird's first sighting as an adult (third winter or older) in its wintering area: sightings before that were left out by the authors, so earlier zeros in the deposited strings are not surveys. Condition on the first detection. Only birds seen at least once in winter are included, and 27 birds that switched wintering area were excluded by the authors.",
+  "notShipped": {
+    "cells_before_first": "the deposited 0s before each bird's first sighting (see notes)"
+  },
+  "summary": {
+    "n_rows": 9438,
+    "n_units": 538,
+    "n_taxa": 1,
+    "n_periods": 28,
+    "n_units_multi_period": 538,
+    "n_occasions": 1,
+    "n_surveys": 9438,
+    "y_values": "0,1",
+    "prop_zero": 0.678,
+    "n_traps": 1,
+    "n_zero": 6401,
+    "n_positive": 3037,
+    "n_units_detected": 538,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_winter_region"],
+  "coreMd5": "ff64be82a502bac34878fe70d8e7d662",
+  "sideTables": {
+    "periods": {
+      "rows": 28,
+      "columns": ["period", "year", "season", "area_searched", "start", "end"],
+      "md5": "32dddcbfd22a929f44f00ed42475a9a6"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "0be90e0053a4fbbb0e4176526dafe7e6"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/lok_2014_spoonbill_cjs.R",
+  "buildDate": "2026-12-23"
+}

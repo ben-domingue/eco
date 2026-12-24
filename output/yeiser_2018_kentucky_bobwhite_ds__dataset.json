@@ -1,0 +1,72 @@
+{
+  "table": "yeiser_2018_kentucky_bobwhite_ds",
+  "title": "Northern Bobwhite point counts in five distance bands at 247 roadside points over six years, Kentucky farmland, 2010-2015",
+  "creator": "Yeiser, John M.; Morgan, John J.; Baxley, Danna L.; Chandler, Richard B.; Martin, James A.",
+  "pubDate": "2019-02-14",
+  "doi": "10.5061/dryad.bn7p2f5",
+  "sourceURL": "https://doi.org/10.5061/dryad.bn7p2f5",
+  "citation": "Yeiser, J. M., Morgan, J. J., Baxley, D. L., Chandler, R. B., & Martin, J. A. (2019). Data from: Private land conservation has landscape-scale benefits for wildlife in agroecosystems [Data set]. Dryad. https://doi.org/10.5061/dryad.bn7p2f5",
+  "paperDOI": "10.1111/1365-2664.13136",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Singing male Northern Bobwhite counted once each June from 2010 to 2015 at 247 roadside points in the Green River Basin, Kentucky, along a gradient of land enrolled in the Conservation Reserve Enhancement Program (CREP). Counts are given in five distance bands out to 450 m.",
+  "samplingProtocol": "Five-minute roadside point counts in June by state agency biologists; singing males recorded with distance, grouped into bands and truncated at 450 m.",
+  "samplingProtocolCode": "point_count",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "multinomial_cell",
+  "distanceBreaks": [0, 25, 65, 125, 225, 450],
+  "distanceUnits": "m",
+  "transectType": "point",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the occasions are the distance bands of one five-minute count; abundance is open between years.",
+  "periodKind": "year_or_season",
+  "occasionKind": "cell",
+  "taxonInclusion": "single",
+  "temporalCoverage": "2010-06/2015-06",
+  "geographicCoverage": "Green River Basin, south central Kentucky, USA (private farmland, points on roadsides); no coordinates in the deposit",
+  "covariateNote": "period_crep_local_std: density of CREP land in the point's own sampling unit in the year, standardised by the authors (the constants are not deposited).",
+  "notes": "The published paper was not readable by script; the protocol is from the first author's dissertation (University of Georgia, 2018), which reports the same study. Sixteen points were not surveyed correctly in 2010 and have no rows that year. The dissertation's text gives yearly totals 2 to 10 birds higher than the deposited counts (its Table 3.3 agrees with the deposit). The authors fit an open-population distance-sampling model with density dependence.",
+  "notShipped": {
+    "landscape_crep": "D, crepall, U: distances to, and standardised CREP density of, up to 485 raster cells within 10 km of each point and year, the input to the authors' landscape smoother",
+    "forecast_files": "six files that repeat these data with simulated CREP re-enrolment for 19 forecast years (no counts)",
+    "geometry": "pix and point.area, which follow from distanceBreaks"
+  },
+  "summary": {
+    "n_rows": 7330,
+    "n_units": 247,
+    "n_taxa": 1,
+    "n_periods": 6,
+    "n_units_multi_period": 247,
+    "n_occasions": 5,
+    "n_surveys": 7330,
+    "y_values": "0,1,2,3,4,5",
+    "prop_zero": 0.884,
+    "n_traps": 1,
+    "n_zero": 6481,
+    "n_positive": 849,
+    "n_units_detected": 210,
+    "max_y": 5
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "period_crep_local_std"],
+  "coreMd5": "3c624842c493f2760d4e30a4e8899e12",
+  "sideTables": {
+    "periods": {
+      "rows": 6,
+      "columns": ["period", "year", "n_points"],
+      "md5": "de4a7106878288385337563f5a41754c"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName"],
+      "md5": "0b393f38617b40e2828f315b2aabd8e1"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/yeiser_2018_kentucky_bobwhite_ds.R",
+  "buildDate": "2026-12-23"
+}

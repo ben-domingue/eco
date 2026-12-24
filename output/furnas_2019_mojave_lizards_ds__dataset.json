@@ -1,0 +1,72 @@
+{
+  "table": "furnas_2019_mojave_lizards_ds",
+  "title": "Binned distance-sampling counts of three common lizards at 229 transects, up to three visits, Mojave Desert, California, 2016",
+  "creator": "Furnas, Brett J.; Newton, D. Scott; Capehart, Griffin D.; Barrows, Cameron W.",
+  "pubDate": "2019-02-27",
+  "doi": "10.5061/dryad.j1m1t3t",
+  "sourceURL": "https://doi.org/10.5061/dryad.j1m1t3t",
+  "citation": "Furnas, B. J., Newton, D. S., Capehart, G. D., & Barrows, C. W. (2019). Data from: Hierarchical distance sampling to estimate population sizes of common lizards across a desert ecoregion [Data set]. Dryad. https://doi.org/10.5061/dryad.j1m1t3t",
+  "paperDOI": "10.1002/ece3.4780",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Visual encounter transects of about 400 m at 229 sites across the Mojave Desert ecoregion of California, April to July 2016, walked on up to three visits one to four weeks apart. Adult common side-blotched lizards, western whiptails and zebra-tailed lizards are counted in six perpendicular distance bins out to 13.5 m, with air temperature at each visit.",
+  "samplingProtocol": "Two-person visual encounter survey on foot along a transect of about 400 m (usually two crossing 200 m legs); one person looks for lizards and estimates the perpendicular distance to each with a laser range finder. Air temperature is the mean of a reading before each leg.",
+  "samplingProtocolCode": "line_transect",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "multinomial_cell",
+  "distanceBreaks": [0, 0.5, 1.5, 2.5, 3.5, 6.5, 13.5],
+  "distanceUnits": "m",
+  "transectType": "line",
+  "effortColumn": "unit_transect_length_m",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the occasions are the distance bins of one visit. The authors hold the site's population constant across visits and let the share available for detection (above ground) change with temperature.",
+  "periodKind": "visit",
+  "occasionKind": "cell",
+  "taxonInclusion": "target",
+  "temporalCoverage": "2016-04/2016-07",
+  "geographicCoverage": "Mojave Desert ecoregion within California, USA (66,830 km2); no site coordinates in the deposit",
+  "covariateNote": "unit_ndvi: mean normalised difference vegetation index of the surrounding 1 km cell, June 2016, in the source's scaling; unit_developed_prop: share of the 1 km cell developed (urban, agriculture, transport, mining); both back-transformed from the deposited standardised values. period_air_temp_c: mean ambient temperature of the visit, back-transformed. unit_transect_length_m: transect length.",
+  "notes": "The authors pooled distances into these bins because of heaping at 5 and 10 m, and truncated at 13.5 m; the exact distances are not deposited. Transect legs usually cross, so a small area is covered twice. Other lizard species were surveyed but are not in the deposit. Visit dates are not deposited. cluster_id is the number in the site code (123 groups of one to four sites), read as the sampling hexagon; the paper says one to three locations per hexagon.",
+  "notShipped": {
+    "prediction_grid": "rands: covariates of 66,812 one-kilometre cells used to extrapolate density",
+    "temperature_without_survey": "the 18 temperature values at site-visits with no lizard data"
+  },
+  "summary": {
+    "n_rows": 12042,
+    "n_units": 229,
+    "n_taxa": 3,
+    "n_periods": 3,
+    "n_units_multi_period": 228,
+    "n_occasions": 6,
+    "n_surveys": 4014,
+    "y_values": "0,1,2,3",
+    "prop_zero": 0.963,
+    "n_traps": 1,
+    "n_zero": 11593,
+    "n_positive": 449,
+    "n_units_detected": 167,
+    "max_y": 3
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "y_raw", "period", "occasion", "cluster_id", "unit_transect_length_m", "unit_ndvi", "unit_developed_prop", "period_air_temp_c"],
+  "coreMd5": "7c697132ff6f8b333b13e745417e2eb7",
+  "sideTables": {
+    "periods": {
+      "rows": 3,
+      "columns": ["period", "label", "year", "n_sites"],
+      "md5": "39fc715c459d159f9b19cac90553b746"
+    },
+    "taxa": {
+      "rows": 3,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "264bd6cc90a16679737479b5ada7820b"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/furnas_2019_mojave_lizards_ds.R",
+  "buildDate": "2026-12-23"
+}

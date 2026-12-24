@@ -1,0 +1,67 @@
+{
+  "table": "shitikov_2021_vologda_wagtail_cjs",
+  "title": "Annual histories of 395 western yellow wagtail ringed as nestlings in abandoned fields, northwestern Russia, 2005-2018",
+  "creator": "Shitikov, Dmitry",
+  "pubDate": "2021",
+  "doi": "10.5061/dryad.44j0zpc9h",
+  "sourceURL": "https://doi.org/10.5061/dryad.44j0zpc9h",
+  "citation": "Shitikov, D. (2021). Low first-year apparent survival of passerines in abandoned fields in northwestern Russia [Dataset]. Dryad. https://doi.org/10.5061/dryad.44j0zpc9h",
+  "paperDOI": "10.1093/condor/duaa008",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Mark-resight histories of Motacilla flava ringed as nestlings in abandoned agricultural fields of northwestern Russia and looked for on the breeding grounds in later years; used with two other passerines to estimate first-year apparent survival (Cormack-Jolly-Seber). 13 of the 395 birds were ever seen again.",
+  "samplingProtocol": "Nestlings ringed in the nest each breeding season; ringed birds resighted or recaptured on the study fields in later breeding seasons; one record per year.",
+  "samplingProtocolCode": "ring_resight",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one annual occasion per year",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Abandoned agricultural fields, northwestern Russia (Vologda region according to the group's earlier papers); no coordinates deposited",
+  "temporalCoverage": "2005/2018",
+  "covariateNote": "unit_hatch_year: year of hatching and ringing. unit_fledge_doy_june: fledge date, day 1 = 1 June.",
+  "notes": "Rows begin in the hatching year (marked as nestlings, E4.4); the first y = 1 of each bird is its ringing. The first year with rows is the first year a nestling of this species was ringed. The paper could not be opened; the protocol is from its abstract and the group's 2012 paper (Ornis Fennica 89, 53-62). The deposit's sibling tables hold the other two species.",
+  "notShipped": {
+    "adults": "birds ringed as adults are not in the deposit"
+  },
+  "summary": {
+    "n_rows": 2664,
+    "n_units": 395,
+    "n_taxa": 1,
+    "n_periods": 14,
+    "n_units_multi_period": 395,
+    "n_occasions": 1,
+    "n_surveys": 2664,
+    "y_values": "0,1",
+    "prop_zero": 0.845,
+    "n_traps": 1,
+    "n_zero": 2251,
+    "n_positive": 413,
+    "n_units_detected": 395,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_hatch_year", "unit_fledge_doy_june"],
+  "coreMd5": "70209158bdee054cabd1f124befaea86",
+  "sideTables": {
+    "periods": {
+      "rows": 14,
+      "columns": ["period", "year", "n_ringed"],
+      "md5": "8764929f30adc373d03cb123f859e1c6"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "c83b55802ce242a847aab212c339adde"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/shitikov_2021_vologda_passerine_cjs.R",
+  "buildDate": "2026-12-23"
+}
