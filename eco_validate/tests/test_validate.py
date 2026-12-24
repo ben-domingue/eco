@@ -499,6 +499,40 @@ def test_never_detected_individuals():
                                                  taxa=taxa, periods=per))
 
 
+def test_mark_resight_keeps_marked_individuals_never_resighted():
+    # #141: bear 2 was collared and never photographed; cat 3 is known only by its coat
+    df = pd.DataFrame({"unit": ["1", "1", "2", "2", "3", "3", "unmarked", "unmarked"], "taxon": "AAA",
+                       "y": [1, 0, 0, 0, 0, 0, 0, 0], "occasion": [1, 2] * 4})
+    meta = good_meta(unitKind="individual", responseType="count", taxonInclusion="single", markResight=True)
+    taxa = good_taxa().iloc[:1]
+    units = pd.DataFrame({"unit": ["1", "2", "3", "unmarked"], "unit_reserved": [0, 0, 0, 1],
+                          "unit_mark_applied": [1, 1, 0, 0]})
+    r = run(df, meta, taxa=taxa, units=units)
+    never = [f for f in r.findings if f.check == "never_detected"]
+    assert len(never) == 1 and list(never[0].details) == ["3"]          # the natural-mark animal is still refused
+    ok = run(df[df["unit"] != "3"], meta, taxa=taxa, units=units[units["unit"] != "3"])
+    assert not {"never_detected", "mark_resight"} & checks_of(ok)
+    # without the declaration the exception does not apply
+    plain = dict(meta); del plain["markResight"]
+    assert "never_detected" in checks_of(run(df[df["unit"] != "3"], plain, taxa=taxa,
+                                             units=units[units["unit"] != "3"]), "error")
+
+
+def test_mark_resight_contract():
+    df = pd.DataFrame({"unit": ["1", "1"], "taxon": "AAA", "y": [1, 0], "occasion": [1, 2]})
+    taxa = good_taxa().iloc[:1]
+    base = dict(unitKind="individual", responseType="count", taxonInclusion="single")
+    units = pd.DataFrame({"unit": ["1"], "unit_reserved": [0], "unit_mark_applied": [1]})
+    assert "mark_resight" not in checks_of(run(df, good_meta(markResight=True, **base), taxa=taxa, units=units))
+    assert "mark_resight" in checks_of(run(df, good_meta(markResight="yes", **base), taxa=taxa, units=units), "error")
+    assert "mark_resight" in checks_of(run(df, good_meta(markResight=True, **base), taxa=taxa,
+                                           units=units.drop(columns="unit_mark_applied")), "error")
+    assert "mark_resight" in checks_of(run(df, good_meta(markResight=True, **base), taxa=taxa,
+                                           units=units.assign(unit_mark_applied=2)), "error")
+    site = good_meta(markResight=True, responseType="count", taxonInclusion="single")
+    assert "mark_resight" in checks_of(run(df, site, taxa=taxa, units=units), "error")
+
+
 def test_unit_identity():
     df = good_frame(); df["unit_identity"] = "both"
     assert "unit_identity" not in checks_of(run(df))

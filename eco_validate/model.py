@@ -46,6 +46,7 @@ CLAUSES = {
     "explicit_zero_taxa":   "E4",
     "survey_evidence":      "E4",
     "never_detected":       "E4",
+    "mark_resight":         "E9",
     "unit_identity":        "E2",
     "side_taxa":            "E6",
     "side_periods":         "E6",

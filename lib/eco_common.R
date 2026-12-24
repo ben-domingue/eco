@@ -418,8 +418,30 @@ STANDARD_VERSION <- "eco v1.1-draft (2026-11-03)"
 # CLOSURE, OCCASION_KINDS, TAXON_INCLUSION, UNIT_IDENTITY, PERIOD_KINDS, STATE_KINDS and `req` below match the
 # Python vocabularies.)
 # conditional fields. Returns a character vector of problems (empty when fine).
+# E4.4, mark-resight exception (#141): in a table declaring markResight = TRUE,
+# the units that may have every y = 0. Reserved units (unit_reserved = 1; a
+# count of 0 unattributable sightings is data) and individuals whose mark was
+# applied by a capture or collaring that is not a row of the table
+# (unit_mark_applied = 1). Twin of eco_validate.checks.mark_resight_exempt().
+mark_resight_exempt <- function(dataset, units) {
+  if (!isTRUE(dataset$markResight) || is.null(units)) return(NULL)
+  on <- function(col) if (col %in% names(units)) units$unit[units[[col]] %in% 1] else NULL
+  as.character(c(on("unit_reserved"), on("unit_mark_applied")))
+}
+
 check_dataset_meta <- function(dataset, long, units = NULL, part = FALSE) {
   p <- character()
+  # E9 (mark-resight ruling, #141): markResight is TRUE or absent; with it, individual units and a
+  # __units table with the 0/1 columns unit_reserved and unit_mark_applied
+  if (!is.null(dataset$markResight)) {
+    if (!isTRUE(dataset$markResight)) p <- c(p, "E9: markResight is TRUE or absent")
+    else {
+      if (!identical(dataset$unitKind, "individual")) p <- c(p, "E9: markResight needs unitKind = individual")
+      if (is.null(units)) p <- c(p, "E9: markResight needs a __units side table")
+      else for (cc in c("unit_reserved", "unit_mark_applied"))
+        if (!cc %in% names(units) || !all(units[[cc]] %in% c(0, 1))) p <- c(p, sprintf("E9: __units needs `%s`, 0 or 1 on every row", cc))
+    }
+  }
   req <- c("title", "creator", "pubDate", "citation", "sourceURL", "intellectualRights",
            "samplingProtocol", "samplingProtocolCode", "responseType", "unitKind", "closure",
            "surveyEvidence", "temporalCoverage", "geographicCoverage", "occasionKind",
@@ -545,7 +567,7 @@ write_table <- function(long, name, dataset, taxa = NULL, periods = NULL, units 
     mp <- c(mp, sprintf("E10: a partition table's name begins with its partitionOf (%s_)", dataset$partitionOf))
   if (length(mp)) stop(sprintf("%s fails the metadata contract: %s", name, paste(mp, collapse = "; ")))
   long <- order_eco(long)
-  v <- validate_eco(long, survey_taxa = survey_taxa, unit_kind = dataset$unitKind)
+  v <- validate_eco(long, survey_taxa = survey_taxa, unit_kind = dataset$unitKind, exempt_units = mark_resight_exempt(dataset, units))
   if (!v$ok) stop(sprintf("%s fails validate_eco: %s", name, paste(v$problems, collapse = "; ")))
   if (!is.null(taxa) && "taxonID" %in% names(taxa)) {
     rem <- if ("taxonRemarks" %in% names(taxa)) taxa$taxonRemarks else rep(NA_character_, nrow(taxa))
@@ -618,7 +640,7 @@ write_table_parts <- function(parts, build, name, dataset, taxa = NULL, periods 
     if (length(mp)) stop(sprintf("%s fails the metadata contract: %s", tag, paste(mp, collapse = "; ")))
     # with __survey_taxa (E4.2), each part is checked against the rows that can match its surveys
     st_k <- if (is.null(survey_taxa)) NULL else if ("unit" %in% names(survey_taxa)) survey_taxa[unit %in% long$unit] else survey_taxa
-    v <- validate_eco(long, survey_taxa = st_k, unit_kind = dataset$unitKind)
+    v <- validate_eco(long, survey_taxa = st_k, unit_kind = dataset$unitKind, exempt_units = mark_resight_exempt(dataset, units))
     if (!v$ok) stop(sprintf("%s fails validate_eco: %s", tag, paste(v$problems, collapse = "; ")))
     if (is.null(cols)) cols <- names(long) else if (!identical(names(long), cols)) stop(tag, ": columns differ from part 1")
     tx <- sort(unique(long$taxon))
