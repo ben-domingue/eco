@@ -1,0 +1,72 @@
+{
+  "table": "alzahrani_2026_karr_felids_comm",
+  "title": "Daily camera-trap detections of wildcat, sand cat and feral cat at 100 stations in King Abdulaziz Royal Reserve, Saudi Arabia, 2024-2025",
+  "creator": "Alzahrani, Abdulrahaman; Younes, Mahmoud; Alagaili, Abdulaziz; Eisa, Atia; Alkhamis, Hussein; Alowaifeer, Abdullah; Alrefaei, Abdulwahed",
+  "pubDate": "2026-12-13",
+  "doi": "10.5281/zenodo.25157678",
+  "sourceURL": "https://doi.org/10.5281/zenodo.25157678",
+  "citation": "Alzahrani, A., Younes, M., Alagaili, A., Eisa, A., Alkhamis, H., Alowaifeer, A., & Alrefaei, A. (2026). Data and code for: Spatiotemporal Coexistence of Native Wildcats and Feral Cats in King Abdulaziz Royal Reserve [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25157678",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "A camera-trap survey of three felids (native wildcat, sand cat, feral domestic cat) at 100 stations in King Abdulaziz Royal Reserve, Saudi Arabia, from 1 January 2024 to 20 December 2025. The deposit gives a station x day operation matrix and a station x day detection matrix per species, with station coordinates, elevation, terrain ruggedness and MODIS NDVI.",
+  "samplingProtocol": "One hundred camera-trap stations operated continuously; images identified to species, ambiguous images removed, and records of a species at a station less than 30 minutes apart treated as one independent record. The deposit gives daily detection (1 = detected) per station and species and a daily operation matrix.",
+  "samplingProtocolCode": "camera_trap",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "open",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "closureNote": "Daily occasions over 720 consecutive days. The authors read occupancy as site use ('closure not assumed') and fit a multi-species occupancy model to 10-day occasions over the 709 days with obs_analysis_window = 1.",
+  "occasionLength": "1 day",
+  "surveyEvidence": "effort_table",
+  "geographicCoverage": {
+    "description": "King Abdulaziz Royal Reserve, central Saudi Arabia",
+    "westBoundingCoordinate": 45.36,
+    "eastBoundingCoordinate": 46.92,
+    "southBoundingCoordinate": 25.46,
+    "northBoundingCoordinate": 27.69
+  },
+  "temporalCoverage": "2024-01/2025-12",
+  "crs": "WGS84 assumed (README: decimal degrees)",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Kept as published (rounded to 6 decimals): no taxon is flagged (sand cat and wildcat are IUCN Least Concern; feral domestic cat), and the source does not describe the stations as private or community land."
+  },
+  "notShipped": {
+    "record sheets": "FINAL_IndependentRecords_AnalysisWindow.xlsx: the 1,982 analysed and 37 excluded independent records with time stamps and image file names; the daily detections built from them are the table. The 26 excluded records of 21-31 December 2025 fall after the last day of the matrices",
+    "seasonal counts": "FINAL_Analysis_Data_1982.xlsx: record counts per station, species, season and year, an aggregate of the records",
+    "NDVI series and z-scores": "16-day NDVI values, seasonal NDVI, quality-control sheets, NDVI standard deviations and composite counts, and the standardised (_z) copies of the covariates"
+  },
+  "notes": "The deposited operation matrix marks every station active on every one of the 720 days (72,000 station-days; 70,900 in the authors' analysis window), so every station-day is a survey; no camera downtime is recorded. obs_analysis_window = 0 on 21-31 December 2024, which the authors exclude so that both years end on 20 December; those days are in the deposited matrices and are kept here. One station-day (CT59, 2025-07-12) is a wildcat detection in the deposited matrices and a sand cat record in the deposited record sheet; the matrices are shipped as deposited. The authors' seasons are Winter (21 December to 20 March), Spring (to 20 June), Summer (to 20 September) and Autumn (to 20 December). The deposit names the wildcat only as 'Wildcat'; see __taxa.",
+  "summary": {
+    "n_rows": 216000,
+    "n_units": 100,
+    "n_taxa": 3,
+    "n_periods": 1,
+    "n_occasions": 720,
+    "n_surveys": 72000,
+    "y_values": "0,1",
+    "prop_zero": 0.992,
+    "n_traps": 1,
+    "n_zero": 214235,
+    "n_positive": 1765,
+    "n_units_detected": 81,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "occasion", "date", "unit_decimalLatitude", "unit_decimalLongitude", "unit_elevation_m", "unit_tri", "unit_ndvi_raw_mean", "unit_ndvi_primary_mean", "unit_ndvi_strict_mean", "obs_analysis_window"],
+  "coreMd5": "5ddc2146343fc45163422a984f8593eb",
+  "sideTables": {
+    "taxa": {
+      "rows": 3,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "389b9e446728efdff55be4597d95c0d3"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/alzahrani_2026_karr_felids_comm.R",
+  "buildDate": "2026-12-23"
+}

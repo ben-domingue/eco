@@ -1,0 +1,67 @@
+{
+  "table": "bendiksen_2026_roa_veg_binom",
+  "title": "Vegetation of nine permanent spruce-forest macroplots at Roa, Lunner, Norway, 1982: number of ten 25 m2 microplots occupied by each of 194 plant and lichen taxa",
+  "creator": "Bendiksen, Egil; Andreasen, Mathias; Cantù, Niccolò (Norwegian Institute for Nature Research)",
+  "pubDate": "2026",
+  "doi": "10.15468/vgxn27",
+  "sourceURL": "https://doi.org/10.15468/vgxn27",
+  "citation": "Bendiksen E, Andreasen M, Cantù N (2026). Macrofungi and vegetation along nutrient and post-clearcut succession gradients at Roa, Lunner, Norway. Version 1.5. Norwegian Institute for Nature Research. Samplingevent dataset. https://doi.org/10.15468/vgxn27",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "abstract": "Historical vegetation record from nine permanent 0.15 ha macroplots in boreal Norway spruce forest near Roa, Lunner, south-eastern Norway, placed along a nutrient gradient and a post-clearcut succession (clearcut, about 10-year and 20-year plantations, old forest). In 1982 vascular plants, bryophytes and macrolichens were recorded in ten permanent 25 m2 microplots per macroplot, and the source gives, for each macroplot and taxon, the number of microplots in which the taxon was recorded (y of obs_trials = 10). The macroplots were chosen purposively as stand-level units; the same archive holds macrofungal records from the plots (1978-1981), which are not in this table.",
+  "samplingProtocol": "Nine permanent 0.15 ha macroplots chosen purposively along nutrient and post-clearcut succession gradients; in each, ten permanent 25 m2 microplots chosen by restricted random sampling of numbered stumps or grid cells. In 1982 vascular plants, bryophytes and macrolichens of the tree, shrub, field and bottom layers were recorded in every microplot; the source deposits the number of microplots occupied per taxon and macroplot, not the microplot-level records.",
+  "samplingProtocolCode": "botanical_survey",
+  "surveyEvidence": "sample_table",
+  "surveyEvidenceNote": "The event core has one vegetation event for each of the nine macroplots (ten microplots each). The archive holds the taxa recorded at each; a macroplot x taxon cell with no record is y = 0 of 10, the taxa being those recorded in any macroplot's vegetation survey.",
+  "effortColumn": "obs_trials",
+  "responseType": "binomial_count",
+  "unitKind": "site",
+  "closure": "none",
+  "closureNote": "no occasion column (binomial_count): the replicates are the ten 25 m2 microplots of a macroplot (spatial), recorded in one season (1982)",
+  "occasionKind": "none",
+  "taxonInclusion": "recorded",
+  "geographicCoverage": "Roa, Lunner municipality, Hadeland, south-eastern Norway (about 60.29 N, 10.69 E; 445-535 m)",
+  "temporalCoverage": "1982/1982",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Macroplot coordinates as published (15 m); no taxon is IUCN CR, EN or VU (GBIF IUCN records) and the source flags none."
+  },
+  "notes": "Nine units: far below the sample floor, and the macroplots are purposively chosen stands, not a sample. The microplots are spatial replicates within a macroplot, so y / obs_trials is the taxon's microplot frequency; plants are close to perfectly detectable in a 25 m2 plot, so the binomial describes local frequency more than detection. Names are the source's accepted (Nortaxa) names; the name as recorded and the source's qualifier (coll., agg., sp., species pair) are in taxonRemarks, and taxon_group and taxon_layer give the organism group and the vegetation layer the taxon was recorded in. The source notes that the column headed D26 in the historical table was read as D2b.",
+  "notShipped": {
+    "macroplot fungi 1978-1981": "1,314 records: the peak simultaneous number of apparent growing sites per taxon over four seasons (a maximum across about 15-20 visits a year; one value per macroplot, no replication), with 108 presences that have no quantity (wood-only records and the code n)",
+    "microplot fungi 1979-1981": "785 records: the number of the ten microplots in which a fungus was found at any of about 45-60 visits over three seasons; held for a ruling (a kingdom with no table yet, and replicates pooled over three years)",
+    "soil chemistry": "2,160 measurements on 90 composite soil samples; the source does not assert which macroplot each historical soil label belongs to",
+    "elevation": "minimumElevationInMeters / maximumElevationInMeters (445-535 m): the study area's range, the same on every event"
+  },
+  "summary": {
+    "n_rows": 1746,
+    "n_units": 9,
+    "n_taxa": 194,
+    "n_periods": 1,
+    "n_occasions": 1,
+    "n_surveys": 9,
+    "y_values": "0,1,2,3,4,5,6,7,8,9,10",
+    "prop_zero": 0.603,
+    "n_traps": 1,
+    "n_zero": 1052,
+    "n_positive": 694,
+    "n_units_detected": 9,
+    "max_y": 10
+  },
+  "sampleFloor": "below (9 units < 30)",
+  "columns": ["unit", "taxon", "y", "unit_successional_stage", "unit_stage_description", "unit_nutrient_status", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "obs_trials"],
+  "coreMd5": "e555220d160dfebcf10d93ee7f588849",
+  "sideTables": {
+    "taxa": {
+      "rows": 194,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_group", "taxon_layer", "taxon_iucnCategory"],
+      "md5": "da1dc4544e65cb22e196f69b1ecf6f83"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/bendiksen_2026_roa_veg_binom.R",
+  "buildDate": "2026-12-23"
+}

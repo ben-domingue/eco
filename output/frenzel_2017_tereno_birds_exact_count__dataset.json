@@ -1,0 +1,77 @@
+{
+  "table": "frenzel_2017_tereno_birds_exact_count",
+  "title": "Bird point counts at 120 points in six agricultural landscapes of Saxony-Anhalt, Germany, 2001 to 2014 (without threatened taxa, coordinates as published)",
+  "creator": "Frenzel, Mark; Hoehne, Rene",
+  "pubDate": "2017-05-04",
+  "doi": "10.1594/PANGAEA.875038",
+  "sourceURL": "https://doi.org/10.1594/PANGAEA.875038",
+  "citation": "Frenzel, M., & Hoehne, R. (2017). TERENO (Terrestrial Environmental Observatories) bird monitoring in six agriculturally dominated landscapes of Saxony-Anhalt (Germany) [dataset publication series]. PANGAEA. https://doi.org/10.1594/PANGAEA.875038",
+  "paperDOI": "10.1016/j.ecolind.2015.11.020",
+  "intellectualRights": {
+    "spdx": "CC-BY-3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "samplingProtocol": "Five-minute point counts within a radius of 250 m at 20 points per landscape (4 points in each of 5 cells of 1 km2), from about sunrise for three hours, three visits a year (April, May, late May to June); every bird singing, calling, seen or (from 2009) crossing was registered, within and beyond 50 m; y = individuals of the taxon registered at the point count, summed over cues and both distance bands.",
+  "samplingProtocolCode": "point_count",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "The source lists only the species recorded, and an event (point x date) only where at least one species was recorded. A point count exists here where the source lists at least one species for the event; a point count at which no bird was recorded would have no row in the source and is absent from this table. Of the 1,680 point counts the protocol schedules, 1,632 are in the table: 40 are the third 2014 visit at WAN and FBG, entered in the source under one event label per landscape (not separable by point, not shipped), and 8 have no event in the source (GFH34 and SST24 in 2009, FBG53, HAR12, HAR13 and HAR14 in 2013, HAR24 and HAR53 in 2014; not surveyed or no bird recorded, the source does not say).",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "the three visits of a breeding season (April to June) are the occasions; survey years (2001, 2009, 2012, 2013, 2014) are the periods. The source gives a point one position in 2009-2014 and, for 29 of the 80 points of 2001, a position 0.01 to 0.02 degree away in 2001 (period_position_differs = 1); the unit is the source's point label.",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "taxonInclusion": "recorded",
+  "temporalCoverage": "2001/2014",
+  "covariateNote": "cluster_id: landscape (the source's code). unit_cell: 1 km2 cell within the landscape (1 to 5). occasion: visit round of the year at the landscape (1 to 3). obs_n_<cue>_in50 / _out50: individuals singing, calling, seen and crossing within 50 m and from 50 to 250 m (crossing: NA in 2001, when it was not a column of the source). obs_count_missing = 1: the source lists the species at the point count with no number; y is then 1, a minimum. obs_start_hour: start of the count, decimal hours (NA for the first round of 2009, where the source has no time). period_position_differs = 1: the 2001 file gives the point a position 0.01 to 0.02 degree from its 2009-2014 position (the unit coordinates).",
+  "notes": "Every taxon recorded in the shipped point counts has a row at every point count. Bands: within 50 m, and beyond 50 m to the 250 m limit. 13 species x point-count records carry no number (y = 1, obs_count_missing = 1). Four species x point-count pairs of 2013 are listed twice in the source and are summed (E8, repeated rows within a visit). Names are the source's (129 taxa; older genus names such as Parus caeruleus and Carduelis chloris); Saxicola torquata is keyed to the European stonechat.",
+  "abstract": "Bird point counts in six agricultural landscapes of 4 x 4 km in Saxony-Anhalt, Germany, started in 2001 under the EU project Greenveins (four landscapes) and continued from 2009 under TERENO / LTER (six landscapes), in 2001, 2009, 2012, 2013 and 2014. Twenty points per landscape, three visits a year, five minutes per point, all birds within 250 m. One row per point count x taxon; y = individuals registered. The E7.3 sibling of frenzel_2017_tereno_birds_count without Streptopelia turtur (IUCN VU), so coordinates ship as published (0.01 degree).",
+  "geographicCoverage": "Six agricultural landscapes of 4 x 4 km in Saxony-Anhalt, Germany: Friedeburg (FBG), Schafstaedt (SST), Greifenhagen (GFH), Wanzleben (WAN), Harsleben (HAR), Siptenfelde (SIP); about 51.4 to 52.1 N, 11.0 to 11.8 E",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "as published (WGS84, 0.01 degree; the 2009-2014 position of each point); the IUCN-threatened Streptopelia turtur (IUCN VU) is not in this table (it is in frenzel_2017_tereno_birds_count, coarsened)"
+  },
+  "notShipped": {
+    "territories": "the two territory columns (estimated territories within and beyond 50 m): the authors' expert-guess translation of the same observations into territory numbers; a territory-count table could be built from them",
+    "lumped_events_2014": "the event labels WAN11_20140616 and FBG11_20140617 (159 and 156 rows): each holds the whole third 2014 visit of its landscape, 20 point counts at 20 start times, which cannot be assigned to points",
+    "second_start_times": "the second start time of 8 events whose rows carry two times (the time of most rows is kept)",
+    "names": "German species names; English names are in vernacularName",
+    "positions_2001": "the 2001 positions of 29 points that differ from the 2009-2014 positions (flagged by period_position_differs)",
+    "threatened_taxa": "Streptopelia turtur (IUCN VU): in frenzel_2017_tereno_birds_count only, whose coordinates are coarsened"
+  },
+  "summary": {
+    "n_rows": 208896,
+    "n_units": 120,
+    "n_taxa": 128,
+    "n_periods": 5,
+    "n_units_multi_period": 120,
+    "n_occasions": 3,
+    "n_surveys": 1632,
+    "y_values": "0-155 (43 distinct)",
+    "prop_zero": 0.942,
+    "n_traps": 1,
+    "n_zero": 196809,
+    "n_positive": 12087,
+    "n_units_detected": 120,
+    "max_y": 155
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "cluster_id", "unit_decimalLatitude", "unit_decimalLongitude", "unit_cell", "period_position_differs", "obs_count_missing", "obs_n_singing_in50", "obs_n_singing_out50", "obs_n_calling_in50", "obs_n_calling_out50", "obs_n_seen_in50", "obs_n_seen_out50", "obs_n_crossing_in50", "obs_n_crossing_out50", "obs_start_hour"],
+  "coreMd5": "56c0c8a420faf7ba127adbe563906294",
+  "sideTables": {
+    "periods": {
+      "rows": 5,
+      "columns": ["period", "year", "n_point_counts", "n_points", "first_date", "last_date"],
+      "md5": "7f528cd691581f201d1ad8daef212172"
+    },
+    "taxa": {
+      "rows": 128,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "3e90b2d5b0b13df9c5cae9b2de0fc8e1"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/frenzel_2017_tereno_birds_count.R",
+  "buildDate": "2026-12-23"
+}

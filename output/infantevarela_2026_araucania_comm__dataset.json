@@ -1,0 +1,70 @@
+{
+  "table": "infantevarela_2026_araucania_comm",
+  "title": "Camera-trap detection histories of seven carnivores in 199 agricultural landscapes of La Araucania, Chile, over five seasons, 2012-2019",
+  "creator": "Infante-Varela, Jose D.; Silva-Rodriguez, Eduardo A.; Galvez, Nicolas",
+  "pubDate": "2026-12-04",
+  "doi": "10.6084/m9.figshare.35213959",
+  "sourceURL": "https://doi.org/10.6084/m9.figshare.35213959",
+  "citation": "Infante-Varela, J. D., Silva-Rodriguez, E. A., & Galvez, N. (2026). Native carnivores with limited diel plasticity decline over time in dog-dominated landscapes undergoing exurban development [Dataset]. figshare. https://doi.org/10.6084/m9.figshare.35213959.v1",
+  "paperDOI": "10.1016/j.biocon.2026.112260",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "As stated in figshare's OAI-PMH record (dc:rights: CC BY 4.0) and its DataCite registration; the figshare JSON API returns no licence for this item."
+  },
+  "abstract": "Camera-trap survey of 199 landscapes (4-km2 sampling units) in agricultural landscapes of La Araucania, south-central Chile, in five sampling seasons (February-May 2012, February-May 2013, September 2013-January 2014, January-April 2014, January-April 2019): 1,183 deployments at 474 camera stations and 30,523 trap-days, with 10-day detection histories for five native carnivores and domestic dogs and cats, and landscape covariates for each season.",
+  "samplingProtocol": "Camera traps in 4-km2 landscapes, two stations per landscape in most landscapes in 2012-2014 and one in 2019; detection histories on 10-day occasions (up to seven per deployment), an occasion with under about 5 trap-days left out by the authors; trap-days per occasion is the effort covariate.",
+  "samplingProtocolCode": "camera_trap",
+  "occasionLength": "10 days",
+  "effortColumn": "obs_effort_days",
+  "surveyEvidence": "effort_table",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "occasionKind": "time",
+  "periodKind": "session",
+  "taxonInclusion": "target",
+  "geographicCoverage": "La Araucania Region, south-central Chile (no coordinates deposited)",
+  "temporalCoverage": "2012-02/2019-04",
+  "notShipped": {
+    "dog_rate, cat_rate": "capture rates of domestic dogs and cats computed from the same cameras' detections; DOG and CAT are taxa of the table",
+    "diurnality_detections.csv": "7,376 independent detections classified as day or night for the diel analysis; used only to check the occasion dates",
+    "Camtrap DP package": "described on the figshare page (deployments with locations, image metadata) but not among the deposited files"
+  },
+  "notes": "The unit is the camera station; cluster_id is the landscape (the authors' 4-km2 sampling unit). 146 landscapes have stations in seasons 1 to 4, and the 180 landscapes of season 5 (2019) have one new station each, whose unit id is the landscape id; 126 of them are landscapes of seasons 1 to 4. Seasons 2 and 3 both begin in 2013. Season 5 is the survey of galvez_2021_araucania_comm (Dryad doi:10.5061/dryad.5qfttdz3h), cut here into 10-day occasions instead of 5-night ones, with culpeo and chilla separated (one genus-level taxon there) and the lesser grison added; 54 of its 180 unit ids are the same in both tables, the others carry the 2012-2014 landscape codes. Do not combine the two tables as independent data. date is the first day of the occasion. The units of the landscape metrics (period_settlement_cover and the forest metrics) are not documented in the deposit. The deposit carries no coordinates.",
+  "summary": {
+    "n_rows": 20615,
+    "n_units": 474,
+    "n_taxa": 7,
+    "n_periods": 5,
+    "n_units_multi_period": 288,
+    "n_occasions": 7,
+    "n_surveys": 2945,
+    "y_values": "0,1",
+    "prop_zero": 0.844,
+    "n_traps": 1,
+    "n_zero": 17390,
+    "n_positive": 3225,
+    "n_units_detected": 463,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "cluster_id", "period_time_passed_years", "period_settlement_cover", "period_native_forest", "period_number_of_patches", "period_shape_index", "period_forest_edge", "period_deployment_effort_days", "obs_effort_days"],
+  "coreMd5": "2300e9d127c3c9bf9cca6cf21ef7e20e",
+  "sideTables": {
+    "periods": {
+      "rows": 5,
+      "columns": ["period", "year", "n_deployments", "n_landscapes", "first_occasion_start", "last_occasion_start", "season_label"],
+      "md5": "392c755dd1181cca95bff467ab55c525"
+    },
+    "taxa": {
+      "rows": 7,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory", "taxonRemarks"],
+      "md5": "80fcfb9c056044954a04c8964e3dc9eb"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/infantevarela_2026_araucania_comm.R",
+  "buildDate": "2026-12-23"
+}
