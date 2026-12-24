@@ -267,9 +267,16 @@ def main():
     ap.add_argument("--author-max", type=int, default=100, help="records kept per (source, author)")
     ap.add_argument("--no-authors", action="store_true")
     ap.add_argument("--sources", default="", help="comma list; default all")
+    ap.add_argument("--terms-file", default="", help="one term per line (# comments) instead of QUERIES, "
+                    "e.g. discovery/terms_targeted.txt")
+    ap.add_argument("--out-prefix", default="", help="prefix for the three output files, so a targeted pass "
+                    "does not overwrite the full run (e.g. targeted_2026-12-24_)")
     a = ap.parse_args()
     want = set(a.sources.split(",")) if a.sources else None
 
+    queries = QUERIES
+    if a.terms_file:
+        queries = [l.strip() for l in open(a.terms_file, encoding="utf-8") if l.strip() and not l.startswith("#")]
     counts, hits = [], []
     def run(name, fn, q, kind, cap):
         total, recs = paged(fn, q, cap)
@@ -280,7 +287,7 @@ def main():
 
     for name, fn in SOURCES.items():
         if want and name not in want: continue
-        for q in QUERIES:
+        for q in queries:
             run(name, fn, TERM_Q.get(name, lambda x: x)(q), "term", a.max_hits)
     if not a.no_authors:
         authors = seed_authors()
@@ -289,17 +296,17 @@ def main():
             if want and name not in want: continue
             for n in authors:
                 run(name, SOURCES[name], mk(n), "author", a.author_max)
-    if not want or "neon" in want:
+    if (not want or "neon" in want) and not a.terms_file:
         total, recs = neon()
         counts.append({"source": "neon", "query": "(product catalogue, organismal products)", "query_kind": "catalogue",
                        "hit_count": total, "kept": len(recs), "status": "ok"})
         for r in recs: hits.append({**r, "query": "catalogue", "query_kind": "catalogue"})
 
     for h in hits: h["doi_norm"] = norm_doi(h.get("doi"))
-    with open(os.path.join(HERE, "hit_counts.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, a.out_prefix + "hit_counts.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["source", "query", "query_kind", "hit_count", "kept", "status"]); w.writeheader(); w.writerows(counts)
     fields = ["source", "query", "query_kind", "title", "url", "doi", "doi_norm", "license", "year", "extra"]
-    with open(os.path.join(HERE, "raw_hits.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, a.out_prefix + "raw_hits.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(hits)
 
     # Backlog: one row per distinct deposit (Zenodo mirrors of Dryad share the DOI), not yet triaged.
@@ -316,9 +323,9 @@ def main():
             for b in back.values()]
     rows.sort(key=lambda r: -r["n_queries"])
     bf = ["key", "title", "sources", "n_queries", "queries", "license", "year", "urls", "extra"]
-    with open(os.path.join(HERE, "backlog.csv"), "w", newline="") as f:
+    with open(os.path.join(HERE, a.out_prefix + "backlog.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=bf, extrasaction="ignore"); w.writeheader(); w.writerows(rows)
-    print(f"{len(hits)} hits, {len({deposit_key(h) for h in hits})} deposits, {len(rows)} untriaged -> discovery/backlog.csv", file=sys.stderr)
+    print(f"{len(hits)} hits, {len({deposit_key(h) for h in hits})} deposits, {len(rows)} untriaged -> discovery/{a.out_prefix}backlog.csv", file=sys.stderr)
 
 if __name__ == "__main__":
     main()

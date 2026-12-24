@@ -92,8 +92,9 @@ def card_text(title, meta):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0)
-    ap.add_argument("--out", default="cards.csv", help="file name in discovery/"); a = ap.parse_args()
-    rows = list(csv.DictReader(open(os.path.join(HERE, "backlog.csv"), newline="", encoding="utf-8")))
+    ap.add_argument("--out", default="cards.csv", help="file name in discovery/")
+    ap.add_argument("--backlog", default="backlog.csv", help="backlog file name in discovery/"); a = ap.parse_args()
+    rows = list(csv.DictReader(open(os.path.join(HERE, a.backlog), newline="", encoding="utf-8")))
     rows = rows[a.offset:]
     if a.limit: rows = rows[:a.limit]
     out = []
