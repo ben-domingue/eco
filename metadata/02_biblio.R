@@ -29,7 +29,7 @@ out_dir <- file.path(root, "output")
 
 source(file.path(root, "metadata", "tables.R"))
 tables <- eco_tables(out_dir)   # by __dataset.json, so a gitignored core does not drop its table (#66)
-dict <- fread(file.path(root, "dictionary", "dictionary_auto.csv"), colClasses = "character")
+dict <- read_chr_csv(file.path(root, "dictionary", "dictionary_auto.csv"))   # not fread: doubled quotes (#262)
 missing <- setdiff(tables, dict$table)
 if (length(missing)) stop("core table(s) without a dictionary row: ", paste(missing, collapse = ", "))
 dropped <- setdiff(dict$table, tables)
