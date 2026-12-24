@@ -102,3 +102,11 @@ test_that("the fetch reminder prints once per session and can be silenced", {
   withr::local_options(eco.cite_reminder = FALSE)
   expect_silent(.eco_cite_reminder())
 })
+
+test_that("a quote inside a quoted CSV field is read as one quote (#262)", {
+  f <- tempfile(fileext = ".csv"); on.exit(unlink(f))
+  writeLines(c('table,citation,n', 'a,"Data for ""Tapirs"", 2020",1', 'b,plain,2', 'c,"""quoted""",3'), f)
+  d <- .eco_read_csv(f)
+  expect_equal(d$citation, c('Data for "Tapirs", 2020', "plain", '"quoted"'))
+  expect_equal(d$n, 1:3)
+})

@@ -3256,9 +3256,22 @@ What strained the standard: (1) where an author-required statement lives (no E10
 `intellectualRights.note` and `notes`, not surfaced on Redivis); (2) UPC percent cover; (3) a table at the 1 GB
 partition threshold whose size depends on how covariates are encoded.
 
-## Batch 73 — 2026-12-23 (discovery pass 2026-12-23: 25 needs-look deposits, 16 built as 25 tables)
+## Batch 73 — 2026-12-23 (ruling #141: the Whittington grizzly spatial mark-resight table; one table)
 
-Built in `~/eco-b73` (branch `batch-73`, from main at ce368a5), agents two at a time. Rows came from the 2026-12-23
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| whittington_2025_banff_grizzly_smr | spatial mark-resight, cameras | Dryad CC0 (doi:10.5061/dryad.g79cnp5wv, the deposit of whittington_2025_banff_grizzly_occ) | 107,621 | 24 radio-collared bears (201 detection events) plus the reserved unit `unmarked` (9,673 events at 31,180 site-occasions) x 625 cameras x 10 years x 14 occasions; `obs_days_active` effort; below the sample floor (25 units) |
+
+Held since batch 46 on #141, ruled 2026-12-23 (Ben): E4.4 yields in a mark-resight table for an individual whose
+mark was applied by a capture or collaring that is not a row of the table. The table declares `markResight: true`
+and `__units` carries `unit_reserved` and `unit_mark_applied`; bears B133, B149 and B167 were never photographed
+while collared and keep their rows (every y = 0). `never_detected` skips only those units; the new `mark_resight`
+check holds the declaration to its contract. An individual known only by a natural mark is still not a unit until
+sighted, so `rees_2023_victoria_cat_smr` is unaffected; it predates the field and gains it at its next rebuild.
+
+## Batch 74 — 2026-12-23 (discovery pass 2026-12-23: 25 needs-look deposits, 18 built as 25 tables)
+
+Built in `~/eco-b73` (branch `batch-73`, named before the Whittington batch took the number; from main at ce368a5), agents two at a time. Rows came from the 2026-12-23
 term-query discovery pass (queue rows added in PR #260; Harvard Dataverse was down, author queries not rerun). Ben
 asked for every viable candidate; thin cells went first after the first two groups (reptile double-observer, plant
 binomial count, eDNA, marine multi-state). Papers could mostly not be read by script (publisher 403s), so several

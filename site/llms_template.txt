@@ -5,9 +5,9 @@ surveys, repeated counts, capture histories and community surveys from public
 deposits, all in one long format. This file tells you what you cannot guess. Read
 it before writing code.
 
-The researcher runs the code; you write it. Assume R (the only client package) and
-no Redivis account unless they say otherwise. Python users can read the tables
-directly (section 8).
+The researcher runs the code; you write it. Assume R and no Redivis account
+unless they say otherwise. Most of this file is written for the R package; the
+Python package has the same read side under eco.<name> (section 8).
 
 Site: https://ben-domingue.github.io/eco/
 Standard: https://ben-domingue.github.io/eco/standard.html
@@ -294,25 +294,39 @@ https://ben-domingue.github.io/eco/corrections.html.
 ## 8. Python
 --------------------------------------------------------------------------
 
-There is no Python package yet. Tables are CSV over the Redivis API, no account
-needed under 100 MB:
+The Python package is the R package's read side for pandas: the same anonymous
+route, the same names without the eco_ prefix (eco_fetch() is eco.fetch()).
+
+    pip install "git+https://github.com/ben-domingue/eco#subdirectory=Pypkg"
+
+    import eco
+    eco.set_version({{eco_version}})                  # pin, in any script meant to be rerun
+    f = eco.filter(model_family="occupancy", min_units=30)     # a DataFrame, one row per table
+    d = eco.fetch("kery_2008_willowtit_occ")           # a DataFrame; several names give a dict
+    taxa = eco.taxa(d)                                 # also periods(), units(), traps()
+    a = eco.to_array(d)
+    a["y"]            # units x surveys (x taxa in a community table); NaN = not surveyed
+    a["site_covs"]    # DataFrame from unit_*; a["obs_covs"]["ivel_std"] is units x surveys
+    eco.to_ch(d)      # capture-history strings, for an individual-level table
+    eco.cite([d.attrs["eco_table"]], "bibtex", file="eco_sources.bib")
+
+Every rule in section 2 applies; in particular never np.nan_to_num() or
+fillna(0) on a["y"]: a NaN is a survey that did not happen, and a likelihood
+must skip it. What the Python package does not have: the unmarked converters
+(there is no unmarked in Python; a["y"] with its covariates is what PyMC,
+NumPyro or a hand-written likelihood takes), eco_check() (the validator is the
+separate eco-validate package), eco_traits() and eco_stack(). to_array() raises
+on a table with a trap column (several rows per unit and survey) instead of
+keeping one of them. Tables over 100 MB need `pip install redivis` and a login,
+as in R; eco.fetch() says so and never opens a browser.
+
+Without the package, a table is CSV over the Redivis API, in exactly one of
+the core shards {{shard_refs}} (newest: datapages.{{newest_ref}}):
 
     import pandas as pd
-    base = "https://redivis.com/api/v1/tables/datapages.{}/rows?format=csv"
     ua = {"User-Agent": "eco-python (https://github.com/ben-domingue/eco)"}
-    d    = pd.read_csv(base.format("eco:4j5q.kery_2008_willowtit_occ"), storage_options=ua)
-    taxa = pd.read_csv(base.format("eco:4j5q.kery_2008_willowtit_occ__taxa"), storage_options=ua)
-    meta = pd.read_csv(base.format("eco_meta:241c.metadata"), storage_options=ua)
-    tags = pd.read_csv(base.format("eco_meta:241c.tags"), storage_options=ua)
-    y = d.pivot(index="unit", columns="occasion", values="y")   # NaN = not surveyed
-
-Every rule in section 2 applies; in particular never fillna(0) on that pivot.
-This reads the current release, unpinned. The core tables are split across
-Redivis datasets, the core shards (Redivis caps one at 1000 entries, side tables
-included): a table is in exactly one
-of {{shard_refs}}. The R package finds it; from Python, list each with
-https://redivis.com/api/v1/datasets/datapages.<ref>/tables (e.g.
-datapages.{{newest_ref}}), newest first, and read the table from the one that has it.
+    d = pd.read_csv("https://redivis.com/api/v1/tables/datapages.eco:4j5q.kery_2008_willowtit_occ/rows?format=csv",
+                    storage_options=ua, keep_default_na=False, na_values=["", "NA"])
 
 --------------------------------------------------------------------------
 ## 9. Citing and responsible use
@@ -330,8 +344,7 @@ every table used, not only eco, and tell the user to do the same:
 
 eco_cite() gives one entry per deposit and per paper (tables from one deposit
 share one), then eco itself at the version read; name that version too
-(eco_version()). From Python, the `citation` (deposit) and `reference` (paper)
-columns of the eco_meta `biblio` table hold the same text.
+(eco_version()). From Python, eco.cite() and eco.version() do the same.
 
 Beyond citing:
 

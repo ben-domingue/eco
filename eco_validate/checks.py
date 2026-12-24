@@ -375,19 +375,70 @@ def _survey_taxa_sets(t: Table, cols):
     return out
 
 
+def _flag_units(units: pd.DataFrame, col: str) -> set:
+    """Units whose 0/1 `__units` column `col` is 1, as strings."""
+    if units is None or col not in units.columns or "unit" not in units.columns:
+        return set()
+    on = pd.to_numeric(units[col], errors="coerce") == 1
+    return set(units.loc[on, "unit"].astype(str))
+
+
+def mark_resight_exempt(t: Table) -> set:
+    """E4.4, mark-resight exception (#141): in a table that declares
+    `markResight: true`, the units that may have every y = 0. They are the
+    reserved units (`unit_reserved = 1`: a count of unattributable sightings,
+    for which 0 is data) and the individuals whose mark was applied by a
+    capture or collaring that is not a row of the table (`unit_mark_applied =
+    1`): they are known to exist and to have been at risk without a sighting.
+    An individual known only from its sightings (a natural mark) is not exempt."""
+    if (t.dataset or {}).get("markResight") is not True:
+        return set()
+    units = t.side.get("units")
+    return _flag_units(units, "unit_reserved") | _flag_units(units, "unit_mark_applied")
+
+
 def check_never_detected(t: Table):
-    """E4.4: an individual never detected in the table is not a unit."""
+    """E4.4: an individual never detected in the table is not a unit, unless
+    the table is mark-resight and `__units` says its mark was applied outside
+    the table (`mark_resight_exempt`)."""
     if t.part or (t.dataset or {}).get("unitKind") != "individual" or not {"unit", "y"} <= set(t.df.columns):
         return []
     y = pd.to_numeric(t.df["y"], errors="coerce").fillna(0)
     best = y.groupby(t.df["unit"]).max()
-    never = best[best <= 0].index
+    exempt = mark_resight_exempt(t)
+    never = [u for u in best[best <= 0].index if str(u) not in exempt]
     if not len(never):
         return []
     return [_f("never_detected", "error",
                f"{len(never):,} individual(s) are never detected (every y = 0); a catalogue "
                f"entry never sighted is not a unit (E4.4): {_sample(list(never))}",
                t, details=[str(u) for u in never])]
+
+
+def check_mark_resight(t: Table):
+    """E9 (mark-resight ruling, #141): `markResight` is `true` or absent, and a
+    table that declares it has individual units and a `__units` table with the
+    0/1 columns `unit_reserved` and `unit_mark_applied`."""
+    d = t.dataset or {}
+    if "markResight" not in d:
+        return []
+    p = []
+    if d["markResight"] is not True:
+        p.append("markResight is `true` or absent")
+    else:
+        if d.get("unitKind") != "individual":
+            p.append("markResight needs unitKind = individual")
+        units = t.side.get("units")
+        if units is None:
+            if not t.part and t.side_searched:
+                p.append("markResight needs a __units side table")
+        else:
+            for col in ("unit_reserved", "unit_mark_applied"):
+                if col not in units.columns:
+                    p.append(f"__units needs `{col}` (0/1)")
+                elif not pd.to_numeric(units[col], errors="coerce").isin([0, 1]).all():
+                    p.append(f"__units `{col}` must be 0 or 1 on every row")
+    return [_f("mark_resight", "error", "; ".join(p) + " (E9, mark-resight ruling)", t)] if p else []
 
 
 def check_unit_identity(t: Table):
@@ -1050,7 +1101,7 @@ ALL_CHECKS = (
     check_required_columns, check_column_order, check_key_na, check_treat_binary,
     check_undefined_columns, check_legacy_prefix, check_doubled_prefix, check_covariate_level,
     check_y_numeric, check_y_na, check_y_response_type, check_y_raw_without_recode,
-    check_dup_key, check_explicit_zero_taxa, check_never_detected, check_unit_identity,
+    check_dup_key, check_explicit_zero_taxa, check_never_detected, check_mark_resight, check_unit_identity,
     check_survey_evidence,
     check_side_taxa, check_side_periods, check_side_units, check_side_traps,
     check_coordinates_declared, check_crs_declared, check_coordinates_sensitive,

@@ -16,6 +16,7 @@ pipeline; eco does not, and one repo means one place to look.
 | `data/` | One R script per source deposit, `<table>.R`; the processing record. `data/aux/` holds shared lookups. `data/README.md` lists the tables built. |
 | `lib/eco_common.R` | The build harness: cached downloads (`download_cached`, `download_dryad`), GBIF matching (`gbif_taxon`, `make_taxa`), `coarsen_coords`, `write_table` (runs the R validator twin, writes the CSV, side tables and `__dataset.json`), `stage_dict_row`, `stage_tag_row`. |
 | `Rpkg/` | **The R package `eco`** (#7): list / filter / fetch over Redivis' anonymous CSV endpoint, version pinning through `releases/manifest.csv`, a disk cache, and the converters (`R/convert.R`: array, `unmarked`-frame and capture-history converters to and from the long format; `eco_check()`, the R validator twin; `eco_to_irw()`, the IRW view). Installed with `remotes::install_github("ben-domingue/eco", subdir = "Rpkg")`; tests in `tests/testthat`. |
+| `Pypkg/` | **The Python package `eco`** (#16): the R package's read side for pandas (`eco.list_tables()`, `eco.filter()`, `eco.fetch()`, the side tables, collections, `eco.cite()`, version pinning, a disk cache) over the same anonymous CSV endpoint, plus `to_array()`, `to_ch()` and `to_irw()`, ported from `Rpkg/R/convert.R`, which stays the reference. No `unmarked` converters and no validator (that is `eco_validate/`). Installed with `pip install "git+https://github.com/ben-domingue/eco#subdirectory=Pypkg"`; offline tests in `Pypkg/tests`, run in CI. |
 | `converters/eco_standard.R` | A shim: sources `Rpkg/R/convert.R` so the build scripts share the package's converters without installing it, and keeps `validate_eco` as an alias of `eco_check`. `converters/rt_*.R` are the round-trip tests. |
 | `eco_validate/` | **The validator.** `eco-validate`, pandas only, clause ids, intake profile, `--irw`, exit codes; `tests/`. Installable as a package. |
 | `output/` | **A build area, not a store** (#88). `data/<table>.R` writes `<table>.csv` and its side tables (`__taxa`, `__periods`, `__units`, `__traps`, `__survey_taxa`) here, and the uploader ships them; the CSVs are gitignored and live on Redivis. Only `<table>__dataset.json` is tracked: the table's metadata, `summary` counts, `columns`, `sideTables` (rows, columns, md5 of each side table) and `coreMd5`. Everything downstream reads that file, never a CSV. |
@@ -42,7 +43,8 @@ pipeline; eco does not, and one repo means one place to look.
 
 **Core shards**, as in IRW (`item_response_warehouse`, `_2`, ...): Redivis caps a
 dataset at 1000 tables, so when the newest shard nears it Ben creates the next
-one and it is registered in `redivis_config.py` and `Rpkg/R/config.R`
+one and it is registered in `redivis_config.py`, `Rpkg/R/config.R` and
+`Pypkg/src/eco/_config.py`
 (`tools/check_config_parity.py` compares them in CI). A core table and its side
 tables are always in the same shard. Shards fill oldest first: new tables go to
 the oldest shard under 950 tables (`SWITCH_AT`; `CORE_DEFAULT` overrides), so `eco`
@@ -105,7 +107,7 @@ Facts about a table live in exactly one place:
 | Intake: licence, floor, naming, duplicates | `standard.md` "Intake policy"; the working checklist is `processing_guide.md` |
 | How to build a table, step by step | `.claude/skills/eco-convert-deposit/SKILL.md` (order and hard rules) and `processing_guide.md` (judgement) |
 | Which designs are in scope, and what a new family would need | `standard.md` E9, then `design_landscape.md` |
-| Redivis dataset names, the core shards and where new tables go | `redivis_config.py` (Python) and `Rpkg/R/config.R` (the package), kept equal by `tools/check_config_parity.py` |
+| Redivis dataset names, the core shards and where new tables go | `redivis_config.py` (pipeline), `Rpkg/R/config.R` and `Pypkg/src/eco/_config.py` (the packages), kept equal by `tools/check_config_parity.py` |
 | How anything is uploaded, and the release checklist | `upload/README.md`, then `upload/red_up_eco.py`'s docstring |
 | Which Redivis version was live as eco vN | `releases/manifest.csv`; an eco version number is a citation and is never renumbered |
 | Whether a published table was corrected, renamed or withdrawn | `releases/table_changes.csv`; `releases/withdrawals.csv` is the internal index by table name |

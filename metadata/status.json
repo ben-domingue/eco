@@ -1,14 +1,14 @@
 {
   "date": "2026-12-23",
-  "n_tables": 711,
+  "n_tables": 712,
   "n_deposits": 418,
-  "n_rows": 326641143,
-  "n_units": 704901,
-  "n_taxa_rows": 66585,
-  "n_surveys": 33470208,
+  "n_rows": 326748764,
+  "n_units": 704926,
+  "n_taxa_rows": 66586,
+  "n_surveys": 33577829,
   "response_types": {
     "binomial_count": 25,
-    "count": 237,
+    "count": 238,
     "detection": 362,
     "multinomial_cell": 23,
     "ordinal": 6,
@@ -19,25 +19,25 @@
     "Birds": 262,
     "Fish": 40,
     "Invertebrates": 71,
-    "Mammals": 219,
+    "Mammals": 220,
     "Multiple": 20,
     "Plants": 22,
     "Reptiles": 21
   },
   "survey_evidence": {
     "deposited_matrix": 309,
-    "effort_table": 78,
+    "effort_table": 79,
     "inferred": 63,
     "row_presence": 60,
     "sample_table": 201
   },
-  "n_below_floor": 106,
-  "n_with_coordinates": 351,
+  "n_below_floor": 107,
+  "n_with_coordinates": 352,
   "n_do_not_publish": 0,
   "n_human_tagged": 0,
-  "n_valid": 711,
-  "n_irw_conforms": 711,
+  "n_valid": 712,
+  "n_irw_conforms": 712,
   "standard_versions": {
-    "eco v1.1-draft (2026-11-03)": 711
+    "eco v1.1-draft (2026-11-03)": 712
   }
 }

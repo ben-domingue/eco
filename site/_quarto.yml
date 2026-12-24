@@ -76,6 +76,8 @@ website:
         menu:
           - href: r.qmd
             text: R package
+          - href: python.qmd
+            text: Python package
           - href: vignettes/index.qmd
             text: Vignettes
           - href: agents.qmd

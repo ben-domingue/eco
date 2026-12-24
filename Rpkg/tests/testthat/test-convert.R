@@ -198,3 +198,11 @@ test_that("array_to_eco says which sites have no non-NA cell (#219)", {
   a["s2", , ] <- NA; a["s3", , "T1"] <- NA
   expect_message(array_to_eco(a), "1 site\\(s\\).*: s2\n")
 })
+
+test_that("eco_check: exempt_units keeps marked individuals never resighted (E4.4, #141)", {
+  ind <- data.frame(unit = rep(c("b1", "b2", "unmarked"), each = 2), taxon = "A", y = c(1, 0, 0, 0, 0, 0),
+                    occasion = rep(1:2, 3))
+  expect_match(eco_check(ind, unit_kind = "individual")$problems, "2 individual\\(s\\) never detected", all = FALSE)
+  expect_true(eco_check(ind, unit_kind = "individual", exempt_units = c("b2", "unmarked"))$ok)
+  expect_match(eco_check(ind, unit_kind = "individual", exempt_units = "unmarked")$problems, "1 individual", all = FALSE)
+})

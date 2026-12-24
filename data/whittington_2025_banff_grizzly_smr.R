@@ -1,9 +1,9 @@
 #!/usr/bin/env Rscript
 # Table:  whittington_2025_banff_grizzly_smr
-# Status: HELD (batch 46, #10). write_table() refuses it: three collared bears were never resighted while collared,
-#   and E4.4 / eco-validate never_detected block an individual with every y = 0, whereas the spatial mark-resight
-#   ruling (2026-11-06) gives every marked individual a row at every trap x occasion it could have been seen. Dropping
-#   them would bias the marked-animal count; waiting for Ben (#141). Not run, not shipped.
+# Never resighted: three collared bears were never photographed while collared. They keep their rows (every y = 0)
+#   under the E4.4 mark-resight exception (ruled 2026-12-23, #141): markResight = TRUE, and __units marks every
+#   collared bear unit_mark_applied = 1 (the collar was fitted at a capture that is not a row of this table).
+#   Dropping them would understate the number of marked bears, which the mark-resight likelihood uses.
 # Source: Dryad, doi:10.5061/dryad.g79cnp5wv, version 352578 (version 5, published 2025-03-17), licence CC0 1.0 as
 #         shown on the Dryad dataset page (asserted from the dataset JSON). Data collected by Parks Canada and the
 #         University of Montana. The same deposit as whittington_2025_banff_grizzly_occ (the camera occupancy table).
@@ -84,9 +84,9 @@ cov <- m[, .(occ = sprintf("%d:%d", Year, occasion)), by = .(unit = sprintf("B%0
   , .(unit_marked_years = paste(sort(unique(Year)), collapse = ";"), unit_marked_occasions = .N), by = unit]
 units <- merge(cov, sex, by = "unit")
 units <- merge(units, gd, by = "unit")
-units <- rbind(units[, .(unit, unit_reserved = 0L, unit_sex = sex, unit_mark = "radio collar (collared bears are identifiable on camera)",
+units <- rbind(units[, .(unit, unit_reserved = 0L, unit_mark_applied = 1L, unit_sex = sex, unit_mark = "radio collar (collared bears are identifiable on camera)",
                          unit_marked_years, unit_marked_occasions, unit_n_gps_days = n_gps_days)],
-               data.table(unit = "unmarked", unit_reserved = 1L, unit_sex = NA_character_,
+               data.table(unit = "unmarked", unit_reserved = 1L, unit_mark_applied = 0L, unit_sex = NA_character_,
                           unit_mark = "reserved: detection events of bears not collared at the time", unit_marked_years = NA_character_,
                           unit_marked_occasions = NA_integer_, unit_n_gps_days = NA_integer_))
 traps <- s[, .(trap = sprintf("C%03d", site.id), x, y, location, type = Type)]
@@ -106,13 +106,13 @@ dataset <- list(
   abstract = "Parks Canada remote cameras across Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda recorded grizzly bears from May to October, 2012-2021, in 14-day occasions; 24 bears carried radio collars and were identifiable on camera while collared. The authors fitted one-stage generalized spatial mark-resight models with telemetry. One row per collared bear x camera x occasion while it was collared, and per camera x occasion for the detection events of uncollared bears.",
   samplingProtocol = "Remote cameras at fixed sites (trails, rub trees or mineral licks, highway crossing structures), run May to October; detection events pooled into 14-day occasions from 1 May (the fourteenth is 30 October alone). Collared bears identified on camera; other bears counted as unmarked.",
   samplingProtocolCode = "camera_trap", surveyEvidence = "effort_table", effortColumn = "obs_days_active",
-  responseType = "count", unitKind = "individual",
+  responseType = "count", unitKind = "individual", markResight = TRUE, periodKind = "year_or_season",
   closure = "open", closureNote = "occasions span May to October; the authors' model treats each year as a primary period with bears' activity centres fixed within a year. Years are periods.",
   occasionKind = "time", taxonInclusion = "single", crs = "EPSG:26911",
   coordinatesCoarsened = list(value = FALSE, method = "camera positions as published (UTM zone 11N NAD83). Not flagged (E7): grizzly bear is IUCN LC (GBIF IUCN record), and the deposit states no sensitivity and cites no red list."),
   geographicCoverage = "Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda ecosystem, Rocky Mountains, Alberta and British Columbia, Canada",
   temporalCoverage = "2012-05/2021-10",
-  covariateNote = "obs_days_active: days the camera ran in the occasion. __units: unit_reserved (1 for 'unmarked'), unit_sex, unit_mark, unit_marked_years and unit_marked_occasions (when the bear was collared and so identifiable), unit_n_gps_days (days with a GPS position in the deposit). __traps: x, y (EPSG:26911), location (site name as published), type.",
+  covariateNote = "obs_days_active: days the camera ran in the occasion. __units: unit_reserved (1 for 'unmarked'), unit_mark_applied (1 for every collared bear: the collar was fitted at a capture outside this table), unit_sex, unit_mark, unit_marked_years and unit_marked_occasions (when the bear was collared and so identifiable), unit_n_gps_days (days with a GPS position in the deposit). __traps: x, y (EPSG:26911), location (site name as published), type.",
   designNote = "Spatial mark-resight (E9 ruling 2026-11-06). 'unmarked' y = the camera-occasion's detection events (occ_long_cam NEvents, all bears) minus the collared bears' events there; the source records no marked-but-unidentified sightings.",
   notes = sprintf("Collared bears never resighted on camera while collared keep their rows (all y = 0): %s. Bear 178 has GPS data but no camera rows in the deposit and is not a unit.", paste(never, collapse = ", ")),
   notShipped = list(telemetry = "gps_day.csv daily GPS positions of 25 collared bears (telemetry: out of scope, E9)",

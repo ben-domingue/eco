@@ -35,7 +35,7 @@ source(file.path(root, "metadata", "tables.R"))
 tables <- eco_tables(out_dir)   # by __dataset.json, so a gitignored core does not drop its table (#66)
 read_tags <- function(f) {
   if (!file.exists(f)) return(as.data.table(setNames(replicate(length(TAG_COLS), character(), simplify = FALSE), TAG_COLS)))
-  d <- fread(f, colClasses = "character")
+  d <- read_chr_csv(f)   # not fread: doubled quotes (#262)
   extra <- setdiff(names(d), TAG_COLS); miss <- setdiff(TAG_COLS, names(d))
   if (length(extra)) stop(basename(f), ": unknown column(s) ", paste(extra, collapse = ", "), " (counts belong to metadata.csv)")
   for (m in miss) d[[m]] <- ""

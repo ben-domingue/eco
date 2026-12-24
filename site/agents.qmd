@@ -26,7 +26,7 @@ Start the conversation with this, followed by your question:
 You are helping me analyse ecological detection data from the eco warehouse.
 Before writing any code, fetch and follow
 https://ben-domingue.github.io/eco/llms.txt. It documents the data format,
-the eco R package, several mistakes that give wrong answers without an
+the eco R and Python packages, several mistakes that give wrong answers without an
 error, and how to cite the original deposits behind each table.
 
 Then help me with: <your question>

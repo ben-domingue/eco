@@ -4,7 +4,7 @@
 \alias{eco_check}
 \title{Check a table against the standard}
 \usage{
-eco_check(long, survey_taxa = NULL, unit_kind = NULL)
+eco_check(long, survey_taxa = NULL, unit_kind = NULL, exempt_units = NULL)
 }
 \arguments{
 \item{long}{A table in the eco format.}
@@ -14,6 +14,12 @@ surveyed for at which surveys (E4.2, E6).}
 
 \item{unit_kind}{Optional \code{"site"} or \code{"individual"}; with \code{"individual"} an
 individual with no detection is a problem (E4.4).}
+
+\item{exempt_units}{Units allowed to have every \code{y = 0} in an individual
+table: in a mark-resight table, the reserved units and the individuals
+whose mark was applied by a capture that is not a row of the table (E4.4,
+mark-resight exception; \verb{__units} columns \code{unit_reserved},
+\code{unit_mark_applied}).}
 }
 \value{
 A list: \code{ok}, \code{problems} (character, each starting with its clause

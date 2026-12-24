@@ -9,10 +9,11 @@
 suppressPackageStartupMessages({ library(data.table); library(jsonlite) })
 root <- normalizePath(if (file.exists("standard.md")) "." else "..")
 md <- file.path(root, "metadata")
-meta <- fread(file.path(md, "metadata.csv")); tags <- fread(file.path(md, "tags.csv"), colClasses = "character")
+source(file.path(md, "tables.R"))   # read_chr_csv(): not fread, which keeps doubled quotes (#262)
+meta <- fread(file.path(md, "metadata.csv")); tags <- read_chr_csv(file.path(md, "tags.csv"))
 val_f <- file.path(root, "validate", "report.csv")
 val <- if (file.exists(val_f)) fread(val_f) else NULL
-bib <- fread(file.path(md, "biblio.csv"), colClasses = "character")
+bib <- read_chr_csv(file.path(md, "biblio.csv"))
 status <- list(
   date = format(Sys.Date()), n_tables = nrow(meta), n_deposits = uniqueN(bib$deposit), n_rows = sum(meta$n_rows), n_units = sum(meta$n_units),
   n_taxa_rows = sum(meta$n_taxa), n_surveys = sum(meta$n_surveys),

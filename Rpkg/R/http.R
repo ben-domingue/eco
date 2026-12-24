@@ -95,5 +95,25 @@
 }
 
 .eco_read_csv <- function(path) {
-  as.data.frame(data.table::fread(path, na.strings = c("", "NA"), encoding = "UTF-8", showProgress = FALSE))
+  d <- data.table::fread(path, na.strings = c("", "NA"), encoding = "UTF-8", showProgress = FALSE)
+  as.data.frame(.eco_unescape_quotes(d))
+}
+
+# fread does not unescape a doubled quote inside a quoted field: `"say ""hi"""`
+# comes back as `say ""hi""`, so citations and titles showed `""` (#262). Undo
+# it in character columns. Whether this fread has the behaviour is probed once
+# a session, so a data.table that starts unescaping is not unescaped twice.
+.eco_fread_keeps_escapes <- function() {
+  if (is.null(.eco_env$fread_keeps_escapes))
+    .eco_env$fread_keeps_escapes <- identical(data.table::fread(text = 'a,b\n1,"x ""y"" z"\n')$b, 'x ""y"" z')
+  .eco_env$fread_keeps_escapes
+}
+.eco_unescape_quotes <- function(d) {
+  if (!.eco_fread_keeps_escapes()) return(d)
+  for (cc in names(d)) {
+    v <- d[[cc]]
+    if (is.character(v) && any(grepl('""', v, fixed = TRUE)))
+      data.table::set(d, j = cc, value = gsub('""', '"', v, fixed = TRUE))
+  }
+  d
 }
