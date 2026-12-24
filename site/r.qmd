@@ -89,21 +89,7 @@ that uses many tables, put the file in a supplement and cite it from the
 methods. The first `eco_fetch()` in a session prints a one-line reminder;
 `options(eco.cite_reminder = FALSE)` silences it.
 
-From Python, without the package, the same columns are in the `biblio` table
-of `eco_meta`:
-
-```python
-import pandas as pd
-ua = {"User-Agent": "eco-python (https://github.com/ben-domingue/eco)"}
-b = pd.read_csv("https://redivis.com/api/v1/tables/datapages.eco_meta.biblio/rows?format=csv",
-                storage_options=ua)
-used = b[b.table.isin(["kery_2008_willowtit_occ", "schank_2015_tapir_occ"])]
-refs = sorted(set(used.citation) | set(used.reference.dropna()))   # deposits and papers
-```
-
-This is per table, so it can list a deposit twice (with and without its DOI,
-say) and `bibtex` is keyed by table; `eco_cite()` in R is the one that
-removes duplicates.
+From Python, `eco.cite()` in the [Python package](python.html) does the same.
 
 ## Large tables
 

@@ -2,8 +2,9 @@
 
 This file is authoritative for the dataset names and reference ids on the
 Python side (uploader, manifest, validate_redivis, withdrawals). The R package
-carries the same lists in `Rpkg/R/config.R`; `tools/check_config_parity.py`
-compares the two in CI, so adding a shard is one edit in each file.
+carries the same lists in `Rpkg/R/config.R` and the Python package in
+`Pypkg/src/eco/_config.py`; `tools/check_config_parity.py` compares the three
+in CI, so adding a shard is one edit in each file.
 
 **Why shards.** Redivis caps a dataset at 1000 tables, and a core table with its
 side tables is two to five of them. As IRW does (`item_response_warehouse`,
@@ -25,8 +26,8 @@ the cap. The rules (IRW's, except that eco fills a shard before moving on):
     TABLE_WARN the uploader says the next shard is due.
 
 Adding a shard: Ben creates the dataset on Redivis (public access "data", like
-`eco`), then append it to CORE_SHARDS here and to `.eco_cores` in
-`Rpkg/R/config.R`, and run `python3 tools/check_config_parity.py`. The release
+`eco`), then append it to CORE_SHARDS here, to `.eco_cores` in
+`Rpkg/R/config.R` and to `CORES` in `Pypkg/src/eco/_config.py`, and run `python3 tools/check_config_parity.py`. The release
 manifest grows a `<name>_redivis_version` column by itself on its next run.
 """
 from __future__ import annotations

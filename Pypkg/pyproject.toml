@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# The import name is `eco`. The distribution is `eco-warehouse` because `eco`
+# on PyPI belongs to someone else; nothing here is published to PyPI yet, and
+# the install route is the repository (README.md).
+name = "eco-warehouse"
+version = "0.1.0"
+description = "Read the eco warehouse of ecological detection data from Python, without a login"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Ben Domingue" }]
+dependencies = ["pandas>=1.5", "numpy>=1.22"]
+
+[project.optional-dependencies]
+# Only for the few tables over the 100 MB Redivis serves without a login.
+large = ["redivis>=0.20.14"]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://ben-domingue.github.io/eco/"
+Repository = "https://github.com/ben-domingue/eco"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = ["live: reads Redivis over the network; run with ECO_LIVE=1"]

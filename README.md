@@ -177,6 +177,7 @@ What building 30 tables established, beyond the round trips:
 | `standard.md` | **The standard**, v1.1-draft: clauses E1-E10, intake policy, changelog |
 | `standard_draft.md` | History of the standard: core table, mapping tables per model family, missingness rule, side tables (Darwin Core / EML borrowings), scope, what is lost, open questions, changelog |
 | `Rpkg/` | **The R package `eco`**: `eco_list_tables()`, `eco_filter()`, `eco_fetch()`, `eco_to_unmarked()`, `eco_set_version()`, over Redivis' anonymous CSV endpoint; no login. `remotes::install_github("ben-domingue/eco", subdir = "Rpkg")` |
+| `Pypkg/` | **The Python package `eco`**: `eco.list_tables()`, `eco.filter()`, `eco.fetch()`, `eco.to_array()`, `eco.cite()`, `eco.set_version()`, over the same endpoint; no login. `pip install "git+https://github.com/ben-domingue/eco#subdirectory=Pypkg"` |
 | `converters/eco_standard.R` | Shim over `Rpkg/R/convert.R`: array ↔ long, `unmarked` frames ↔ long, multinomial frames, capture histories; validator twin; writer |
 | `converters/rt_0*_*.R`, `run_all.R` | Round-trip tests for six datasets; `converters/output/` holds the converted tables and `roundtrip_results.csv` |
 | `roundtrip_report.md` | What matched, what did not, what changed in the standard |
