@@ -1,0 +1,42 @@
+# Targeted terms, 2026-12-24: protocol x taxon, aimed at the cells the corpus is thin in
+# (reptiles, fish, plants, marine, invertebrates, and the thin designs). The ten generic
+# terms in eco_discover.py (occupancy model, camera trap, ...) return what eco already has.
+# Reptiles
+drift fence
+pitfall array
+coverboard
+artificial cover object
+hoop net turtle
+nesting beach tagging
+snake mark-recapture
+# Fish
+electrofishing depletion
+multi-pass electrofishing
+removal sampling
+PIT antenna detection
+baited remote underwater video
+underwater visual census
+snorkel count
+# Plants
+plant detectability
+orchid dormancy
+permanent plot resurvey
+# Marine
+photo-identification capture history
+photo-ID catalogue
+band resighting
+intertidal quadrat
+# Invertebrates
+butterfly transect counts
+Pollard walk
+pan trap
+light trap counts
+bumble bee surveys
+# Designs
+double observer
+time of detection
+distance sampling data
+band recovery
+dead recovery
+mark-resight
+BirdNET detections

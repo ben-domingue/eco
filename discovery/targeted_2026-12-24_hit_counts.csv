@@ -1,0 +1,298 @@
+source,query,query_kind,hit_count,kept,status
+dataverse,"""drift fence""",term,,0,error
+dataverse,"""pitfall array""",term,,0,error
+dataverse,"""coverboard""",term,,0,error
+dataverse,"""artificial cover object""",term,,0,error
+dataverse,"""hoop net turtle""",term,,0,error
+dataverse,"""nesting beach tagging""",term,,0,error
+dataverse,"""snake mark-recapture""",term,,0,error
+dataverse,"""electrofishing depletion""",term,,0,error
+dataverse,"""multi-pass electrofishing""",term,,0,error
+dataverse,"""removal sampling""",term,,0,error
+dataverse,"""PIT antenna detection""",term,,0,error
+dataverse,"""baited remote underwater video""",term,,0,error
+dataverse,"""underwater visual census""",term,,0,error
+dataverse,"""snorkel count""",term,,0,error
+dataverse,"""plant detectability""",term,,0,error
+dataverse,"""orchid dormancy""",term,,0,error
+dataverse,"""permanent plot resurvey""",term,,0,error
+dataverse,"""photo-identification capture history""",term,,0,error
+dataverse,"""photo-ID catalogue""",term,,0,error
+dataverse,"""band resighting""",term,,0,error
+dataverse,"""intertidal quadrat""",term,,0,error
+dataverse,"""butterfly transect counts""",term,,0,error
+dataverse,"""Pollard walk""",term,,0,error
+dataverse,"""pan trap""",term,,0,error
+dataverse,"""light trap counts""",term,,0,error
+dataverse,"""bumble bee surveys""",term,,0,error
+dataverse,"""double observer""",term,,0,error
+dataverse,"""time of detection""",term,,0,error
+dataverse,"""distance sampling data""",term,,0,error
+dataverse,"""band recovery""",term,,0,error
+dataverse,"""dead recovery""",term,,0,error
+dataverse,"""mark-resight""",term,,0,error
+dataverse,"""BirdNET detections""",term,,0,error
+zenodo,"""drift fence""",term,4,4,ok
+zenodo,"""pitfall array""",term,0,0,ok
+zenodo,"""coverboard""",term,1,1,ok
+zenodo,"""artificial cover object""",term,0,0,ok
+zenodo,"""hoop net turtle""",term,0,0,ok
+zenodo,"""nesting beach tagging""",term,0,0,ok
+zenodo,"""snake mark-recapture""",term,0,0,ok
+zenodo,"""electrofishing depletion""",term,0,0,ok
+zenodo,"""multi-pass electrofishing""",term,0,0,ok
+zenodo,"""removal sampling""",term,4,4,ok
+zenodo,"""PIT antenna detection""",term,0,0,ok
+zenodo,"""baited remote underwater video""",term,25,25,ok
+zenodo,"""underwater visual census""",term,29,29,ok
+zenodo,"""snorkel count""",term,0,0,ok
+zenodo,"""plant detectability""",term,0,0,ok
+zenodo,"""orchid dormancy""",term,0,0,ok
+zenodo,"""permanent plot resurvey""",term,0,0,ok
+zenodo,"""photo-identification capture history""",term,0,0,ok
+zenodo,"""photo-ID catalogue""",term,0,0,ok
+zenodo,"""band resighting""",term,0,0,ok
+zenodo,"""intertidal quadrat""",term,0,0,ok
+zenodo,"""butterfly transect counts""",term,1,1,ok
+zenodo,"""Pollard walk""",term,2,2,ok
+zenodo,"""pan trap""",term,22,22,ok
+zenodo,"""light trap counts""",term,0,0,ok
+zenodo,"""bumble bee surveys""",term,0,0,ok
+zenodo,"""double observer""",term,9,9,ok
+zenodo,"""time of detection""",term,22,22,ok
+zenodo,"""distance sampling data""",term,14,14,ok
+zenodo,"""band recovery""",term,12,12,ok
+zenodo,"""dead recovery""",term,8,8,ok
+zenodo,"""mark-resight""",term,15,15,ok
+zenodo,"""BirdNET detections""",term,9,9,ok
+dryad,drift fence,term,3,3,ok
+dryad,pitfall array,term,3,3,ok
+dryad,coverboard,term,2,2,ok
+dryad,artificial cover object,term,4,4,ok
+dryad,hoop net turtle,term,0,0,ok
+dryad,nesting beach tagging,term,2,2,ok
+dryad,snake mark-recapture,term,12,12,ok
+dryad,electrofishing depletion,term,1,1,ok
+dryad,multi-pass electrofishing,term,0,0,ok
+dryad,removal sampling,term,364,200,ok
+dryad,PIT antenna detection,term,4,4,ok
+dryad,baited remote underwater video,term,23,23,ok
+dryad,underwater visual census,term,19,19,ok
+dryad,snorkel count,term,1,1,ok
+dryad,plant detectability,term,1270,200,ok
+dryad,orchid dormancy,term,2,2,ok
+dryad,permanent plot resurvey,term,2,2,ok
+dryad,photo-identification capture history,term,3,3,ok
+dryad,photo-ID catalogue,term,0,0,ok
+dryad,band resighting,term,7,7,ok
+dryad,intertidal quadrat,term,5,5,ok
+dryad,butterfly transect counts,term,6,6,ok
+dryad,Pollard walk,term,1,1,ok
+dryad,pan trap,term,61,61,ok
+dryad,light trap counts,term,7,7,ok
+dryad,bumble bee surveys,term,19,19,ok
+dryad,double observer,term,197,197,ok
+dryad,time of detection,term,2240,200,ok
+dryad,distance sampling data,term,1006,200,ok
+dryad,band recovery,term,35,35,ok
+dryad,dead recovery,term,26,26,ok
+dryad,mark-resight,term,42,42,ok
+dryad,BirdNET detections,term,7,7,ok
+figshare,"""drift fence""",term,22,22,ok
+figshare,"""pitfall array""",term,1,1,ok
+figshare,"""coverboard""",term,0,0,ok
+figshare,"""artificial cover object""",term,5,5,ok
+figshare,"""hoop net turtle""",term,0,0,ok
+figshare,"""nesting beach tagging""",term,1,1,ok
+figshare,"""snake mark-recapture""",term,0,0,ok
+figshare,"""electrofishing depletion""",term,0,0,ok
+figshare,"""multi-pass electrofishing""",term,0,0,ok
+figshare,"""removal sampling""",term,32,32,ok
+figshare,"""PIT antenna detection""",term,1,1,ok
+figshare,"""baited remote underwater video""",term,92,92,ok
+figshare,"""underwater visual census""",term,38,38,ok
+figshare,"""snorkel count""",term,1,1,ok
+figshare,"""plant detectability""",term,40,40,ok
+figshare,"""orchid dormancy""",term,0,0,ok
+figshare,"""permanent plot resurvey""",term,0,0,ok
+figshare,"""photo-identification capture history""",term,0,0,ok
+figshare,"""photo-ID catalogue""",term,0,0,ok
+figshare,"""band resighting""",term,1,1,ok
+figshare,"""intertidal quadrat""",term,1,1,ok
+figshare,"""butterfly transect counts""",term,0,0,ok
+figshare,"""Pollard walk""",term,5,5,ok
+figshare,"""pan trap""",term,201,200,ok
+figshare,"""light trap counts""",term,0,0,ok
+figshare,"""bumble bee surveys""",term,0,0,ok
+figshare,"""double observer""",term,28,28,ok
+figshare,"""time of detection""",term,201,200,ok
+figshare,"""distance sampling data""",term,10,10,ok
+figshare,"""band recovery""",term,5,5,ok
+figshare,"""dead recovery""",term,9,9,ok
+figshare,"""mark-resight""",term,54,54,ok
+figshare,"""BirdNET detections""",term,2,2,ok
+osf,drift fence,term,0,0,ok
+osf,pitfall array,term,0,0,ok
+osf,coverboard,term,1,1,ok
+osf,artificial cover object,term,0,0,ok
+osf,hoop net turtle,term,0,0,ok
+osf,nesting beach tagging,term,0,0,ok
+osf,snake mark-recapture,term,0,0,ok
+osf,electrofishing depletion,term,0,0,ok
+osf,multi-pass electrofishing,term,0,0,ok
+osf,removal sampling,term,0,0,ok
+osf,PIT antenna detection,term,0,0,ok
+osf,baited remote underwater video,term,0,0,ok
+osf,underwater visual census,term,0,0,ok
+osf,snorkel count,term,0,0,ok
+osf,plant detectability,term,0,0,ok
+osf,orchid dormancy,term,0,0,ok
+osf,permanent plot resurvey,term,0,0,ok
+osf,photo-identification capture history,term,0,0,ok
+osf,photo-ID catalogue,term,0,0,ok
+osf,band resighting,term,0,0,ok
+osf,intertidal quadrat,term,0,0,ok
+osf,butterfly transect counts,term,0,0,ok
+osf,Pollard walk,term,0,0,ok
+osf,pan trap,term,0,0,ok
+osf,light trap counts,term,0,0,ok
+osf,bumble bee surveys,term,0,0,ok
+osf,double observer,term,0,0,ok
+osf,time of detection,term,0,0,ok
+osf,distance sampling data,term,0,0,ok
+osf,band recovery,term,0,0,ok
+osf,dead recovery,term,0,0,ok
+osf,mark-resight,term,0,0,ok
+osf,BirdNET detections,term,0,0,ok
+edi,drift fence,term,0,0,ok
+edi,pitfall array,term,0,0,ok
+edi,coverboard,term,0,0,ok
+edi,artificial cover object,term,0,0,ok
+edi,hoop net turtle,term,0,0,ok
+edi,nesting beach tagging,term,0,0,ok
+edi,snake mark-recapture,term,0,0,ok
+edi,electrofishing depletion,term,0,0,ok
+edi,multi-pass electrofishing,term,0,0,ok
+edi,removal sampling,term,0,0,ok
+edi,PIT antenna detection,term,0,0,ok
+edi,baited remote underwater video,term,0,0,ok
+edi,underwater visual census,term,0,0,ok
+edi,snorkel count,term,0,0,ok
+edi,plant detectability,term,0,0,ok
+edi,orchid dormancy,term,0,0,ok
+edi,permanent plot resurvey,term,0,0,ok
+edi,photo-identification capture history,term,0,0,ok
+edi,photo-ID catalogue,term,0,0,ok
+edi,band resighting,term,0,0,ok
+edi,intertidal quadrat,term,0,0,ok
+edi,butterfly transect counts,term,0,0,ok
+edi,Pollard walk,term,0,0,ok
+edi,pan trap,term,0,0,ok
+edi,light trap counts,term,0,0,ok
+edi,bumble bee surveys,term,0,0,ok
+edi,double observer,term,0,0,ok
+edi,time of detection,term,0,0,ok
+edi,distance sampling data,term,0,0,ok
+edi,band recovery,term,0,0,ok
+edi,dead recovery,term,0,0,ok
+edi,mark-resight,term,0,0,ok
+edi,BirdNET detections,term,0,0,ok
+dataone,drift fence,term,8,8,ok
+dataone,pitfall array,term,0,0,ok
+dataone,coverboard,term,7,7,ok
+dataone,artificial cover object,term,6,6,ok
+dataone,hoop net turtle,term,0,0,ok
+dataone,nesting beach tagging,term,0,0,ok
+dataone,snake mark-recapture,term,0,0,ok
+dataone,electrofishing depletion,term,0,0,ok
+dataone,multi-pass electrofishing,term,1,1,ok
+dataone,removal sampling,term,1,1,ok
+dataone,PIT antenna detection,term,0,0,ok
+dataone,baited remote underwater video,term,25,25,ok
+dataone,underwater visual census,term,53,53,ok
+dataone,snorkel count,term,0,0,ok
+dataone,plant detectability,term,0,0,ok
+dataone,orchid dormancy,term,0,0,ok
+dataone,permanent plot resurvey,term,34,34,ok
+dataone,photo-identification capture history,term,0,0,ok
+dataone,photo-ID catalogue,term,0,0,ok
+dataone,band resighting,term,3,3,ok
+dataone,intertidal quadrat,term,1,1,ok
+dataone,butterfly transect counts,term,0,0,ok
+dataone,Pollard walk,term,2,2,ok
+dataone,pan trap,term,18,18,ok
+dataone,light trap counts,term,0,0,ok
+dataone,bumble bee surveys,term,1,1,ok
+dataone,double observer,term,15,15,ok
+dataone,time of detection,term,7,7,ok
+dataone,distance sampling data,term,5,5,ok
+dataone,band recovery,term,12,12,ok
+dataone,dead recovery,term,4,4,ok
+dataone,mark-resight,term,23,23,ok
+dataone,BirdNET detections,term,1,1,ok
+sciencebase,drift fence,term,0,0,ok
+sciencebase,pitfall array,term,0,0,ok
+sciencebase,coverboard,term,0,0,ok
+sciencebase,artificial cover object,term,0,0,ok
+sciencebase,hoop net turtle,term,3,3,ok
+sciencebase,nesting beach tagging,term,0,0,ok
+sciencebase,snake mark-recapture,term,0,0,ok
+sciencebase,electrofishing depletion,term,0,0,ok
+sciencebase,multi-pass electrofishing,term,0,0,ok
+sciencebase,removal sampling,term,3,3,ok
+sciencebase,PIT antenna detection,term,0,0,ok
+sciencebase,baited remote underwater video,term,0,0,ok
+sciencebase,underwater visual census,term,0,0,ok
+sciencebase,snorkel count,term,0,0,ok
+sciencebase,plant detectability,term,0,0,ok
+sciencebase,orchid dormancy,term,0,0,ok
+sciencebase,permanent plot resurvey,term,0,0,ok
+sciencebase,photo-identification capture history,term,0,0,ok
+sciencebase,photo-ID catalogue,term,0,0,ok
+sciencebase,band resighting,term,0,0,ok
+sciencebase,intertidal quadrat,term,0,0,ok
+sciencebase,butterfly transect counts,term,0,0,ok
+sciencebase,Pollard walk,term,0,0,ok
+sciencebase,pan trap,term,0,0,ok
+sciencebase,light trap counts,term,0,0,ok
+sciencebase,bumble bee surveys,term,0,0,ok
+sciencebase,double observer,term,5,5,ok
+sciencebase,time of detection,term,11,11,ok
+sciencebase,distance sampling data,term,34,34,ok
+sciencebase,band recovery,term,0,0,ok
+sciencebase,dead recovery,term,0,0,ok
+sciencebase,mark-resight,term,4,4,ok
+sciencebase,BirdNET detections,term,0,0,ok
+gbif_sampling_event,drift fence,term,2,2,ok
+gbif_sampling_event,pitfall array,term,0,0,ok
+gbif_sampling_event,coverboard,term,0,0,ok
+gbif_sampling_event,artificial cover object,term,0,0,ok
+gbif_sampling_event,hoop net turtle,term,0,0,ok
+gbif_sampling_event,nesting beach tagging,term,2,2,ok
+gbif_sampling_event,snake mark-recapture,term,0,0,ok
+gbif_sampling_event,electrofishing depletion,term,0,0,ok
+gbif_sampling_event,multi-pass electrofishing,term,0,0,ok
+gbif_sampling_event,removal sampling,term,11,11,ok
+gbif_sampling_event,PIT antenna detection,term,0,0,ok
+gbif_sampling_event,baited remote underwater video,term,14,14,ok
+gbif_sampling_event,underwater visual census,term,7,7,ok
+gbif_sampling_event,snorkel count,term,0,0,ok
+gbif_sampling_event,plant detectability,term,0,0,ok
+gbif_sampling_event,orchid dormancy,term,0,0,ok
+gbif_sampling_event,permanent plot resurvey,term,21,21,ok
+gbif_sampling_event,photo-identification capture history,term,5,5,ok
+gbif_sampling_event,photo-ID catalogue,term,0,0,ok
+gbif_sampling_event,band resighting,term,20,20,ok
+gbif_sampling_event,intertidal quadrat,term,14,14,ok
+gbif_sampling_event,butterfly transect counts,term,6,6,ok
+gbif_sampling_event,Pollard walk,term,6,6,ok
+gbif_sampling_event,pan trap,term,46,46,ok
+gbif_sampling_event,light trap counts,term,8,8,ok
+gbif_sampling_event,bumble bee surveys,term,7,7,ok
+gbif_sampling_event,double observer,term,8,8,ok
+gbif_sampling_event,time of detection,term,40,40,ok
+gbif_sampling_event,distance sampling data,term,60,60,ok
+gbif_sampling_event,band recovery,term,65,65,ok
+gbif_sampling_event,dead recovery,term,3,3,ok
+gbif_sampling_event,mark-resight,term,21,21,ok
+gbif_sampling_event,BirdNET detections,term,0,0,ok
