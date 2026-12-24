@@ -1,0 +1,88 @@
+{
+  "table": "whittington_2025_banff_grizzly_smr",
+  "title": "Spatial mark-resight of grizzly bears: detection events of 24 radio-collared bears and of uncollared bears at 625 remote cameras in Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda, 2012-2021",
+  "creator": "Whittington, Jesse; Hebblewhite, Mark; Meyer, Mike; Johnston, Brenda; Forshner, Anne; Macbeth, Bryan; Einfeldt, Abbie; Cherry, Mike",
+  "pubDate": "2025",
+  "doi": "10.5061/dryad.g79cnp5wv",
+  "sourceURL": "https://doi.org/10.5061/dryad.g79cnp5wv",
+  "citation": "Whittington, J., Hebblewhite, M., Meyer, M., Johnston, B., Forshner, A., Macbeth, B., Einfeldt, A., & Cherry, M. (2025). Data from: One-stage spatial mark-resight analysis reveals an increasing grizzly bear population with declining density near roads [Dataset]. Dryad. https://doi.org/10.5061/dryad.g79cnp5wv",
+  "paperDOI": "10.1002/ecs2.70246",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Parks Canada remote cameras across Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda recorded grizzly bears from May to October, 2012-2021, in 14-day occasions; 24 bears carried radio collars and were identifiable on camera while collared. The authors fitted one-stage generalized spatial mark-resight models with telemetry. One row per collared bear x camera x occasion while it was collared, and per camera x occasion for the detection events of uncollared bears.",
+  "samplingProtocol": "Remote cameras at fixed sites (trails, rub trees or mineral licks, highway crossing structures), run May to October; detection events pooled into 14-day occasions from 1 May (the fourteenth is 30 October alone). Collared bears identified on camera; other bears counted as unmarked.",
+  "samplingProtocolCode": "camera_trap",
+  "surveyEvidence": "effort_table",
+  "effortColumn": "obs_days_active",
+  "responseType": "count",
+  "unitKind": "individual",
+  "markResight": true,
+  "periodKind": "year_or_season",
+  "closure": "open",
+  "closureNote": "occasions span May to October; the authors' model treats each year as a primary period with bears' activity centres fixed within a year. Years are periods.",
+  "occasionKind": "time",
+  "taxonInclusion": "single",
+  "crs": "EPSG:26911",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "camera positions as published (UTM zone 11N NAD83). Not flagged (E7): grizzly bear is IUCN LC (GBIF IUCN record), and the deposit states no sensitivity and cites no red list."
+  },
+  "geographicCoverage": "Banff, Kootenay and Yoho National Parks and the Ya Ha Tinda ecosystem, Rocky Mountains, Alberta and British Columbia, Canada",
+  "temporalCoverage": "2012-05/2021-10",
+  "covariateNote": "obs_days_active: days the camera ran in the occasion. __units: unit_reserved (1 for 'unmarked'), unit_mark_applied (1 for every collared bear: the collar was fitted at a capture outside this table), unit_sex, unit_mark, unit_marked_years and unit_marked_occasions (when the bear was collared and so identifiable), unit_n_gps_days (days with a GPS position in the deposit). __traps: x, y (EPSG:26911), location (site name as published), type.",
+  "designNote": "Spatial mark-resight (E9 ruling 2026-11-06). 'unmarked' y = the camera-occasion's detection events (occ_long_cam NEvents, all bears) minus the collared bears' events there; the source records no marked-but-unidentified sightings.",
+  "notes": "Collared bears never resighted on camera while collared keep their rows (all y = 0): B167, B149, B133. Bear 178 has GPS data but no camera rows in the deposit and is not a unit.",
+  "notShipped": {
+    "telemetry": "gps_day.csv daily GPS positions of 25 collared bears (telemetry: out of scope, E9)",
+    "juveniles": "tbl_juvenile.csv parturition and cub fates",
+    "model_inputs": "state-space pixels, distances, specs and shapefiles",
+    "model_output": "the authors' density, abundance and trend estimates"
+  },
+  "summary": {
+    "n_rows": 107621,
+    "n_units": 25,
+    "n_taxa": 1,
+    "n_periods": 10,
+    "n_units_multi_period": 18,
+    "n_occasions": 14,
+    "n_surveys": 107621,
+    "y_values": "0-138 (17 distinct)",
+    "prop_zero": 0.946,
+    "n_traps": 625,
+    "n_zero": 101827,
+    "n_positive": 5794,
+    "n_units_detected": 22,
+    "max_y": 138
+  },
+  "sampleFloor": "below (25 units < 30)",
+  "columns": ["unit", "taxon", "y", "trap", "period", "occasion", "date", "obs_days_active"],
+  "coreMd5": "3200d53447efbbb68f2aa67b35615d4c",
+  "sideTables": {
+    "periods": {
+      "rows": 10,
+      "columns": ["period", "year", "n_collared"],
+      "md5": "47d9bc68db703ef65c4a6136b429df27"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "328523bcd685433a25aedfc6680e6027"
+    },
+    "traps": {
+      "rows": 625,
+      "columns": ["trap", "x", "y", "location", "type"],
+      "md5": "7a3d24b30194ed06417258eb0613059a"
+    },
+    "units": {
+      "rows": 25,
+      "columns": ["unit", "unit_reserved", "unit_mark_applied", "unit_sex", "unit_mark", "unit_marked_years", "unit_marked_occasions", "unit_n_gps_days"],
+      "md5": "11716682588a12c336614a4aa9c03764"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/whittington_2025_banff_grizzly_smr.R",
+  "buildDate": "2026-12-23"
+}

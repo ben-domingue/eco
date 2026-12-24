@@ -591,6 +591,7 @@ wang_2019_amazon_ocelot_occ,-4.0,-60.0,multi,2500,,place name,twelve Brazilian A
 warretrodrigues_2022_iguana_msrd,15.5,-61.5,region,800,,place name,Lesser Antilles islet (not named)
 whittington_2015_banff_tracks_comm,51.4,-115.7,region,144,443,unit coordinates,decimalLatitude in __units
 whittington_2025_banff_grizzly_occ,51.5,-116.0,region,200,,place name,"Banff, Kootenay and Yoho NPs"
+whittington_2025_banff_grizzly_smr,51.5,-116.0,region,200,,place name,"Banff, Kootenay and Yoho NPs"
 whitworth_2019_manu_terr_mamm_binom,-12.8,-71.4,region,80,,place name,Manu Biosphere Reserve buffer area
 wiens_2021_socal_goldeneagle_dynocc,33.2,-117.0,region,226,,bounding box,geographicCoverage.boundingBox
 wikston_2021_ontario_anuran_call_occ,43.5,-80.5,region,300,,place name,southern Ontario

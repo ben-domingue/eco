@@ -358,6 +358,7 @@ CSVs with `upload/red_up_eco.py`.
 | `barros_2024_mostela_weasel_occ.R` | multi-scale occupancy, paired methods: least weasel x 56 stations x 7 occasions x 2 devices (Mostela box, camera), Portugal, 2021 | Zenodo | CC BY 4.0 |
 | `letourneux_2022_snowgoose_ms.R` | multi-state CMR with dead recoveries: 22,599 adult female greater snow geese, collar vs leg ring, 1990-2019 | Dryad | CC0 |
 | `whittington_2025_banff_grizzly_occ.R` | dynamic occupancy, cameras: grizzly bear x 625 Parks Canada camera sites x 10 years, Canadian Rockies, 2012-2021 | Dryad | CC0 |
+| `whittington_2025_banff_grizzly_smr.R` | spatial mark-resight, cameras: 24 radio-collared grizzly bears plus the reserved unit `unmarked` x 625 camera sites x 10 years x 14 occasions; three bears never resighted keep their rows (#141) | Dryad | CC0 |
 | `carter_2021_louisiana_lamp_calls.R` | NAAMP roadside calling index (ordinal 0-3), 27 anuran taxa x 540 route stops x 21 years, up to 3 seasonal runs | USGS ScienceBase | US public domain |
 | `zipkin_2017_oregon_barredowl.R` | Barred Owl: incidental detections 1995-2014 (dynocc) and pair counts 2015-2016 (count), two tables | USGS ScienceBase | US public domain |
 | `wiens_2021_socal_goldeneagle_dynocc.R` | Golden Eagle territorial-pair dynamic occupancy, 175 hexagons x 2 seasons x 4 windows | USGS ScienceBase | US public domain |

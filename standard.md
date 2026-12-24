@@ -178,7 +178,15 @@ whatever release convention the authors' analysis used), or no longer
    build per-session histories for a closed model (`eco_to_ch()`) drop all-zero
    unit × period blocks unless asked to keep them (ruling #30). An individual with no
    detection anywhere in the table (a catalogue entry never sighted) is not a unit
-   and has no rows. Where the source's individual ids are valid only within a session
+   and has no rows. The one exception is a mark-resight table (E9; `markResight: true`
+   in `__dataset.json`): an individual whose mark was applied by a capture or
+   collaring that is not a row of the table is known to exist and to have been at
+   risk without any sighting, so it is a unit with its `y = 0` rows even if it was
+   never resighted. `__units` says so with `unit_mark_applied = 1`. An individual
+   known only from its sightings (a natural mark, `unit_mark_applied = 0`) is
+   still not a unit until it is sighted. The reserved units of such a table
+   (`unit_reserved = 1`) may also be all zero: a count of 0 unattributable
+   sightings is data. Where the source's individual ids are valid only within a session
    (ids assigned afresh each session), the unit is the id within its session: it has
    rows only in that session and is not linked to any id of another session, and
    `closureNote` says so.
@@ -602,6 +610,16 @@ when it was marked (and lost or removed, when the source says). Trap effort goes
 `obs_` column named by `effortColumn`, and `notes` say how marks were applied. The
 count-detector SCR form above is the special case with no unmarked sightings.
 
+**Ruling (marked individuals never resighted, 2026-12-23, #141).** A mark-resight table
+declares `markResight: true` in `__dataset.json`, and its `__units` carries two 0/1
+columns: `unit_reserved` (1 for `unmarked` and `marked_unidentified`) and
+`unit_mark_applied` (1 when the individual's mark was applied by a capture, collaring
+or tagging that is not a row of the table; 0 for a natural mark recognised from the
+sightings themselves, and for the reserved units). A marked individual with
+`unit_mark_applied = 1` keeps its rows when it was never resighted (E4.4): the number
+of marked animals at risk is part of the mark-resight likelihood, and dropping the
+ones never seen would bias it. `notes` name them.
+
 **Ruling (eDNA detection call, 2026-11-06).** A detection call the source states for a
 qPCR replicate is `y`. When the source gives Ct (Cq) values or quantities but no call,
 `y = 1` for a replicate that amplified at all (a Ct value, not "Undetermined", blank or
@@ -648,7 +666,7 @@ Every core table has a `__dataset.json`. Required fields: `title`, `creator`,
 `stateKind` (for `state` only, E2), `periodKind` (exactly when there is a `period` column, E8),
 `periodKindNote` (exactly when `periodKind = other`),
 `multinomialType` or `distanceBreaks` (for `multinomial_cell`), `effortColumn =
-"obs_trials"` (for `binomial_count`),
+"obs_trials"` (for `binomial_count`), `markResight: true` (for a mark-resight table, E9; absent otherwise),
 `coordinatesCoarsened` (when coordinates exist; `null`, or an object
 `{"value": true|false, "method": "..."}` saying how or why not, with optional `rule`
 (`taxon`, `private_land`) and, for a partly coarsened private-land table, `units`, E7), `surveyEvidenceNote` (when
@@ -872,4 +890,11 @@ shipped and why. Facts about the source are assertions, not comments.
   `__dataset.json` from a hand pass and stated rules (`notes/decisions/234_kinds_backfill.csv`),
   without rebuilding the cores, so their `standardVersion` and `buildDate` keep the build's
   values.
+- **v1.1-draft, marked individuals never resighted (2026-12-23, Ben, #141).** E4.4 and E9: a
+  mark-resight table declares `markResight: true`, and its `__units` carries `unit_reserved`
+  and `unit_mark_applied`. An individual whose mark was applied outside the table
+  (`unit_mark_applied = 1`) is a unit even if never resighted; an individual known only by a
+  natural mark is not. Checked by `never_detected` and the new `mark_resight`. First table:
+  `whittington_2025_banff_grizzly_smr`. `rees_2023_victoria_cat_smr` (natural marks, every
+  cat sighted) predates the field and gains it, with `unit_mark_applied = 0`, at its next rebuild.
 - **v0.3.1 (2026-11-01)** and earlier: see `standard_draft.md`.

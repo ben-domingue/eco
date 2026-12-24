@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .checks import (ALL_CHECKS, SIDE_KEYS, Table, _f, _sample, all_zero_admitted,
+from .checks import (ALL_CHECKS, SIDE_KEYS, Table, _f, _sample, all_zero_admitted, mark_resight_exempt,
                      check_replication, check_sample_floor, table_stats)
 from .model import STANDARD_VERSION, Finding, Report, keep
 
@@ -254,7 +254,8 @@ def whole_table_findings(t: Table, acc: _PartsAccumulator, parts: list[Path]) ->
                           f"{len(extra)} __taxa row(s) not in the core table: {_sample(extra)}; every "
                           f"__taxa row must appear in the core", t, details=extra))
     if d.get("unitKind") == "individual":
-        never = sorted(u for u, v in acc.unit_best.items() if v <= 0)
+        exempt = mark_resight_exempt(t)     # E4.4 mark-resight exception (#141)
+        never = sorted(u for u, v in acc.unit_best.items() if v <= 0 and u not in exempt)
         if never:
             out.append(_f("never_detected", "error",
                           f"{len(never):,} individual(s) are never detected (every y = 0); a catalogue "

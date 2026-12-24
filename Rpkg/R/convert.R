@@ -445,6 +445,11 @@ order_eco <- function(long) {
 #'   surveyed for at which surveys (E4.2, E6).
 #' @param unit_kind Optional `"site"` or `"individual"`; with `"individual"` an
 #'   individual with no detection is a problem (E4.4).
+#' @param exempt_units Units allowed to have every `y = 0` in an individual
+#'   table: in a mark-resight table, the reserved units and the individuals
+#'   whose mark was applied by a capture that is not a row of the table (E4.4,
+#'   mark-resight exception; `__units` columns `unit_reserved`,
+#'   `unit_mark_applied`).
 #' @return A list: `ok`, `problems` (character, each starting with its clause
 #'   id), `n_rows`, `n_units`, `n_taxa`.
 #' @examples
@@ -452,7 +457,7 @@ order_eco <- function(long) {
 #' bad <- schank_2015_tapir_occ; bad$y[1] <- NA
 #' eco_check(bad)$problems
 #' @export
-eco_check <- function(long, survey_taxa = NULL, unit_kind = NULL) {
+eco_check <- function(long, survey_taxa = NULL, unit_kind = NULL, exempt_units = NULL) {
   long <- as.data.table(long)
   problems <- character()
   req <- c("unit", "taxon", "y")
@@ -515,7 +520,7 @@ eco_check <- function(long, survey_taxa = NULL, unit_kind = NULL) {
   }
   # E4.4: an individual never detected in the table is not a unit
   if (identical(unit_kind, "individual")) {
-    never <- long[, .(best = max(y)), by = unit][best <= 0]
+    never <- long[, .(best = max(y)), by = unit][best <= 0 & !as.character(unit) %in% as.character(exempt_units)]
     if (nrow(never)) problems <- c(problems, sprintf("E4: %d individual(s) never detected (every y = 0)", nrow(never)))
   }
   list(ok = length(problems) == 0, problems = problems,
