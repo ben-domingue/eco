@@ -56,8 +56,15 @@ jobs:
       - name: Uploader and manifest tests
         run: python -m pytest upload/tests releases/tests -q
 
-      # redivis_config.py and Rpkg/R/config.R list the same core shards, in
-      # the same order, and the same eco_meta.
+      # The Python client package (#16), offline: Redivis is replaced by a
+      # dict of URLs in Pypkg/tests/conftest.py.
+      - name: Python package tests
+        run: |
+          python -m pip install -e Pypkg
+          python -m pytest Pypkg/tests -q
+
+      # redivis_config.py, Rpkg/R/config.R and Pypkg/src/eco/_config.py list
+      # the same core shards, in the same order, and the same eco_meta.
       - name: Redivis dataset lists agree
         run: python tools/check_config_parity.py
 

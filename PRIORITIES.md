@@ -37,13 +37,13 @@ it was category 1 work.
 Anyone being able to use the tables without a Redivis login or a tour of the repo.
 Done: the R package over the public CSV endpoint (#7), the browser validator (#8),
 agent-facing docs (#9), citations (#11), the `llms.txt` briefing (#12), per-table
-landing pages with JSON-LD and EML (#13), the contribution path (#17). Open, roughly
-in this order:
-
-- the collections registry (#15) is built: `collections/registry.csv`, 21
-  rule-based collections, `eco_collections()`. Adding one is a line in the
-  registry;
-- the Python package (#16), now that the R API has settled.
+landing pages with JSON-LD and EML (#13), the contribution path (#17), the
+collections registry (#15: `collections/registry.csv`, 21 rule-based collections,
+`eco_collections()`; adding one is a line in the registry), and the Python package
+(#16: `Pypkg/`, the R package's read side for pandas). Nothing on this list is open,
+which is the re-rank trigger named under "What the ranking assumes"; until Ben
+re-ranks, what remains of reach is keeping both packages and the site in step with
+the corpus.
 
 Vignettes (#14) are on the backburner (Ben, 2026-12-19): the live ones stay
 maintained, but do not start new ones unprompted.
