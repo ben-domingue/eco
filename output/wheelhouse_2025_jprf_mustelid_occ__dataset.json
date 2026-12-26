@@ -1,0 +1,74 @@
+{
+  "table": "wheelhouse_2025_jprf_mustelid_occ",
+  "title": "Camera-trap detections of marten, mink, weasels and fisher at 66 sites a winter, John Prince Research Forest, British Columbia, five winters 2015-2022",
+  "creator": "Wheelhouse, Lauren; Bryan, Heather; Crowley, S.; Johnson, C.; Hodder, D.",
+  "pubDate": "2025",
+  "doi": "10.5683/SP3/R62RDE",
+  "paperDOI": "10.1002/ece3.71370",
+  "sourceURL": "https://doi.org/10.5683/SP3/R62RDE",
+  "citation": "Wheelhouse, L., Bryan, H., Crowley, S., Johnson, C., & Hodder, D. (2025). Replication Data for: Riparian areas and fine-scale forest structure drive occupancy patterns of sympatric mustelids [Dataset]. Borealis. https://doi.org/10.5683/SP3/R62RDE",
+  "intellectualRights": {
+    "spdx": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "abstract": "Detection histories of four mustelid taxa at 66 baited camera sites in each of five winters (2015, 2016, 2020, 2021, 2022), four or five sampling periods a winter, with temperature, snow depth and bait availability per period and forest structure per site. The authors modelled occupancy and co-occurrence.",
+  "samplingProtocol": "Baited video camera traps; every video was watched and species, date and time recorded, then reduced to detection per sampling period.",
+  "samplingProtocolCode": "camera_trap",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "detection",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "occasion = sampling period within the winter (4 in 2015, 5 otherwise); the files do not date the periods",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "taxonInclusion": "target",
+  "surveyTaxaNote": "Fisher has columns only in the 2020, 2021 and 2022 files; __survey_taxa lists the taxa per winter.",
+  "geographicCoverage": "John Prince Research Forest, central British Columbia, Canada (54.58-54.75 N, 124.17-124.60 W; no site coordinates deposited)",
+  "temporalCoverage": "2015/2022",
+  "covariateNote": "obs_temperature_C = mean temperature, obs_snow_depth_cm = mean snow depth (2020 on), obs_bait_days = mean days bait was available, per sampling period; period_canopy_* = canopy cover by height class (%), period_dist_riparian_m, period_tree_type and period_coarse_wood_m3 (2021 on) are the site's values in that winter's file.",
+  "notShipped": {
+    "GR, SH, RS, FS": "grouse, snowshoe hare, red squirrel and an undefined code: values up to 13 where the readme says presence or absence",
+    "sdavg": "mean of the per-period snow depths (2021, 2022)"
+  },
+  "notes": "The readme gives the collection dates as February 2020 to April 2022 although the files include 2015 and 2016.",
+  "summary": {
+    "n_rows": 5742,
+    "n_units": 66,
+    "n_taxa": 4,
+    "n_periods": 5,
+    "n_units_multi_period": 66,
+    "n_occasions": 5,
+    "n_surveys": 1584,
+    "y_values": "0,1",
+    "prop_zero": 0.852,
+    "n_traps": 1,
+    "n_zero": 4890,
+    "n_positive": 852,
+    "n_units_detected": 66,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "period_canopy_0_3m_pct", "period_canopy_3_10m_pct", "period_canopy_over10m_pct", "period_dist_riparian_m", "period_tree_type", "period_coarse_wood_m3", "obs_temperature_C", "obs_snow_depth_cm", "obs_bait_days"],
+  "coreMd5": "e2f7f01ede8f975c1dd866151b97f552",
+  "sideTables": {
+    "periods": {
+      "rows": 5,
+      "columns": ["period", "year"],
+      "md5": "1ed8d7bc47c6ead6353089e47c25574f"
+    },
+    "survey_taxa": {
+      "rows": 18,
+      "columns": ["taxon", "period"],
+      "md5": "115fbbb7a075ebc35aacc7a5d62b1867"
+    },
+    "taxa": {
+      "rows": 4,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks"],
+      "md5": "40dc1800eeea9b1ee1fd5d2d1592668e"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/wheelhouse_2025_jprf_mustelid_occ.R",
+  "buildDate": "2026-12-26"
+}

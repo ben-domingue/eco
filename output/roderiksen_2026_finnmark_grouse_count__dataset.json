@@ -1,0 +1,72 @@
+{
+  "table": "roderiksen_2026_finnmark_grouse_count",
+  "title": "Grouse counts on 396 transect lines, Finnmarkseiendommen (FeFo), Norway, 2000-2026: five species, 3,637 walks",
+  "creator": "Rød-Eriksen, Lars; Vang, Roald; Asbjørnsen, Einar; Nilsen, Erlend B. (Norwegian Institute for Nature Research)",
+  "pubDate": "2026",
+  "doi": "10.15468/s7c8qd",
+  "sourceURL": "https://doi.org/10.15468/s7c8qd",
+  "citation": "Rød-Eriksen L, Vang R, Asbjørnsen E, Nilsen E B (2026). Tetraonid line transect surveys from Norway: Data from Finnmarkseiendommen (FeFo). Version 1.16. Norwegian Institute for Nature Research. Samplingevent dataset. https://doi.org/10.15468/s7c8qd",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "abstract": "Annual August line-transect surveys of willow ptarmigan and other grouse in the Norwegian programme Hønsefuglportalen: two people and pointing dogs walk pre-defined lines and record every cluster of grouse. One row per walk and species, y the birds seen, with the length walked. Walks that met no grouse are in the source as transect events without observations.",
+  "samplingProtocol": "Teams of two trained volunteers with pointing dogs search both sides of a pre-defined line once a year, mainly 5-20 August, recording species, cluster size by age and sex, and perpendicular distance.",
+  "samplingProtocolCode": "line_transect",
+  "surveyEvidence": "sample_table",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "one walk per line and year; 1 line-year(s) hold more than one walk on the same date, given as further occasions",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "effortColumn": "obs_length_m",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Finnmark, northern Norway",
+  "temporalCoverage": "2000/2026",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Mean of the vertices of the line as published; no species is IUCN-threatened (GBIF IUCN records)."
+  },
+  "covariateNote": "obs_length_m = length walked; obs_n_clusters = clusters making up y; obs_n_juvenile = juveniles in y; unit_region = county; unit_site = the source's locality (study area).",
+  "notShipped": {
+    "perpendicular distances, cluster positions": "one per cluster; exact distances await a ruling on the standard",
+    "sex": "sex and age classes beyond the juvenile count"
+  },
+  "notes": "The lines walked change between years, and study design varies between areas (EML). The programme targets willow ptarmigan habitat, so forest grouse are recorded but thinly covered.",
+  "summary": {
+    "n_rows": 18185,
+    "n_units": 396,
+    "n_taxa": 5,
+    "n_periods": 27,
+    "n_units_multi_period": 352,
+    "n_occasions": 2,
+    "n_surveys": 3637,
+    "y_values": "0-210 (96 distinct)",
+    "prop_zero": 0.841,
+    "n_traps": 1,
+    "n_zero": 15292,
+    "n_positive": 2893,
+    "n_units_detected": 378,
+    "max_y": 210
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_region", "unit_site", "unit_decimalLatitude", "unit_decimalLongitude", "obs_n_clusters", "obs_n_juvenile", "obs_length_m"],
+  "coreMd5": "701c219084f39514ec30fd349d867e41",
+  "sideTables": {
+    "periods": {
+      "rows": 27,
+      "columns": ["period", "year"],
+      "md5": "085f6e9ec4f3ebadc24e7a315dd305a1"
+    },
+    "taxa": {
+      "rows": 5,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "0f0d19fe19db9f5d951d5f874261b0fd"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/nina_norway_grouse_transects.R",
+  "buildDate": "2026-12-26"
+}

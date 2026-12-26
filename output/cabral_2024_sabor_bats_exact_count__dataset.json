@@ -1,0 +1,71 @@
+{
+  "table": "cabral_2024_sabor_bats_exact_count",
+  "title": "Acoustic counts of 16 bat classes at 60 points in feeding habitats, lower Sabor valley, Portugal, 2021-2022 (without threatened species; coordinates as published)",
+  "creator": "Cabral, João Alexandre; Barros, Paulo; Faria, Sandra; Carvalho, Diogo; Vale-Gonçalves, Hélia; Mestre, Verónica; Múrias, Tiago (for Movhera)",
+  "pubDate": "2024",
+  "doi": "10.15468/rpee8h",
+  "sourceURL": "https://doi.org/10.15468/rpee8h",
+  "citation": "Cabral J A, Barros P, Faria S, Carvalho D, Vale-Gonçalves H, Mestre V, Múrias T (2024). Movhera Baixo Sabor: Bat Feeding Habitats [acoustic sampling] - Compensatory Measures Programs (PMC, MC5.7): Operation Phase (2021-2022). Version 1.0. Movhera - Hidroelétricas do Norte, S.A. Samplingevent dataset. https://doi.org/10.15468/rpee8h",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "abstract": "Bat activity at 30 points in habitats restored to compensate for the Baixo Sabor dams and 30 control points, one 15-minute detector session per point in each of two summers. y counts the bat records assigned to each species, genus or species complex.",
+  "samplingProtocol": "One 15-minute session per point and year, starting at sunset, with a Pettersson D240X detector and time-expanded recordings identified in BatSound Pro.",
+  "samplingProtocolCode": "acoustic",
+  "surveyEvidence": "sample_table",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "none",
+  "closureNote": "one session per point and year",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Lower Sabor river valley, Bragança district, northeast Portugal",
+  "temporalCoverage": "2021-06/2022-08",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Point coordinates as published (5 m). Classes that are or may hold an IUCN-threatened species are not in this table (E7 scope, 3): Miniopterus schreibersii; Nyctalus lasiopterus; Nyctalus noctula / N. lasiopterus; Rhinolophus euryale / R. mehelyi; Pipistrellus pygmaeus / Miniopterus schreibersii; Pipistrellus pipistrellus / P. pygmaeus / Miniopterus schreibersii; cabral_2024_sabor_bats_count has them, coarsened."
+  },
+  "covariateNote": "obs_temperature_C, obs_humidity_pct and obs_wind_ms measured at the session; unit_habitat = restored habitat type; unit_control = 1 for a control point.",
+  "notShipped": {
+    "Eptesicus": "genus class: a column shift in the archive replaced all 120 counts with the family name",
+    "threatened classes": "Miniopterus schreibersii; Nyctalus lasiopterus; Nyctalus noctula / N. lasiopterus; Rhinolophus euryale / R. mehelyi; Pipistrellus pygmaeus / Miniopterus schreibersii; Pipistrellus pipistrellus / P. pygmaeus / Miniopterus schreibersii: in cabral_2024_sabor_bats_count only"
+  },
+  "notes": "y counts bat records, not individuals, although the archive labels them individuals. Calls that could not be told apart are in complexes, which overlap the species classes: do not add across taxa as if they were distinct species.",
+  "summary": {
+    "n_rows": 1920,
+    "n_units": 60,
+    "n_taxa": 16,
+    "n_periods": 2,
+    "n_units_multi_period": 60,
+    "n_occasions": 1,
+    "n_surveys": 120,
+    "y_values": "0-64 (41 distinct)",
+    "prop_zero": 0.858,
+    "n_traps": 1,
+    "n_zero": 1647,
+    "n_positive": 273,
+    "n_units_detected": 55,
+    "max_y": 64
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "date", "unit_habitat", "unit_control", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "obs_temperature_C", "obs_humidity_pct", "obs_wind_ms"],
+  "coreMd5": "a9469cfd15b453e3763c3101e87e701a",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "year"],
+      "md5": "7145f2203d5e511e5ee6b054c0300646"
+    },
+    "taxa": {
+      "rows": 16,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "1e8ade0874b24bc5600a2365620d1423"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/cabral_2024_sabor_bats_count.R",
+  "buildDate": "2026-12-26"
+}

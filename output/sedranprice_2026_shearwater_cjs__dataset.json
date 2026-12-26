@@ -1,0 +1,70 @@
+{
+  "table": "sedranprice_2026_shearwater_cjs",
+  "title": "Seasonal resighting histories of 3,568 short-tailed shearwaters, Fisher Island, Tasmania, 1947-2017",
+  "creator": "Sedran-Price, Cassandra",
+  "pubDate": "2026",
+  "doi": "10.25919/18ah-ba55",
+  "sourceURL": "https://doi.org/10.25919/18ah-ba55",
+  "citation": "Sedran-Price, Cassandra (2026): Fisher Island Short-tailed Shearwater dataset: 1947-2017. v1. CSIRO. Data Collection. https://doi.org/10.25919/18ah-ba55",
+  "intellectualRights": {
+    "spdx": "CC-BY-NC-4.0",
+    "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  "abstract": "One of the longest individual-based seabird studies: banded short-tailed shearwaters recorded in their burrows on Fisher Island, Bass Strait, every breeding season since 1947-48. The table gives, for each bird and season, whether it was recorded alive, and its breeding status when it was.",
+  "samplingProtocol": "Burrow inspections through the breeding season (mostly November-December, and January-April for chicks): birds caught, bands read, unbanded birds and chicks banded.",
+  "samplingProtocolCode": "burrow_inspection",
+  "surveyEvidence": "inferred",
+  "surveyEvidenceNote": "The source lists records of birds, not inspections. Every season 1948-2017 is taken as a survey of every banded bird, as the source describes yearly inspections and each season has records, except 2013 and 2014, when it says no breeding adults were recorded: those seasons have rows only for the birds recorded (nearly all chicks being banded).",
+  "responseType": "detection",
+  "unitKind": "individual",
+  "closure": "none",
+  "closureNote": "one record per bird and season",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Fisher Island, Furneaux Group, Bass Strait, Tasmania, Australia",
+  "temporalCoverage": "1947/2017",
+  "covariateNote": "obs_breeding = B (breeder) if any record that season says so, else NB, else empty (unknown, or not seen); obs_n_records = records that season; obs_removed = 1 on the last row of a bird later found dead; unit_sex from the source's register, empty when unknown; unit_marked_young = 1 for a bird first recorded as a chick or egg; unit_translocated = 1 for a bird moved from another colony (1960-1971 experiment).",
+  "notShipped": {
+    "burrow, mate, egg and chick fields; parents; morphometrics": "in the source workbook",
+    "birds only found dead": "5 birds with no live record",
+    "All_TFB.xlsx": "banding-scheme records for a wider area",
+    "zeros in 2013 and 2014": "no breeding adults were recorded, so not surveys"
+  },
+  "notes": "season is labelled by the calendar year in which it ends. The source warns that 113 birds hold a chick band that appears in no resighting, that some early bands were reused (ids with a suffix), that birds that left the island are under-represented, and that these records are not a complete history of each bird. Non-commercial licence.",
+  "summary": {
+    "n_rows": 179054,
+    "n_units": 3568,
+    "n_taxa": 1,
+    "n_periods": 70,
+    "n_units_multi_period": 3562,
+    "n_occasions": 1,
+    "n_surveys": 179054,
+    "y_values": "0,1",
+    "prop_zero": 0.922,
+    "n_traps": 1,
+    "n_zero": 165018,
+    "n_positive": 14036,
+    "n_units_detected": 3568,
+    "max_y": 1
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "unit_sex", "unit_marked_young", "unit_translocated", "obs_breeding", "obs_n_records", "obs_removed"],
+  "coreMd5": "c719fd7a7e1908b3f34986594b1d52d1",
+  "sideTables": {
+    "periods": {
+      "rows": 70,
+      "columns": ["period", "year", "season"],
+      "md5": "9ceb5972672e9a63b09dd7731d95bb1b"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "6acbd6a6f1af98978ab461c9b13ff728"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/sedranprice_2026_shearwater_cjs.R",
+  "buildDate": "2026-12-26"
+}
