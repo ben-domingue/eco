@@ -1,0 +1,78 @@
+{
+  "table": "nilsen_2025_statskog_grouse_count",
+  "title": "Grouse counts on 1148 transect lines, Statskog (state-owned land), Norway, 2007-2023: five species, 7,846 walks",
+  "creator": "Nilsen, Erlend B.; Vang, Roald; Breisjøberget, Jo Inge (Norwegian Institute for Nature Research)",
+  "pubDate": "2025",
+  "doi": "10.15468/q2ehlk",
+  "sourceURL": "https://doi.org/10.15468/q2ehlk",
+  "citation": "Nilsen E B, Vang R, Breisjøberget J I (2025). Tetraonid line transect surveys from Norway: Data from Statskog. Version 1.9. Norwegian Institute for Nature Research. Samplingevent dataset. https://doi.org/10.15468/q2ehlk",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "abstract": "Annual August line-transect surveys of willow ptarmigan and other grouse in the Norwegian programme Hønsefuglportalen: two people and pointing dogs walk pre-defined lines and record every cluster of grouse. One row per walk and species, y the birds seen, with the length walked. Walks that met no grouse are in the source as transect events without observations.",
+  "samplingProtocol": "Teams of two trained volunteers with pointing dogs search both sides of a pre-defined line once a year, mainly 5-20 August, recording species, cluster size by age and sex, and perpendicular distance.",
+  "samplingProtocolCode": "line_transect",
+  "surveyEvidence": "sample_table",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "closed",
+  "closureNote": "one walk per line and year; 3 line-year(s) hold more than one walk on the same date, given as further occasions",
+  "periodKind": "year_or_season",
+  "occasionKind": "time",
+  "effortColumn": "obs_length_m",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Norway, state-owned land from the south to Troms",
+  "temporalCoverage": "2007/2023",
+  "coordinatesCoarsened": {
+    "value": false,
+    "method": "Mean of the vertices of the line as published; no species is IUCN-threatened (GBIF IUCN records)."
+  },
+  "covariateNote": "obs_length_m = length walked; obs_n_clusters = clusters making up y; obs_n_juvenile = juveniles in y; unit_region = county; unit_site = the source's locality (study area).",
+  "notShipped": {
+    "perpendicular distances, cluster positions": "one per cluster; exact distances await a ruling on the standard",
+    "sex": "sex and age classes beyond the juvenile count",
+    "walks with lost birds": "121 walks whose 651 clusters have a distance but no species or count in the archive: what was seen is unknown, so the walk has no rows; 16 lines with no other walk are in __units only"
+  },
+  "notes": "The lines walked change between years, and study design varies between areas (EML). The programme targets willow ptarmigan habitat, so forest grouse are recorded but thinly covered. 7 walks give a length of 0, shipped as NA.",
+  "summary": {
+    "n_rows": 39230,
+    "n_units": 1148,
+    "n_taxa": 5,
+    "n_periods": 17,
+    "n_units_multi_period": 966,
+    "n_occasions": 3,
+    "n_surveys": 7846,
+    "y_values": "0-89 (75 distinct)",
+    "prop_zero": 0.855,
+    "n_traps": 1,
+    "n_zero": 33534,
+    "n_positive": 5696,
+    "n_units_detected": 1018,
+    "max_y": 89
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_region", "unit_site", "unit_decimalLatitude", "unit_decimalLongitude", "obs_n_clusters", "obs_n_juvenile", "obs_length_m"],
+  "coreMd5": "63411057d11bfb7e3f7ba8e9b2334f26",
+  "sideTables": {
+    "periods": {
+      "rows": 17,
+      "columns": ["period", "year"],
+      "md5": "f2633bf88435172f0f10f12a4f48c5bb"
+    },
+    "taxa": {
+      "rows": 5,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "0f0d19fe19db9f5d951d5f874261b0fd"
+    },
+    "units": {
+      "rows": 1164,
+      "columns": ["unit", "unit_region", "unit_site", "unit_decimalLatitude", "unit_decimalLongitude"],
+      "md5": "9787d28c2d4b630f676da425313fb6cd"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/nina_norway_grouse_transects.R",
+  "buildDate": "2026-12-26"
+}

@@ -85,6 +85,8 @@ burgar_2018_alberta_fisher_count,53.4,-112.9,locality,45,,place name,Beaver Hill
 burgar_2018_alberta_fisher_scr,53.4,-112.9,locality,45,,place name,"stated range if UTM 12N, Beaver Hills"
 burgstahler_2026_wa_shrubsteppe_mamm_occ,47.0,-119.5,region,300,,place name,eastern Washington shrub-steppe
 byrom_2009_matakitaki_stoat_scr,-41.9,172.4,site,5,,place name,"Matakitaki Valley, South Island, NZ (geographicCoverage; trap grid local coordinates)"
+cabral_2024_sabor_bats_count,41.3,-6.9,region,50,,place name,"lower Sabor valley, Portugal; approximate"
+cabral_2024_sabor_bats_exact_count,41.3,-6.9,region,50,,place name,"lower Sabor valley, Portugal; approximate"
 calhoun_2023_hopland_mamm_dynocc,39.0,-123.1,locality,10,,place name,"UC Hopland Research and Extension Center, Mendocino County CA (deposit methods: 39 00 N, 123 04 W; station coordinates not deposited)"
 carr_2026_pisco_oregon_fish_count,43.8,-124.3,region,244,,place name,centre of the bounding box of the units' coordinates (42.6 to 44.9 N)
 carr_2026_pisco_oregon_fish_exact_count,43.8,-124.3,region,241,,place name,centre of the bounding box of the units' coordinates (42.7 to 44.8 N)
@@ -240,6 +242,7 @@ gould_2026_west_leopardfrog_edna,41.0,-112.0,multi,2000,,place name,middle of th
 grant_2023_canaanvalley_amph_count,39.1,-79.4,locality,17,,bounding box,geographicCoverage.boundingBox
 green_2018_ncal_fisher_scr,41.0,-123.5,region,250,,place name,northwestern California
 green_2018_ncal_mesocarn_dynocc,41.0,-123.5,region,250,,place name,northwestern California
+green_2026_longpoint_toad_rd,42.6,-80.4,region,10,,place name,"Long Point, Lake Erie, Ontario; approximate, exact positions withheld (Endangered in Canada)"
 gustafson_2024_seward_gyrfalcon_dynocc,65.3,-164.5,region,300,,place name,Seward Peninsula
 gustafson_2024_seward_prey_count,64.8,-165.0,region,150,,place name,southern Seward Peninsula road corridors from Nome
 guzy_2018_southcarolina_anuran_comm,34.9,-81.6,region,80,,place name,Broad and Pacolet Rivers
@@ -261,6 +264,8 @@ hartley_2024_cpraealtus_occ,-36.5,148.3,region,250,,place name,Australian Alps
 hastings_2018_forrester_philopatry_ms,54.8,-133.5,locality,15,,place name,Forrester Island Complex rookery
 hastings_2018_seak_philopatry_ms,56.0,-134.5,region,400,,place name,southeastern Alaska rookeries (Forrester Island to Graves Rocks)
 hastings_2018_seak_sealion_cjs,56.6,-135.3,region,450,,place name,centre of 4 named rookeries
+hatfield_2019_atlforest_bird_binom,-23.2,-45.4,region,130,,place name,"Vale do Paraiba and Serra do Mar, Sao Paulo, Brazil; approximate (projected coordinates in the table)"
+hatfield_2019_atlforest_bird_exact_binom,-23.2,-45.4,region,130,,place name,"Vale do Paraiba and Serra do Mar, Sao Paulo, Brazil; approximate (projected coordinates in the table)"
 heinold_2020_colorado_salmonfly_removal,39.4,-106.6,region,250,,place name,"Fraser, Colorado and Gunnison Rivers, Colorado, approximate; no coordinates deposited"
 henden_2013_finnmark_birds_dynocc,70.0,25.0,state,400,,place name,Finnmark
 henry_2020_karoo_birds_comm,-32.1,23.4,state,696,1116,unit coordinates,"unit_decimalLatitude, obs_decimalLatitude"
@@ -378,6 +383,7 @@ lloyd_2020_marion_elephantseal_ms,-46.9,37.7,site,,,place name,Marion Island
 lok_2014_spoonbill_cjs,52.5,5.3,multi,5000,,place name,"the Netherlands, where the birds were ringed; resighted from there to Mauritania"
 lombardi_2022_virginia_woodrat_occ,37.5,-80.0,region,300,,place name,western Virginia
 ludwig_2026_lusatia_capercaillie_cjs,51.6,14.0,region,80,,place name,Lower Lusatia
+lynch_2017_handfish_count,-43.1,147.3,region,55,,place name,"Derwent Estuary and D'Entrecasteaux Channel, Tasmania; approximate"
 lyngdoh_2023_spiti_carniv_occ,32.2,78.0,region,100,,place name,"Spiti Valley (Chandratal, Kibber, Pin)"
 macario_2026_serido_sparrow_rd,-6.6,-37.2,site,,,place name,ESEC Serido
 mackenzie_2006_mahoenui_weta_occ,-38.6,175.0,region,20,,place name,"Mahoenui, King Country, NZ (the species' only natural population; package gives no place)"
@@ -466,6 +472,8 @@ nichols_1984_patuxent_femvole_cjs,39.0,-76.8,locality,5,,place name,"Patuxent Wi
 nichols_1984_patuxent_vole_rd,39.0,-76.8,locality,5,,place name,"Patuxent Wildlife Research Center, Laurel, MD"
 nichols_2025_hawaii_acanthophora_edna,24.4,-166.9,multi,2572,91,unit coordinates,unit_decimalLatitude
 nicolau_2021_porsanger_vole_ccr,70.0,25.0,region,100,,place name,stated coords (Porsanger)
+nilsen_2025_fjellstyr_grouse_count,62.5,10.0,region,600,,place name,mountain commons of southern and central Norway; approximate
+nilsen_2025_statskog_grouse_count,64.5,13.0,country,1200,,place name,state-owned land across Norway; approximate
 nina_2026_norway_pollinator_count,62.3,10.8,country,1805,128,unit coordinates,unit_decimalLatitude in __units
 nina_2026_norway_pollinator_exact_count,61.9,10.7,country,1804,2638,unit coordinates,unit_decimalLatitude in __units
 nowicki_2019_sharkbay_count,-25.8,113.8,locality,30,,place name,"Monkey Mia region, eastern Gulf of Shark Bay"
@@ -522,6 +530,7 @@ roberts_2025_arkansas_birds_exact_count,35.1,-91.8,region,175,416,unit coordinat
 rodenhouse_2019_hbef_warblers_count,43.9,-71.8,locality,9,371,unit coordinates,unit_decimalLatitude
 roder_2020_valais_ungulates_count,46.2,7.5,region,120,,place name,"Valais, Western Swiss Alps"
 roderiksen_2023_norway_tundra_carniv_occ,66.0,17.0,multi,1500,,place name,"Norway, alpine regions plus Varanger"
+roderiksen_2026_finnmark_grouse_count,70.0,26.0,region,350,,place name,"Finnmark, Norway; approximate"
 roesch_2026_praslin_gecko_dobs,-4.3,55.7,locality,12,,place name,"Praslin, Seychelles (island centre); site names withheld (E7)"
 roesch_2026_praslin_gecko_exact_dobs,-4.3,55.7,locality,12,,place name,"Praslin, Seychelles (island centre); no coordinates deposited"
 rogers_2024_bighunting_sculpin_cjs,39.6,-77.5,site,1,1044,unit coordinates,obs_latitude
@@ -559,6 +568,7 @@ schleimer_2019_gsl_finwhale_cjs,50.0,-63.5,region,200,,place name,Mingan Islands
 schmelzle_2016_tidewatergoby_edna,40.8,-124.1,state,383,24,unit coordinates,unit_decimalLatitude
 schneider_1998_jewettlake_bluegill_cc,44.3,-85.4,state,300,,place name,"Jewett Lake, Michigan; lake not located, state centroid"
 schorr_2021_yampa_mylu_rd,40.4,-107.0,locality,50,,place name,centre of 2 named ranches near Steamboat/Hayden
+sedranprice_2026_shearwater_cjs,-40.2,148.2,site,1,,place name,"Fisher Island, Furneaux Group, Tasmania; approximate, no coordinates in the shipped sheet"
 sepulveda_2019_streamgage_dreis_edna,43.5,-114.5,multi,1500,,place name,centre of streamgages in 6 western states
 sepulveda_2019_streamgage_fish_edna,43.9,-113.3,country,1449,9,unit coordinates,unit_latitude
 seymour_2026_gcfr_birds_comm,-33.3,20.0,region,700,,place name,"Greater Cape Floristic Region, South Africa, about its middle; no coordinates deposited"
@@ -647,6 +657,7 @@ volzke_2021_macquarie_seal1990s_cjs,-54.5,158.9,site,,,place name,"stated coords
 waddle_2020_louisiana_marshbird_comm,29.7,-92.7,region,52,33,unit coordinates,unit_decimalLatitude
 wang_2019_amazon_ocelot_occ,-4.0,-60.0,multi,2500,,place name,twelve Brazilian Amazon sites
 warretrodrigues_2022_iguana_msrd,15.5,-61.5,region,800,,place name,Lesser Antilles islet (not named)
+wheelhouse_2025_jprf_mustelid_occ,54.7,-124.4,region,35,,place name,"John Prince Research Forest, British Columbia; centre of the range the readme states"
 whittington_2015_banff_tracks_comm,51.4,-115.7,region,144,443,unit coordinates,decimalLatitude in __units
 whittington_2025_banff_grizzly_occ,51.5,-116.0,region,200,,place name,"Banff, Kootenay and Yoho NPs"
 whittington_2025_banff_grizzly_smr,51.5,-116.0,region,200,,place name,"Banff, Kootenay and Yoho NPs"

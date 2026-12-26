@@ -1,0 +1,74 @@
+{
+  "table": "lynch_2017_handfish_count",
+  "title": "Spotted handfish counts on 204 dive transects at 11 sites, Derwent Estuary and D'Entrecasteaux Channel, Tasmania, 2015-2016",
+  "creator": "Lynch, Tim; Green, Mark; Davies, Claire; Wong, Lincoln (CSIRO)",
+  "pubDate": "2017",
+  "doi": "10.4225/08/58db30b73f14c",
+  "sourceURL": "https://doi.org/10.4225/08/58db30b73f14c",
+  "citation": "Lynch, Tim; Green, Mark; Davies, Claire; & Wong, Lincoln (2017): Density estimates of Spotted Handfish (Brachionichthys hirsutus) - GPS Underwater Visual Census. 2015-2016. v1. CSIRO. Data Collection. https://doi.org/10.4225/08/58db30b73f14c",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abstract": "Baseline monitoring of the critically endangered spotted handfish: divers swam GPS-tracked transects of variable length at 11 sites and recorded every handfish seen. One row per transect, y the fish counted, with the area searched.",
+  "samplingProtocol": "Underwater visual census: 2 or more divers side by side along a GPS-tracked transect, each searching a 1.5 m swath.",
+  "samplingProtocolCode": "underwater_visual_census",
+  "surveyEvidence": "sample_table",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "open",
+  "closureNote": "occasion = transect within the site-year, in time order: several transects on each of several dates, so replicates are partly spatial and partly temporal",
+  "periodKind": "year_or_season",
+  "occasionKind": "spatial",
+  "effortColumn": "obs_area_m2",
+  "taxonInclusion": "single",
+  "geographicCoverage": "Derwent Estuary and D'Entrecasteaux Channel, Tasmania, Australia",
+  "temporalCoverage": "2015-04/2016-11",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "coarsen_coords(): site coordinates snapped to their 0.1-degree cell centre, because Brachionichthys hirsutus is Critically Endangered (E7); site names replaced by codes HF01 to HF11."
+  },
+  "covariateNote": "obs_area_m2 = divers x length x 1.5 m, as deposited; obs_length_m = transect length; obs_divers = team size; unit_region = the source's region name.",
+  "notShipped": {
+    "fish positions, lengths, depths, stress codes": "per-fish records; positions would undo the coarsening",
+    "site names": "replaced by codes, as a name would locate a Critically Endangered species",
+    "densities": "fish per hectare, computed from y and the area"
+  },
+  "notes": "Transects differ in length, so use obs_area_m2 as effort. The same fish may be seen on several dates.",
+  "summary": {
+    "n_rows": 204,
+    "n_units": 11,
+    "n_taxa": 1,
+    "n_periods": 2,
+    "n_units_multi_period": 11,
+    "n_occasions": 12,
+    "n_surveys": 204,
+    "y_values": "0,1,2,3,4,7",
+    "prop_zero": 0.495,
+    "n_traps": 1,
+    "n_zero": 101,
+    "n_positive": 103,
+    "n_units_detected": 10,
+    "max_y": 7
+  },
+  "sampleFloor": "below (11 units < 30)",
+  "columns": ["unit", "taxon", "y", "period", "occasion", "date", "unit_region", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "obs_area_m2", "obs_length_m", "obs_divers"],
+  "coreMd5": "2b93882b2f7c68525076f6d39fd764f1",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "year"],
+      "md5": "1770a3824c9a958da96a3d6a0ae9b571"
+    },
+    "taxa": {
+      "rows": 1,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "040bd5fae92c575ff741bbb26cd72670"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/lynch_2017_handfish_count.R",
+  "buildDate": "2026-12-26"
+}

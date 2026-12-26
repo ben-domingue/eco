@@ -1,0 +1,71 @@
+{
+  "table": "cabral_2024_sabor_bats_count",
+  "title": "Acoustic counts of 22 bat classes at 60 points in feeding habitats, lower Sabor valley, Portugal, 2021-2022",
+  "creator": "Cabral, João Alexandre; Barros, Paulo; Faria, Sandra; Carvalho, Diogo; Vale-Gonçalves, Hélia; Mestre, Verónica; Múrias, Tiago (for Movhera)",
+  "pubDate": "2024",
+  "doi": "10.15468/rpee8h",
+  "sourceURL": "https://doi.org/10.15468/rpee8h",
+  "citation": "Cabral J A, Barros P, Faria S, Carvalho D, Vale-Gonçalves H, Mestre V, Múrias T (2024). Movhera Baixo Sabor: Bat Feeding Habitats [acoustic sampling] - Compensatory Measures Programs (PMC, MC5.7): Operation Phase (2021-2022). Version 1.0. Movhera - Hidroelétricas do Norte, S.A. Samplingevent dataset. https://doi.org/10.15468/rpee8h",
+  "intellectualRights": {
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "abstract": "Bat activity at 30 points in habitats restored to compensate for the Baixo Sabor dams and 30 control points, one 15-minute detector session per point in each of two summers. y counts the bat records assigned to each species, genus or species complex.",
+  "samplingProtocol": "One 15-minute session per point and year, starting at sunset, with a Pettersson D240X detector and time-expanded recordings identified in BatSound Pro.",
+  "samplingProtocolCode": "acoustic",
+  "surveyEvidence": "sample_table",
+  "responseType": "count",
+  "unitKind": "site",
+  "closure": "none",
+  "closureNote": "one session per point and year",
+  "periodKind": "year_or_season",
+  "occasionKind": "none",
+  "taxonInclusion": "target",
+  "geographicCoverage": "Lower Sabor river valley, Bragança district, northeast Portugal",
+  "temporalCoverage": "2021-06/2022-08",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "coarsen_coords(): points snapped to their 0.1-degree cell centre, because classes that are or may hold an IUCN-threatened species are in the table (E7): Miniopterus schreibersii; Nyctalus lasiopterus; Nyctalus noctula / N. lasiopterus; Rhinolophus euryale / R. mehelyi; Pipistrellus pygmaeus / Miniopterus schreibersii; Pipistrellus pipistrellus / P. pygmaeus / Miniopterus schreibersii. cabral_2024_sabor_bats_exact_count keeps the others as published."
+  },
+  "covariateNote": "obs_temperature_C, obs_humidity_pct and obs_wind_ms measured at the session; unit_habitat = restored habitat type; unit_control = 1 for a control point.",
+  "notShipped": {
+    "Eptesicus": "genus class: a column shift in the archive replaced all 120 counts with the family name"
+  },
+  "notes": "y counts bat records, not individuals, although the archive labels them individuals. Calls that could not be told apart are in complexes, which overlap the species classes: do not add across taxa as if they were distinct species.",
+  "summary": {
+    "n_rows": 2640,
+    "n_units": 60,
+    "n_taxa": 22,
+    "n_periods": 2,
+    "n_units_multi_period": 60,
+    "n_occasions": 1,
+    "n_surveys": 120,
+    "y_values": "0-64 (43 distinct)",
+    "prop_zero": 0.872,
+    "n_traps": 1,
+    "n_zero": 2302,
+    "n_positive": 338,
+    "n_units_detected": 57,
+    "max_y": 64
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "period", "date", "unit_habitat", "unit_control", "unit_decimalLatitude", "unit_decimalLongitude", "unit_coordinateUncertaintyInMeters", "obs_temperature_C", "obs_humidity_pct", "obs_wind_ms"],
+  "coreMd5": "ff3b8e48cd9c479d9faabb4f5867eff7",
+  "sideTables": {
+    "periods": {
+      "rows": 2,
+      "columns": ["period", "year"],
+      "md5": "7145f2203d5e511e5ee6b054c0300646"
+    },
+    "taxa": {
+      "rows": 22,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxonRemarks", "taxon_iucnCategory"],
+      "md5": "28d43bb7e4afd59b36ef633072142102"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/cabral_2024_sabor_bats_count.R",
+  "buildDate": "2026-12-26"
+}

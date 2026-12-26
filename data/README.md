@@ -531,6 +531,13 @@ CSVs with `upload/red_up_eco.py`.
 | `sollmann_2013_corebanks_raccoon_smr.R` | spatial mark-resight, cameras: 104 marked raccoons plus `unmarked` x 20 traps x 6 occasions, South Core Banks, North Carolina | figshare | CC0 |
 | `twedt_2020_gcpo_bbs_stop_count.R` | stop-level point counts with minute x distance-band detections: 179 bird taxa x 5,279 BBS stops x 8 years, Gulf Coastal Plains and Ozarks; coarsened and `_exact` (two tables) | ScienceBase | CC0 |
 | `baeldejansen_2026_collinsbay_rov_count.R` | ROV frames as spatial replicates: 155 megafauna taxa (counts) and 41 seaweed taxa (detections), 14 dives, Collins Bay, Antarctica (two tables) | GBIF | CC BY 4.0 |
+| `sedranprice_2026_shearwater_cjs.R` | Short-tailed shearwaters, 3,568 birds x 70 seasons, Fisher Island, Tasmania | CSIRO | CC BY-NC 4.0 |
+| `green_2026_longpoint_toad_rd.R` | Fowler's toads, nightly capture histories within 34 years, Long Point, Ontario | Borealis | CC BY 4.0 |
+| `lynch_2017_handfish_count.R` | Spotted handfish, 204 dive transects at 11 sites, Tasmania | CSIRO | CC BY 4.0 |
+| `nina_norway_grouse_transects.R` | Five grouse species on annual line transects, Norway (three tables, one per landowner) | GBIF | CC BY 4.0 |
+| `cabral_2024_sabor_bats_count.R` | Acoustic bat counts, 60 points x 2 years, Portugal (and `_exact`) | GBIF | CC BY 4.0 |
+| `hatfield_2019_atlforest_bird_binom.R` | 267 bird species at 450 points, detections out of 4 visits, Atlantic Forest (and `_exact`) | NERC EIDC | OGL v3 |
+| `wheelhouse_2025_jprf_mustelid_occ.R` | Four mustelid taxa at 66 cameras x 5 winters, British Columbia | Borealis | CC0 |
 
 Batch 2 (2026-11-01) was rebuilt against v1.0-draft and uploaded; batch 3 (2026-11-01) is the six round-trip
 textbook datasets routed through `data/` (issue #18), loaded from package data rather than a download; batch 4 (2026-11-01) adds five public-deposit tables; batch 5 (2026-11-01) adds the first SCR and distance-sampling tables; batch 6 (2026-11-01) the first eDNA multi-scale and double-observer tables, built once Ben supplied the two open-access papers in `../queue/papers/`; see `../BATCH_LOG.md`. `aux/` holds lookup tables

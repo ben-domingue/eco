@@ -3394,3 +3394,30 @@ What strained the standard:
 
 Validator: all 34 tables conform (exit 0). Warnings: `survey_evidence` on the inferred tables (bees, auklet, sea lion,
 eider), `sample_floor` where noted, and IRW-view warnings.
+
+## Batch 76 — 2026-12-26 (gap-filling pass 2026-12-26: 9 available deposits built as 11 tables)
+
+Built in `~/eco-b76` (branch `batch-76`) from the rows of PR #270.
+
+| Table | Family | Source | Rows | Notes |
+|---|---|---|---|---|
+| sedranprice_2026_shearwater_cjs | CJS, seasonal | https://doi.org/10.25919/18ah-ba55 (CC-BY-NC-4.0) | 179,054 | 3,568 birds x 70 seasons, 1,913 marked young; `inferred`; 2013 and 2014 are not surveys of adults (source), so only birds recorded then have rows; NC clause propagates |
+| green_2026_longpoint_toad_rd | capture histories within years, nightly | https://doi.org/10.5683/SP4/4IOKRO (CC-BY-4.0) | 271,349 | 9,106 toad-years x 34 years; `inferred` nights; identity kept within the year because no earlier toad is recognised in 1990-1992, 2002, 2012, 2023-2024; 642 ids the source made up for unnumbered toads dropped; no locations (Endangered in Canada) |
+| lynch_2017_handfish_count | repeated counts, dive transects | https://doi.org/10.4225/08/58db30b73f14c (CC-BY-4.0) | 204 | 11 sites x 2 years, 162 fish; CR: coarsened, site names coded; below sample floor |
+| roderiksen_2026_finnmark_grouse_count, nilsen_2025_statskog_grouse_count, nilsen_2025_fjellstyr_grouse_count | line-transect counts, annual | https://doi.org/10.15468/s7c8qd, q2ehlk, 975ski (CC-BY-4.0) | 18,185 / 39,230 / 54,775 | 396 / 1,148 / 1,106 lines, 5 grouse species; one script; empty walks are explicit events; 121 and 266 walks whose clusters have no species or count dropped as unknown, 16 and 24 lines left in `__units` only; exact distances not shipped |
+| cabral_2024_sabor_bats_count, cabral_2024_sabor_bats_exact_count | acoustic counts, annual | https://doi.org/10.15468/rpee8h (CC-BY-4.0) | 2,640 / 1,920 | 60 points x 2 years, 22 / 16 classes incl. complexes; Eptesicus lost to a column shift in the source; coarsened for two VU species and the complexes that may hold a threatened one |
+| hatfield_2019_atlforest_bird_binom, hatfield_2019_atlforest_bird_exact_binom | binomial counts | https://doi.org/10.5285/45f5c9eb-7bd3-435f-97f3-ce149f3b381c (OGL-UK-3.0) | 120,150 / 119,700 | 450 points x 4 visits, 267 / 266 species; metadata says 441 points; 10 km cells for Sporophila frontalis (VU) |
+| wheelhouse_2025_jprf_mustelid_occ | dynamic occupancy, multi-species | https://doi.org/10.5683/SP3/R62RDE (CC0-1.0) | 5,742 | 66 cameras x 5 winters x 4-5 periods; fisher only 2020-2022 (`__survey_taxa`); prey columns with undefined values not shipped; paper not read |
+
+Held (reason in `queue/human_review.csv`): East Torres Strait sea cucumbers (one survey, replicates unexplained); US small
+mammals (captures cannot be tied to trap settings).
+
+What strained the standard:
+1. **Observation events with no occurrence** (grouse): the walk is known, the birds are not. Dropped as not surveyed, not zero.
+2. **Broken links between years** (toads): `unit` is the toad-year and `unit_toad_id` the global id, following E4.4 for ids
+   that recur; here the reason is missing links, not independent sessions.
+3. **A season surveyed only for new animals** (shearwaters, 2013 and 2014): rows only for the birds recorded.
+4. **Complexes that may hold a flagged species** (bats): treated as flagged.
+
+Validator: all 11 tables conform (exit 0). Warnings: `survey_evidence` (shearwaters, toads), `sample_floor` (handfish), and
+IRW-view warnings.

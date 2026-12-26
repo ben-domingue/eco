@@ -1,0 +1,66 @@
+{
+  "table": "hatfield_2019_atlforest_bird_binom",
+  "title": "Visits with a detection, out of four, for 267 bird species at 450 points in 50 landscapes, Atlantic Forest, São Paulo, Brazil, 2015-2017",
+  "creator": "Hatfield, Jack; Banks-Leite, Cristina",
+  "pubDate": "2019",
+  "doi": "10.5285/45f5c9eb-7bd3-435f-97f3-ce149f3b381c",
+  "sourceURL": "https://doi.org/10.5285/45f5c9eb-7bd3-435f-97f3-ce149f3b381c",
+  "citation": "Hatfield, J.; Banks-Leite, C. (2019). Bird survey data from the Atlantic Forest of Brazil, 2015-2017. NERC Environmental Information Data Centre. https://doi.org/10.5285/45f5c9eb-7bd3-435f-97f3-ce149f3b381c",
+  "intellectualRights": {
+    "spdx": "OGL-UK-3.0",
+    "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "abstract": "Point counts of birds across fragmented and continuous landscapes of native forest, Eucalyptus plantation and pasture in the Vale do Paraíba and Serra do Mar. Each point was surveyed four times; the source gives, per point and species, how many of the four visits detected the species.",
+  "samplingProtocol": "Four 15-minute point counts per point between December 2015 and February 2017, split evenly between dry and wet seasons; all birds identified within 25 m recorded.",
+  "samplingProtocolCode": "point_count",
+  "surveyEvidence": "deposited_matrix",
+  "responseType": "binomial_count",
+  "unitKind": "site",
+  "closure": "none",
+  "closureNote": "visits are summed by the source: obs_trials = 4 per point, spread over 14 months",
+  "occasionKind": "none",
+  "effortColumn": "obs_trials",
+  "taxonInclusion": "recorded",
+  "geographicCoverage": "Vale do Paraíba and Serra do Mar, São Paulo state, Brazil",
+  "temporalCoverage": "2015-12/2017-02",
+  "crs": "EPSG:29193 (SAD69 / UTM zone 23S, as the source's metadata says)",
+  "coordinatesCoarsened": {
+    "value": true,
+    "rule": "taxon",
+    "method": "Projected coordinates (rounded to 1 km by the source) snapped to the centre of their 10 km grid cell (E7 scope, 1), because IUCN-threatened species are in the table: Sporophila frontalis (VU). hatfield_2019_atlforest_bird_exact_binom keeps the others as published."
+  },
+  "covariateNote": "obs_trials = visits (4); cluster_id = landscape; unit_habitat = position of the point; unit_matrix = land use around the fragment, or the control landscape's cover.",
+  "notes": "The metadata file says 441 points in 49 landscapes; the data file has 450 rows in 50 (13 and 13a are one landscape), all shipped. The source has no point id: k in the unit is the row order within landscape and habitat. Contains data supplied by UK Centre for Ecology & Hydrology.",
+  "notShipped": {
+    "coordinates at 1 km": "in hatfield_2019_atlforest_bird_exact_binom for the species that are not threatened"
+  },
+  "summary": {
+    "n_rows": 120150,
+    "n_units": 450,
+    "n_taxa": 267,
+    "n_periods": 1,
+    "n_occasions": 1,
+    "n_surveys": 450,
+    "y_values": "0,1,2,3,4",
+    "prop_zero": 0.941,
+    "n_traps": 1,
+    "n_zero": 113030,
+    "n_positive": 7120,
+    "n_units_detected": 449,
+    "max_y": 4
+  },
+  "sampleFloor": "meets",
+  "columns": ["unit", "taxon", "y", "cluster_id", "unit_habitat", "unit_matrix", "unit_x", "unit_y", "unit_coordinateUncertaintyInMeters", "obs_trials"],
+  "coreMd5": "e9143df8f9bd8860fa51c952a382b2ea",
+  "sideTables": {
+    "taxa": {
+      "rows": 267,
+      "columns": ["taxon", "scientificName", "vernacularName", "taxonRank", "taxonID", "gbifMatchType", "gbifAcceptedName", "taxon_iucnCategory"],
+      "md5": "69cb1a0c7a1047d992896f02bc761628"
+    }
+  },
+  "standardVersion": "eco v1.1-draft (2026-11-03)",
+  "builtBy": "data/ script, see `script`",
+  "script": "data/hatfield_2019_atlforest_bird_binom.R",
+  "buildDate": "2026-12-26"
+}
