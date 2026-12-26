@@ -21,7 +21,6 @@ Fisher Island Short-tailed Shearwater dataset: 1947-2017,doi:10.25919/18ah-ba55,
 "Bird survey data from the Atlantic Forest of Brazil, 2015-2017",doi:10.5285/45f5c9eb-7bd3-435f-97f3-ce149f3b381c,available,OGL,2,Birds,binomial_count,Terrestrial,no/unknown,6,0.243,Bird | binomial
 Long-term monitoring of lizards and geckos in Doñana 2005-2021,doi:10.15470/ki0cn7,available,CC-BY-4.0,3,Reptiles,count,Terrestrial,no/unknown,6,0.243,lizard | transect
 Data from: Joint estimation of survival and breeding probability in female dolphins and calves with uncertainty in state assignment,doi:10.5061/dryad.5bh0587,available,https://spdx.org/licenses/CC0-1.0.html,,Mammals,state,Marine,no/unknown,25,0.238,dolphin | multistate
-East Torres Strait Seacucumber Survey 2005,doi:10.15468/tu28sz,available,CC-BY-4.0,3,Invertebrates,count,Marine,no/unknown,38,0.226,invertebr | count
 MARINe/PISCO: Intertidal: MARINe Coastal Biodiversity Surveys: Quadrat Surveys Summarized,doi:10.15468/dk3w28,needs-look,CC-BY-4.0,3,Invertebrates,count,Marine,no/unknown,38,0.226,invertebr | quadrat
 MARINe/PISCO: Intertidal: MARINe Coastal Biodiversity Surveys: Swath Surveys Summarized,doi:10.15468/u9meyg,needs-look,CC-BY-4.0,3,Invertebrates,count,Marine,no/unknown,38,0.226,invertebr | count
 "PINK - Dragonfly (Odonata) monitoring for the permanent surveillance of coastal areas in Flanders, Belgium",doi:10.15468/wp82td,available,CC0-1.0,3,Invertebrates,count,Marine,no/unknown,38,0.226,Dragonfl | count
@@ -357,7 +356,6 @@ Data from: SNAPSHOT USA 2024: Year 6 of the coordinated national camera trap sur
 IPMbook::bear: Louisiana black bear hair-snare SCR 2007/2009/2011 + occupancy 2008/2010/2012 (Chandler & Clark 2014),https://cran.r-project.org/package=IPMbook,available,GPL-3.0-or-later (package),2,Mammals,detection,Terrestrial,yes,155,0.006,bear | SCR
 Mammalian Camera Trap Data; Northwest Arkansas,doi:10.5061/dryad.kd51c5bb6,available,https://spdx.org/licenses/CC0-1.0.html,,Mammals,detection,Terrestrial,yes,155,0.006,Mammal | camera
 Massachusetts Wildlife Monitoring Project (2022-2024),doi:10.5066/P13UNTFB,available,US public domain with contact-the-authors clause,4,Mammals,detection,Terrestrial,yes,155,0.006,camera-trap | camera
-"Monitoring data from small mammal trapping in forest or shrubland habitats in the USA (Idaho, Kansas, Ohio, Texas), 2018-2023",doi:10.5285/82b67a1c-489e-489c-9617-58ab0575ae61,available,OGL,3,Mammals,detection,Terrestrial,yes,155,0.006,mammal | capture
 Rhode Island wildlife camera trap survey 2018-2023,doi:10.5281/zenodo.14508932,available,CC-BY-4.0,3,Mammals,detection,Terrestrial,yes,155,0.006,camera trap | camera
 Spatial occupancy patterns of the endangered northern long-eared bat in New England,doi:10.5066/P135PJS5,needs-look,CC0-1.0 (USGS release marked CC0),3,Mammals,detection,Terrestrial,yes,155,0.006,bat | acoustic
 Temporal data from camera trap captures of raccoons (Procyon lotor) and coyote (Canis latrans) across urban-rural gradient Michigan 2015-202,doi:10.5061/dryad.hx3ffbghc,available,https://spdx.org/licenses/CC0-1.0.html,,Mammals,detection,Terrestrial,yes,155,0.006,camera trap | camera
