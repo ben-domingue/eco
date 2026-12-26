@@ -32,7 +32,7 @@
     "coordinates, site names": "the source lists the population as Endangered in Canada; capture positions stay at the source",
     "measurements": "size, mass, temperature, microhabitat, tissue tubes"
   },
-  "notes": "Do not use unit_toad_id for survival between years without checking it: no toad of an earlier year is recognised in 1990-1992, 2002 or 2012 although hundreds were caught, so the source's links between years are missing there. The length of the season varies between years (__periods); 2020 was surveyed only from 31 July.",
+  "notes": "Do not use unit_toad_id for survival between years without checking it: no toad of an earlier year is recognised in 1990-1992, 2002 or 2012 although 61 to 811 toads were caught in each of those years, so the source's links between years are missing there. The length of the season varies between years (__periods); 2020 was surveyed only from 31 July.",
   "summary": {
     "n_rows": 271349,
     "n_units": 9106,
